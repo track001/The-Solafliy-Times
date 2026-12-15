@@ -76,5 +76,46 @@ def chess_calendar():
         print('Chess calendar:',e)
         return dict(old.get('chessCalendar',{}),stale=True)
 
+
+def career_feed():
+    boards=[('Greenhouse','andurilindustries','Anduril'),('Greenhouse','spacex','SpaceX'),('Greenhouse','rocketlab','Rocket Lab'),('Greenhouse','vast','Vast'),('Greenhouse','astranis','Astranis'),('Greenhouse','sierraware','Sierra Space'),('Greenhouse','palantir','Palantir'),('Lever','ispace','ispace'),('Lever','orbitfab','Orbit Fab'),('Lever','cesiumastro','CesiumAstro'),('Lever','shieldai','Shield AI'),('Lever','capellaspace','Capella Space'),('Greenhouse','impulsespace','Impulse Space'),('Greenhouse','blueorigin','Blue Origin'),('Greenhouse','redwire','Redwire'),('Greenhouse','trueanomaly','True Anomaly'),('Greenhouse','k2space','K2 Space')]
+    def fetch(url):
+        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'}),timeout=15) as response: return json.load(response)
+    def board(spec):
+        site,slug,company=spec
+        try:
+            data=fetch(f'https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true' if site=='Greenhouse' else f'https://api.lever.co/v0/postings/{slug}?mode=json')
+            rows=data.get('jobs',[]) if isinstance(data,dict) else data
+            out=[]
+            for j in rows:
+                title=j.get('title') or j.get('text','')
+                loc=(j.get('location') or {}).get('name','') if site=='Greenhouse' else j.get('categories',{}).get('location','')
+                url=j.get('absolute_url') or j.get('hostedUrl','')
+                if not url.startswith('https://'): continue
+                if not re.search(r'electrical|signal processing|\bDSP\b|\bFPGA\b|embedded|hardware|radio frequency|\bRF\b|avionics|electronics',title,re.I): continue
+                if re.search(r'\b(senior|sr\.?|staff|principal|lead|manager|director|chief|III|IV|II|intern)\b',title,re.I): continue
+                desc=html.unescape(re.sub(r'<[^>]+>',' ',html.unescape(j.get('content') or j.get('descriptionPlain') or '')))
+                early=bool(re.search(r'new grad|entry.level|early career|associate|engineer I\b|junior|2027|0\s*[-–]\s*2 years|1\s*[-–]\s*3 years',title+' '+desc,re.I))
+                if not early: continue
+                co=bool(re.search(r'Colorado|\bCO\b|Denver|Boulder|Broomfield|Longmont|Centennial|Littleton|Aurora|Lafayette|Louisville|Westminster|Fort Collins',loc,re.I))
+                wa=bool(re.search(r'Washington|\bWA\b|Seattle|Redmond|Bellevue|Kent|Everett|Renton|Bothell|Tacoma',loc,re.I))
+                if not (co or wa): continue
+                mode=j.get('workplaceType') or next((m for m in ['Hybrid','Remote','On-site'] if re.search(r'\b'+m+r'\b',loc,re.I)),None)
+                mode={'onsite':'On-site','hybrid':'Hybrid','remote':'Remote'}.get(str(mode).lower(),mode or 'Not specified')
+                pay=j.get('salaryRange') or {}
+                salary='Not shared'
+                if pay.get('min') is not None and pay.get('max') is not None: salary=f"{pay.get('currency','USD')} {pay['min']:,}–{pay['max']:,} ({pay.get('interval','period not specified')})"
+                else:
+                    match=re.search(r'\$\s*\d[\d,]*(?:\.\d+)?\s*(?:[-–—]|to)\s*\$\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:per year|annually|/year|per hour|/hr))?',desc,re.I)
+                    if match: salary=match.group(0)
+                score=(100 if co else 0)+(30 if re.search('Colorado Springs',loc,re.I) else 0)+(20 if re.search(r'DSP|signal processing|FPGA|electrical',title,re.I) else 10)
+                out.append(dict(title=title,company=company,location=loc,workplace=mode,salary=salary,source=site,url=url,score=score))
+            return True,out
+        except Exception as e:
+            print('Career board',company,str(e)); return False,[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool: results=list(pool.map(board,boards))
+    jobs={j['url']:j for ok,items in results for j in items}
+    return dict(jobs=sorted(jobs.values(),key=lambda j:(-j['score'],j['company'],j['title']))[:5],checked=sum(ok for ok,_ in results),total=len(boards),updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
+
 p.parent.mkdir(parents=True,exist_ok=True)
-p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar()},indent=2,ensure_ascii=False))
+p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
