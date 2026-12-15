@@ -170,5 +170,20 @@ def cubing_news():
     return sorted(found.values(),key=stamp,reverse=True)[:5] or old.get('sections',{}).get('Speedcubing',[])[:5]
 sections['Speedcubing']=cubing_news()
 
+def quant_news():
+    from email.utils import parsedate_to_datetime
+    topics=['"quantitative trading" OR "systematic investing" OR "market microstructure"','"quantitative finance" OR "algorithmic trading" OR "statistical arbitrage"','"Jane Street" OR "Optiver" OR "quantitative research"']
+    found={}
+    for q in topics:
+        _,items=collect(('Quantitative Finance',q))
+        for a in items:
+            if re.search(r'quant|trading|market microstructure|Jane Street|Optiver|systematic invest|arbitrage',a['title'],re.I):
+                found[a['title'].lower()]=a
+    def stamp(a):
+        try: return parsedate_to_datetime(a['date']).timestamp()
+        except Exception: return 0
+    return sorted(found.values(),key=stamp,reverse=True)[:5]
+sections['Quantitative Finance']=quant_news()
+
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
