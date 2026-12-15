@@ -47,3 +47,17 @@
 }
 @media(max-width:360px){.edition-dashboard{grid-template-columns:minmax(0,1fr)}}
 @media(pointer:coarse){.edition-app button{touch-action:manipulation}}
+
+/* Speedcubing training studio: presentation only */
+.cube-page-banner,.cube-trainer{background:linear-gradient(135deg,#17263b,#101827 65%);border:1px solid #87adce55;border-radius:16px;padding:clamp(16px,3vw,28px);margin:16px 0;box-shadow:0 12px 30px #0003}
+.cube-page-banner h2{font-size:clamp(25px,4vw,38px);letter-spacing:-.035em;margin:12px 0;color:#f0e9db}
+.cube-kicker{font-size:11px;letter-spacing:.16em;font-weight:800;color:#a9c9ee}
+.cube-spectrum{display:flex;gap:5px;margin-top:20px}.cube-spectrum span{height:5px;flex:1;border-radius:4px}
+.cube-lesson-head,.cube-result-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cube-lesson-head{margin:20px 0 8px}.cube-lesson-head h3{font-size:clamp(24px,4vw,34px);margin:5px 0;color:#f0e9db}
+.cube-category{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 9px;border:1px solid currentColor;border-radius:6px;color:#a9c9ee;background:#a9c9ee12}
+.cube-category[data-category="OLL"]{color:#e8bc69;background:#e8bc6912}.cube-category[data-category="PLL"]{color:#83b58b;background:#83b58b12}.cube-category[data-category="F2L"]{color:#cf9290;background:#cf929012}
+.cube-description{color:#d4e0ed;line-height:1.6}.cube-guidance{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}.cube-guidance p{margin:0;padding:12px;background:#0c1524;border:1px solid #87adce33;border-radius:9px;font-size:14px;line-height:1.55}.cube-guidance strong{display:block;color:#e8bc69;margin-bottom:6px}
+.cube-library{border:1px solid #87adce55;border-radius:12px;padding:16px;margin:20px 0;background:#0c1524}.cube-library h3{margin-top:0;color:#a9c9ee}.cube-library input,.cube-library select{width:100%;box-sizing:border-box;margin:5px 0;min-height:44px}.cube-results{max-height:280px;overflow:auto;display:grid;gap:8px;margin:12px 0}.cube-results button{text-align:left;padding:12px;border-radius:9px;background:#17263b;border:1px solid #87adce33}.cube-results button[aria-pressed="true"]{background:#e8bc6912;border-color:#e8bc69;box-shadow:inset 3px 0 #e8bc69}.cube-notation-text{display:block;margin-top:8px;font-family:ui-monospace,monospace;font-size:13px;color:#c1d5ed;overflow-wrap:anywhere}
+.cube-stage{background:radial-gradient(ellipse at center,#23344b,#0a1220 75%);border:1px solid #87adce44;border-radius:14px;padding:16px;margin:20px 0}.cube-moves{display:flex;flex-wrap:wrap;gap:7px}.cube-moves button{font-family:ui-monospace,monospace;font-weight:800;min-width:42px;min-height:42px;background:#0c1524}.cube-next{font-size:17px;font-weight:800;color:#e8bc69;background:#e8bc6910;border-left:3px solid #e8bc69;padding:12px;margin-top:18px}.cube-progress{height:6px;background:#87adce22;border-radius:8px;overflow:hidden}.cube-progress span{display:block;height:100%;background:linear-gradient(90deg,#87adce,#83b58b)}.cube-step{font-variant-numeric:tabular-nums;color:#a9c9ee;font-weight:700}
+@media(max-width:600px){.cube-guidance{grid-template-columns:1fr}.cube-library,.cube-stage{padding:12px}.cube-results{max-height:240px}}
