@@ -186,23 +186,31 @@ def quant_news():
 sections['Quantitative Finance']=quant_news()
 
 def dsp_news():
+    # Prefer source abstracts over headlines; retain previous readable stories on empty days.
     found={}
-    topics=['"digital signal processing" OR "adaptive filtering" OR "digital filters"','"FPGA" ("signal processing" OR "beamforming" OR "software defined radio")','"signal processing" (radar OR audio OR satellite OR communications)']
-    for q in topics:
-        _,items=collect(('Digital Signal Processing',q))
-        for a in items:
-            if re.search(r'signal processing|filtering|digital filter|beamforming|FPGA|software.defined radio|FFT',a['title'],re.I):
-                found[a['title'].lower()]=a
     try:
         with urllib.request.urlopen('https://rss.arxiv.org/rss/eess.SP',timeout=20) as response: root=ET.fromstring(response.read())
-        for item in root.findall('./channel/item')[:12]:
+        for item in root.findall('./channel/item')[:60]:
             title=item.findtext('title',''); link=item.findtext('link','')
-            if not link.startswith('https://'): continue
-            if not re.search(r'filter|beamform|radar|signal|spectr|channel|audio|sampling|estimation',title,re.I): continue
-            found[title.lower()]=dict(title=title,url=link,source='arXiv · Preprint',date=item.findtext('pubDate',''),summary='Research preprint; not necessarily peer reviewed.')
+            if not link.startswith('https://arxiv.org/abs/'): continue
+            raw=html.unescape(re.sub(r'<[^>]+>',' ',item.findtext('description','')))
+            if 'Abstract:' not in raw: continue
+            abstract=' '.join(raw.split('Abstract:',1)[1].split())
+            sentences=re.split(r'(?<=[.!?])\s+(?=[A-Z])',abstract)
+            if len(sentences)<3 or len(abstract)<250: continue
+            method=next((s for s in sentences if re.search(r'\b(propose|introduce|develop|method|framework|algorithm|approach)\b',s,re.I)),sentences[1])
+            result=next((s for s in reversed(sentences) if re.search(r'\b(results|show|demonstrate|achieve|outperform|improve|reduce)\b',s,re.I) and s!=method),None)
+            if not result: continue
+            context=next((s for s in sentences if s not in (method,result)),None)
+            if not context: continue
+            # Extract short source passages, not generated claims.
+            def short(s): return ' '.join(s.split()[:22])+('…' if len(s.split())>22 else '')
+            found[link]=dict(title=title,url=link,source='arXiv · Preprint',date=item.findtext('pubDate',''),summary='Abstract-based highlights; findings are author-reported, not independently validated.',bullets=['Problem / context: '+short(context),'Method: '+short(method),'Reported result: '+short(result)],summaryType='Extractive abstract highlights')
     except Exception as e: print('DSP research feed:',e)
-    return list(found.values())[:3]+[a for a in found.values() if a['source']=='arXiv · Preprint'][:2] if len(found)>=3 and all(a['source']!='arXiv · Preprint' for a in list(found.values())[:3]) else list(found.values())[:5]
-sections['Digital Signal Processing']=dsp_news() or old.get('sections',{}).get('Digital Signal Processing',[])
+    for a in old.get('sections',{}).get('Digital Signal Processing',[]):
+        if len(a.get('bullets',[]))>=3 and a.get('summaryType')=='Extractive abstract highlights': found.setdefault(a['url'],a)
+    return list(found.values())[:5]
+sections['Digital Signal Processing']=dsp_news()
 
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
