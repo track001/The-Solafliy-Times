@@ -1,6 +1,10 @@
 """Source-grounded article enrichment. No API key is written to disk."""
 import os, json, re, html, urllib.request, urllib.parse, concurrent.futures, xml.etree.ElementTree as ET
 from html.parser import HTMLParser
+try:
+    from trafilatura import extract
+except ImportError:
+    extract = None
 
 class ArticleText(HTMLParser):
     def __init__(self):
@@ -25,9 +29,13 @@ def source_text(a):
         req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; SolafliyTimes/1.0)'})
         with urllib.request.urlopen(req,timeout=12) as response:
             if 'news.google.com' in urllib.parse.urlsplit(response.geturl()).netloc: return ''
-            parser=ArticleText(); parser.feed(response.read(1500000).decode('utf-8','replace'))
+            raw=response.read(1500000).decode('utf-8','replace')
+            if extract:
+                cleaned=extract(raw,include_comments=False,include_tables=False,favor_precision=True)
+                if cleaned and len(cleaned)>=300: return cleaned[:14000]
+            parser=ArticleText(); parser.feed(raw)
         text='\n'.join(dict.fromkeys(parser.parts))
-        if len(text)>=500: return text[:14000]
+        if len(text)>=300: return text[:14000]
     except Exception: pass
     return ''
 
@@ -41,14 +49,26 @@ def summarize(a):
         s=' '.join(s.split())
         if not 45<=len(s)<=240 or re.search(r'cookie|subscribe|newsletter|privacy policy|sign up|all rights reserved',s,re.I): continue
         overlap=len(words & set(re.findall(r'[a-z0-9]{4,}',s.lower())))
-        if overlap: candidates.append((overlap,i,s))
+        if overlap or i<4:
+            score=overlap*3+max(0,3-i*.25)+int(bool(re.search(r'\d|announced|reported|found|developed|demonstrated|won|completed',s,re.I)))
+            candidates.append((score,i,s))
     chosen=[]
     for _,i,s in sorted(candidates,key=lambda x:(-x[0],x[1])):
         if any(len(set(s.lower().split()) & set(t.lower().split()))/max(1,len(set(s.lower().split()) | set(t.lower().split())))>.55 for _,t in chosen): continue
         chosen.append((i,s))
         if len(chosen)==3: break
-    if len(chosen)<3: return None
+    if not chosen: return None
     bullets=[s for _,s in sorted(chosen)]
+    # Publish short excerpts only; do not republish article bodies.
+    remaining=25
+    excerpts=[]
+    for s in bullets:
+        if remaining<5: break
+        tokens=s.split()
+        take=min(remaining,10,len(tokens))
+        excerpts.append(' '.join(tokens[:take])+('…' if take<len(tokens) else ''))
+        remaining-=take
+    bullets=excerpts
     return dict(a,summary=bullets[0],bullets=bullets,summaryType='Extractive publisher highlights')
 
 def publisher_candidates(name):
@@ -81,7 +101,7 @@ def enrich_sections(sections,old):
         previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if a.get('summaryType') in ('AI summary of retrieved source text','Extractive publisher highlights','Extractive abstract highlights')}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if 'news.google.com' not in urllib.parse.urlsplit(a['url']).netloc][:25]))
+            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')][:40]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
         for a in candidates: selected.setdefault(a['url'],a)
