@@ -10,7 +10,7 @@ def collect(pair):
         req=urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'})
         with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read())
         items=[]
-        for item in root.findall('./channel/item')[:6]:
+        for item in root.findall('./channel/item')[:25]:
             title=item.findtext('title','')
             link=item.findtext('link','')
             if not link.startswith('https://'): continue
@@ -212,6 +212,10 @@ def dsp_news():
     return list(found.values())[:5]
 sections['Digital Signal Processing']=dsp_news()
 
+game_queries={'Fortnite':'Fortnite (update OR patch OR event OR season)','Roblox':'Roblox (update OR event OR platform)','Deadlock':'Valve Deadlock (patch OR update)','Rocket League':'"Rocket League" (season OR update OR event)','Geometry Dash':'"Geometry Dash" (update OR event)'}
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    gaming=dict(pool.map(collect,game_queries.items()))
+sections['Gaming']=[dict(a,game=name) for name,articles in gaming.items() for a in articles]
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
