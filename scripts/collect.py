@@ -275,6 +275,16 @@ for _,articles in ee_groups:
     for a in articles: ee.setdefault(a['title'].lower(),a)
 for a in sections.get('Electrical Engineering',[]): ee.setdefault(a['title'].lower(),a)
 sections['Electrical Engineering']=list(ee.values())[:50]
+ai_queries={"Breakthroughs":"(site:openai.com OR site:anthropic.com OR site:deepmind.google OR site:ai.meta.com OR site:mistral.ai OR site:arxiv.org) (AI OR model OR reasoning OR multimodal) (release OR research OR benchmark OR capability)","Risks & alerts":"(site:cisa.gov OR site:nist.gov OR site:owasp.org OR site:aisi.gov.uk OR site:anthropic.com) (AI OR LLM) (vulnerability OR prompt injection OR safety OR advisory OR evaluation)","Leadership & benchmarks":"(site:artificialanalysis.ai OR site:lmarena.ai OR site:epoch.ai OR site:metr.org) (model OR benchmark OR evaluation OR ranking)","Barriers & priorities":"(AI OR LLM) (inference cost OR compute OR hallucination OR energy OR reliability OR regulation OR data center) (site:ieee.org OR site:arxiv.org OR site:epoch.ai OR site:reuters.com)"}
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    ai_groups=dict(pool.map(collect,ai_queries.items()))
+ai_stories={}
+for lane,articles in ai_groups.items():
+    for a in articles:
+        ai_stories.setdefault(a['url'],dict(a,lane=lane))
+for a in old.get('sections',{}).get('AI & Emerging Technology',[]):
+    if a.get('lane'): ai_stories.setdefault(a['url'],a)
+sections['AI & Emerging Technology']=list(ai_stories.values())[:100]
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
