@@ -1,2 +1,76 @@
-# The-Solafliy-Times
-Personalized project for Cameron. Contains daily reads, things to learn, things to look forward to, and a few tools to make life more manageable.
+# ☾ the solafliy times
+
+*a collection of things that remind me why i love you, and a little something to make life more manageable.*
+
+made for cameron, christmas 2026.
+
+## about
+
+a personal newspaper that updates daily based on your interests, with a few additional tools for keeping track of life outside of them.
+
+## the daily edition
+
+- **chess:** puzzles, openings, endgames, player statistics, and tournament news
+- **quantitative finance:** jane street puzzles, probability, market mechanics, and research
+- **speedcubing:** algorithms, interactive visualizations, records, and competitions
+- **digital signal processing:** signal theory, interactive diagrams, research, and practical applications
+- **electrical engineering:** circuits, hardware, emerging technologies, and hands-on learning
+- **career opportunities:** early-career engineering positions in colorado and washington, with salary ranges, company backgrounds, and direct application links
+- **the human element:** psychology, emotional intelligence, personal growth, and interesting substack reads
+- **competition climbing:** highlights, upcoming competitions, and occasional technical insights
+- **restaurant of the week:** asian restaurants and omakase recommendations in colorado springs and denver
+
+## personal workspace
+
+- camendar integration
+- persistent to-do lists and notes
+- daily emotional check-ins
+- weekly averages, trends, and reflections
+- optional communication prompts and helpful resources
+- customizable sections and reading preferences
+
+personal entries are intended to remain private, with no automatic sharing or external reporting.
+
+## other projects
+
+### [TRON Telemetry](https://github.com/track001/TRON-Telemetry)
+
+a custom rainmeter desktop interface.
+
+- latest known version: v8.1
+- last updated: november 2, 2026
+- [github repository](https://github.com/track001/TRON-Telemetry)
+
+## technical implementation
+
+| component | planned technology |
+| --- | --- |
+| frontend | react, vite |
+| styling | css, svg |
+| content collection | python, rss, public apis |
+| automation | github actions |
+| hosting | github pages |
+| personal data | browser localStorage |
+| calendar | google calendar api, oauth 2.0 |
+| chess visualizations | chess.js |
+| cube visualizations | cubing.js |
+| emotional analytics | client-side javascript |
+| project updates | github api |
+
+## design
+
+- dark navy and lunar blue
+- responsive desktop and mobile layouts
+- interactive educational diagrams
+- collapsible and customizable categories
+- persistent personal workspace
+- automated daily content updates
+- no intended recurring hosting or subscription costs
+
+## development
+
+currently in development for christmas 2026.
+
+---
+
+♡ ti
