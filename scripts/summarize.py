@@ -1,5 +1,5 @@
 """Source-grounded article enrichment. No API key is written to disk."""
-import os, json, re, html, urllib.request, urllib.parse, concurrent.futures
+import os, json, re, html, urllib.request, urllib.parse, concurrent.futures, xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 class ArticleText(HTMLParser):
@@ -47,19 +47,41 @@ def summarize(a):
     except Exception as e: print('Summary request failed:',type(e).__name__)
     return None
 
+def publisher_candidates(name):
+    feeds={
+        'Competition Climbing':[('Gripped','https://gripped.com/feed/'),('Climbing Business Journal','https://climbingbusinessjournal.com/feed/'),('UKClimbing','https://www.ukclimbing.com/news/rss.php')],
+        'Electrical Engineering':[('All About Circuits','https://www.allaboutcircuits.com/rss/news/'),('Embedded','https://www.embedded.com/feed/')],
+        'Digital Signal Processing':[('DSPRelated','https://www.dsprelated.com/blogs_rss.php')],
+    }
+    out=[]
+    for publisher,url in feeds.get(name,[]):
+        try:
+            req=urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'})
+            with urllib.request.urlopen(req,timeout=12) as response:
+                root=ET.fromstring(response.read(2000000))
+            for item in root.findall('.//item')[:15]:
+                title=(item.findtext('title') or '').strip()
+                link=(item.findtext('link') or '').strip()
+                if not title or not link.startswith('https://'): continue
+                if name=='Digital Signal Processing' and not re.search(r'filter|signal|fft|dsp|sampling|spectr|fourier|audio|radar',title,re.I): continue
+                out.append(dict(title=title,url=link,source=publisher,date=item.findtext('pubDate') or '',lane='Culture & industry' if name=='Competition Climbing' else 'Applied DSP' if name=='Digital Signal Processing' else '',summary='Open the original article for details.'))
+        except Exception as e: print('Publisher feed unavailable:',publisher,type(e).__name__)
+    return out
+
 def enrich_sections(sections,old):
-    if not os.environ.get('OPENAI_API_KEY'):
-        print('AI summaries disabled: OPENAI_API_KEY is not configured. Keeping existing edition content.')
-        return sections
+    enabled=bool(os.environ.get('OPENAI_API_KEY'))
+    print('AI summaries enabled:',enabled)
     for name,items in sections.items():
-        if name in ('Career Opportunities','Restaurants of the Week','Gaming'): continue
+        if name in ('Career Opportunities','Restaurants of the Week'): continue
+        direct=publisher_candidates(name)
+        items=direct+items
         previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if a.get('summaryType')=='AI summary of retrieved source text'}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),candidates[:12]))
+            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if 'news.google.com' not in urllib.parse.urlsplit(a['url']).netloc][:25]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
         for a in candidates: selected.setdefault(a['url'],a)
-        sections[name]=list(selected.values())[:25]
-        print(name,':',len(sections[name]),'source-grounded AI summaries')
+        sections[name]=list(selected.values())[:100]
+        print(name,':',sum(a.get('summaryType')=='AI summary of retrieved source text' for a in sections[name]),'AI summaries /',len(sections[name]),'stories;',len(direct),'direct publisher candidates')
     return sections
