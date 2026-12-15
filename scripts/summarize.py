@@ -77,40 +77,27 @@ def source_text(a):
     except Exception: pass
     return ''
 
+def publisher_excerpt(value, title=''):
+    value=html.unescape(re.sub(r'<[^>]+>', ' ', value or ''))
+    value=' '.join(value.split())
+    if not value or value.lower() in ('open the original article for details.', 'read the original source for details.') or value.lower()==title.lower(): return ''
+    if value.lower().startswith(title.lower()) and title: return ''
+    words=value.split()
+    return ' '.join(words[:25])+('…' if len(words)>25 else '')
+
 def summarize(a):
-    text=source_text(a)
-    if not text: return None
-    generated=local_bullets(text)
-    if len(generated)>=2:
-        return dict(a,summary=generated[0],bullets=generated,summaryType='Local model summary of retrieved source text')
-    sentences=re.split(r'(?<=[.!?])\s+',text)
-    words=set(re.findall(r'[a-z0-9]{4,}',a['title'].lower()))-{'with','from','that','this','what','about','after','before','their','have','will'}
-    candidates=[]
-    for i,s in enumerate(sentences):
-        s=' '.join(s.split())
-        if not 45<=len(s)<=240 or re.search(r'cookie|subscribe|newsletter|privacy policy|sign up|all rights reserved',s,re.I): continue
-        overlap=len(words & set(re.findall(r'[a-z0-9]{4,}',s.lower())))
-        if overlap or i<4:
-            score=overlap*3+max(0,3-i*.25)+int(bool(re.search(r'\d|announced|reported|found|developed|demonstrated|won|completed',s,re.I)))
-            candidates.append((score,i,s))
-    chosen=[]
-    for _,i,s in sorted(candidates,key=lambda x:(-x[0],x[1])):
-        if any(len(set(s.lower().split()) & set(t.lower().split()))/max(1,len(set(s.lower().split()) | set(t.lower().split())))>.55 for _,t in chosen): continue
-        chosen.append((i,s))
-        if len(chosen)==3: break
-    if not chosen: return None
-    bullets=[s for _,s in sorted(chosen)]
-    # Publish short excerpts only; do not republish article bodies.
-    remaining=25
-    excerpts=[]
-    for s in bullets:
-        if remaining<5: break
-        tokens=s.split()
-        take=min(remaining,10,len(tokens))
-        excerpts.append(' '.join(tokens[:take])+('…' if take<len(tokens) else ''))
-        remaining-=take
-    bullets=excerpts
-    return dict(a,summary=bullets[0],bullets=bullets,summaryType='Extractive publisher highlights')
+    existing=publisher_excerpt(a.get('description',''),a.get('title',''))
+    if existing:
+        return dict(a,summary=existing,summaryType='Publisher description')
+    body=source_text(a)
+    if not body: return None
+    sentences=re.split(r'(?<=[.!?])\s+',body)
+    terms=set(re.findall(r'[a-z0-9]{4,}',a.get('title','').lower()))-{'with','from','that','this','about','after','before'}
+    candidates=[s.strip() for s in sentences if len(s.split())>=8 and not re.search(r'cookie|subscribe|newsletter|privacy policy|sign up|all rights reserved',s,re.I)]
+    if not candidates: return None
+    best=max(enumerate(candidates),key=lambda p:(len(terms & set(re.findall(r'[a-z0-9]{4,}',p[1].lower())))*3-max(0,p[0]-3)*.2))[1]
+    excerpt=publisher_excerpt(best)
+    return dict(a,summary=excerpt,summaryType='Publisher excerpt') if excerpt else None
 
 def publisher_candidates(name):
     feeds={
@@ -132,7 +119,7 @@ def publisher_candidates(name):
                 link=(item.findtext('link') or '').strip()
                 if not title or not link.startswith('https://'): continue
                 if name=='Digital Signal Processing' and not re.search(r'filter|signal|fft|dsp|sampling|spectr|fourier|audio|radar',title,re.I): continue
-                out.append(dict(title=title,url=link,source=publisher,date=item.findtext('pubDate') or '',lane='Culture & industry' if name=='Competition Climbing' else 'Applied DSP' if name=='Digital Signal Processing' else '',summary='Open the original article for details.'))
+                out.append(dict(title=title,url=link,source=publisher,date=item.findtext('pubDate') or '',lane='Culture & industry' if name=='Competition Climbing' else 'Applied DSP' if name=='Digital Signal Processing' else '',description=item.findtext('description') or '',summary='Open the original article for details.'))
         except Exception as e: print('Publisher feed unavailable:',publisher,type(e).__name__)
     return out
 
@@ -145,11 +132,11 @@ def enrich_sections(sections,old):
         def relevant(a):
             return name!='Competition Climbing' or not re.search(r'\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/',a.get('title','')+' '+a.get('url',''),re.I)
         items=[a for a in items if relevant(a)]
-        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Local model summary of retrieved source text','Extractive abstract highlights')}
+        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Local model summary of retrieved source text','Extractive abstract highlights','Publisher description','Publisher excerpt')}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         candidates.sort(key=lambda a: ('news.google.com' in a.get('url',''), not bool(a.get('bullets'))))
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')]))
+            enriched=list(pool.map(lambda a: previous.get(a['url']) or (a if a.get('bullets') else summarize(a)),[a for a in candidates if a.get('url','').startswith('https://')]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
         for a in candidates:
