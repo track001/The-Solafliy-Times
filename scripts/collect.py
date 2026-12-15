@@ -226,10 +226,30 @@ for a in old.get('sections',{}).get('Digital Signal Processing',[]):
     if a.get('lane'): dsp_combined.setdefault(a['url'],a)
 sections['Digital Signal Processing']=list(dsp_combined.values())[:60]
 
-game_queries={'Fortnite':'Fortnite (update OR patch OR event OR season)','Roblox':'Roblox (update OR event OR platform)','Deadlock':'Valve Deadlock (patch OR update)','Rocket League':'"Rocket League" (season OR update OR event)','Geometry Dash':'"Geometry Dash" (update OR event)'}
+game_queries={'Fortnite':'Fortnite (update OR patch OR event OR season)','Roblox':'Roblox (update OR event OR platform)','Rocket League':'"Rocket League" (season OR update OR event)'}
+def steam_game_news(name,appid):
+    out=[]
+    try:
+        url='https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?'+urllib.parse.urlencode({'appid':appid,'count':20,'maxlength':0,'feeds':'steam_community_announcements'})
+        req=urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'})
+        with urllib.request.urlopen(req,timeout=15) as response:
+            data=json.load(response)
+        for item in data.get('appnews',{}).get('newsitems',[]):
+            if item.get('feedname')!='steam_community_announcements': continue
+            link=item.get('url','')
+            if not link.startswith('https://'): continue
+            out.append(dict(title=item['title'],url=link,source='Steam · Official announcements',date=datetime.datetime.fromtimestamp(item['date'],datetime.timezone.utc).isoformat(),game=name,summary='Open official announcement for details.'))
+    except Exception as e: print(name,'Steam feed unavailable:',type(e).__name__)
+    # Retain only previously collected official entries, not unrelated publisher news.
+    for item in old.get('sections',{}).get('Gaming',[]):
+        if item.get('game')==name and item.get('source')=='Steam · Official announcements': out.append(item)
+    return list({a['url']:a for a in reversed(out)}.values())[::-1][:15]
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     gaming=dict(pool.map(collect,game_queries.items()))
 sections['Gaming']=[dict(a,game=name) for name,articles in gaming.items() for a in articles]
+for name,appid in [('Deadlock',1422450),('Geometry Dash',322170)]:
+    sections['Gaming'].extend(steam_game_news(name,appid))
+    print(name,'official announcements:',sum(a.get('game')==name for a in sections['Gaming']))
 # Climbing editorial lanes: elite performance, culture and local community.
 climb_queries={
  'Elite ascents':'(site:8a.nu OR site:climbing.com OR site:ukclimbing.com OR site:gripped.com) (V18 OR V17 OR V16 OR "9A" OR "8C+" OR "9c" OR "9b+" OR "first ascent" OR flash)',
