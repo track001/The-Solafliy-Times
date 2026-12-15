@@ -19,8 +19,19 @@ def collect(pair):
     except Exception as e:
         print(name, str(e))
         return name,old.get('sections',{}).get(name,[])
+roles='("DSP engineer" OR "signal processing engineer" OR "electrical engineer" OR "RF engineer" OR "FPGA engineer" OR "embedded systems engineer" OR "hardware engineer" OR "electrical test engineer") ("entry level" OR "new grad" OR "engineer I" OR "associate" OR "early career" OR "2027")'
+regions=[('Colorado','(Colorado OR Denver OR Boulder OR "Colorado Springs" OR Centennial OR Littleton OR Aurora OR Broomfield OR Longmont OR "Fort Collins")'),('Seattle / Washington','(Seattle OR Bellevue OR Redmond OR Everett OR Kent OR Renton OR Bothell OR Tacoma OR Washington)')]
+def regional(pair):
+    region,q=pair
+    _,items=collect((region,q))
+    return [dict(a,region=region,summary='Discovery lead only; verify employer, posting date, salary, defense affiliation and application on the original site.') for a in items]
+queries.pop('Career Opportunities')
+queries.pop('Restaurant of the Week')
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    jobs=list(pool.map(regional,[(region,roles+' '+location+' hiring jobs') for region,location in regions]))
     sections=dict(pool.map(collect,queries.items()))
+    dining=list(pool.map(regional,[('Colorado Springs','"Colorado Springs" (Japanese OR Korean OR Vietnamese OR Taiwanese OR omakase) restaurant'),('Denver metro','Denver (omakase OR Japanese OR Korean OR Taiwanese OR Asian) restaurant')]))
+sections={'Career Opportunities':[a for group in jobs for a in group] or old.get('sections',{}).get('Career Opportunities',[]),'Restaurants of the Week':[dict(a,summary='Dining discovery lead; cuisine, menu and standout details require verification.') for group in dining for a in group[:1]] or old.get('sections',{}).get('Restaurants of the Week',[]),**sections}
 if not any(sections.values()): raise SystemExit('No feeds available; retaining previous edition')
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections},indent=2,ensure_ascii=False))
