@@ -114,6 +114,9 @@ def summarize(a):
 
 def publisher_candidates(name):
     feeds={
+        'AI & Emerging Technology':[('OpenAI','https://openai.com/news/rss.xml'),('Google DeepMind','https://deepmind.google/blog/rss.xml'),('Hugging Face','https://huggingface.co/blog/feed.xml')],
+        'Chess':[('ChessBase','https://en.chessbase.com/rss')],
+        'Quantitative Finance':[('QuantStart','https://www.quantstart.com/feed/')],
         'Competition Climbing':[('Gripped','https://gripped.com/feed/'),('Climbing Business Journal','https://climbingbusinessjournal.com/feed/'),('UKClimbing','https://www.ukclimbing.com/news/rss.php')],
         'Electrical Engineering':[('All About Circuits','https://www.allaboutcircuits.com/rss/news/'),('Embedded','https://www.embedded.com/feed/')],
         'Digital Signal Processing':[('DSPRelated','https://www.dsprelated.com/blogs_rss.php')],
@@ -144,11 +147,18 @@ def enrich_sections(sections,old):
         items=[a for a in items if relevant(a)]
         previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Local model summary of retrieved source text','Extractive abstract highlights')}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
+        candidates.sort(key=lambda a: ('news.google.com' in a.get('url',''), not bool(a.get('bullets'))))
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')][:40]))
+            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
-        for a in candidates: selected.setdefault(a['url'],a)
+        for a in candidates:
+            selected.setdefault(a['url'],a)
+        for a in selected.values():
+            if not a.get('bullets'):
+                a['summaryStatus']='Source text unavailable'
+            else:
+                a['summaryStatus']='Source text retrieved'
         sections[name]=list(selected.values())[:100]
         print(name,':',sum(a.get('summaryType') in ('AI summary of retrieved source text','Extractive publisher highlights','Extractive abstract highlights') for a in sections[name]),'source highlights /',len(sections[name]),'stories;',len(direct),'direct publisher candidates')
     return sections
