@@ -79,6 +79,24 @@ def chess_calendar():
 
 def career_feed():
     boards=[('Greenhouse','andurilindustries','Anduril'),('Greenhouse','spacex','SpaceX'),('Greenhouse','rocketlab','Rocket Lab'),('Greenhouse','vast','Vast'),('Greenhouse','astranis','Astranis'),('Greenhouse','sierraware','Sierra Space'),('Greenhouse','palantir','Palantir'),('Lever','ispace','ispace'),('Lever','orbitfab','Orbit Fab'),('Lever','cesiumastro','CesiumAstro'),('Lever','shieldai','Shield AI'),('Lever','capellaspace','Capella Space'),('Greenhouse','impulsespace','Impulse Space'),('Greenhouse','blueorigin','Blue Origin'),('Greenhouse','redwire','Redwire'),('Greenhouse','trueanomaly','True Anomaly'),('Greenhouse','k2space','K2 Space')]
+
+    profiles={'Anduril':'Defense technology and autonomous systems.','SpaceX':'Launch vehicles, spacecraft and satellite communications.','Rocket Lab':'Launch services and spacecraft systems.','Vast':'Commercial space stations and spacecraft.','Astranis':'Communications satellites.','Sierra Space':'Space transportation and infrastructure.','Palantir':'Data integration and analytics software.','ispace':'Lunar transportation and exploration.','Orbit Fab':'In-space refueling infrastructure.','CesiumAstro':'Space communications and phased-array systems.','Shield AI':'Autonomous aircraft and defense software.','Capella Space':'Radar satellite imagery.','Impulse Space':'In-space transportation.','Blue Origin':'Launch vehicles and space systems.','Redwire':'Space infrastructure and components.','True Anomaly':'Space security and spacecraft systems.','K2 Space':'Satellite platforms.'}
+    def requirements(raw,j):
+        blocks=re.split(r'</(?:li|p|h[1-6])>|<br\s*/?>|\n',html.unescape(raw),flags=re.I)
+        blocks += [html.unescape(x.get('content','')) for x in j.get('lists',[]) if re.search(r'qualifications|requirements|what you',x.get('text',''),re.I)]
+        result=[]
+        rules=[(r'\b(bachelor|BS|B\.S\.|master|MS|M\.S\.)\b','Degree background'),(r'\b(\d+\+?\s*(?:[-–]\s*\d+)?\s+years?)\b','Experience'),(r'\b(Python|MATLAB|C\+\+|Verilog|VHDL|SystemVerilog|FPGA|Altium|KiCad|SPICE|LabVIEW|Simulink|PCB|RF|DSP|embedded|oscilloscope|soldering)\b','Technical skills'),(r'\b(clearance|ITAR|U\.S\. citizen|US citizenship)\b','Eligibility')]
+        for pattern,label in rules:
+            vals=[]
+            for block in blocks:
+                clean=re.sub(r'<[^>]+>',' ',block)
+                if label=='Degree background' and not re.search(r'degree|engineering|science',clean,re.I): continue
+                if label=='Experience' and not re.search(r'experience',clean,re.I): continue
+                for m in re.finditer(pattern,clean,re.I):
+                    v=m.group(0)
+                    if v.lower() not in [x.lower() for x in vals]: vals.append(v)
+            if vals: result.append(label+': '+', '.join(vals[:6]))
+        return result
     def fetch(url):
         with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'}),timeout=15) as response: return json.load(response)
     def board(spec):
@@ -109,13 +127,13 @@ def career_feed():
                     match=re.search(r'\$\s*\d[\d,]*(?:\.\d+)?\s*(?:[-–—]|to)\s*\$\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:per year|annually|/year|per hour|/hr))?',desc,re.I)
                     if match: salary=match.group(0)
                 score=(100 if co else 0)+(30 if re.search('Colorado Springs',loc,re.I) else 0)+(20 if re.search(r'DSP|signal processing|FPGA|electrical',title,re.I) else 10)
-                out.append(dict(title=title,company=company,location=loc,workplace=mode,salary=salary,source=site,url=url,score=score))
+                out.append(dict(title=title,company=company,location=loc,workplace=mode,salary=re.sub(r'\s*[–—]\s*',' to ',salary),source=site,url=url,score=score,state='Colorado' if co else 'Washington',requirements=requirements(j.get('content') or j.get('descriptionPlain') or '',j),companyDescription=profiles.get(company,''),glassdoor=None))
             return True,out
         except Exception as e:
             print('Career board',company,str(e)); return False,[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool: results=list(pool.map(board,boards))
     jobs={j['url']:j for ok,items in results for j in items}
-    return dict(jobs=sorted(jobs.values(),key=lambda j:(-j['score'],j['company'],j['title']))[:5],checked=sum(ok for ok,_ in results),total=len(boards),updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    return dict(jobs=[j for state in ['Colorado','Washington'] for j in sorted((x for x in jobs.values() if x['state']==state),key=lambda j:(-j['score'],j['company'],j['title']))[:5]],checked=sum(ok for ok,_ in results),total=len(boards),updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
