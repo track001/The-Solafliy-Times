@@ -150,5 +150,25 @@ def career_feed():
         return selected
     return dict(jobs=[j for state in ['Colorado','Washington'] for j in diverse(state)],checked=sum(ok for ok,_ in results),total=len(boards),updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
+def cubing_news():
+    from email.utils import parsedate_to_datetime
+    topics=['speedcubing OR speedcubers OR "Rubik\'s Cube"','"World Cube Association" OR "cubing world record"','"speedcubing" (competition OR algorithm OR tutorial)']
+    found={}
+    for q in topics:
+        try:
+            url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:60d','hl':'en-US','gl':'US','ceid':'US:en'})
+            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as response: root=ET.fromstring(response.read())
+            for item in root.findall('./channel/item')[:15]:
+                title=item.findtext('title',''); link=item.findtext('link',''); source=item.findtext('source','Google News')
+                if not link.startswith('https://') or not re.search(r'cubing|cuber|rubik|cube association|cube world record',title,re.I): continue
+                key=re.sub(r'[^a-z0-9]','',title.lower().removesuffix(' - '+source.lower()))
+                found[key]=dict(title=title,url=link,source=source,date=item.findtext('pubDate',''),summary='Open the original article for details.')
+        except Exception as e: print('Cubing news:',e)
+    def stamp(a):
+        try: return parsedate_to_datetime(a['date']).timestamp()
+        except Exception: return 0
+    return sorted(found.values(),key=stamp,reverse=True)[:5] or old.get('sections',{}).get('Speedcubing',[])[:5]
+sections['Speedcubing']=cubing_news()
+
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
