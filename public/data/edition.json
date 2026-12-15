@@ -235,7 +235,30 @@
         "summary": "Open the original article for details."
       }
     ],
-    "Digital Signal Processing": [],
+    "Digital Signal Processing": [
+      {
+        "title": "FPGA-based adaptive digital beamforming for spaceborne systems: A neural network-based approach compared with MVDR",
+        "url": "https://www.sciencedirect.com/science/article/pii/S1051200426004422",
+        "source": "Digital Signal Processing · Elsevier",
+        "date": "2026-10-15",
+        "bullets": [
+          "Compares neural-network beamforming with a conventional adaptive beamforming algorithm.",
+          "Evaluates FPGA implementations for satellite communications.",
+          "Reports comparable beamforming performance with reduced computation, execution time and power consumption."
+        ]
+      },
+      {
+        "title": "AI-Enhanced FPGA-Based Software Defined Radio for Real-Time Spectrum Sensing and Adaptive Jamming Mitigation",
+        "url": "https://link.springer.com/article/10.1007/s11265-026-02026-4",
+        "source": "Journal of Signal Processing Systems",
+        "date": "2026-10-19",
+        "bullets": [
+          "Investigates FPGA-based real-time radio spectrum analysis.",
+          "Combines Fourier transforms and neural-network classification in embedded hardware.",
+          "Reports experimental results for processing latency and signal classification."
+        ]
+      }
+    ],
     "Electrical Engineering": [
       {
         "title": "Webb School Makerspace and Electronics Lab - High Point University",
