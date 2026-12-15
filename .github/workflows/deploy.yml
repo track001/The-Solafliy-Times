@@ -24,8 +24,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Collect edition
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python -m py_compile scripts/collect.py scripts/summarize.py
           python scripts/collect.py
