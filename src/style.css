@@ -75,3 +75,6 @@
 .edition-app[data-topic="Digital Signal Processing"] .edition-news .edition-story,.edition-app[data-topic="Electrical Engineering"] .edition-news .edition-story,.edition-app[data-topic="Quantitative Finance"] .edition-news .edition-story{border:1px solid color-mix(in srgb,var(--tech-accent) 30%,transparent);border-top:3px solid var(--tech-accent);border-radius:12px;padding:18px;background:#101827}
 .edition-app[data-topic="Digital Signal Processing"] .mobile-disclosure,.edition-app[data-topic="Electrical Engineering"] .mobile-disclosure,.edition-app[data-topic="Quantitative Finance"] .mobile-disclosure{background:#0c1524;border-radius:8px;padding:12px;margin-top:14px}.edition-app[data-topic="Digital Signal Processing"] .mobile-disclosure summary,.edition-app[data-topic="Electrical Engineering"] .mobile-disclosure summary,.edition-app[data-topic="Quantitative Finance"] .mobile-disclosure summary{color:var(--tech-accent);font-weight:700}.mobile-disclosure li{margin:8px 0;line-height:1.55}
 @media(max-width:700px){.overview-metrics .edition-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.tech-banner{align-items:flex-start}.tech-art{width:80px}.overview-metrics .metric-tile{padding:12px}}
+
+/* AI topic accent: copper rose, distinct from DSP blue, EE green, and quant gold. */
+.edition-app[data-topic="AI & Emerging Technology"]{--tech-accent:#d49a8b}
