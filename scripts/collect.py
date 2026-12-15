@@ -14,7 +14,7 @@ def collect(pair):
             title=item.findtext('title','')
             link=item.findtext('link','')
             if not link.startswith('https://'): continue
-            items.append({'title':title,'url':link,'source':item.findtext('source','Google News'),'date':item.findtext('pubDate',''),'summary':'Open the original article for details.'})
+            items.append({'title':title,'url':link,'source':item.findtext('source','Google News'),'date':item.findtext('pubDate',''),'description':item.findtext('description',''),'summary':''})
         return name,items or old.get('sections',{}).get(name,[])
     except Exception as e:
         print(name, str(e))
