@@ -52,13 +52,14 @@ def enrich_sections(sections,old):
         print('AI summaries disabled: OPENAI_API_KEY is not configured. Keeping existing edition content.')
         return sections
     for name,items in sections.items():
-        if name in ('Career Opportunities','Restaurants of the Week'): continue
+        if name in ('Career Opportunities','Restaurants of the Week','Gaming'): continue
         previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if a.get('summaryType')=='AI summary of retrieved source text'}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),candidates[:12]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
-        sections[name]=list(selected.values())[:5]
+        for a in candidates: selected.setdefault(a['url'],a)
+        sections[name]=list(selected.values())[:25]
         print(name,':',len(sections[name]),'source-grounded AI summaries')
     return sections
