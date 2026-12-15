@@ -212,5 +212,7 @@ def dsp_news():
     return list(found.values())[:5]
 sections['Digital Signal Processing']=dsp_news()
 
+from summarize import enrich_sections
+sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
