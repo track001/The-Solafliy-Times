@@ -1,0 +1,26 @@
+import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime, concurrent.futures, html, re
+from pathlib import Path
+p=Path('public/data/edition.json')
+old=json.loads(p.read_text()) if p.exists() else {}
+queries={'Chess':'chess tournament grandmaster chess.com','Quantitative Finance':'Jane Street quantitative finance probability research','Speedcubing':'WCA speedcubing Rubiks cube records algorithms','Digital Signal Processing':'digital signal processing research filters FPGA','Electrical Engineering':'electrical engineering embedded hardware IEEE','Career Opportunities':'entry level electrical engineer signal processing Colorado Seattle jobs','The Human Element':'psychology emotional intelligence communication Greater Good Psyche Substack','Competition Climbing':'competition climbing USA Climbing Colorado events','Restaurant of the Week':'omakase Japanese restaurant Denver Colorado Springs'}
+def collect(pair):
+    name,q=pair
+    url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:30d','hl':'en-US','gl':'US','ceid':'US:en'})
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'})
+        with urllib.request.urlopen(req,timeout=25) as r: root=ET.fromstring(r.read())
+        items=[]
+        for item in root.findall('./channel/item')[:6]:
+            title=item.findtext('title','')
+            link=item.findtext('link','')
+            if not link.startswith('https://'): continue
+            items.append({'title':title,'url':link,'source':item.findtext('source','Google News'),'date':item.findtext('pubDate',''),'summary':'Open the original article for details.'})
+        return name,items or old.get('sections',{}).get(name,[])
+    except Exception as e:
+        print(name, str(e))
+        return name,old.get('sections',{}).get(name,[])
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    sections=dict(pool.map(collect,queries.items()))
+if not any(sections.values()): raise SystemExit('No feeds available; retaining previous edition')
+p.parent.mkdir(parents=True,exist_ok=True)
+p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections},indent=2,ensure_ascii=False))
