@@ -210,7 +210,21 @@ def dsp_news():
     for a in old.get('sections',{}).get('Digital Signal Processing',[]):
         if len(a.get('bullets',[]))>=3 and a.get('summaryType')=='Extractive abstract highlights': found.setdefault(a['url'],a)
     return list(found.values())[:5]
-sections['Digital Signal Processing']=dsp_news()
+dsp_lanes={
+ 'Research':'(site:signalprocessingsociety.org OR site:ieeexplore.ieee.org OR site:arxiv.org) ("signal processing" OR "digital filters" OR "spectral estimation")',
+ 'Applied DSP':'(site:dsprelated.com OR site:mathworks.com OR site:allaboutcircuits.com OR site:pythonspeed.com) ("signal processing" OR FFT OR "digital filter" OR "sample rate")',
+ 'Hardware & FPGA':'(site:analog.com OR site:ti.com OR site:amd.com OR site:embedded.com) ("signal processing" OR "DSP" OR "FPGA filter" OR "software defined radio")',
+ 'Industry developments':'(site:spectrum.ieee.org OR site:microwavejournal.com OR site:signalprocessingsociety.org OR site:gnuradio.org) ("signal processing" OR radar OR "software defined radio" OR beamforming)'
+}
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    dsp_groups=list(pool.map(collect,[(lane,q) for lane,q in dsp_lanes.items()]))
+dsp_combined={}
+for a in dsp_news(): dsp_combined[a['url']]=dict(a,lane='Research')
+for lane,articles in dsp_groups:
+    for a in articles[:12]: dsp_combined.setdefault(a['url'],dict(a,lane=lane))
+for a in old.get('sections',{}).get('Digital Signal Processing',[]):
+    if a.get('lane'): dsp_combined.setdefault(a['url'],a)
+sections['Digital Signal Processing']=list(dsp_combined.values())[:60]
 
 game_queries={'Fortnite':'Fortnite (update OR patch OR event OR season)','Roblox':'Roblox (update OR event OR platform)','Deadlock':'Valve Deadlock (patch OR update)','Rocket League':'"Rocket League" (season OR update OR event)','Geometry Dash':'"Geometry Dash" (update OR event)'}
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
