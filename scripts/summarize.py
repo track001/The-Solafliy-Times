@@ -77,27 +77,40 @@ def source_text(a):
     except Exception: pass
     return ''
 
-def publisher_excerpt(value, title=''):
-    value=html.unescape(re.sub(r'<[^>]+>', ' ', value or ''))
-    value=' '.join(value.split())
-    if not value or value.lower() in ('open the original article for details.', 'read the original source for details.') or value.lower()==title.lower(): return ''
-    if value.lower().startswith(title.lower()) and title: return ''
+def clean(value):
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', value or '')).split())
+
+def terms(value):
+    return set(re.findall(r'[a-z0-9]{3,}',clean(value).lower()))-{'the','and','for','with','from','that','this','into','new','article'}
+
+def useful(value,a):
+    value=clean(value)
+    headline=terms(a.get('title','')) | terms(a.get('source',''))
+    words=terms(value)
+    return len(value.split())>=9 and len(words-headline)>=5 and not re.search(r'cookie policy|subscribe to|sign up|all rights reserved|read the original|open the original',value,re.I)
+
+def publisher_excerpt(value,a):
+    value=clean(value)
+    if not useful(value,a): return ''
     words=value.split()
     return ' '.join(words[:25])+('…' if len(words)>25 else '')
 
 def summarize(a):
-    existing=publisher_excerpt(a.get('description',''),a.get('title',''))
-    if existing:
-        return dict(a,summary=existing,summaryType='Publisher description')
     body=source_text(a)
-    if not body: return None
-    sentences=re.split(r'(?<=[.!?])\s+',body)
-    terms=set(re.findall(r'[a-z0-9]{4,}',a.get('title','').lower()))-{'with','from','that','this','about','after','before'}
-    candidates=[s.strip() for s in sentences if len(s.split())>=8 and not re.search(r'cookie|subscribe|newsletter|privacy policy|sign up|all rights reserved',s,re.I)]
-    if not candidates: return None
-    best=max(enumerate(candidates),key=lambda p:(len(terms & set(re.findall(r'[a-z0-9]{4,}',p[1].lower())))*3-max(0,p[0]-3)*.2))[1]
-    excerpt=publisher_excerpt(best)
-    return dict(a,summary=excerpt,summaryType='Publisher excerpt') if excerpt else None
+    candidates=[]
+    for i,s in enumerate(re.split(r'(?<=[.!?])\s+|\n+',body or '')):
+        if not useful(s,a): continue
+        technical=bool(re.search(r'\b(?:measured|achieved|implemented|architecture|algorithm|latency|throughput|accuracy|power|voltage|frequency|sampling|bandwidth|risk|simulation|experiment|compared|results|method|prototype|limitation)\b',s,re.I))
+        numeric=bool(re.search(r'\d+(?:\.\d+)?\s*(?:%|GHz|MHz|kHz|Hz|ms|ns|mW|W|V|dB|nm|bits?)\b',s,re.I))
+        score=4*technical+3*numeric+min(4,len(terms(s)&terms(a.get('title',''))))-.035*i
+        candidates.append((score,s))
+    for _,s in sorted(candidates,reverse=True):
+        excerpt=publisher_excerpt(s,a)
+        if excerpt: return dict(a,summary=excerpt,summaryType='Technical source excerpt',bullets=[],excerptVersion=2)
+    if 'news.google.com' not in a.get('url',''):
+        excerpt=publisher_excerpt(a.get('description',''),a)
+        if excerpt: return dict(a,summary=excerpt,summaryType='Publisher description',bullets=[],excerptVersion=2)
+    return None
 
 def publisher_candidates(name):
     feeds={
@@ -132,17 +145,17 @@ def enrich_sections(sections,old):
         def relevant(a):
             return name!='Competition Climbing' or not re.search(r'\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/',a.get('title','')+' '+a.get('url',''),re.I)
         items=[a for a in items if relevant(a)]
-        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Local model summary of retrieved source text','Extractive abstract highlights','Publisher description','Publisher excerpt')}
+        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('excerptVersion')==2 and useful(a.get('summary',''),a)}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         candidates.sort(key=lambda a: ('news.google.com' in a.get('url',''), not bool(a.get('bullets'))))
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            enriched=list(pool.map(lambda a: previous.get(a['url']) or (a if a.get('bullets') else summarize(a)),[a for a in candidates if a.get('url','').startswith('https://')]))
+            enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
         for a in candidates:
-            selected.setdefault(a['url'],a)
+            selected.setdefault(a['url'],dict(a,summary='',bullets=[],summaryType='') if not useful(a.get('summary',''),a) or a.get('excerptVersion')!=2 else a)
         for a in selected.values():
-            if not a.get('bullets'):
+            if not a.get('summary') and not a.get('bullets'):
                 a['summaryStatus']='Source text unavailable'
             else:
                 a['summaryStatus']='Source text retrieved'
