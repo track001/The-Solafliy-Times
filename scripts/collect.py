@@ -80,6 +80,7 @@ def chess_calendar():
 def career_feed():
     boards=[('Greenhouse','andurilindustries','Anduril'),('Greenhouse','spacex','SpaceX'),('Greenhouse','rocketlab','Rocket Lab'),('Greenhouse','vast','Vast'),('Greenhouse','astranis','Astranis'),('Greenhouse','sierraware','Sierra Space'),('Greenhouse','palantir','Palantir'),('Lever','ispace','ispace'),('Lever','orbitfab','Orbit Fab'),('Lever','cesiumastro','CesiumAstro'),('Lever','shieldai','Shield AI'),('Lever','capellaspace','Capella Space'),('Greenhouse','impulsespace','Impulse Space'),('Greenhouse','blueorigin','Blue Origin'),('Greenhouse','redwire','Redwire'),('Greenhouse','trueanomaly','True Anomaly'),('Greenhouse','k2space','K2 Space')]
 
+    boards += [('Ashby','apex-technology-inc','Apex'),('Ashby','crusoe','Crusoe'),('Ashby','katalyst-space-technologies','Katalyst Space Technologies'),('Ashby','leolabs','LeoLabs'),('Greenhouse','formenergy','Form Energy'),('Greenhouse','ionq','IonQ'),('Greenhouse','nuro','Nuro'),('Greenhouse','agilityrobotics','Agility Robotics'),('Greenhouse','boom','Boom Supersonic'),('Greenhouse','lunaroutpost','Lunar Outpost'),('Lever','lunaroutpost','Lunar Outpost'),('Lever','ursa-major','Ursa Major'),('Greenhouse','ursamajor','Ursa Major'),('Greenhouse','flightsafety','FlightSafety'),('Ashby','helion','Helion'),('Greenhouse','helionenergy','Helion'),('Ashby','stoke-space','Stoke Space'),('Greenhouse','stokespace','Stoke Space'),('Greenhouse','impossiblemetals','Impossible Metals'),('Greenhouse','quantinuum','Quantinuum'),('Lever','quantinuum','Quantinuum'),('Greenhouse','crusoe','Crusoe')]
     profiles={'Anduril':'Defense technology and autonomous systems.','SpaceX':'Launch vehicles, spacecraft and satellite communications.','Rocket Lab':'Launch services and spacecraft systems.','Vast':'Commercial space stations and spacecraft.','Astranis':'Communications satellites.','Sierra Space':'Space transportation and infrastructure.','Palantir':'Data integration and analytics software.','ispace':'Lunar transportation and exploration.','Orbit Fab':'In-space refueling infrastructure.','CesiumAstro':'Space communications and phased-array systems.','Shield AI':'Autonomous aircraft and defense software.','Capella Space':'Radar satellite imagery.','Impulse Space':'In-space transportation.','Blue Origin':'Launch vehicles and space systems.','Redwire':'Space infrastructure and components.','True Anomaly':'Space security and spacecraft systems.','K2 Space':'Satellite platforms.'}
     def requirements(raw,j):
         blocks=re.split(r'</(?:li|p|h[1-6])>|<br\s*/?>|\n',html.unescape(raw),flags=re.I)
@@ -102,19 +103,22 @@ def career_feed():
     def board(spec):
         site,slug,company=spec
         try:
-            data=fetch(f'https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true' if site=='Greenhouse' else f'https://api.lever.co/v0/postings/{slug}?mode=json')
+            data=fetch(f'https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true' if site=='Greenhouse' else f'https://api.ashbyhq.com/posting-api/job-board/{slug}?includeCompensation=true' if site=='Ashby' else f'https://api.lever.co/v0/postings/{slug}?mode=json')
             rows=data.get('jobs',[]) if isinstance(data,dict) else data
             out=[]
             for j in rows:
+                if j.get('isListed') is False: continue
                 title=j.get('title') or j.get('text','')
-                loc=(j.get('location') or {}).get('name','') if site=='Greenhouse' else j.get('categories',{}).get('location','')
-                url=j.get('absolute_url') or j.get('hostedUrl','')
+                loc=(j.get('location') or {}).get('name','') if site=='Greenhouse' else j.get('location','') if site=='Ashby' else j.get('categories',{}).get('location','')
+                url=j.get('absolute_url') or j.get('hostedUrl') or j.get('jobUrl','')
                 if not url.startswith('https://'): continue
-                if not re.search(r'electrical|signal processing|\bDSP\b|\bFPGA\b|embedded|hardware|radio frequency|\bRF\b|avionics|electronics',title,re.I): continue
-                if re.search(r'\b(senior|sr\.?|staff|principal|lead|manager|director|chief|III|IV|II|intern)\b',title,re.I): continue
-                desc=html.unescape(re.sub(r'<[^>]+>',' ',html.unescape(j.get('content') or j.get('descriptionPlain') or '')))
+                if not re.search(r'electrical|signal processing|\bDSP\b|\bFPGA\b|embedded|hardware|radio frequency|\bRF\b|avionics|electronics|controls|instrumentation|test engineer|systems engineer|firmware|integration engineer|power engineer',title,re.I): continue
+                if re.search(r'\b(senior|sr\.?|staff|principal|lead|manager|director|chief|III|IV|intern)\b',title,re.I): continue
+                desc=html.unescape(re.sub(r'<[^>]+>',' ',html.unescape(j.get('content') or j.get('descriptionPlain') or j.get('descriptionHtml') or '')))
                 early=bool(re.search(r'new grad|entry.level|early career|associate|engineer I\b|junior|2027|0\s*[-–]\s*2 years|1\s*[-–]\s*3 years',title+' '+desc,re.I))
-                if not early: continue
+                if not early:
+                    if re.search(r'\b(?:[4-9]|[1-9][0-9])\+?\s+years?\b',desc,re.I): continue
+                    if not re.search(r'\b(?:engineer I|engineer II|associate|junior|graduate)\b|\b[0-3]\+?\s+years?\b',title+' '+desc,re.I): continue
                 co=bool(re.search(r'Colorado|\bCO\b|Denver|Boulder|Broomfield|Longmont|Centennial|Littleton|Aurora|Lafayette|Louisville|Westminster|Fort Collins',loc,re.I))
                 wa=bool(re.search(r'Washington|\bWA\b|Seattle|Redmond|Bellevue|Kent|Everett|Renton|Bothell|Tacoma',loc,re.I))
                 if not (co or wa): continue
@@ -127,13 +131,24 @@ def career_feed():
                     match=re.search(r'\$\s*\d[\d,]*(?:\.\d+)?\s*(?:[-–—]|to)\s*\$\s*\d[\d,]*(?:\.\d+)?(?:\s*(?:per year|annually|/year|per hour|/hr))?',desc,re.I)
                     if match: salary=match.group(0)
                 score=(100 if co else 0)+(30 if re.search('Colorado Springs',loc,re.I) else 0)+(20 if re.search(r'DSP|signal processing|FPGA|electrical',title,re.I) else 10)
-                out.append(dict(title=title,company=company,location=loc,workplace=mode,salary=re.sub(r'\s*[–—]\s*',' to ',salary),source=site,url=url,score=score,state='Colorado' if co else 'Washington',requirements=requirements(j.get('content') or j.get('descriptionPlain') or '',j),companyDescription=profiles.get(company,''),glassdoor=None))
+                out.append(dict(title=title,company=company,location=loc,workplace=mode,salary=re.sub(r'\s*[–—]\s*',' to ',salary),source=site,url=url,score=score,state='Colorado' if co else 'Washington',requirements=requirements(j.get('content') or j.get('descriptionPlain') or j.get('descriptionHtml') or '',j),companyDescription=profiles.get(company,''),glassdoor=None))
             return True,out
         except Exception as e:
             print('Career board',company,str(e)); return False,[]
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool: results=list(pool.map(board,boards))
     jobs={j['url']:j for ok,items in results for j in items}
-    return dict(jobs=[j for state in ['Colorado','Washington'] for j in sorted((x for x in jobs.values() if x['state']==state),key=lambda j:(-j['score'],j['company'],j['title']))[:5]],checked=sum(ok for ok,_ in results),total=len(boards),updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    def diverse(state):
+        ranked=sorted((x for x in jobs.values() if x['state']==state),key=lambda j:(-j['score'],j['company'],j['title']))
+        selected=[]; seen=set()
+        for j in ranked:
+            if j['company'] not in seen:
+                selected.append(j); seen.add(j['company'])
+            if len(selected)==5: return selected
+        for j in ranked:
+            if j not in selected and sum(x['company']==j['company'] for x in selected)<2: selected.append(j)
+            if len(selected)==5: break
+        return selected
+    return dict(jobs=[j for state in ['Colorado','Washington'] for j in diverse(state)],checked=sum(ok for ok,_ in results),total=len(boards),updated=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
