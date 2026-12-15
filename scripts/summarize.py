@@ -6,6 +6,39 @@ try:
 except ImportError:
     extract = None
 
+import threading
+_model = None
+_model_failed = False
+_model_lock = threading.Lock()
+
+def local_bullets(body):
+    global _model, _model_failed
+    with _model_lock:
+        if _model_failed: return []
+        try:
+            if _model is None:
+                from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+                import torch
+                torch.set_num_threads(2)
+                model_id = 'google/flan-t5-base'
+                _model = (AutoTokenizer.from_pretrained(model_id), AutoModelForSeq2SeqLM.from_pretrained(model_id).eval())
+            tokenizer, model = _model
+            import torch
+            bullets=[]
+            for question in ('What is the main development?', 'What specific detail or result is reported?', 'What significance or limitation does the text explicitly report?'):
+                prompt='Answer in one concise sentence using only the passage. If not stated, answer Not stated. Paraphrase without adding facts. '+question+' Passage: '+body
+                inputs=tokenizer(prompt,return_tensors='pt',max_length=512,truncation=True)
+                with torch.inference_mode():
+                    output=model.generate(**inputs,max_new_tokens=48,num_beams=3,do_sample=False)
+                answer=tokenizer.decode(output[0],skip_special_tokens=True).strip()
+                if len(answer.split())>=5 and 'not stated' not in answer.lower() and answer.lower() not in [b.lower() for b in bullets]:
+                    bullets.append(answer)
+            return bullets
+        except Exception as e:
+            print('Local model unavailable:',type(e).__name__)
+            _model_failed=True
+            return []
+
 class ArticleText(HTMLParser):
     def __init__(self):
         super().__init__(); self.parts=[]; self.paragraph=None; self.skip=0
@@ -24,7 +57,12 @@ class ArticleText(HTMLParser):
 def source_text(a):
     url=a.get('url','')
     if not url.startswith('https://'): return ''
-    # Google News redirects often cannot be resolved by a normal HTTP client.
+    if urllib.parse.urlsplit(url).hostname == 'news.google.com':
+        try:
+            from googlenewsdecoder import gnewsdecoder
+            decoded=gnewsdecoder(url)
+            if decoded.get('status') and decoded.get('decoded_url','').startswith('https://'): url=decoded['decoded_url']
+        except Exception: pass
     try:
         req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; SolafliyTimes/1.0)'})
         with urllib.request.urlopen(req,timeout=12) as response:
@@ -42,6 +80,9 @@ def source_text(a):
 def summarize(a):
     text=source_text(a)
     if not text: return None
+    generated=local_bullets(text)
+    if len(generated)>=2:
+        return dict(a,summary=generated[0],bullets=generated,summaryType='Local model summary of retrieved source text')
     sentences=re.split(r'(?<=[.!?])\s+',text)
     words=set(re.findall(r'[a-z0-9]{4,}',a['title'].lower()))-{'with','from','that','this','what','about','after','before','their','have','will'}
     candidates=[]
@@ -101,7 +142,7 @@ def enrich_sections(sections,old):
         def relevant(a):
             return name!='Competition Climbing' or not re.search(r'\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/',a.get('title','')+' '+a.get('url',''),re.I)
         items=[a for a in items if relevant(a)]
-        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Extractive publisher highlights','Extractive abstract highlights')}
+        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Local model summary of retrieved source text','Extractive abstract highlights')}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')][:40]))
