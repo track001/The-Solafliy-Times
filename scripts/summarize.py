@@ -98,7 +98,10 @@ def enrich_sections(sections,old):
         if name in ('Career Opportunities','Restaurants of the Week'): continue
         direct=publisher_candidates(name)
         items=direct+items
-        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if a.get('summaryType') in ('AI summary of retrieved source text','Extractive publisher highlights','Extractive abstract highlights')}
+        def relevant(a):
+            return name!='Competition Climbing' or not re.search(r'\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/',a.get('title','')+' '+a.get('url',''),re.I)
+        items=[a for a in items if relevant(a)]
+        previous={a['url']:a for a in old.get('sections',{}).get(name,[]) if relevant(a) and a.get('summaryType') in ('AI summary of retrieved source text','Extractive publisher highlights','Extractive abstract highlights')}
         candidates=list({a['url']:a for a in items if a.get('url')}.values())
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')][:40]))
