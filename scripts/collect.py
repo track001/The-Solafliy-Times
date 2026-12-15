@@ -185,5 +185,24 @@ def quant_news():
     return sorted(found.values(),key=stamp,reverse=True)[:5]
 sections['Quantitative Finance']=quant_news()
 
+def dsp_news():
+    found={}
+    topics=['"digital signal processing" OR "adaptive filtering" OR "digital filters"','"FPGA" ("signal processing" OR "beamforming" OR "software defined radio")','"signal processing" (radar OR audio OR satellite OR communications)']
+    for q in topics:
+        _,items=collect(('Digital Signal Processing',q))
+        for a in items:
+            if re.search(r'signal processing|filtering|digital filter|beamforming|FPGA|software.defined radio|FFT',a['title'],re.I):
+                found[a['title'].lower()]=a
+    try:
+        with urllib.request.urlopen('https://rss.arxiv.org/rss/eess.SP',timeout=20) as response: root=ET.fromstring(response.read())
+        for item in root.findall('./channel/item')[:12]:
+            title=item.findtext('title',''); link=item.findtext('link','')
+            if not link.startswith('https://'): continue
+            if not re.search(r'filter|beamform|radar|signal|spectr|channel|audio|sampling|estimation',title,re.I): continue
+            found[title.lower()]=dict(title=title,url=link,source='arXiv · Preprint',date=item.findtext('pubDate',''),summary='Research preprint; not necessarily peer reviewed.')
+    except Exception as e: print('DSP research feed:',e)
+    return list(found.values())[:3]+[a for a in found.values() if a['source']=='arXiv · Preprint'][:2] if len(found)>=3 and all(a['source']!='arXiv · Preprint' for a in list(found.values())[:3]) else list(found.values())[:5]
+sections['Digital Signal Processing']=dsp_news() or old.get('sections',{}).get('Digital Signal Processing',[])
+
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
