@@ -216,6 +216,23 @@ game_queries={'Fortnite':'Fortnite (update OR patch OR event OR season)','Roblox
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     gaming=dict(pool.map(collect,game_queries.items()))
 sections['Gaming']=[dict(a,game=name) for name,articles in gaming.items() for a in articles]
+# Climbing editorial lanes: elite performance, culture and local community.
+climb_queries={
+ 'Elite ascents':'(site:8a.nu OR site:climbing.com OR site:ukclimbing.com OR site:gripped.com) (V18 OR V17 OR V16 OR "9A" OR "8C+" OR "9c" OR "9b+" OR "first ascent" OR flash)',
+ 'Competition highlights':'(site:8a.nu OR site:usaclimbing.org OR site:worldclimbing.com OR site:climbing.com) (world cup OR championship OR finals OR record)',
+ 'Culture & industry':'(site:climbingbusinessjournal.com OR site:climbing.com OR site:8a.nu OR ClimbingNoise OR "Impact Driver podcast") (climbing OR bouldering)',
+ 'Colorado community':'(climbing OR bouldering) ("South Platte" OR "Front Range" OR "Colorado Springs" OR Boulder OR Denver) (festival OR cleanup OR stewardship OR screening OR competition OR closure)',
+ 'Films & podcasts':'("Reel Rock" OR "Impact Driver" OR ClimbingNoise) (climbing OR bouldering)'
+}
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    lanes=dict(pool.map(collect,climb_queries.items()))
+climb={}
+for lane,articles in lanes.items():
+    for a in articles:
+        climb.setdefault(a['url'],dict(a,lane=lane))
+for a in old.get('sections',{}).get('Competition Climbing',[]):
+    if a.get('lane'): climb.setdefault(a['url'],a)
+sections['Competition Climbing']=list(climb.values())[:100]
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
