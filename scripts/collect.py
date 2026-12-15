@@ -233,6 +233,14 @@ for lane,articles in lanes.items():
 for a in old.get('sections',{}).get('Competition Climbing',[]):
     if a.get('lane'): climb.setdefault(a['url'],a)
 sections['Competition Climbing']=list(climb.values())[:100]
+ee_queries=['(site:spectrum.ieee.org OR site:allaboutcircuits.com OR site:embedded.com) (FPGA OR embedded OR electronics OR semiconductor)','(site:analog.com OR site:ti.com OR site:amd.com) (signal processing OR power electronics OR FPGA)','(electrical engineering OR electronics) (hardware design OR RF OR microcontroller OR instrumentation OR PCB)']
+with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    ee_groups=list(pool.map(collect,[('Electrical Engineering',q) for q in ee_queries]))
+ee={}
+for _,articles in ee_groups:
+    for a in articles: ee.setdefault(a['title'].lower(),a)
+for a in sections.get('Electrical Engineering',[]): ee.setdefault(a['title'].lower(),a)
+sections['Electrical Engineering']=list(ee.values())[:50]
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
