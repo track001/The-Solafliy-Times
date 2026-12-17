@@ -269,3 +269,13 @@ body:has(.lantern-city) .edition-app .career-card:hover,body:has(.lantern-city) 
 @keyframes gift-twinkle{0%,100%{opacity:.68;filter:brightness(.92)}40%{opacity:1;filter:brightness(1.2)}70%{opacity:.82;filter:brightness(1)}}
 @keyframes gift-snowfall{from{transform:translate(0,-10px)}to{transform:translate(28px,95vh)}}
 @media(prefers-reduced-motion:reduce){.christmas-card .christmas-lights i{animation:none}.christmas-card .gift-snow{display:none}}
+
+/* Keep estimated market compensation visually distinct from listed pay. */
+.edition-app .career-card .career-pay-estimate{margin:0;padding:0;border:0;background:transparent;font-size:12px}
+.career-pay-estimate summary{cursor:pointer;color:#a6c9e7;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;padding:0;font-size:15px;font-weight:700;text-decoration:none}
+.career-pay-estimate summary::before{content:"▸";font-size:12px;color:#a6c9e7}
+.career-pay-estimate[open] summary::before{content:"▾"}
+.career-pay-estimate summary small{font-size:10px;font-weight:500;color:#a6c9e7;opacity:.9}
+.career-pay-estimate p{border-left:2px solid #a6c9e766;padding:2px 0 2px 8px;margin:5px 0;color:#c7d5e2;font-size:11px;line-height:1.5}
+.career-pay-estimate a{display:inline-flex;align-items:center;gap:4px;margin:3px 0;font-size:11px;color:#b8d5f1;text-decoration:underline;text-underline-offset:3px}
+.career-region-note{font-size:11px;font-weight:400;color:#aebdcb}

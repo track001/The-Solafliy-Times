@@ -8,12 +8,35 @@ def row(i,location='Colorado Springs, CO',title=None,stage_value=None):
 class CareerTests(unittest.TestCase):
     def test_locations(self):
         self.assertEqual(regions_for('Washington, District of Columbia, United States'),[])
-        self.assertEqual(regions_for('Seattle, WA; Washington, D.C.; Denver, CO'),['WA','CO'])
+        self.assertEqual(regions_for('Seattle, WA; Washington, D.C.; Denver, CO'),['DEN','WA'])
         self.assertEqual(regions_for('Louisville, Kentucky'),[])
         self.assertEqual(regions_for('Aurora, Illinois'),['IL'])
-        self.assertEqual(regions_for('Remote, United States','Remote'),['REMOTE'])
+        self.assertEqual(regions_for('Remote, United States','Remote'),[])
         self.assertEqual(regions_for('Remote, Canada','Remote'),[])
-        self.assertEqual(regions_for('Remote sensing engineer, Denver, CO'),['CO'])
+        self.assertEqual(regions_for('Remote sensing engineer, Denver, CO'),['DEN'])
+    def test_exact_metros_and_hybrid(self):
+        self.assertEqual(regions_for('Colorado Springs, CO; Broomfield, CO; Bellevue, WA; Chicago, IL'),['COS','DEN','WA','IL'])
+        self.assertEqual(regions_for('Colorado Springs, CO','Remote'),[])
+        self.assertEqual(regions_for('Colorado Springs, CO','Hybrid'),['COS'])
+        self.assertEqual(regions_for('Denver, Colorado'),['DEN'])
+        self.assertEqual(regions_for('Fort Collins, Colorado'),[])
+        self.assertEqual(regions_for('Colorado, United States'),[])
+        self.assertEqual(regions_for('Washington, United States'),[])
+        self.assertEqual(regions_for('Aurora, CO'),['DEN'])
+        self.assertEqual(regions_for('Aurora, IL'),['IL'])
+        self.assertEqual(regions_for('Rockford, IL'),[])
+    def test_recruiters_and_non_engineering_never_leak(self):
+        titles=['Technical Recruiter – Hardware','Technical Sourcer – Hardware','Marketing Systems Engineer','Desktop Systems Engineer','Hardware Sales Engineer','Mechanical Development Test Engineer, Satellites']
+        for i,title in enumerate(titles):
+            self.assertIsNone(track(title))
+            old=dict(row(i,title=title),track='Electrical / Hardware')
+            self.assertEqual(evaluate(old)['fitBand'],'exclude')
+            self.assertEqual(select([old],TODAY),[])
+            self.assertIsNone(make(title,'Company','Denver, CO','https://example.com/job/1','Electrical engineering degree, technical skills','Employer',mode='On-site'))
+        platform=dict(row(10,title='Systems Engineer - Global Development Platform'),about='Enterprise desktop infrastructure',requirements=['Computer science'],skills=[])
+        self.assertEqual(select([platform],TODAY),[])
+        true_test=dict(row(11,title='Systems Test Engineer'),about='RF electronics testing')
+        self.assertEqual(len(select([true_test],TODAY)),1)
     def test_relevant_tracks(self):
         self.assertEqual(track('DSP Engineer I'),'DSP / RF & Communications')
         self.assertEqual(track('FPGA Engineer Intern'),'FPGA / Digital Design')
@@ -43,9 +66,9 @@ class CareerTests(unittest.TestCase):
         limited=evaluate(dict(row(6),title='Graduate FPGA Engineer',requirements=['Graduation December 2026–June 2027'],skills=['ASIC','VHDL']))
         self.assertGreater(graduate['profileScore'],limited['profileScore'])
     def test_ten_independent_pools(self):
-        rows=[row(i,loc,title=f'{title} - Team {i}') for i,(loc,title) in enumerate((loc,title) for loc in ['Colorado Springs, CO','Seattle, WA','Chicago, IL','Remote, United States'] for title in ['FPGA Engineer I','Electrical Engineer I','DSP Engineer I'] for _ in range(14))]
+        rows=[row(i,loc,title=f'{title} - Team {i}') for i,(loc,title) in enumerate((loc,title) for loc in ['Colorado Springs, CO','Denver, CO','Seattle, WA','Chicago, IL'] for title in ['FPGA Engineer I','Electrical Engineer I','DSP Engineer I'] for _ in range(14))]
         result=select(rows,TODAY)
-        for state in ['CO','WA','IL','REMOTE']:
+        for state in ['COS','DEN','WA','IL']:
             for cat in ['FPGA / Digital Design','Electrical / Hardware','DSP / RF & Communications']:
                 self.assertEqual(sum(state in j['states'] and j['track']==cat for j in result),12)
     def test_filter_out_expired_and_directories(self):

@@ -7,13 +7,18 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
-VERSION=3
+VERSION=4
 GRAD_MONTH=(2027,5)  # Expected undergraduate graduation; not a completed degree.
 REGIONS={
- 'CO':r'\b(?:Colorado Springs|Colorado|CO|Denver|Boulder|Centennial|Littleton|Aurora|Broomfield|Longmont|Fort Collins|Golden|Loveland|Castle Rock|Englewood|Louisville|Westminster|Lafayette|Brighton|Berthoud|Schriever|Peterson|Fort Carson)\b',
- 'WA':r'\b(?:WA|Washington State|Seattle|Bellevue|Redmond|Everett|Kent|Renton|Tacoma|Kitsap|Keyport|Bremerton|Silverdale|Bothell|Puget Sound|Tukwila|Greater Seattle)\b|\bWashington,\s*(?:United States|USA)\b',
- 'IL':r'\b(?:IL|Illinois|Chicago|Schaumburg|Rolling Meadows|Arlington Heights|Naperville|Downers Grove|Elk Grove|Des Plaines|Lake Forest|Lombard|Northbrook)\b',
+ 'COS':r'\b(?:Colorado Springs|Manitou Springs|Monument|Fountain|Falcon|Peyton|Black Forest|Woodland Park|Security-Widefield|Fort Carson|Peterson|Schriever|Air Force Academy|USAFA)\b',
+ 'DEN':r'\b(?:Denver|Boulder|Centennial|Littleton|Aurora|Broomfield|Longmont|Golden|Castle Rock|Englewood|Louisville|Westminster|Lafayette|Brighton|Highlands Ranch|Lakewood|Arvada|Thornton|Parker|Wheat Ridge|Commerce City|Northglenn|Dacono|Erie)\b',
+ 'WA':r'\b(?:Seattle|Bellevue|Redmond|Everett|Kent|Renton|Tacoma|Kitsap|Keyport|Bremerton|Silverdale|Bothell|Puget Sound|Tukwila|Woodinville|Kirkland|Issaquah|Sammamish|Auburn|Federal Way|Mercer Island|Snohomish)\b',
+ 'IL':r'\b(?:Chicago|Schaumburg|Rolling Meadows|Arlington Heights|Naperville|Downers Grove|Elk Grove|Des Plaines|Lake Forest|Lombard|Northbrook|Evanston|Skokie|Oak Brook|Aurora|Elgin|Lisle|Rosemont|Bolingbrook|Hoffman Estates|Deerfield|Bannockburn|Buffalo Grove)\b',
 }
+REGION_STATE={'COS':'CO','DEN':'CO','WA':'WA','IL':'IL'}
+NON_ENGINEERING=r'\b(?:recruit(?:er|ing|ment)|sourcer|talent acquisition|talent sourcing|staffing|human resources|hr generalist|people operations|people partner|marketing|sales|business development|business operations|account executive|customer success|procurement|buyer|payroll|finance analyst|financial analyst|administrative|desktop|help[ -]?desk|it support|it technician|electrician|installer|inspector|technician|lab specialist|technologist)\b'
+HARDWARE_SIGNAL=r'\b(?:electrical|electronics?|fpga|asic|hdl|rtl|verilog|systemverilog|vhdl|dsp|rf|radio frequency|signal processing|firmware|embedded|avionics|pcb|pcba|digital logic|circuit|microcontroller|antenna|microwave|electromagnetic|signal integrity|semiconductor|hardware test|hardware verification|controls engineering|electrical test|radar|instrumentation)\b'
+ROLE_WORD=r'\b(?:engineer(?:ing)?|developer|designer|scientist|researcher|intern(?:ship)?|co[ -]?op|rtl design)\b'
 TRACKS=[
  ('Quant / Low-latency Engineering',r'quantitative (?:engineer|developer|software)|quant developer|low.latency (?:engineer|developer|systems)|trading systems engineer'),
  ('DSP / RF & Communications',r'\bdsp\b|signal processing|\brf\b|radio frequency|microwave|radar engineer|antenna|communications?(?: systems)? engineer|signal integrity|electromagnetic'),
@@ -35,34 +40,42 @@ BOARDS=[('andurilindustries','Anduril'),('spacex','SpaceX'),('rocketlab','Rocket
 LEVER=[('loftorbital','Loft Orbital'),('cesiumastro','CesiumAstro'),('orbitfab','Orbit Fab'),('ispace','ispace'),('capellaspace','Capella Space'),('shieldai','Shield AI'),('lunaroutpost','Lunar Outpost'),('quantinuum','Quantinuum')]
 ASHBY=[('helion','Helion'),('crusoe','Crusoe'),('stoke-space','Stoke Space'),('apex-technology-inc','Apex'),('katalyst-space-technologies','Katalyst Space Technologies'),('leolabs','LeoLabs')]
 WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris'),('leidos','wd5','External','Leidos'),('motorolasolutions','wd5','Careers','Motorola Solutions')]
-CITIES=['Colorado Springs','Denver','Boulder','Seattle','Redmond','Chicago','Remote']
+CITIES=['Colorado Springs','Denver','Boulder','Seattle','Bellevue','Redmond','Chicago']
 PROFILES={'Anduril':'Defense technology and autonomous systems.','SpaceX':'Launch, spacecraft and satellite communications.','Blue Origin':'Launch vehicles and space systems.','IonQ':'Quantum computing systems.','Loft Orbital':'Satellite platforms and mission integration.','Helion':'Fusion-energy engineering.','Optiver':'Technology-driven trading and low-latency hardware.','IMC Trading':'Electronic trading and hardware systems.','DLR Group':'Integrated architecture and engineering design.','Ursa Major':'Propulsion systems.','Crusoe':'Energy and computing infrastructure.','Northrop Grumman':'Aerospace and defense systems.','Boeing':'Aerospace, avionics and defense engineering.','RTX':'Aerospace and defense technology.'}
 
 def regions_for(loc,mode=''):
     loc=str(loc or '');mode=str(mode or '')
-    if not loc and not mode:return []
     joined=loc+' '+mode
-    explicit_remote=bool(re.search(r'\bremote\b|work from home|home.based|telecommut',joined,re.I)) and not re.search(r'\bhybrid\b|no remote|not remote|non.remote|on.site|onsite|remote sensing',joined,re.I)
-    foreign=bool(re.search(r'\b(?:Canada|United Kingdom|UK|Europe|EMEA|India|Germany|Australia|APAC|Philippines|Brazil|Mexico|France|Poland)\b',loc,re.I))
-    if explicit_remote and not foreign:return ['REMOTE']
-    found=[]
-    for part in re.split(r';|\s+\|\s+|\n',loc):
-        if re.search(r'Washington\s*,?\s*(?:D\.?\s*C\.?|District of Columbia)|\bDistrict of Columbia\b',part,re.I):
-            part=re.sub(r'Washington\s*,?\s*(?:D\.?\s*C\.?|District of Columbia)|\bDistrict of Columbia\b','',part,flags=re.I)
-        explicit=[key for key,pattern in [('CO',r'\bColorado\b|,\s*CO\b'),('WA',r'\bWashington State\b|,\s*WA\b|\bWashington,\s*(?:United States|USA)\b'),('IL',r'\bIllinois\b|,\s*IL\b')] if re.search(pattern,part,re.I)]
-        other_state=bool(re.search(r',\s*(?:California|CA|Texas|TX|Oregon|OR|Ohio|OH|Kentucky|KY|Utah|UT|Arizona|AZ|Virginia|VA|Georgia|GA|New York|NY|Massachusetts|MA|Florida|FL|Alabama|AL|Maryland|MD|Nevada|NV|Michigan|MI|Indiana|IN|Wisconsin|WI|District of Columbia)\b',part,re.I))
+    # Hybrid jobs with an actual target office are allowed; remote-only listings are not.
+    if re.search(r'\bremote\b|work from home|home.based|telecommut',mode,re.I) and not re.search(r'\bhybrid\b|no remote|not remote|non.remote|on.site|onsite',mode,re.I):return []
+    if re.search(r'\bremote\b|work from home|home.based|telecommut',loc,re.I) and not re.search(r'\bhybrid\b|no remote|not remote|non.remote|on.site|onsite|remote sensing',joined,re.I):return []
+    found=set()
+    for part in re.split(r';|\s+\|\s+|\s+/\s+|\n',loc):
+        if re.search(r'Washington\s*,?\s*(?:D\.?\s*C\.?|District of Columbia)|\bDistrict of Columbia\b',part,re.I):continue
+        explicit=[key for key,pattern in [('CO',r'\bColorado\b|(?:^|[,\s])CO(?:\b|$)'),('WA',r'\bWashington(?: State)?\b|(?:^|[,\s])WA(?:\b|$)'),('IL',r'\bIllinois\b|(?:^|[,\s])IL(?:\b|$)')] if re.search(pattern,part,re.I)]
+        other_state=bool(re.search(r',\s*(?:California|CA|Texas|TX|Oregon|OR|Ohio|OH|Kentucky|KY|Utah|UT|Arizona|AZ|Virginia|VA|Georgia|GA|New York|NY|Massachusetts|MA|Florida|FL|Alabama|AL|Maryland|MD|Nevada|NV|Michigan|MI|Indiana|IN|Wisconsin|WI|New Jersey|NJ|Canada|UK|United Kingdom)\b',part,re.I))
+        if other_state:continue
         for key,pattern in REGIONS.items():
-            if explicit and key not in explicit or other_state and not explicit:continue
-            if key=='WA' and re.search(r'\b(Spokane|Yakima|Walla Walla|Richland|Kennewick|Pasco)\b',part,re.I) and not re.search(r'Seattle|Redmond|Bellevue|Tacoma',part,re.I):continue
-            if key=='IL' and re.search(r'\b(Peoria|Springfield|Champaign|Urbana|Rockford|Decatur|Carbondale)\b',part,re.I) and 'Chicago' not in part:continue
-            if key=='CO' and re.search(r'\b(Pueblo|Grand Junction|Durango)\b',part,re.I) and not re.search(r'Denver|Colorado Springs|Boulder',part,re.I):continue
-            if key not in found and re.search(pattern,part,re.I): found.append(key)
-    return found
+            if explicit and REGION_STATE[key] not in explicit:continue
+            if not explicit and re.fullmatch(r'\s*Aurora(?:,?\s+United States)?\s*',part,re.I):continue # Ambiguous city without state.
+            if re.search(pattern,part,re.I):found.add(key)
+    return [key for key in REGIONS if key in found]
 
 def region(loc,mode=''):
     return next(iter(regions_for(loc,mode)),None)
 
-def track(title):return next((key for key,pattern in TRACKS if re.search(pattern,title or '',re.I)),None)
+def track(title):
+    if re.search(NON_ENGINEERING,title or '',re.I) or not re.search(ROLE_WORD,title or '',re.I):return None
+    if re.search(r'\b(?:mechanical|civil|chemical|structural)\b',title,re.I) and not re.search(HARDWARE_SIGNAL,title,re.I):return None
+    return next((key for key,pattern in TRACKS if re.search(pattern,title or '',re.I)),None)
+
+def relevant_engineering(title,description='',skills=()):
+    cat=track(title)
+    if not cat:return False
+    # Generic systems/test or quant titles require evidence of genuine EE/hardware work.
+    if cat in ('Systems / Test','Quant / Low-latency Engineering'):
+        return bool(re.search(HARDWARE_SIGNAL,title+' '+description+' '+' '.join(skills),re.I))
+    return True
 
 def stage(title):
     if re.search(r'\bintern(?:ship)?\b|\bco.op\b',title,re.I):return 'Internship / co-op'
@@ -117,7 +130,7 @@ def student_timing(title,desc,role_stage):
     return result('postgrad','Post-graduation / experience check','Full-time or experience requirements are not clearly aligned with current student status.')
 
 def evaluate(job):
-    j=dict(job);title=j.get('title','');cat=j.get('track') or track(title)
+    j=dict(job);title=j.get('title','');cat=track(title)
     req=j.get('requiredYears')
     if not isinstance(req,int):req=required_years(j.get('experience',[]))
     role_stage=j.get('stage') or stage(title)
@@ -132,15 +145,15 @@ def evaluate(job):
     if re.search(r'graduat\w*.{0,100}(?:202[6-9]|month|semester)|(?:202[6-9]|month).{0,70}graduat\w*|recent grad|cohort',desc+' '+title,re.I):cautions.append('Confirm graduation/start-date eligibility')
     if role_stage=='Internship / co-op' and re.search(r'\b(?:junior standing|senior standing|return to school|returning student|penultimate year)\b',desc,re.I):cautions.append('Confirm enrollment and year-of-study eligibility')
     if role_stage=='Early-career professional' and req is None:cautions.append('Minimum experience not confirmed')
-    if 'REMOTE' in j.get('states',[]) and not re.search(r'United States|\bUSA?\b|North America|Worldwide|US remote|remote, US',j.get('location',''),re.I):cautions.append('Confirm remote location restrictions')
     if timing['status'] in ('mismatch','confirm','postgrad'):cautions.append(timing['reason'])
     cautions=list(dict.fromkeys(cautions))
     matches=[skill for skill in skills if skill in PROFILE_SKILLS]
     score={'DSP / RF & Communications':76,'FPGA / Digital Design':82,'Embedded / Firmware':79,'Electrical / Hardware':73,'Systems / Test':70,'Quant / Low-latency Engineering':66}.get(cat,40)
     score+=min(15,len(matches)*3)+(9 if early else 0)+(5 if req is not None and req<=1 else 0)+(5 if timing['status']=='aligned' else 0)
-    if re.search(r'Colorado Springs',j.get('location',''),re.I):score+=2
+    if 'COS' in regions_for(j.get('location',''),j.get('workplace','')):score+=4
+    elif 'DEN' in regions_for(j.get('location',''),j.get('workplace','')):score+=2
     profile_score=score # Preserve technical differences even when a confidence band caps the display score.
-    hard=bool(re.search(SENIOR,title,re.I) or re.search(r'intern conversion|returning intern only',title+' '+desc,re.I) or (req is not None and req>=4))
+    hard=bool(not relevant_engineering(title,desc,skills) or re.search(SENIOR,title,re.I) or re.search(r'intern conversion|returning intern only',title+' '+desc,re.I) or (req is not None and req>=4))
     if hard:band='exclude';score=min(score,40)
     elif timing['status']=='mismatch' or req is not None and req>=3:band='stretch';score=min(score,64)
     elif cautions or j.get('leadType')=='indexed':band='verify';score=min(score,78)
@@ -149,11 +162,11 @@ def evaluate(job):
     return dict(j,track=cat,stage=role_stage,requiredYears=req,fitBand=band,score=score,fitCautions=cautions,studentTiming=timing,matchedSkills=matches,profileScore=profile_score)
 
 def make(title,company,loc,url,description,source,mode='',posted='',deadline='',category=None):
-    states=regions_for(loc,mode);cat=category or track(title);url=clean_url(url)
+    states=regions_for(loc,mode);cat=track(title);url=clean_url(url)
     if not states or not cat or not title or not company or not url or re.search(SENIOR,title,re.I):return None
     if re.search(r'\b(technician|inspector|electrician|installer|intern conversion)\b',title,re.I):return None
     desc=clean(description)
-    if not desc or re.search(r'(?:job|position|posting) (?:is no longer active|has been filled|is closed)|no longer accepting applications',desc,re.I):return None
+    if not desc or not relevant_engineering(title,desc) or re.search(r'(?:job|position|posting) (?:is no longer active|has been filled|is closed)|no longer accepting applications',desc,re.I):return None
     required,preferred=experience_data(description)
     req=required_years(required)
     if req is not None and req>=4:return None
@@ -163,7 +176,7 @@ def make(title,company,loc,url,description,source,mode='',posted='',deadline='',
     clear=list(dict.fromkeys(re.findall(r'(?:active\s+(?:final\s+)?(?:U\.S\.\s+)?(?:TS(?:/SCI)?|Top Secret|Secret)(?:\s+security clearance)?|(?:TS/SCI|Top Secret|Secret)\s+(?:clearance|eligibility)|security clearance|polygraph|U\.S\. citizen|ITAR)',desc,re.I)))[:6]
     salary=re.search(r'\$[\d,]+(?:\.\d{1,2})?\s*(?:[-–—]|to)\s*\$?\s*[\d,]+(?:\.\d{1,2})?(?:\s*(?:per hour|/hr|hourly|annually|per year))?|\$[\d,]+(?:\.\d{1,2})?\s*(?:/hr|per hour|hourly|/hour|per year|annually)',desc,re.I)
     skills=[k for k,p in SKILLS.items() if re.search(p,desc,re.I)]
-    mode={'onsite':'On-site','on-site':'On-site','hybrid':'Hybrid','remote':'Remote'}.get(str(mode).lower(),mode or ('Remote' if states[0]=='REMOTE' else 'Not specified'))
+    mode={'onsite':'On-site','on-site':'On-site','hybrid':'Hybrid','remote':'Remote'}.get(str(mode).lower(),mode or 'Not specified')
     return evaluate(dict(title=title.strip(),company=company,location=loc,state=states[0],states=states,workplace=mode,url=url,track=cat,stage=stage(title),source=source,about=desc[:600],companyDescription=PROFILES.get(company,''),requirements=requirements,experience=required,preferredExperience=preferred,requiredYears=req,clearance=clear,skills=skills,salary=salary.group() if salary else '',posted=posted,deadline=deadline,checked=date_today().isoformat(),leadType='direct'))
 
 def date_today(): return datetime.datetime.now(ZoneInfo('America/Denver')).date()
@@ -278,26 +291,13 @@ def employer_page(spec):
             out.append(make(d.get('title',title),company,loc,link,d.get('description',''),'Employer careers · structured posting',mode,posted=str(d.get('datePosted',''))[:10],deadline=str(d.get('validThrough',''))[:10]))
         except Exception as e:print(company,'detail',type(e).__name__)
     return out
-def remotive(_):
-    rows=get('https://remotive.com/api/remote-jobs').get('jobs',[]);out=[]
-    for j in rows:
-        loc=j.get('candidate_required_location','')
-        # No assumptions about US eligibility for globally ambiguous or foreign-only roles.
-        if not re.search(r'United States|\bUSA?\b|Worldwide|North America|Anywhere',loc,re.I):continue
-        if re.search(r'Canada only|UK only|Europe only|Canada,?\s*only|US excluded|not US',loc,re.I):continue
-        item=make(j.get('title',''),j.get('company_name',''),'Remote · '+loc,j.get('url',''),j.get('description',''),'Remotive','Remote',posted=str(j.get('publication_date',''))[:10])
-        if item:
-            item['salary']=j.get('salary') or item['salary'];item['leadType']='indexed';out.append(evaluate(item))
-    return out
 def adzuna(spec):
     city,query=spec
     params={'app_id':os.environ['ADZUNA_APP_ID'],'app_key':os.environ['ADZUNA_APP_KEY'],'what':query,'results_per_page':30,'max_days_old':21,'content-type':'application/json'}
-    if city!='Remote':params['where']=city
-    else:params['what']=query+' remote'
+    params['where']=city
     rows=get('https://api.adzuna.com/v1/api/jobs/us/search/1?'+urllib.parse.urlencode(params)).get('results',[]);out=[]
     for j in rows:
         loc=j.get('location',{}).get('display_name','')
-        if city=='Remote' and not re.search(r'\bremote\b',j.get('title','')+' '+loc,re.I):continue
         item=make(j.get('title',''),j.get('company',{}).get('display_name',''),loc,j.get('redirect_url',''),j.get('description',''),'Adzuna · verify original employer',posted=str(j.get('created',''))[:10])
         if item:
             item['leadType']='indexed'
@@ -309,14 +309,12 @@ def adzuna(spec):
 def usajobs(spec):
     city,query=spec
     params={'Keyword':query,'ResultsPerPage':50,'DatePosted':30}
-    if city=='Remote':params['RemoteIndicator']='True'
-    else:params['LocationName']=city
+    params['LocationName']=city
     result=get('https://data.usajobs.gov/api/Search?'+urllib.parse.urlencode(params),headers={'Host':'data.usajobs.gov','User-Agent':os.environ['USAJOBS_EMAIL'],'Authorization-Key':os.environ['USAJOBS_API_KEY']})
     out=[]
     for row in result.get('SearchResult',{}).get('SearchResultItems',[]):
         j=row.get('MatchedObjectDescriptor',{});d=j.get('UserArea',{}).get('Details',{})
         loc=j.get('PositionLocationDisplay','');mode='Remote' if d.get('RemoteIndicator') is True else ''
-        if city=='Remote' and mode!='Remote':continue
         desc=' '.join(str(x or '') for x in [d.get('JobSummary'),j.get('QualificationSummary'),d.get('Requirements')])
         item=make(j.get('PositionTitle',''),j.get('OrganizationName',''),loc,j.get('PositionURI',''),desc,'USAJOBS · federal posting',mode,posted=str(j.get('PublicationStartDate',''))[:10],deadline=str(j.get('ApplicationCloseDate',''))[:10])
         if item:
@@ -349,7 +347,7 @@ def select(jobs,today=None):
         if row.get('leadType')=='directory' or not live_enough(row,today):continue
         states=regions_for(row.get('location',''),row.get('workplace',''))
         url=clean_url(row.get('url',''))
-        cat=track(row.get('title','')) or row.get('track')
+        cat=track(row.get('title',''))
         if not states or not url or not cat or re.search(r'\b(technician|inspector|electrician|installer)\b',row.get('title',''),re.I):continue
         j=evaluate(dict(row,url=url,state=states[0],states=states,track=cat))
         if j['fitBand']=='exclude':continue
@@ -358,7 +356,7 @@ def select(jobs,today=None):
     out={}
     # Each region × specialty × career-stage pool is retained independently.
     # Ten are displayed for whichever grouping/filter the reader selects.
-    for state in [*REGIONS,'REMOTE']:
+    for state in REGIONS:
         for cat,_ in TRACKS:
             for step in ['Internship / co-op','Graduate / entry level','Early-career professional']:
                 rows=sorted((j for j in unique.values() if state in j['states'] and j['track']==cat and j['stage']==step),key=lambda j:job_order(j,today))
@@ -380,11 +378,11 @@ def legacy_rows(old):
 
 def collect_careers(old):
     today=date_today()
-    pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','seattle','chicago')]
-    pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','seattle','chicago')]
+    pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','denver','seattle','bellevue','chicago')]
+    pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','denver','seattle','bellevue','chicago')]
     pages += [('BAE Systems','https://jobs.baesystems.com/global/en/search-results'),('Optiver','https://optiver.com/working-at-optiver/'),('General Dynamics Mission Systems','https://careers-gdms.icims.com/jobs/search')]
-    tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in CITIES]+[(employer_page,b) for b in pages]+[(remotive,('Remotive',))]
-    areas=['Colorado Springs, CO','Seattle, WA','Chicago, IL','Remote']
+    tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in CITIES]+[(employer_page,b) for b in pages]
+    areas=['Colorado Springs, CO','Denver, CO','Boulder, CO','Seattle, WA','Bellevue, WA','Chicago, IL']
     queries=['2027 electrical engineering new grad','FPGA Verilog engineer','FPGA intern','embedded firmware intern','electrical engineering co-op','DSP signal processing engineer','RF engineer I','hardware test engineer','electrical engineering intern','graduate FPGA engineer']
     if os.getenv('ADZUNA_APP_ID') and os.getenv('ADZUNA_APP_KEY'):tasks += [(adzuna,(area,q)) for area in areas for q in queries]
     if os.getenv('USAJOBS_EMAIL') and os.getenv('USAJOBS_API_KEY'):tasks += [(usajobs,(area,q)) for area in areas for q in queries]
