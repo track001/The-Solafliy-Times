@@ -118,3 +118,17 @@ button.save-star{display:inline-flex;align-items:center;justify-content:center;w
 .edition-app .edition-story p,.edition-app .edition-story li{font-size:13px}
 @media(max-width:760px){.brief-jobs{grid-template-columns:1fr}.edition-hero{gap:10px}.edition-hero .orbit-art{width:100px}.edition-app{padding:16px}}
 @media(prefers-reduced-motion:reduce){.edition-app .edition-story,.edition-app .edition-nav button{transition:none}}
+
+/* Desktop editorial width, matching The Ti Times; mobile rules remain intact. */
+@media(min-width:761px){.edition-app{max-width:1360px;padding:30px 42px}.edition-hero{min-height:260px;padding:30px 0 38px;gap:30px}.edition-hero h1{font-size:clamp(48px,7vw,100px);letter-spacing:-.075em;margin:18px 0 20px}.edition-hero .orbit-art{width:270px}.edition-hero>div{min-width:0;max-width:790px}}
+.firefly-toggle{font-size:12px;padding:7px 10px;border-color:#b69a5c66;background:transparent;color:#e8ce91;white-space:nowrap}
+.firefly-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;contain:strict}
+.firefly-flight{position:absolute;left:0;top:0;width:9px;height:6px;animation:firefly-drift var(--duration) linear var(--delay) infinite var(--direction);will-change:transform}
+.firefly-body{position:relative;display:block;width:8px;height:4px;border-radius:60%;background:#7a796b88;transform:rotate(-18deg)}
+.firefly-body:before{content:'';position:absolute;left:1px;top:-2px;width:5px;height:3px;border-radius:60%;background:#b8c9bd55;transform:rotate(-25deg)}
+.firefly-body b{position:absolute;right:0;top:0;width:4px;height:4px;border-radius:50%;background:#f4dc83;box-shadow:0 0 5px 2px #e8ce9166,0 0 12px 3px #e8ce9122;animation:firefly-glow var(--pulse) ease-in-out var(--delay) infinite}
+@keyframes firefly-drift{0%{transform:translate3d(-16px,var(--start),0)}30%{transform:translate3d(30vw,var(--mid),0)}65%{transform:translate3d(65vw,var(--end),0)}100%{transform:translate3d(calc(100vw + 16px),var(--start),0)}}
+@keyframes firefly-glow{0%,100%{opacity:.15}15%,48%{opacity:.8}60%,78%{opacity:.03}90%{opacity:.65}}
+.firefly-flight:nth-child(3n) .firefly-body b{animation:none;opacity:.65}
+@media(max-width:760px){.firefly-flight:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.firefly-field{display:none}}
