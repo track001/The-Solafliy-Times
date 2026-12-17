@@ -184,6 +184,508 @@
       "explicitCautions": [
         "Confirm junior standing, graduation window and HDL experience"
       ]
+    },
+    {
+      "company": "Infineon Technologies",
+      "title": "Graduate - Applications Engineer",
+      "url": "https://jobs.infineon.com/careers/job/563808972336535-graduate-applications-engineer-col-springs-co?domain=infineon.com",
+      "about": "Develop FPGA-based memory validation platforms, reference designs and behavioral models. Includes technical support and documentation for semiconductor products.",
+      "companyDescription": "Semiconductors, memory and embedded-system technologies.",
+      "location": "Colorado Springs, CO; San Jose, CA",
+      "workplace": "On-site",
+      "source": "Employer application link + employer-sourced listing (MovoJobs)",
+      "requirements": [
+        "Completed BS or MS in electrical engineering; confirm whether applications are accepted before graduation.",
+        "0–2 years in systems or applications engineering.",
+        "C/C++, Verilog, RTL development, FPGA architecture, serial interfaces and high-speed PCB fundamentals."
+      ],
+      "skills": [
+        "FPGA",
+        "Verilog",
+        "RTL / testbenches",
+        "C",
+        "C/C++",
+        "Hardware interfaces",
+        "PCB design",
+        "Digital logic"
+      ],
+      "salary": "",
+      "requiredYears": 0,
+      "experience": [
+        "0 years minimum experience"
+      ],
+      "preferredExperience": [
+        "SystemC or SystemVerilog"
+      ],
+      "clearance": [],
+      "explicitCautions": [
+        "Posting requires a completed degree; confirm that a May 2027 graduate can apply for a later start."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Graduate / entry level",
+      "deadline": "2027-05-10",
+      "posted": "2026-11-11",
+      "referenceUrl": "https://movojobs.com/infineon/jobs/graduate-applications-engineer-12701499",
+      "localSource": true,
+      "employerPage": true,
+      "track": "FPGA / Digital Design",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Posting requires a completed degree; confirm that a May 2027 graduate can apply for a later start.",
+        "Apply only if the employer can accommodate graduation before a full-time start."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Entry level · confirm start",
+        "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+      },
+      "matchedSkills": [
+        "FPGA",
+        "Verilog",
+        "RTL / testbenches",
+        "C",
+        "Hardware interfaces",
+        "Digital logic"
+      ],
+      "profileScore": 115
+    },
+    {
+      "company": "Keysight Technologies",
+      "title": "R&D Software Engineer, Electronic Measurement Systems",
+      "url": "https://jobs.keysight.com/external/jobs/55077",
+      "about": "Build oscilloscope applications and hardware-integrated software, combining embedded systems, signal processing, algorithms and interface development.",
+      "companyDescription": "Electronic measurement, simulation and test instruments.",
+      "location": "Colorado Springs, CO",
+      "workplace": "On-site",
+      "source": "Employer career posting · indexed today",
+      "requirements": [
+        "Upcoming or recent BS/MS graduate in electrical or computer engineering.",
+        "Experience with embedded devices, microcontrollers or integrated hardware software.",
+        "Digital design and object-oriented programming fundamentals.",
+        "Export-control eligibility required; no visa sponsorship."
+      ],
+      "skills": [
+        "Embedded systems",
+        "Microcontrollers",
+        "Digital logic",
+        "DSP",
+        "C/C++",
+        "Electrical test"
+      ],
+      "salary": "$89,600–$149,330/yr",
+      "requiredYears": null,
+      "experience": [],
+      "preferredExperience": [
+        "C++ or C#, signal processing, analog and mixed-signal electronics, oscilloscope experience"
+      ],
+      "clearance": [],
+      "explicitCautions": [
+        "Employer notes most offers are between minimum and midpoint; confirm date of availability."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Graduate / entry level",
+      "deadline": "",
+      "posted": "",
+      "referenceUrl": "https://jobs.keysight.com/external/jobs/55077",
+      "localSource": true,
+      "employerPage": true,
+      "track": "Electrical / Hardware",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Employer notes most offers are between minimum and midpoint; confirm date of availability.",
+        "Apply only if the employer can accommodate graduation before a full-time start."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Entry level · confirm start",
+        "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+      },
+      "matchedSkills": [
+        "Embedded systems",
+        "Microcontrollers",
+        "Digital logic",
+        "DSP",
+        "Electrical test"
+      ],
+      "profileScore": 101
+    },
+    {
+      "company": "CACI",
+      "title": "Radio frequency/Electrical Engineer I",
+      "url": "https://www.caci.jobs/colorado-springs-co/radio-frequencyelectrical-engineer-i/E80BCAA81EE94E0BA630ABC6C7F20D02/job/",
+      "about": "Support RF/microwave hardware development, circuitry, schematics and laboratory testing under experienced space and defense engineers.",
+      "companyDescription": "Defense and space technology engineering.",
+      "location": "Colorado Springs, CO",
+      "workplace": "Hybrid",
+      "source": "Employer career posting · indexed; confirm availability",
+      "requirements": [
+        "BS in EE or related field emphasizing RF design.",
+        "0–3 years of related experience.",
+        "RF components, circuit troubleshooting and standard RF instrumentation."
+      ],
+      "skills": [
+        "RF",
+        "Electrical test",
+        "PCB design"
+      ],
+      "salary": "$53,100–$106,300/yr",
+      "requiredYears": 0,
+      "experience": [
+        "0 years minimum experience"
+      ],
+      "preferredExperience": [],
+      "clearance": [
+        "No clearance required to start per posting"
+      ],
+      "explicitCautions": [
+        "Full-time; confirm hybrid arrangement and start date after graduation."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Graduate / entry level",
+      "deadline": "",
+      "posted": "",
+      "referenceUrl": "",
+      "localSource": true,
+      "employerPage": true,
+      "track": "DSP / RF & Communications",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Full-time; confirm hybrid arrangement and start date after graduation.",
+        "Apply only if the employer can accommodate graduation before a full-time start."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Entry level · confirm start",
+        "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+      },
+      "matchedSkills": [
+        "Electrical test"
+      ],
+      "profileScore": 97
+    },
+    {
+      "company": "L3Harris",
+      "title": "Associate, Systems Engineering",
+      "url": "https://jobs.l3harris.com/job/Colorado-Springs-Associate,-Systems-Engineering-CO-80916/1451638500/",
+      "about": "Work on RF system design verification, test automation, troubleshooting and technical documentation alongside experienced engineers.",
+      "companyDescription": "Aerospace and defense systems engineering.",
+      "location": "Colorado Springs, CO",
+      "workplace": "Not specified",
+      "source": "Employer careers · requisition 48016 (application page verified)",
+      "requirements": [
+        "Pursuing an accredited bachelor’s degree in EE, systems engineering or related discipline, or graduated within the past 12 months.",
+        "RF components and systems basics, test scripts and requirements verification."
+      ],
+      "skills": [
+        "RF",
+        "Systems integration",
+        "Electrical test"
+      ],
+      "salary": "$62,000–$115,000/yr",
+      "requiredYears": null,
+      "experience": [],
+      "preferredExperience": [],
+      "clearance": [],
+      "explicitCautions": [
+        "Confirm full-time start and any customer-specific eligibility."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "direct",
+      "stage": "Graduate / entry level",
+      "deadline": "",
+      "posted": "",
+      "referenceUrl": "",
+      "localSource": true,
+      "employerPage": true,
+      "track": "Systems / Test",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Confirm full-time start and any customer-specific eligibility.",
+        "Confirm graduation/start-date eligibility",
+        "Apply only if the employer can accommodate graduation before a full-time start."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Entry level · confirm start",
+        "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+      },
+      "matchedSkills": [
+        "Electrical test"
+      ],
+      "profileScore": 86
+    },
+    {
+      "company": "Keysight Technologies",
+      "title": "R&D Electrical Engineering, Intern",
+      "url": "https://jobs.keysight.com/external/jobs/54664",
+      "about": "Design, simulate, prototype and debug circuit boards for electronic instrumentation. Approximately 12 weeks on-site; internship dates may flex around academic commitments.",
+      "companyDescription": "Electronic measurement, simulation and test instruments.",
+      "location": "Colorado Springs, CO",
+      "workplace": "On-site",
+      "source": "Employer career posting · indexed; confirm availability",
+      "requirements": [
+        "Working toward BS or MS in EE/ECE, or equivalent applicable experience and education.",
+        "Familiarity with circuit analysis, schematics, PCB layout, simulation and lab instrumentation.",
+        "No visa sponsorship."
+      ],
+      "skills": [
+        "PCB design",
+        "SPICE",
+        "Electrical test",
+        "RF",
+        "Digital logic"
+      ],
+      "salary": "$29.65–$38.66/hr",
+      "requiredYears": null,
+      "experience": [],
+      "preferredExperience": [
+        "Master’s enrollment is preferred, not required; RF components, Mentor Graphics and Keysight ADS."
+      ],
+      "clearance": [],
+      "explicitCautions": [
+        "Full-time internship; ask about spring or post-graduation eligibility before applying."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Internship / co-op",
+      "deadline": "",
+      "posted": "",
+      "referenceUrl": "",
+      "localSource": true,
+      "employerPage": true,
+      "track": "Electrical / Hardware",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Full-time internship; ask about spring or post-graduation eligibility before applying.",
+        "Confirm term dates, graduation eligibility and ability to balance coursework."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Internship / co-op · check timing",
+        "reason": "Confirm term dates, graduation eligibility and ability to balance coursework."
+      },
+      "matchedSkills": [
+        "SPICE",
+        "Electrical test",
+        "Digital logic"
+      ],
+      "profileScore": 95
+    },
+    {
+      "company": "SARA",
+      "title": "STEM Intern - 1740",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US",
+      "about": "Hands-on technology research and development. Flexible hours and student/recent-graduate pathways; request electrical engineering assignments that fit documented skills.",
+      "companyDescription": "Defense research, prototyping and technical development.",
+      "location": "Colorado Springs, CO",
+      "workplace": "On-site",
+      "source": "Employer ADP application link + employer-sourced listing (MovoJobs / Built In)",
+      "requirements": [
+        "Electrical engineering, physics, computer engineering or CS students. Undergraduate junior level or within two years of graduation, or graduated within the past year.",
+        "GPA above 2.75; US citizenship and ability to obtain and maintain DoD clearance.",
+        "Specific technical requirements vary by placement."
+      ],
+      "skills": [],
+      "salary": "$20–$25/hr",
+      "requiredYears": null,
+      "experience": [],
+      "preferredExperience": [],
+      "clearance": [
+        "US citizenship; eligible for DoD clearance"
+      ],
+      "explicitCautions": [
+        "Confirm specific EE/FPGA assignment and schedule."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Internship / co-op",
+      "deadline": "2026-12-31",
+      "posted": "2026-12-15",
+      "referenceUrl": "https://www.builtincolorado.com/job/stem-intern-1740/12813650",
+      "localSource": true,
+      "employerPage": false,
+      "track": "Electrical / Hardware",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Confirm specific EE/FPGA assignment and schedule."
+      ],
+      "studentTiming": {
+        "status": "aligned",
+        "label": "Student-compatible opportunity",
+        "reason": "Student placement before or around graduation; confirm the schedule fits coursework."
+      },
+      "matchedSkills": [],
+      "profileScore": 91
+    },
+    {
+      "company": "SARA",
+      "title": "EM/RF Test Engineer (I-II) - 1737",
+      "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602582&lang=en_US",
+      "about": "Laboratory and field electromagnetic/RF measurements, instrumentation, test automation, troubleshooting and data analysis. Travel is substantial (typically 20–40%).",
+      "companyDescription": "Defense research, prototyping and technical development.",
+      "location": "Colorado Springs, CO",
+      "workplace": "On-site",
+      "source": "Employer ADP application link + employer-sourced listing (MovoJobs / Built In)",
+      "requirements": [
+        "BS in electrical engineering or physics.",
+        "0–5 years; new graduates with relevant labs/coursework are encouraged.",
+        "Circuit/electromagnetic fundamentals and laboratory instrumentation.",
+        "US citizenship, ability to obtain DoD clearance, driver license and willingness to travel."
+      ],
+      "skills": [
+        "RF",
+        "DSP",
+        "MATLAB",
+        "Python",
+        "Electrical test",
+        "LabVIEW"
+      ],
+      "salary": "$70,000–$90,000/yr",
+      "requiredYears": 0,
+      "experience": [
+        "0 years minimum experience"
+      ],
+      "preferredExperience": [
+        "RF/EM lab testing, MATLAB or Python automation, Top Secret clearance preferred."
+      ],
+      "clearance": [
+        "US citizenship; eligible for DoD clearance"
+      ],
+      "explicitCautions": [
+        "Confirm the employer can wait until graduation; assess travel alongside school."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Graduate / entry level",
+      "deadline": "2026-12-31",
+      "posted": "2026-12-01",
+      "referenceUrl": "https://movojobs.com/sara-inc/jobs/em-rf-test-engineer-i-ii-1737-25195788",
+      "localSource": true,
+      "employerPage": false,
+      "track": "DSP / RF & Communications",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Confirm the employer can wait until graduation; assess travel alongside school.",
+        "Apply only if the employer can accommodate graduation before a full-time start."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Entry level · confirm start",
+        "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+      },
+      "matchedSkills": [
+        "DSP",
+        "MATLAB",
+        "Python",
+        "Electrical test"
+      ],
+      "profileScore": 106
+    },
+    {
+      "company": "Bridgers & Paxton",
+      "title": "Entry Level Electrical Engineer",
+      "url": "https://bridgerspaxtonconsultingengineersinc.applytojob.com/apply/oaUThNyZim/Entry-Level-Electrical-Engineer",
+      "about": "Building electrical and power engineering, lighting and telecommunications system design. Structured mentorship and engineering design experience; less directly related to FPGA/DSP.",
+      "companyDescription": "Building and industrial consulting engineering.",
+      "location": "Colorado Springs, CO",
+      "workplace": "Not specified",
+      "source": "Employer JazzHR application page verified",
+      "requirements": [
+        "Four-year accredited engineering degree.",
+        "0–5 years of industry experience.",
+        "FE certification, AutoCAD and Revit are advantageous."
+      ],
+      "skills": [],
+      "salary": "$70,000–$90,000/yr",
+      "requiredYears": 0,
+      "experience": [
+        "0 years minimum experience"
+      ],
+      "preferredExperience": [
+        "FE certification, AutoCAD and Revit"
+      ],
+      "clearance": [],
+      "explicitCautions": [
+        "Power/building systems rather than digital hardware; verify start after May."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "direct",
+      "stage": "Graduate / entry level",
+      "deadline": "",
+      "posted": "",
+      "referenceUrl": "",
+      "localSource": true,
+      "employerPage": true,
+      "track": "Electrical / Hardware",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Power/building systems rather than digital hardware; verify start after May.",
+        "Apply only if the employer can accommodate graduation before a full-time start."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Entry level · confirm start",
+        "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+      },
+      "matchedSkills": [],
+      "profileScore": 91
+    },
+    {
+      "company": "Farnsworth Group",
+      "title": "Electrical Engineering Intern - Summer 2027",
+      "url": "https://simplify.jobs/p/f29d2b11-4b07-48c5-a067-20356e8cde89/Electrical-Engineer-Intern",
+      "about": "Design consulting internship focused on electrical drawings, circuits, power systems, BIM and engineering documentation. Broader EE alternative to FPGA/RF.",
+      "companyDescription": "Engineering, architecture and design consulting.",
+      "location": "Colorado Springs, CO",
+      "workplace": "On-site",
+      "source": "Individual employer listing indexed by Simplify · verify on company site",
+      "requirements": [
+        "Currently pursuing electrical or architectural engineering degree.",
+        "Circuit fundamentals and basic electrical engineering principles.",
+        "AutoCAD/Revit preferred; valid driver license."
+      ],
+      "skills": [],
+      "salary": "$22/hr",
+      "requiredYears": null,
+      "experience": [],
+      "preferredExperience": [],
+      "clearance": [],
+      "explicitCautions": [
+        "Summer 2027 overlaps the expected May graduation; confirm continued-enrollment requirements."
+      ],
+      "checked": "2026-12-17",
+      "leadType": "indexed",
+      "stage": "Internship / co-op",
+      "deadline": "",
+      "posted": "",
+      "referenceUrl": "",
+      "localSource": true,
+      "employerPage": false,
+      "track": "Electrical / Hardware",
+      "fitBand": "verify",
+      "score": 78,
+      "fitCautions": [
+        "Summer 2027 overlaps the expected May graduation; confirm continued-enrollment requirements.",
+        "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
+      ],
+      "studentTiming": {
+        "status": "confirm",
+        "label": "Summer 2027 · check enrollment",
+        "reason": "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
+      },
+      "matchedSkills": [],
+      "profileScore": 86
     }
   ]
 }

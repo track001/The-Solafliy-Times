@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
-VERSION=4
+VERSION=5
 GRAD_MONTH=(2027,5)  # Expected undergraduate graduation; not a completed degree.
 REGIONS={
  'COS':r'\b(?:Colorado Springs|Manitou Springs|Monument|Fountain|Falcon|Peyton|Black Forest|Woodland Park|Security-Widefield|Fort Carson|Peterson|Schriever|Air Force Academy|USAFA)\b',
@@ -17,14 +17,14 @@ REGIONS={
 }
 REGION_STATE={'COS':'CO','DEN':'CO','WA':'WA','IL':'IL'}
 NON_ENGINEERING=r'\b(?:recruit(?:er|ing|ment)|sourcer|talent acquisition|talent sourcing|staffing|human resources|hr generalist|people operations|people partner|marketing|sales|business development|business operations|account executive|customer success|procurement|buyer|payroll|finance analyst|financial analyst|administrative|desktop|help[ -]?desk|it support|it technician|electrician|installer|inspector|technician|lab specialist|technologist)\b'
-HARDWARE_SIGNAL=r'\b(?:electrical|electronics?|fpga|asic|hdl|rtl|verilog|systemverilog|vhdl|dsp|rf|radio frequency|signal processing|firmware|embedded|avionics|pcb|pcba|digital logic|circuit|microcontroller|antenna|microwave|electromagnetic|signal integrity|semiconductor|hardware test|hardware verification|controls engineering|electrical test|radar|instrumentation)\b'
+HARDWARE_SIGNAL=r'\b(?:electrical|electronic(?:s)?|fpga|asic|hdl|rtl|verilog|systemverilog|vhdl|dsp|rf|radio frequency|signal processing|firmware|embedded|avionics|pcb|pcba|digital logic|circuit|microcontroller|antenna|microwave|electromagnetic|signal integrity|semiconductor|hardware test|hardware verification|controls engineering|electrical test|radar|instrumentation)\b'
 ROLE_WORD=r'\b(?:engineer(?:ing)?|developer|designer|scientist|researcher|intern(?:ship)?|co[ -]?op|rtl design)\b'
 TRACKS=[
  ('Quant / Low-latency Engineering',r'quantitative (?:engineer|developer|software)|quant developer|low.latency (?:engineer|developer|systems)|trading systems engineer'),
  ('DSP / RF & Communications',r'\bdsp\b|signal processing|\brf\b|radio frequency|microwave|radar engineer|antenna|communications?(?: systems)? engineer|signal integrity|electromagnetic'),
- ('FPGA / Digital Design',r'\bfpga\b|\bhdl\b|\basic\b|rtl design|digital design|digital logic|verification engineer'),
+ ('FPGA / Digital Design',r'\bfpga\b|\bhdl\b|\basic\b|rtl design|digital design|digital logic|physical design|verification engineer'),
  ('Embedded / Firmware',r'embedded|firmware|microcontroller|avionics software|real.time software'),
- ('Electrical / Hardware',r'electrical|electronics|hardware|avionics|\bpcb\b|circuit design|power engineer|instrumentation|controls engineer'),
+ ('Electrical / Hardware',r'electrical|electronic(?:s)?|hardware|avionics|\bpcb\b|circuit design|power engineer|instrumentation|controls engineer|automation and controls'),
  ('Systems / Test',r'system(?:s)? engineer|systems integration|integration engineer|test engineer|test and evaluation|validation engineer|systems analyst|mission assurance|integration and test|quality engineer'),
 ]
 SKILLS={'DSP':r'\bdsp\b|signal processing','RF':r'\brf\b|radio frequency','FPGA':r'\bfpga\b','VHDL':r'\bvhdl\b','Verilog':r'\bverilog\b|systemverilog',
@@ -35,7 +35,7 @@ SKILLS={'DSP':r'\bdsp\b|signal processing','RF':r'\brf\b|radio frequency','FPGA'
  'Low latency':r'low.latency|high.frequency trading','ASIC':r'\basic\b','Digital logic':r'digital logic|digital design','Control systems':r'control systems?'}
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|architect|executive|head of|engineer iii|engineer iv|level [345])\b'
 EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad(?:uate)?|graduate engineer|graduate hardware|graduate fpga|engineer i(?!i)|level 1|university graduate|intern(?:ship)?|co.op)\b'
-YEAR=r'\b(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)\b'
+YEAR=r'\b(\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)\b'
 BOARDS=[('andurilindustries','Anduril'),('spacex','SpaceX'),('rocketlab','Rocket Lab'),('vast','Vast'),('astranis','Astranis'),('sierraware','Sierra Space'),('shieldai','Shield AI'),('impulsespace','Impulse Space'),('redwire','Redwire'),('trueanomaly','True Anomaly'),('k2space','K2 Space'),('lunaroutpost','Lunar Outpost'),('ursa-major','Ursa Major'),('ursamajor','Ursa Major'),('helionenergy','Helion'),('stokespace','Stoke Space'),('ionq','IonQ'),('quantinuum','Quantinuum'),('boom','Boom Supersonic'),('dlrgroup','DLR Group'),('imc','IMC Trading'),('drweng','DRW'),('hudsonrivertrading','Hudson River Trading'),('agilityrobotics','Agility Robotics')]
 LEVER=[('loftorbital','Loft Orbital'),('cesiumastro','CesiumAstro'),('orbitfab','Orbit Fab'),('ispace','ispace'),('capellaspace','Capella Space'),('shieldai','Shield AI'),('lunaroutpost','Lunar Outpost'),('quantinuum','Quantinuum')]
 ASHBY=[('helion','Helion'),('crusoe','Crusoe'),('stoke-space','Stoke Space'),('apex-technology-inc','Apex'),('katalyst-space-technologies','Katalyst Space Technologies'),('leolabs','LeoLabs')]
@@ -64,22 +64,36 @@ def regions_for(loc,mode=''):
 def region(loc,mode=''):
     return next(iter(regions_for(loc,mode)),None)
 
-def track(title):
+GENERIC_EE_TITLE=r"\b(?:stem intern|engineering intern|applications engineer|project engineer)\b"
+
+def track(title,description=''):
     if re.search(NON_ENGINEERING,title or '',re.I) or not re.search(ROLE_WORD,title or '',re.I):return None
     if re.search(r'\b(?:mechanical|civil|chemical|structural)\b',title,re.I) and not re.search(HARDWARE_SIGNAL,title,re.I):return None
-    return next((key for key,pattern in TRACKS if re.search(pattern,title or '',re.I)),None)
+    cat=next((key for key,pattern in TRACKS if re.search(pattern,title or '',re.I)),None)
+    if cat:return cat
+    # Broad job titles need explicit EE qualifications AND engineering-specific content.
+    if re.search(GENERIC_EE_TITLE,title,re.I) and re.search(r'\belectrical (?:or computer )?engineering\b|\bEE/ECE\b',description,re.I):
+        if re.search(r'\b(?:fpga|rtl|verilog|vhdl)\b',description,re.I):return 'FPGA / Digital Design'
+        if re.search(r'\b(?:dsp|rf|signal processing)\b',description,re.I):return 'DSP / RF & Communications'
+        if re.search(r'\b(?:embedded|firmware|microcontrollers?)\b',description,re.I):return 'Embedded / Firmware'
+        return 'Electrical / Hardware'
+    return None
+
+def candidate_title(title):
+    return bool(track(title) or (re.search(GENERIC_EE_TITLE,title or '',re.I) and not re.search(NON_ENGINEERING,title,re.I)))
 
 def relevant_engineering(title,description='',skills=()):
-    cat=track(title)
+    cat=track(title,description+' '+' '.join(skills))
     if not cat:return False
     # Generic systems/test or quant titles require evidence of genuine EE/hardware work.
     if cat in ('Systems / Test','Quant / Low-latency Engineering'):
         return bool(re.search(HARDWARE_SIGNAL,title+' '+description+' '+' '.join(skills),re.I))
     return True
 
-def stage(title):
+def stage(title,description=''):
     if re.search(r'\bintern(?:ship)?\b|\bco.op\b',title,re.I):return 'Internship / co-op'
     if re.search(EARLY,title,re.I) or re.search(r'\b(?:graduate|2027|2028)\b',title,re.I):return 'Graduate / entry level'
+    if re.search(r'\b(?:upcoming or recent graduate|new college graduate|recent or upcoming graduate|recent graduates? (?:are|with|encouraged)|recent graduate or|recent graduate with)\b',description,re.I):return 'Graduate / entry level'
     return 'Early-career professional'
 
 def clean_url(url):
@@ -130,13 +144,14 @@ def student_timing(title,desc,role_stage):
     return result('postgrad','Post-graduation / experience check','Full-time or experience requirements are not clearly aligned with current student status.')
 
 def evaluate(job):
-    j=dict(job);title=j.get('title','');cat=track(title)
+    j=dict(job);title=j.get('title','')
     req=j.get('requiredYears')
     if not isinstance(req,int):req=required_years(j.get('experience',[]))
-    role_stage=j.get('stage') or stage(title)
     skills=j.get('skills') or []
-    early=role_stage!='Early-career professional'
     desc=' '.join([j.get('about','')]+j.get('requirements',[]))
+    cat=track(title,desc+' '+' '.join(skills))
+    role_stage=j.get('stage') or stage(title,desc)
+    early=role_stage!='Early-career professional'
     clear=' '.join(j.get('clearance',[]))
     cautions=list(j.get('explicitCautions',[]))
     if req is not None and req>=3:cautions.append(f'{req}+ years of experience; review fit')
@@ -162,22 +177,21 @@ def evaluate(job):
     return dict(j,track=cat,stage=role_stage,requiredYears=req,fitBand=band,score=score,fitCautions=cautions,studentTiming=timing,matchedSkills=matches,profileScore=profile_score)
 
 def make(title,company,loc,url,description,source,mode='',posted='',deadline='',category=None):
-    states=regions_for(loc,mode);cat=track(title);url=clean_url(url)
+    desc=clean(description);states=regions_for(loc,mode);cat=track(title,desc);url=clean_url(url)
     if not states or not cat or not title or not company or not url or re.search(SENIOR,title,re.I):return None
     if re.search(r'\b(technician|inspector|electrician|installer|intern conversion)\b',title,re.I):return None
-    desc=clean(description)
     if not desc or not relevant_engineering(title,desc) or re.search(r'(?:job|position|posting) (?:is no longer active|has been filled|is closed)|no longer accepting applications',desc,re.I):return None
     required,preferred=experience_data(description)
     req=required_years(required)
     if req is not None and req>=4:return None
-    early=stage(title)!='Early-career professional'
+    early=stage(title,desc)!='Early-career professional'
     if not early and req is None and not re.search(r'\b(?:early career|entry.level|engineer i\b|associate|new grad|0\s*[-–]\s*2 years|1\s*[-–]\s*3 years)\b',desc,re.I):return None
     requirements=[line[:280] for line in lines(description) if re.search(r'\b(?:required|minimum|bachelor|degree|enroll|graduat\w*|experience|clearance|qualifications|standing)\b',line,re.I)][:12]
     clear=list(dict.fromkeys(re.findall(r'(?:active\s+(?:final\s+)?(?:U\.S\.\s+)?(?:TS(?:/SCI)?|Top Secret|Secret)(?:\s+security clearance)?|(?:TS/SCI|Top Secret|Secret)\s+(?:clearance|eligibility)|security clearance|polygraph|U\.S\. citizen|ITAR)',desc,re.I)))[:6]
     salary=re.search(r'\$[\d,]+(?:\.\d{1,2})?\s*(?:[-–—]|to)\s*\$?\s*[\d,]+(?:\.\d{1,2})?(?:\s*(?:per hour|/hr|hourly|annually|per year))?|\$[\d,]+(?:\.\d{1,2})?\s*(?:/hr|per hour|hourly|/hour|per year|annually)',desc,re.I)
     skills=[k for k,p in SKILLS.items() if re.search(p,desc,re.I)]
     mode={'onsite':'On-site','on-site':'On-site','hybrid':'Hybrid','remote':'Remote'}.get(str(mode).lower(),mode or 'Not specified')
-    return evaluate(dict(title=title.strip(),company=company,location=loc,state=states[0],states=states,workplace=mode,url=url,track=cat,stage=stage(title),source=source,about=desc[:600],companyDescription=PROFILES.get(company,''),requirements=requirements,experience=required,preferredExperience=preferred,requiredYears=req,clearance=clear,skills=skills,salary=salary.group() if salary else '',posted=posted,deadline=deadline,checked=date_today().isoformat(),leadType='direct'))
+    return evaluate(dict(title=title.strip(),company=company,location=loc,state=states[0],states=states,workplace=mode,url=url,track=cat,stage=stage(title,desc),source=source,about=desc[:600],companyDescription=PROFILES.get(company,''),requirements=requirements,experience=required,preferredExperience=preferred,requiredYears=req,clearance=clear,skills=skills,salary=salary.group() if salary else '',posted=posted,deadline=deadline,checked=date_today().isoformat(),leadType='direct'))
 
 def date_today(): return datetime.datetime.now(ZoneInfo('America/Denver')).date()
 def get(url,payload=None,as_json=True,headers=None):
@@ -223,7 +237,7 @@ def lever(spec):
     out=[]
     for j in rows:
         loc=j.get('categories',{}).get('location','');mode=j.get('workplaceType','')
-        if not region(loc,mode) or not track(j.get('text','')):continue
+        if not region(loc,mode) or not candidate_title(j.get('text','')):continue
         description=j.get('description','')+''.join('<h3>'+x.get('text','')+'</h3>'+x.get('content','') for x in j.get('lists',[]))
         out.append(make(j.get('text',''),company,loc,j.get('hostedUrl',''),description,'Employer careers · Lever',mode))
     return out
@@ -232,7 +246,7 @@ def ashby(spec):
     for j in rows:
         if j.get('isListed') is False:continue
         loc=j.get('location','');mode=j.get('workplaceType') or ('Remote' if j.get('isRemote') else '')
-        if not region(loc,mode) or not track(j.get('title','')):continue
+        if not region(loc,mode) or not candidate_title(j.get('title','')):continue
         item=make(j.get('title',''),company,loc,j.get('jobUrl') or j.get('hostedUrl',''),j.get('descriptionHtml','') or j.get('descriptionPlain',''),'Employer careers · Ashby',mode,posted=(j.get('publishedAt') or '')[:10])
         if item:
             item['salary']=(j.get('compensation') or {}).get('compensationTierSummary') or item['salary'];out.append(item)
@@ -241,7 +255,7 @@ def workday(spec):
     tenant,host,site,company,city=spec
     origin='https://'+tenant+'.'+host+'.myworkdayjobs.com';api=origin+'/wday/cxs/'+tenant+'/'+site
     rows=get(api+'/jobs',{'appliedFacets':{},'limit':20,'offset':0,'searchText':city}).get('jobPostings',[]);out=[]
-    candidates=[r for r in rows if track(r.get('title','')) and not re.search(SENIOR,r.get('title',''),re.I)]
+    candidates=[r for r in rows if candidate_title(r.get('title','')) and not re.search(SENIOR,r.get('title',''),re.I)]
     for row in candidates[:8]:
         path=row.get('externalPath','')
         if not path.startswith('/job/'):continue
@@ -269,28 +283,69 @@ def job_schema(page):
                 if isinstance(x,dict) and (x.get('@type')=='JobPosting' or isinstance(x.get('@type'),list) and 'JobPosting' in x['@type']):return x
         except (ValueError,AttributeError,TypeError):pass
     return {}
+CLOSED_PATTERN=r'job (?:posting |you are trying to apply for )?(?:is no longer active|is no longer available|has been filled|is closed)|no longer accepting applications|position (?:has been filled|is no longer available|is no longer open)|job you are looking for (?:is no longer available|has expired)|this job has expired'
+LOCAL_PAGES=[
+    ('CACI','https://www.caci.jobs/locations/colorado/jobs/'),
+    ('L3Harris','https://jobs.l3harris.com/search/?q=Colorado+Springs'),
+    ('Keysight Technologies','https://jobs.keysight.com/external/jobs'),
+    ('Bridgers & Paxton','https://bridgerspaxtonconsultingengineersinc.applytojob.com/apply/'),
+    ('Infineon Technologies','https://jobs.infineon.com/careers?domain=infineon.com&location=Colorado%20Springs'),
+]
+def visible_html(page):
+    return re.sub(r'<(script|style|noscript|svg)\b[^>]*>.*?</\1\s*>',' ',page,flags=re.I|re.S)
+
+def posting_from_page(company,link,title,page):
+    visible=visible_html(page)
+    if re.search(CLOSED_PATTERN,clean(visible),re.I):return None
+    d=job_schema(page)
+    if d:
+        locations=d.get('jobLocation',[]);locations=locations if isinstance(locations,list) else [locations]
+        loc='; '.join(', '.join(str(a.get(k,'')) for k in ('addressLocality','addressRegion','addressCountry') if a.get(k)) for x in locations if isinstance(x,dict) for a in [x.get('address',{})] if isinstance(a,dict))
+        mode='Remote' if d.get('jobLocationType')=='TELECOMMUTE' else ''
+        return make(d.get('title',title),company,loc,link,d.get('description',''),'Employer careers · structured posting',mode,posted=str(d.get('datePosted',''))[:10],deadline=str(d.get('validThrough',''))[:10])
+    # Static public job detail pages (SAP SuccessFactors, DirectEmployers, JazzHR).
+    # Require the job title, explicit Colorado Springs location near the heading, qualifications,
+    # and an application affordance; reject search shells, unrelated pages, and remote-only roles.
+    host=urllib.parse.urlsplit(link).netloc.lower()
+    if not (host in ('jobs.l3harris.com','www.caci.jobs','jobs.keysight.com') or host.endswith('.applytojob.com')):return None
+    rows=lines(visible)
+    normal=lambda x:re.sub(r'[^a-z0-9]+',' ',x.lower()).strip()
+    wanted=normal(title)
+    if not wanted:return None
+    headings=[(i,x) for i,x in enumerate(rows) if wanted==normal(x) or wanted in normal(x) and len(x)<len(title)+100]
+    if not headings:return None
+    i,_=headings[0]
+    near=' '.join(rows[max(0,i-5):i+14])
+    if not re.search(r'Colorado Springs,?\s+(?:CO|Colorado)\b',near,re.I):return None
+    body='\n'.join(rows[i:]);content=clean(body)
+    if not re.search(r'qualifications|requirements|what we are looking for',content,re.I) or not re.search(r'apply now|apply for this position|submit application|apply today|apply on',content,re.I):return None
+    if re.search(r'\bremote\b',near,re.I) and not re.search(r'hybrid|on.site|onsite',near,re.I):return None
+    mode='Hybrid' if re.search(r'hybrid work|hybrid schedule',content,re.I) else 'Not specified'
+    # Segment markup preserves preferred vs required sections for the experience parser.
+    return make(title,company,'Colorado Springs, CO',link,body,'Employer careers · public job posting',mode)
+
 def employer_page(spec):
     company,url=spec;page=get(url,as_json=False);parser=Links();parser.feed(page);out=[];seen=set()
     for href,title in parser.links:
         link=urllib.parse.urljoin(url,href)
-        if not track(title) or link in seen or not re.search(r'/jobs/\d+[\-/]|/job/\w|/jobs/[\w-]+-[0-9a-f]{8}-',link): continue
+        if not candidate_title(title) or link in seen or not re.search(r'/jobs/\d+(?:[\-/?]|$)|/job/\w|/jobs/[\w-]+-[0-9a-f]{8}-|/apply/[A-Za-z0-9]+/|/[0-9A-Fa-f]{32}/job/',link):continue
         if urllib.parse.urlsplit(link).netloc!=urllib.parse.urlsplit(url).netloc:continue
-        if re.search(SENIOR,title,re.I) and not re.search(EARLY,title,re.I):continue
+        if re.search(SENIOR,title,re.I):continue
         seen.add(link)
-        if len(seen)>12:break
+        if len(seen)>18:break
         try:
-            page=get(link,as_json=False)
-            if re.search(r'this job posting is no longer active|no longer accepting applications|this position has been filled',clean(page),re.I):continue
-            d=job_schema(page)
-            if not d:continue
-            locations=d.get('jobLocation',[]);locations=locations if isinstance(locations,list) else [locations]
-            loc='; '.join(', '.join(str(a.get(k,'')) for k in ('addressLocality','addressRegion','addressCountry') if a.get(k)) for x in locations if isinstance(x,dict) for a in [x.get('address',{})] if isinstance(a,dict))
-            mode='Remote' if d.get('jobLocationType')=='TELECOMMUTE' else ''
-            if mode and not loc:
-                loc='United States · remote' if 'United States' in str(d.get('applicantLocationRequirements','')) or 'US' in str(d.get('applicantLocationRequirements','')) else 'Remote · location restrictions not stated'
-            out.append(make(d.get('title',title),company,loc,link,d.get('description',''),'Employer careers · structured posting',mode,posted=str(d.get('datePosted',''))[:10],deadline=str(d.get('validThrough',''))[:10]))
+            out.append(posting_from_page(company,link,title,get(link,as_json=False)))
         except Exception as e:print(company,'detail',type(e).__name__)
     return out
+
+def refresh_local_seed(spec):
+    company,url,title=spec
+    page=get(url,as_json=False)
+    if re.search(CLOSED_PATTERN,clean(visible_html(page)),re.I):
+        return [{'url':url,'closed':True}]
+    item=posting_from_page(company,url,title,page)
+    return [item] if item else []
+
 def adzuna(spec):
     city,query=spec
     params={'app_id':os.environ['ADZUNA_APP_ID'],'app_key':os.environ['ADZUNA_APP_KEY'],'what':query,'results_per_page':30,'max_days_old':21,'content-type':'application/json'}
@@ -339,7 +394,7 @@ def job_order(j,today=None):
     today=today or date_today()
     try:urgent=max(0,8-(datetime.date.fromisoformat(j.get('deadline','')[:10])-today).days)
     except (ValueError,TypeError):urgent=0
-    return (1 if j.get('studentTiming',{}).get('status')=='mismatch' else 0,{'recommended':0,'verify':1,'stretch':2,'exclude':3}.get(j.get('fitBand'),3),1 if j.get('leadType')=='indexed' else 0,-j.get('profileScore',j['score'])-.5*urgent,j['title'].lower(),j['company'].lower())
+    return (1 if j.get('studentTiming',{}).get('status')=='mismatch' else 0,{'recommended':0,'verify':1,'stretch':2,'exclude':3}.get(j.get('fitBand'),3),-j.get('profileScore',j['score'])-.5*urgent+(4 if j.get('leadType')=='indexed' else 0),j['title'].lower(),j['company'].lower())
 
 def select(jobs,today=None):
     today=today or date_today();unique={}
@@ -347,7 +402,7 @@ def select(jobs,today=None):
         if row.get('leadType')=='directory' or not live_enough(row,today):continue
         states=regions_for(row.get('location',''),row.get('workplace',''))
         url=clean_url(row.get('url',''))
-        cat=track(row.get('title',''))
+        cat=track(row.get('title',''),' '.join([row.get('about','')]+row.get('requirements',[])+row.get('skills',[])))
         if not states or not url or not cat or re.search(r'\b(technician|inspector|electrician|installer)\b',row.get('title',''),re.I):continue
         j=evaluate(dict(row,url=url,state=states[0],states=states,track=cat))
         if j['fitBand']=='exclude':continue
@@ -380,23 +435,26 @@ def collect_careers(old):
     today=date_today()
     pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','denver','seattle','bellevue','chicago')]
     pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','denver','seattle','bellevue','chicago')]
+    pages += LOCAL_PAGES
     pages += [('BAE Systems','https://jobs.baesystems.com/global/en/search-results'),('Optiver','https://optiver.com/working-at-optiver/'),('General Dynamics Mission Systems','https://careers-gdms.icims.com/jobs/search')]
     tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in CITIES]+[(employer_page,b) for b in pages]
+    seed=Path('public/data/career-leads.json')
+    seeds=json.loads(seed.read_text()).get('jobs',[]) if seed.exists() else []
+    tasks += [(refresh_local_seed,(j['company'],j['url'],j['title'])) for j in seeds if j.get('localSource') and j.get('employerPage') and j.get('checked','')<today.isoformat()]
     areas=['Colorado Springs, CO','Denver, CO','Boulder, CO','Seattle, WA','Bellevue, WA','Chicago, IL']
     queries=['2027 electrical engineering new grad','FPGA Verilog engineer','FPGA intern','embedded firmware intern','electrical engineering co-op','DSP signal processing engineer','RF engineer I','hardware test engineer','electrical engineering intern','graduate FPGA engineer']
     if os.getenv('ADZUNA_APP_ID') and os.getenv('ADZUNA_APP_KEY'):tasks += [(adzuna,(area,q)) for area in areas for q in queries]
     if os.getenv('USAJOBS_EMAIL') and os.getenv('USAJOBS_API_KEY'):tasks += [(usajobs,(area,q)) for area in areas for q in queries]
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:results=list(pool.map(collect_task,tasks))
-    jobs={clean_url(j['url']):j for ok,rows in results for j in rows if j}
-    seed=Path('public/data/career-leads.json')
-    if seed.exists():
-        for j in json.loads(seed.read_text()).get('jobs',[]):
-            if live_enough(j,today):jobs.setdefault(clean_url(j['url']),j)
+    closed={clean_url(j['url']) for ok,rows in results for j in rows if j.get('closed')}
+    jobs={clean_url(j['url']):j for ok,rows in results for j in rows if j and not j.get('closed') and clean_url(j['url']) not in closed}
+    for j in seeds:
+        if live_enough(j,today) and clean_url(j['url']) not in closed:jobs.setdefault(clean_url(j['url']),j)
     # Preserve only recently checked old leads on partial outages. Do not invent
     # vacancies from search result pages or re-date old checks.
     if not all(ok for ok,_ in results):
         for j in legacy_rows(old):
-            if live_enough(j,today):jobs.setdefault(clean_url(j['url']),j)
+            if live_enough(j,today) and clean_url(j['url']) not in closed:jobs.setdefault(clean_url(j['url']),j)
     return dict(version=VERSION,jobs=select(jobs.values(),today),checked=sum(ok for ok,_ in results),total=len(results),
-                updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),collectionNote='Public employer postings and recently checked individual leads. Confirm graduation, clearance, work authorization and application status. Restricted boards are targeted search links, not automated imports.')
+                updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),collectionNote='Public employer postings and recently researched individual leads. Local employer checks run every edition. Confirm graduation, clearance, work authorization and application status; indexed leads need verification. Restricted boards are targeted search links, not automated imports.')
 

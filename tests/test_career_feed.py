@@ -1,7 +1,7 @@
 import datetime, sys, unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from career_feed import regions_for,track,stage,make,evaluate,select,legacy_rows,required_years,experience_data
+from career_feed import regions_for,track,stage,make,evaluate,select,legacy_rows,required_years,experience_data,posting_from_page,job_order
 TODAY=datetime.date(2026,12,17)
 def row(i,location='Colorado Springs, CO',title=None,stage_value=None):
     return dict(title=title or f'Electrical Engineer I - Team {i}',company='Company '+str(i),location=location,workplace='Remote' if 'Remote' in location else 'On-site',url=f'https://example.com/jobs/{i}',about='Electrical hardware testing',requirements=['Bachelor’s in electrical engineering'],experience=['0–2 years of experience'],requiredYears=0,skills=['DSP','PCB design'],checked=TODAY.isoformat(),leadType='direct',**({'stage':stage_value} if stage_value else {}))
@@ -81,6 +81,32 @@ class CareerTests(unittest.TestCase):
         self.assertEqual(required_years(pref),4)
         j=make('FPGA Engineer Intern','Test Co','Seattle, WA','https://example.com/job/1',desc,'Employer',mode='On-site')
         self.assertIsNotNone(j);self.assertEqual(j['stage'],'Internship / co-op');self.assertEqual(j['requiredYears'],0)
+    def test_local_specialties_and_entry_level_language(self):
+        self.assertEqual(track('Graduate - Applications Engineer','Electrical engineering degree, FPGA and Verilog'), 'FPGA / Digital Design')
+        self.assertEqual(track('STEM Intern','Electrical engineering student for R&D'), 'Electrical / Hardware')
+        self.assertIsNone(track('STEM Intern','Business administration internship'))
+        self.assertIsNone(track('Technical Recruiter - Electronic Systems','Electrical engineering degree'))
+        self.assertEqual(track('R&D Software Engineer, Electronic Measurement Systems'),'Electrical / Hardware')
+        self.assertEqual(stage('R&D Software Engineer, Electronic Measurement Systems','Upcoming or recent graduate with EE degree'),'Graduate / entry level')
+        self.assertEqual(required_years(['0 to 5 years of industry experience']),0)
+    def test_static_local_employer_page(self):
+        title='Associate, Systems Engineering'
+        url='https://jobs.l3harris.com/job/Colorado-Springs-Associate-Systems-Engineering-CO/1234/'
+        page='<h1>'+title+'</h1><p>Colorado Springs, CO</p><h2>Job Description</h2><p>RF engineering and electronic systems testing.</p><h2>Qualifications</h2><p>Bachelor’s degree in electrical engineering or pursuing degree.</p><a>Apply now</a>'
+        item=posting_from_page('L3Harris',url,title,page)
+        self.assertIsNotNone(item)
+        self.assertEqual(item['states'],['COS'])
+        self.assertIsNone(posting_from_page('L3Harris',url,title,page.replace('Colorado Springs, CO','Dallas, TX')))
+        self.assertIsNone(posting_from_page('L3Harris',url,title,page+' This position has been filled'))
+        self.assertIsNone(posting_from_page('L3Harris',url,title,'<h1>Search jobs</h1>'))
+    def test_local_seed_pool(self):
+        import json
+        seed=Path(__file__).resolve().parents[1]/'public/data/career-leads.json'
+        leads=[j for j in json.loads(seed.read_text())['jobs'] if j.get('localSource')]
+        self.assertGreaterEqual(len(leads),8)
+        result=select(leads,TODAY)
+        self.assertEqual(len(result),len(leads))
+        self.assertTrue(all('COS' in j['states'] and j['fitBand']!='exclude' for j in result))
     def test_old_dc_lead_removed(self):
         old={'updated':'2026-12-17T00:00:00Z','jobs':[row(9,'Washington, District of Columbia')]}
         self.assertEqual(select(list(legacy_rows(old)),TODAY),[])
