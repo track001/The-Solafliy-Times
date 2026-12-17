@@ -1,6 +1,6 @@
 export const COLS=24,ROWS=18;
 export const DIRECTIONS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=420;
+export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=5000, SHIELD_DURATION_MS=10000;
 // The flying fortress occupies five columns across its main hull, with its cockpit/body
 // extending one row above and below the center. Rendering shares this grid geometry.
 export const BOSS_ROW=2, BOSS_HALF_WIDTH=2, BOSS_DRAW_SCALE=1.8;
@@ -26,13 +26,22 @@ export function pickFood(snake,meteors,rng=Math.random){
 }
 export function newGame(rng=Math.random){
  const snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];
- return {snake,dir:DIRECTIONS.right,food:pickFood(snake,[],rng),meteors:[],tick:0,notes:0,score:0,shields:0,shieldActive:false,shieldApples:0,pulseCooldown:0,pulse:null,flash:0,shieldFlash:0,status:'ready',reason:'',boss:null,bossDefeated:false};
+ return {snake,dir:DIRECTIONS.right,food:pickFood(snake,[],rng),meteors:[],tick:0,notes:0,score:0,shields:0,shieldActive:false,shieldRemainingMs:0,shieldExpired:false,shieldApples:0,pulseCooldown:0,pulse:null,flash:0,shieldFlash:0,status:'ready',reason:'',boss:null,bossDefeated:false};
 }
 // A charge is earned by collecting five apples while empty. Press E (or the
-// shield button) to arm it; it lasts until the next projectile impact.
+// shield button) to arm it; it lasts ten active-play seconds or until the next impact.
 export function armShield(game){
  if(game.status!=='running'||game.shields!==MAX_SHIELDS||game.shieldActive)return game;
- return {...game,shieldActive:true};
+ return {...game,shieldActive:true,shieldRemainingMs:SHIELD_DURATION_MS,shieldExpired:false};
+}
+// Timers use elapsed active-play milliseconds, independently of snake movement speed.
+export function advanceAbilityTimers(game,elapsedMs){
+ if(game.status!=='running'||!Number.isFinite(elapsedMs)||elapsedMs<=0)return game;
+ const pulseCooldown=Math.max(0,game.pulseCooldown-elapsedMs);
+ const shieldRemainingMs=game.shieldActive?Math.max(0,game.shieldRemainingMs-elapsedMs):0;
+ if(game.shieldActive&&shieldRemainingMs===0)return {...game,pulseCooldown,shieldRemainingMs,shieldActive:false,shields:0,shieldApples:0,shieldExpired:true,shieldFlash:0};
+ if(pulseCooldown===game.pulseCooldown&&shieldRemainingMs===game.shieldRemainingMs)return game;
+ return {...game,pulseCooldown,shieldRemainingMs};
 }
 export function steer(current,next){return next&&!(current.x+next.x===0&&current.y+next.y===0)?next:current;}
 function activateBoss(game){
@@ -68,18 +77,19 @@ export function firePulse(game){
  }else next={...next,meteors:game.meteors.filter(m=>m!==target.meteor),score:game.score+10};
  return activateBoss(next);
 }
-export function tickGame(game,direction=game.dir,rng=Math.random){
+export function tickGame(game,direction=game.dir,rng=Math.random,elapsedMs=tickMs(game.notes)){
  if(game.status!=='running')return game;
+ game=advanceAbilityTimers(game,elapsedMs);
  const dir=steer(game.dir,direction),tick=game.tick+1,head=wrapCell({x:game.snake[0].x+dir.x,y:game.snake[0].y+dir.y});
  const eating=equal(head,game.food),body=eating?game.snake:game.snake.slice(0,-1);
  if(body.some(p=>equal(p,head)))return {...game,dir,tick,status:'over',reason:'You crossed your own trail. Shields protect against enemy fire, not your own body.'};
  const snake=[head,...body],notes=game.notes+Number(eating);
- let score=game.score+(eating?10:0),shields=game.shields,shieldActive=game.shieldActive,shieldApples=game.shieldApples,flash=Math.max(0,game.flash-1),shieldFlash=Math.max(0,game.shieldFlash-1);
- const pulseCooldown=Math.max(0,game.pulseCooldown-tickMs(game.notes)),pulse=game.pulse?.life>1?{...game.pulse,life:game.pulse.life-1}:null;
+ let score=game.score+(eating?10:0),shields=game.shields,shieldActive=game.shieldActive,shieldRemainingMs=game.shieldRemainingMs,shieldExpired=game.shieldExpired,shieldApples=game.shieldApples,flash=Math.max(0,game.flash-1),shieldFlash=Math.max(0,game.shieldFlash-1);
+ const pulseCooldown=game.pulseCooldown,pulse=game.pulse?.life>1?{...game.pulse,life:game.pulse.life-1}:null;
  // Apples eaten with a stored or armed shield never bank toward another.
  if(eating&&!shields){
    shieldApples++;
-   if(shieldApples>=APPLES_PER_SHIELD){shields=MAX_SHIELDS;shieldApples=0;}
+   if(shieldApples>=APPLES_PER_SHIELD){shields=MAX_SHIELDS;shieldApples=0;shieldExpired=false;}
  }
  // A collision is checked against the entire new body, including crossing a meteor's previous cell.
  let meteors=game.meteors.map(m=>m.warning>0?{...m,warning:m.warning-1,y:m.warning===1?0:-1}:tick%3===0?{...m,y:m.y+1}:m).filter(m=>m.y<ROWS);
@@ -91,13 +101,13 @@ export function tickGame(game,direction=game.dir,rng=Math.random){
    boss={...boss,age:boss.age+1,x:Math.round(center+Math.sin((boss.age+1)*.035)*amplitude)};
  }
  const food=eating?pickFood(snake,meteors,rng):game.food;
- const next={...game,snake,dir,food,meteors,tick,notes,score,shields,shieldActive,shieldApples,pulseCooldown,pulse,flash,shieldFlash,boss};
+ const next={...game,snake,dir,food,meteors,tick,notes,score,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,pulseCooldown,pulse,flash,shieldFlash,boss};
  // Only an explicitly armed shield can absorb a projectile, once.
  if(strikes.length){
    if(!shieldActive||strikes.length>1){
-     return {...next,shields:0,shieldActive:false,shieldApples:0,shieldFlash:shieldActive?8:0,status:'over',reason:shieldActive?'Two shots hit at once. Your shield absorbed only one.':shields?'Enemy fire hit before you armed your shield. Press E to arm a ready shield.':'Enemy fire hit your caterpillar. Collect five apples, then press E to arm a one-hit shield.'};
+     return {...next,shields:0,shieldActive:false,shieldRemainingMs:0,shieldApples:0,shieldFlash:shieldActive?8:0,status:'over',reason:shieldActive?'Two shots hit at once. Your shield absorbed only one.':shields?'Enemy fire hit before you armed your shield. Press E to arm a ready shield.':'Enemy fire hit your caterpillar. Collect five apples, then press E to arm a ten-second, one-hit shield.'};
    }
-   shields=0;shieldActive=false;shieldApples=0;shieldFlash=9;
+   shields=0;shieldActive=false;shieldRemainingMs=0;shieldExpired=false;shieldApples=0;shieldFlash=9;
    meteors=meteors.filter(m=>!strikes.includes(m));
  }
  // Standard encounters are spaced out; the boss introduces two warned lanes at a time.
@@ -112,7 +122,7 @@ export function tickGame(game,direction=game.dir,rng=Math.random){
      meteors.push({id:tick+':'+x,x,y:-1,warning:boss?12:14});
    }
  }
- return activateBoss({...next,meteors,shields,shieldActive,shieldApples,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
+ return activateBoss({...next,meteors,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
 }
 
 

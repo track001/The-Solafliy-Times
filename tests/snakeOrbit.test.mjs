@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import {newGame,tickGame,firePulse,armShield,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,BOSS_ROW,BOSS_HALF_WIDTH,bossHullCells,COLS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
+import {newGame,tickGame,firePulse,armShield,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,BOSS_ROW,BOSS_HALF_WIDTH,bossHullCells,COLS,PULSE_COOLDOWN_MS,SHIELD_DURATION_MS,advanceAbilityTimers,interpolateWrapped} from '../src/snakeOrbit.js';
 const ready=()=>({...newGame(()=>0),status:'running',food:{x:21,y:15}});
 const base=ready();
 assert.equal(base.shields,0);
+assert.equal(PULSE_COOLDOWN_MS,5000);assert.equal(SHIELD_DURATION_MS,10000);
 assert.equal(base.shieldActive,false);
 assert.equal(base.shieldApples,0);
 assert.equal(armShield(base),base,'cannot arm an empty shield');
@@ -25,11 +26,11 @@ assert.match(lost.reason,/before you armed/);
 g={...base,meteors:[{id:'tail',x:8,y:9,warning:0}]};
 assert.equal(tickGame(g).status,'over','unprotected tail collision must end run');
 const armed=armShield(readyImpact);
-assert.equal(armed.shieldActive,true);
+assert.equal(armed.shieldActive,true);assert.equal(armed.shieldRemainingMs,10000);
 assert.equal(armed.shields,1);
 assert.equal(armShield(armed),armed,'repeated E has no effect');
 let survived=tickGame(armed);assert.equal(survived.status,'running');assert.equal(survived.shields,0);assert.equal(survived.shieldActive,false);assert.equal(survived.meteors.length,0);assert(survived.shieldFlash>0);
-assert.equal(survived.shieldApples,0,'consumption starts a fresh five-apple cycle');
+assert.equal(survived.shieldApples,0,'consumption starts a fresh five-apple cycle');assert.equal(survived.shieldRemainingMs,0);
 assert.equal(armShield(survived),survived);
 for(let i=0;i<5;i++){
  survived=tickGame({...survived,food:{x:survived.snake[0].x+1,y:9}});
@@ -38,8 +39,29 @@ for(let i=0;i<5;i++){
 assert.equal(survived.shieldActive,false,'recharge needs deliberate activation again');
 g=armShield({...base,shields:1});
 for(let i=0;i<7;i++)g=tickGame({...g,food:{x:g.snake[0].x+1,y:9}});
-assert.equal(g.shieldActive,true,'active shield persists until hit, no countdown');
+assert.equal(g.shieldActive,true,'shield stays active before the ten-second expiry');assert(g.shieldRemainingMs<SHIELD_DURATION_MS);
 assert.equal(g.shieldApples,0,'apples while armed never bank a second charge');
+const stored={...base,shields:1};assert.equal(advanceAbilityTimers(stored,60000),stored,'stored charge does not expire before E');
+const freshShield=armShield(stored);
+const nearExpiry=advanceAbilityTimers(freshShield,9999);
+assert.equal(nearExpiry.shieldRemainingMs,1);assert.equal(nearExpiry.shieldActive,true);
+assert.equal(armShield(nearExpiry),nearExpiry,'E cannot reset an active timer');
+let expired=advanceAbilityTimers(nearExpiry,1);
+assert.equal(expired.shieldActive,false);assert.equal(expired.shieldRemainingMs,0);assert.equal(expired.shields,0);assert.equal(expired.shieldApples,0);assert.equal(expired.shieldExpired,true);assert.equal(expired.shieldFlash,0);
+assert.equal(armShield(expired),expired,'expired shield must be earned again');
+assert.equal(tickGame({...nearExpiry,meteors:[{id:'afterExpiry',x:8,y:9,warning:0}]},DIRECTIONS.right,()=>0,1).status,'over','impact after the timer expires is unprotected');
+for(let i=0;i<5;i++){expired=tickGame({...expired,food:{x:expired.snake[0].x+1,y:9}},DIRECTIONS.right,()=>0);assert.equal(expired.shields,i===4?1:0)}
+assert.equal(expired.shieldActive,false);assert.equal(expired.shieldExpired,false);
+const cooldownRun=firePulse(base);
+const oneMs=advanceAbilityTimers(cooldownRun,4999);
+assert.equal(oneMs.pulseCooldown,1);assert.equal(firePulse(oneMs),oneMs,'no shot even one millisecond early');
+const recharged=advanceAbilityTimers(oneMs,1);
+assert.equal(recharged.pulseCooldown,0);assert.notEqual(firePulse(recharged),recharged,'fresh shot after five seconds');
+assert.equal(firePulse(recharged).pulseCooldown,5000);
+const both=firePulse(freshShield),timed=advanceAbilityTimers(both,5000);
+assert.equal(timed.pulseCooldown,0);assert.equal(timed.shieldRemainingMs,5000,'timers run independently');
+const pausedModel={...both,status:'ready'};assert.equal(advanceAbilityTimers(pausedModel,5000),pausedModel,'inactive play does not advance timers');
+assert.equal(tickGame(both,DIRECTIONS.right,()=>0,0).pulseCooldown,5000,'frame-driven timer is not double-decremented by movement');
 g={...armed,meteors:[{id:'one',x:8,y:9,warning:0},{id:'two',x:9,y:9,warning:0}]};assert.equal(tickGame(g).status,'over','one armed shield cannot absorb two');
 g={...base,shieldApples:4,food:{x:10,y:9},meteors:[{id:'fifthapple',x:10,y:9,warning:0}]};assert.equal(tickGame(g).status,'over','earning a charge on the impact tick cannot auto-arm it');
 g={...base,tick:2,meteors:[{id:'fall',x:8,y:8,warning:0}]};assert.equal(tickGame(g).status,'over','falling path hits tail');
@@ -78,6 +100,6 @@ for(const [name,dir] of Object.entries(DIRECTIONS)){
  const shot=firePulse({...base,dir,meteors:[{...ahead,id:'ahead',warning:0},{...side,id:'side',warning:0}]});
  assert.equal(shot.pulse.hit,true,name);assert.deepEqual(shot.pulse.to,ahead);assert.equal(shot.meteors[0].id,'side');
 }
-console.log('PASS: empty/ready/armed shield, manual activation, fresh five-apple recharge, no banking or stacking, full-body projectile collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
+console.log('PASS: empty/ready/armed shield, manual activation, fresh five-apple recharge, no banking or stacking, exact ten-second shield and five-second cooldown, full-body projectile collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
 
 
