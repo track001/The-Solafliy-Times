@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-17T17:30:02.958190+00:00",
+  "updated": "2026-12-17T17:43:24.452800+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1163,6 +1163,19 @@
     "Gaming": [],
     "AI & Emerging Technology": [
       {
+        "title": "Global post-election report",
+        "url": "https://openai.com/index/global-post-election-report",
+        "source": "OpenAI",
+        "date": "Thu, 17 Dec 2026 17:00:00 GMT",
+        "lane": "",
+        "description": "<p>OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.</p>",
+        "summary": "Since the end of 2024, the addition of ChatGPT search has significantly increased the accuracy of responses when people ask about voting or registration requirements,…",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "PerfectTed is making AI everyone’s advantage",
         "url": "https://openai.com/business/customer-stories/perfectted",
         "source": "OpenAI",
@@ -1306,19 +1319,6 @@
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-        "source": "OpenAI",
-        "date": "Mon, 14 Dec 2026 00:00:00 GMT",
-        "lane": "",
-        "description": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
-        "summary": "Day to ship her first production change at CodeRabbit using Codex",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
         "title": "How teams across MIXI build software with Codex",
         "url": "https://openai.com/business/customer-stories/mixi-codex",
         "source": "OpenAI",
@@ -1332,6 +1332,19 @@
         "summaryStatus": "Source text retrieved"
       },
       {
+        "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+        "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+        "source": "OpenAI",
+        "date": "Mon, 14 Dec 2026 00:00:00 GMT",
+        "lane": "",
+        "description": "From her first pull request to an animation that customers love, Isabella Wang uses Codex to take her designs all the way to production.",
+        "summary": "Day to ship her first production change at CodeRabbit using Codex",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
         "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
         "source": "OpenAI",
@@ -1339,19 +1352,6 @@
         "lane": "",
         "description": "Ollive AI is building an insurance layer for AI liability using the Decisions API to flag potential violations and Codex to test fixes.",
         "summary": "The team then compared Ollive’s results with the customer’s own.",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Introducing GPT‑6.3 Astra",
-        "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-        "source": "OpenAI",
-        "date": "Fri, 11 Dec 2026 19:00:00 GMT",
-        "lane": "",
-        "description": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
-        "summary": "We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach…",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -1547,6 +1547,19 @@
         "lane": "",
         "description": "",
         "summary": "The following presents a few examples of how the HF S2S framework was instrumental in building this architecture.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Introducing GPT‑6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "source": "OpenAI",
+        "date": "Fri, 11 Dec 2026 19:00:00 GMT",
+        "lane": "",
+        "description": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+        "summary": "We’re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach…",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -2186,7 +2199,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-17T17:30:03.833987+00:00",
+    "updated": "2026-12-17T17:43:25.555713+00:00",
     "stale": false
   },
   "careerFeed": {
