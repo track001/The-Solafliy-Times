@@ -204,3 +204,6 @@ export const removeArcadeScore=()=>request('/rest/v1/rpc/solafliy_arcade_remove'
 
 // Signed-in commercial flight telemetry; the edge function verifies ownership and the scheduled window.
 export const lookupAircraft=callsigns=>request('/functions/v1/newspaper-flight-positions','POST',{callsigns});
+
+// Signed-in nearby passenger aircraft lookup, using only a coarse observer area.
+export const lookupNearbyAircraft=area=>request('/functions/v1/newspaper-nearby-aircraft','POST',area);
