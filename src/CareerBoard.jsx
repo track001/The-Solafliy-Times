@@ -13,7 +13,7 @@ export function JobCard({job,rank,saved,toggle,region='All'}){
  <details className="compact-disclosure career-details"><summary>Company, requirements & source</summary>
  <p><strong>Location:</strong> {job.location}</p><p><strong>Company:</strong> {job.company}{job.companyDescription?' · '+job.companyDescription:''}</p>
  {job.about&&job.about!==job.companyDescription&&<p>{job.about}</p>}
- <p><strong>Timing:</strong> {timing.reason}</p>{!!job.matchedSkills?.length&&<p><strong>Relevant skills:</strong> {job.matchedSkills.join(', ')}</p>
+ <p><strong>Timing:</strong> {timing.reason}</p>{!!job.matchedSkills?.length&&<p><strong>Relevant skills:</strong> {job.matchedSkills.join(', ')}</p>}
  {(job.fitCautions||[]).length>0&&<p className="career-caution"><strong>Check:</strong> {job.fitCautions.join(' · ')}</p>}
  <p><strong>Experience:</strong> {Number.isInteger(job.requiredYears)?job.requiredYears+'+ years extracted':stageOf(job)===STAGES[0]?'Student opportunity; review original':'Review original posting'}</p>
  <p><strong>Clearance / eligibility:</strong> {(job.clearance||[]).join(' · ')||'Not extracted'}</p>
