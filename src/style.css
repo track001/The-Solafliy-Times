@@ -298,3 +298,23 @@ body:has(.lantern-city) .edition-app .career-card:hover,body:has(.lantern-city) 
 .masthead-appearance-popover .palette-presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .masthead-appearance-popover .palette-presets button{padding:7px;font-size:11px}
 @media(max-width:520px){.masthead-appearance-popover{max-height:calc(100dvh - 180px);width:min(350px,calc(100vw - 28px));padding:9px}.masthead-appearance-popover .appearance-panel{padding:10px}}
+
+
+/* The companion's lantern automatically brings a gentle evening wash.
+   Keep the overlay non-interactive and below the appearance menu and dialogs. */
+body::after{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:20;
+ pointer-events:none;
+ background:rgba(9,7,5,.13);
+ opacity:0;
+ transition:opacity .55s ease;
+}
+body:has(.briefing-companion.companion-lit)::after{opacity:1}
+body:has(.briefing-companion.companion-lit) .companion-lantern{
+ filter:brightness(1.13) drop-shadow(0 0 7px #ffd987b0);
+}
+@media(prefers-reduced-motion:reduce){body::after{transition:none}}
+@media(forced-colors:active){body::after{display:none}}
