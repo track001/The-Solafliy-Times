@@ -279,3 +279,22 @@ body:has(.lantern-city) .edition-app .career-card:hover,body:has(.lantern-city) 
 .career-pay-estimate p{padding:2px 0;margin:5px 0;color:#c7d5e2;font-size:11px;line-height:1.5}
 .career-pay-estimate a{display:inline-flex;align-items:center;gap:4px;margin:3px 0;font-size:11px;color:#b8d5f1;text-decoration:underline;text-underline-offset:3px}
 .career-region-note{font-size:11px;font-weight:400;color:#aebdcb}
+
+/* A single non-modal masthead control preserves the selected reading section. */
+.masthead-appearance{position:relative;max-width:100%}
+.masthead-appearance-button{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #d6b67d70;border-radius:8px;color:#f1dbae;background:#161923d9;font-size:13px;transition:box-shadow .18s,border-color .18s}
+.masthead-appearance-button:hover,.masthead-appearance-button[aria-expanded=true]{border-color:#edc987;box-shadow:0 0 13px #e8bc6944}
+.masthead-appearance-popover{position:absolute;right:0;top:calc(100% + 9px);z-index:1100;width:min(395px,calc(100vw - 28px));max-height:calc(100dvh - 144px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#171b24f7;border:1px solid #e0ba7961;border-radius:12px;padding:12px;box-shadow:0 16px 36px #0009;color:#e8e6e2}
+.appearance-popover-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 8px;color:#f2dba8}
+.appearance-popover-heading button{padding:2px 9px;font-size:19px;line-height:1.35}
+.masthead-appearance-popover .appearance-panel{max-width:none;margin:0 0 9px;padding:12px;border-radius:9px;font-size:12px}
+.masthead-appearance-popover .appearance-panel:last-child{margin-bottom:0}
+.masthead-appearance-popover .appearance-panel h2{display:none}
+.masthead-appearance-popover .appearance-panel h3{font-size:14px;margin:0 0 7px}
+.masthead-appearance-popover .appearance-panel p{font-size:12px;margin:6px 0}
+.masthead-appearance-popover .appearance-option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.masthead-appearance-popover .appearance-option-grid label{font-size:11px;gap:5px;padding:6px}
+.masthead-appearance-popover .appearance-panel .ghibli-selected{height:100px}
+.masthead-appearance-popover .palette-presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.masthead-appearance-popover .palette-presets button{padding:7px;font-size:11px}
+@media(max-width:520px){.masthead-appearance-popover{max-height:calc(100dvh - 180px);width:min(350px,calc(100vw - 28px));padding:9px}.masthead-appearance-popover .appearance-panel{padding:10px}}
