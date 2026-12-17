@@ -158,7 +158,7 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
      c.fillStyle='#a34e3c';c.beginPath();c.moveTo(sign*33,-3);c.lineTo(sign*37,4);c.lineTo(sign*35,10);c.lineTo(sign*30,9);c.closePath();c.fill();
      c.strokeStyle='#687253';c.lineWidth=.8;c.beginPath();c.moveTo(sign*12,7);c.lineTo(sign*35,9);c.stroke();
      for(const x of [14,19,25,31])ellipse(c,sign*x,6,.8,.8,'#536047');
-     // Twin engine nacelles, exhaust and hot cannon ports.
+     // Twin engine nacelles, exhaust, and hot cannon ports.
      ellipse(c,sign*21,0,6.3,11,'#555d48');ellipse(c,sign*21,-2,4.8,8.5,'#b9ad7f');ellipse(c,sign*21,-5,3,3.8,'#e0c997');
      c.fillStyle='#4a4636';c.fillRect(sign*21-2.4,6,4.8,6);ellipse(c,sign*21,12,3.3,2.2,'#c17f46');
      ellipse(c,sign*21,12,1.8,1.3,'#ffcf77');

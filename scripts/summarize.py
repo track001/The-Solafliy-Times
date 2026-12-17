@@ -26,7 +26,7 @@ def local_bullets(body):
             import torch
             bullets=[]
             for question in ('What is the main development?', 'What specific detail or result is reported?', 'What significance or limitation does the text explicitly report?'):
-                prompt='Answer in one concise sentence using only the passage. If not stated, answer Not stated. Paraphrase without adding facts. '+question+' Passage: '+body
+                prompt='Answer in one concise sentence using only the passage. If not stated, answer Not stated. Paraphrase without adding facts. Use the Oxford comma. Avoid em dashes. '+question+' Passage: '+body
                 inputs=tokenizer(prompt,return_tensors='pt',max_length=512,truncation=True)
                 with torch.inference_mode():
                     output=model.generate(**inputs,max_new_tokens=48,num_beams=3,do_sample=False)

@@ -37,7 +37,7 @@ export function makeSnapshot(mood,support,note,includeRatings,ratings,feedbackRa
  const parts=[MOODS.find(x=>x[0]===mood)?.[2],...help,note.trim()||null];
  if(feedbackRating>0)parts.push('Feeling heard and supported in our interactions today: '+feedbackRating+'/5.');
  if(feedbackNote.trim())parts.push('Something I’d like Ti to know: '+feedbackNote.trim());
- if(includeRatings)parts.push('My check-in: '+RATINGS.map(([name],i)=>name+' '+(ratings[i]??'—')+'/5').join(' · '));
+ if(includeRatings)parts.push('My check-in: '+RATINGS.map(([name],i)=>name+' '+(ratings[i]==null?'Not rated':ratings[i]+'/5')).join(' · '));
  return parts.filter(Boolean).join('\n\n');
 }
 export function datedSnapshot(body,when=new Date()){
