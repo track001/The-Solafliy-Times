@@ -1,0 +1,103 @@
+import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {subscribeAccount,getAccountSnapshot,googleAccessToken,clearGoogleAccess} from './accountStorage.js';
+
+const MOODS=[
+ ['good','Doing well','I’m doing well today.'],
+ ['okay','I’m okay','I’m doing okay today.'],
+ ['tired','Mentally exhausted','I’m feeling mentally exhausted today.'],
+ ['stressed','Stressed','I’m feeling stressed today.'],
+ ['overwhelmed','Overwhelmed','I’m feeling overwhelmed today.'],
+ ['unsure','Not sure yet','I’m not quite sure how I’m feeling today.'],
+];
+const SUPPORT=[
+ ['listen','Someone to listen','I could use someone to listen, without needing to fix anything.'],
+ ['space','Time to decompress','I could use a little time to recharge on my own.'],
+ ['together','Quiet time together','I’d like some quiet time together.'],
+ ['talk','A conversation later','I’d like to talk when we both have a little space.'],
+ ['none','Just sharing','I don’t need anything right now; I just wanted to share.'],
+];
+const RATINGS=[['Mood','Low','Positive'],['Energy','Exhausted','Energized'],['Stress','Relaxed','Overwhelmed'],['Focus','Distracted','Focused'],['Connection','Disconnected','Connected']];
+const calendarUrl='https://calendar.google.com/calendar/';
+const localDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const localDate=s=>new Date(s+'T00:00:00');
+const dayAfter=(s,n=1)=>{const d=localDate(s);d.setDate(d.getDate()+n);return localDay(d);};
+const prettyDay=s=>new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'}).format(localDate(s));
+const eventDay=e=>e.start?.date||localDay(new Date(e.start?.dateTime));
+const eventTime=e=>e.start?.date?'All day':new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'}).format(new Date(e.start.dateTime));
+export function makeSnapshot(mood,support,note,includeRatings,ratings){
+ const parts=[MOODS.find(x=>x[0]===mood)?.[2],SUPPORT.find(x=>x[0]===support)?.[2],note.trim()||null];
+ if(includeRatings)parts.push('My check-in: '+RATINGS.map(([name],i)=>name+' '+(ratings[i]??'—')+'/5').join(' · '));
+ return parts.filter(Boolean).join('\n\n');
+}
+function CheckInCalendar({openDesk}){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const [day,setDay]=useState(()=>localDay(new Date())),[events,setEvents]=useState([]),[state,setState]=useState('idle'),[refresh,R]=useState(0);
+ const connected=auth.state==='signed-in'&&auth.googleConnected;
+ useEffect(()=>{
+   setEvents([]);
+   if(!connected){setState('idle');return;}
+   let active=true;const controller=new AbortController();setState('loading');
+   async function load(){
+     let token;
+     try{
+       token=await googleAccessToken();
+       const request=async(path)=>{
+         const response=await fetch('https://www.googleapis.com/calendar/v3/'+path,{signal:controller.signal,headers:{Authorization:'Bearer '+token}});
+         if(!response.ok){if(response.status===401)clearGoogleAccess(token);throw Error('Calendar access unavailable');}
+         return response.json();
+       };
+       // Only the primary account calendar and Camendar, if present.
+       const calendars=[];let page='';
+       do{const res=await request('users/me/calendarList?maxResults=250'+(page?'&pageToken='+encodeURIComponent(page):''));calendars.push(...(res.items||[]));page=res.nextPageToken||'';}while(page&&active);
+       const selected=[calendars.find(c=>c.primary),calendars.find(c=>(c.summaryOverride||c.summary)==='Camendar')].filter(Boolean);
+       const unique=[...new Map(selected.map(c=>[c.id,c])).values()];
+       if(!unique.length)throw Error('No selected calendars');
+       const params=new URLSearchParams({singleEvents:'true',orderBy:'startTime',timeMin:localDate(day).toISOString(),timeMax:localDate(dayAfter(day,7)).toISOString(),maxResults:'100'});
+       const results=await Promise.allSettled(unique.map(async c=>{
+         const found=[];let next='';
+         do{const p=new URLSearchParams(params);if(next)p.set('pageToken',next);const res=await request('calendars/'+encodeURIComponent(c.id)+'/events?'+p);found.push(...(res.items||[]));next=res.nextPageToken||'';}while(next&&active);
+         return found.filter(e=>e.status!=='cancelled'&&(e.start?.date||e.start?.dateTime)).map(e=>({...e,calendarId:c.id,calendarName:c.summaryOverride||c.summary||'Calendar'}));
+       }));
+       if(!active)return;
+       const rows=results.flatMap(r=>r.status==='fulfilled'?r.value:[]).sort((a,b)=>String(a.start.dateTime||a.start.date).localeCompare(String(b.start.dateTime||b.start.date)));
+       setEvents(rows);setState(results.every(r=>r.status==='rejected')?'error':results.some(r=>r.status==='rejected')?'partial':'ready');
+     }catch(e){if(active&&!controller.signal.aborted)setState('error');}
+   }
+   load();return()=>{active=false;controller.abort();};
+ },[connected,auth.user?.id,day,refresh]);
+ const eventDraft='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Recharge / solo time',dates:day.replaceAll('-','')+'/'+dayAfter(day).replaceAll('-','')});
+ return <aside className="check-calendar"><h3>Google Calendar</h3><p className="check-muted">Make room for what you need. Check your dates or set aside recharge time.</p>
+ <div className="check-calendar-actions"><a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open Calendar ↗</a><a href={eventDraft} target="_blank" rel="noopener noreferrer" className="check-accent">+ Plan recharge time</a></div>
+ <label className="check-date">Starting from <input type="date" value={day} onChange={e=>e.target.value&&setDay(e.target.value)}/></label>
+ <div className="check-week"><button type="button" onClick={()=>setDay(dayAfter(day,-7))}>‹ Previous</button><small>{prettyDay(day)} – {prettyDay(dayAfter(day,6))}</small><button type="button" onClick={()=>setDay(dayAfter(day,7))}>Next ›</button></div>
+ {!connected?<div className="check-empty"><p>Connect Google Calendar in My Desk to see your agenda here. The Calendar links work without connecting.</p><button type="button" onClick={openDesk}>Open My Desk ›</button></div>:<div className="check-agenda">
+ {state==='loading'?<p>Loading your week…</p>:state==='error'?<><p>Calendar unavailable. Open My Desk to reconnect Google services, or open Calendar directly.</p><button type="button" onClick={openDesk}>Open My Desk ›</button></>:<>
+ {state==='partial'&&<p className="check-muted">Some calendars could not load.</p>}
+ {!events.length?<p>No events returned for this week.</p>:events.map((e,i)=><div className="check-event" key={e.calendarId+':'+e.id+':'+i}>{(i===0||eventDay(events[i-1])!==eventDay(e))&&<strong>{prettyDay(eventDay(e))}</strong>}<div><small>{eventTime(e)}</small><span>{e.htmlLink?<a href={e.htmlLink} target="_blank" rel="noopener noreferrer">{e.summary||'Busy'} ↗</a>:e.summary||'Busy'}<small>{e.calendarName}</small></span></div></div>)}
+ <button className="check-refresh" type="button" onClick={()=>R(v=>v+1)}>Refresh agenda</button></>}
+ </div>}
+ <p className="check-muted check-privacy">Recharge time opens an editable Calendar draft for the selected date. Nothing is booked automatically.</p></aside>;
+}
+export default function QuickCheckIn({openDesk}){
+ const [mood,M]=useState(''),[support,S]=useState(''),[note,N]=useState(''),[ratings,R]=useState([3,3,3,3,3]),[includeRatings,I]=useState(false),[status,T]=useState('');
+ const preview=useRef(null);
+ const snapshot=makeSnapshot(mood,support,note,includeRatings,ratings);
+ const ready=Boolean(mood||support||note.trim()||includeRatings);
+ useEffect(()=>T(''),[snapshot]);
+ async function copy(){
+   if(!ready)return;
+   try{await navigator.clipboard.writeText(snapshot);T('Copied! Paste into a text, Discord message or email.');}
+   catch{preview.current?.focus();preview.current?.select();T('Select and copy the snapshot using your usual keyboard shortcut.');}
+ }
+ const options=(items,value,set)=>items.map(([id,label])=><button key={id} type="button" aria-pressed={value===id} onClick={()=>set(value===id?'':id)}>{label}</button>);
+ return <section className="check-layout" aria-label="Daily check-in and Google Calendar"><style>{`
+ .check-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr);gap:14px;margin:16px 0 24px;align-items:start}.check-box,.check-calendar{border:1px solid #b69a5c88;border-radius:14px;background:rgba(24,23,22,.93);padding:18px;min-width:0;box-shadow:0 0 14px #e2bc6914}.check-box h2,.check-calendar h3{margin:0 0 6px;color:#e8ce91}.check-muted{color:#b8b2a6;font-size:12px;line-height:1.5;margin:6px 0 12px}.check-label{font-size:13px;font-weight:600;margin:14px 0 8px}.check-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.check-options button{font-size:12px;text-align:left;background:#272622;border:1px solid #b69a5c40;color:#e5d9c0;border-radius:8px;padding:8px;min-height:38px}.check-options button[aria-pressed=true]{background:#a88a3733;border-color:#e1bd77;color:#ffe4b0;box-shadow:0 0 8px #dfb96b33}.check-note,.check-snapshot{font:inherit;width:100%;background:#10151c;border:1px solid #b69a5c55;color:#e9e5dc;border-radius:8px;padding:9px;font-size:13px;resize:vertical;margin:4px 0 8px}.check-details{background:transparent;border-color:#b69a5c33;padding:10px;margin:10px 0}.check-details summary{font-size:13px;color:#d9c28f}.check-rating{display:grid;grid-template-columns:1fr auto;gap:3px;margin:7px 0;font-size:12px}.check-rating input{grid-column:1/-1;width:100%;accent-color:#d9bf83}.check-actions,.check-calendar-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.check-accent,.check-actions .check-accent{color:#f3dcaa!important;border:1px solid #e1bd7777!important;background:#d9b66b13!important;box-shadow:0 0 10px #e2bc6933;border-radius:8px;padding:8px 12px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}.check-accent:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}.check-calendar-actions a{padding:8px;border:1px solid #b69a5c55;border-radius:7px;font-size:12px;text-decoration:none}.check-date{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;margin:14px 0 8px}.check-date input{min-width:0;max-width:100%;background:#15191d;border-color:#b69a5c55;padding:5px}.check-week{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #b69a5c33;padding:6px 0}.check-week button,.check-refresh,.check-empty button,.check-actions button{font-size:12px;padding:6px 8px}.check-week small{text-align:center;color:#d9c28f;font-size:11px}.check-agenda,.check-empty{background:#111721;border:1px solid #b69a5c33;border-radius:8px;padding:10px;font-size:12px;max-height:300px;overflow:auto}.check-event>strong{display:block;color:#e8ce91;margin:8px 0 3px;padding-top:6px;border-top:1px solid #b69a5c33;font-size:12px}.check-event>div{display:grid;grid-template-columns:65px minmax(0,1fr);align-items:start;gap:5px;padding:6px 0}.check-event span{overflow-wrap:anywhere}.check-event span small{display:block}.check-privacy{margin:10px 0 0}.check-status{min-height:1.4em;font-size:12px;color:#c4dcb4;margin:6px 0 0}.check-actions a{font-size:12px}.check-reset{margin-left:auto}@media(max-width:760px){.check-layout{grid-template-columns:1fr}.check-box,.check-calendar{padding:14px}}@media(max-width:345px){.check-options{grid-template-columns:1fr}}`}</style>
+ <div className="check-box"><h2>A moment to check in</h2><p className="check-muted">No perfect words needed. Take a moment to notice how you feel, and what might help.</p>
+ <div className="check-label">How are you feeling?</div><div className="check-options" role="group" aria-label="How are you feeling?">{options(MOODS,mood,M)}</div>
+ <div className="check-label">What would feel helpful? <small>(optional)</small></div><div className="check-options" role="group" aria-label="What would feel helpful?">{options(SUPPORT,support,S)}</div>
+ <label><div className="check-label">Anything else on your mind? <small>(optional)</small></div><textarea aria-label="Optional check-in note" className="check-note" rows={2} placeholder="Something I wish I could put into words…" value={note} onChange={e=>N(e.target.value)}/></label>
+ <details className="check-details"><summary>Deeper reflection (optional)</summary>{RATINGS.map(([name,low,high],i)=><label className="check-rating" key={name}><span>{name} · {low} to {high}</span><span>{ratings[i]}/5</span><input aria-label={name} type="range" min="1" max="5" value={ratings[i]} onChange={e=>R(old=>old.map((v,j)=>i===j?Number(e.target.value):v))}/></label>)}<label><input type="checkbox" checked={includeRatings} onChange={e=>I(e.target.checked)}/> Include these ratings in my snapshot</label></details>
+ <label><div className="check-label">Your snapshot</div><textarea ref={preview} className="check-snapshot" aria-label="Copyable check-in snapshot" readOnly rows={ready?5:2} value={snapshot} placeholder="Your words will appear here when you select an option."/></label>
+ <div className="check-actions"><button type="button" className="check-accent" onClick={copy} disabled={!ready}>⧉ Copy check-in</button><button type="button" className="check-reset" onClick={()=>{M('');S('');N('');R([3,3,3,3,3]);I(false);T('');}}>Reset</button></div><p className="check-status" role="status">{status}</p><p className="check-muted">Copy into an email, Discord or text to Ti, if you want to share. Nothing is saved, emailed or shared automatically.</p>
+ </div><CheckInCalendar openDesk={openDesk}/></section>;
+}
