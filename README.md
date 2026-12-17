@@ -78,3 +78,10 @@ currently in development for christmas 2026.
 ### Career desk
 
 The morning edition collects public employer ATS postings, including Greenhouse, Lever, Ashby, Workday and public structured listings. Each region × engineering specialty × career-stage pool retains up to twelve leads; the UI displays at most ten per group. Colorado Front Range, Seattle metro, Chicago and US-compatible remote jobs have separate groups. Roles are ranked by technical alignment, early-career fit, source confidence and explicit deadlines; graduation windows, clearance, and unknown experience are flagged. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter are targeted search links rather than automated imports. Optional Action secrets enable authorized USAJOBS and Adzuna searches. Recent individually reviewed leads can be retained for up to 14 days when sources fail.
+
+
+### Competition desk
+
+Games & Sport → Competition Climbing shows upcoming, reviewed event listings before climbing news. Records live in `public/data/climbing-competitions.json`, separate from the daily edition collector, and disappear from the upcoming list after their date. Each card shows source-linked prices, schedules, divisions, and verification status; estimates and missing information are identified separately. Star a competition to keep it in My Desk.
+
+For a new event, give ChatGPT a link, flyer screenshot, or rough description in the Digital Newspapers project. The expandable submission section also prepares a research request. See the competition submission procedure in `AGENTS.md`. A ChatGPT review and repository commit are required; this static website does not automatically send raw submissions or screenshots to a server.
