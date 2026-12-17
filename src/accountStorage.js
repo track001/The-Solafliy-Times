@@ -201,3 +201,6 @@ window.addEventListener('focus',check);window.addEventListener('online',check);d
 export const loadArcadeLeaderboard=()=>request('/rest/v1/rpc/solafliy_arcade_leaderboard','POST',{});
 export const submitArcadeScore=(alias,run)=>request('/rest/v1/rpc/solafliy_arcade_save','POST',{p_alias:alias,p_score:run.score,p_apples:run.apples,p_boss_defeated:run.bossDefeated});
 export const removeArcadeScore=()=>request('/rest/v1/rpc/solafliy_arcade_remove','POST',{});
+
+// Signed-in commercial flight telemetry; the edge function verifies ownership and the scheduled window.
+export const lookupAircraft=callsigns=>request('/functions/v1/newspaper-flight-positions','POST',{callsigns});
