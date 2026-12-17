@@ -1,4 +1,5 @@
-import React,{useEffect,useRef} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
+import SecretArcade from './SecretArcade.jsx';
 import {FireflyWorld} from './fireflyPhysics.js';
 
 function hitboxes(width,height){
@@ -38,33 +39,38 @@ function draw(ctx,world,width,height){
   }
 }
 export default function FireflyField(){
-  const ref=useRef(null);
+  const ref=useRef(null),singer=useRef(null),hover=useRef(false),[arcade,openArcade]=useState(false);
+  const singerPos=useRef(null);
   useEffect(()=>{
     const canvas=ref.current,ctx=canvas?.getContext('2d');if(!canvas||!ctx)return;
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
+    const red=singerPos.current||{x:Math.max(22,width*(.15+Math.random()*.7)),y:Math.max(22,height*(.18+Math.random()*.64)),phase:Math.random()*6.28};singerPos.current=red;
+    function position(){red.x=Math.max(22,Math.min(width-22,red.x));red.y=Math.max(22,Math.min(height-22,red.y));if(singer.current)singer.current.style.transform='translate3d('+(red.x-17)+'px,'+(red.y-17)+'px,0)';}
+    function moveSinger(dt){if(!hover.current){red.phase+=dt*.35;red.x+=Math.cos(red.phase)*15*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;if(red.x<24||red.x>width-24)red.phase=Math.PI-red.phase;if(red.y<24||red.y>height-24)red.phase=-red.phase;}position();}
+    function proximity(e){if(!singer.current)return;const near=Math.hypot(e.clientX-red.x,e.clientY-red.y)<52;singer.current.dataset.near=String(near);}
     const resize=()=>{
       width=window.innerWidth;height=window.innerHeight;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
       canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);world.resize(width,height);
+      ctx.setTransform(dpr,0,0,dpr,0,0);world.resize(width,height);position();
     };
     function frame(now){
       if(motion.matches||document.hidden)return;
       raf=requestAnimationFrame(frame);
       if(last&&now-last<30)return;
       const dt=last?Math.min(.065,(now-last)/1000):.033;last=now;
-      world.step(dt,hitboxes(width,height));draw(ctx,world,width,height);
+      world.step(dt,hitboxes(width,height));draw(ctx,world,width,height);moveSinger(dt);
     }
     function refresh(){
       cancelAnimationFrame(raf);last=0;ctx.clearRect(0,0,width,height);
       if(!motion.matches&&!document.hidden)raf=requestAnimationFrame(frame);
     }
     resize();refresh();
-    window.addEventListener('resize',resize);
+    window.addEventListener('resize',resize);window.addEventListener('pointermove',proximity,{passive:true});
     document.addEventListener('visibilitychange',refresh);
     motion.addEventListener('change',refresh);
-    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
   },[]);
-  return <canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>;
+  return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/><button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>openArcade(true)}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>{arcade&&<SecretArcade onClose={()=>{openArcade(false);hover.current=false;requestAnimationFrame(()=>singer.current?.focus({preventScroll:true}))}}/>}</>;
 }
