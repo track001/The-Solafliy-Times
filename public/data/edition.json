@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-17T19:40:41.271510+00:00",
+  "updated": "2026-12-17T20:03:47.024122+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -764,6 +764,17 @@
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Altera Expands Defense-Grade FPGA Portfolio - www.embedded.com",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ObVk4aURFSDVoUDY5Z3pDeUg2eXd4XzM5aVk5YWNJSTVQZkpURGEwdU53WEZoMkVBQlNET1dkQks5czJmUDFEem40c1AzWXQwRVFYLUxZaHgzU0JITTYzZHh2d0Y0MTZDNi1KdjlGX1kyZFZveEQxdQ?oc=5",
+        "source": "www.embedded.com",
+        "date": "Thu, 10 Dec 2026 05:27:51 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTE5ObVk4aURFSDVoUDY5Z3pDeUg2eXd4XzM5aVk5YWNJSTVQZkpURGEwdU53WEZoMkVBQlNET1dkQks5czJmUDFEem40c1AzWXQwRVFYLUxZaHgzU0JITTYzZHh2d0Y0MTZDNi1KdjlGX1kyZFZveEQxdQ?oc=5\" target=\"_blank\">Altera Expands Defense-Grade FPGA Portfolio</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">www.embedded.com</font>",
+        "summary": "",
+        "bullets": [],
+        "summaryType": "",
+        "summaryStatus": "Source text unavailable"
       }
     ],
     "The Human Element": [],
@@ -2251,7 +2262,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-17T19:40:41.911679+00:00",
+    "updated": "2026-12-17T20:03:48.291405+00:00",
     "stale": false
   },
   "careerFeed": {
