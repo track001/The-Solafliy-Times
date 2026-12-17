@@ -132,3 +132,14 @@ button.save-star{display:inline-flex;align-items:center;justify-content:center;w
 .firefly-flight:nth-child(3n) .firefly-body b{animation:none;opacity:.65}
 @media(max-width:760px){.firefly-flight:nth-child(n+4){display:none}}
 @media(prefers-reduced-motion:reduce){.firefly-field{display:none}}
+
+
+/* Kyoto night: consistent warm smoked-glass reading surfaces, only when selected. */
+body:has(.lantern-city) .edition-app{--line:#b7a28b38;--accent:#d9c5a8}
+body:has(.lantern-city) .edition-app :is(.panel,.edition-story,.edition-tile,.brief-panel,.brief-job,.project-strip,.mobile-disclosure){background:rgba(24,22,23,.64);backdrop-filter:blur(9px);border-color:#b7a28b38;box-shadow:none}
+body:has(.lantern-city) .edition-app :is(.edition-story,.edition-tile):hover{background:rgba(39,33,31,.78);border-color:#c7a87b80}
+body:has(.lantern-city) .edition-app .edition-nav button.active{background:#51443888;border-color:#b7a28b55;color:#f1dfc6}
+body:has(.lantern-city) .edition-app :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:#201e20b8;border-color:#b7a28b44}
+body:has(.lantern-city) .edition-app :is(.eyebrow,.story-meta,.edition-status,.edition-story small,.muted){color:#c1b6a9}
+body:has(.lantern-city) .edition-app .edition-content{color:#eee8e2}
+@media(max-width:700px){body:has(.lantern-city) .edition-app .edition-nav{background:#201e20e8}}
