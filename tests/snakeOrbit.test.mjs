@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {newGame,tickGame,firePulse,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
+import {newGame,tickGame,firePulse,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,BOSS_ROW,BOSS_HALF_WIDTH,bossHullCells,COLS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
 const ready=()=>({...newGame(()=>0),status:'running',food:{x:21,y:15}});
 const base=ready();
 assert.equal(base.shields,0);
@@ -22,11 +22,26 @@ assert.equal(fired.pulse.from.y,fired.pulse.to.y,'horizontal shot stays on row')
 g={...base,dir:DIRECTIONS.up,meteors:[{id:'up',x:9,y:2,warning:0},{id:'off-axis',x:8,y:1,warning:0}]};fired=firePulse(g);assert.deepEqual(fired.pulse.to,{x:9,y:2});assert.equal(fired.pulse.from.x,fired.pulse.to.x);
 g={...base,score:790,notes:42,food:{x:10,y:9}};g=tickGame(g);assert.equal(g.score,BOSS_SCORE);assert.equal(g.boss.hp,BOSS_HP);
 assert.equal(firePulse({...g,pulseCooldown:0,meteors:[]}).boss.hp,BOSS_HP,'boss cannot be hit diagonally');
+const bossStage=g;
+const wingX=bossStage.boss.x+BOSS_HALF_WIDTH;
+let wingShot=firePulse({...bossStage,snake:[{x:wingX,y:10},{x:wingX,y:11},{x:wingX,y:12}],dir:DIRECTIONS.up});
+assert.equal(wingShot.boss.hp,BOSS_HP-1,'enlarged wing is a valid straight-shot target');
+assert.deepEqual(wingShot.pulse.to,{x:wingX,y:BOSS_ROW});
+let beyondWing={...bossStage,snake:[{x:wingX+1,y:10},{x:wingX+1,y:11},{x:wingX+1,y:12}],dir:DIRECTIONS.up};
+assert.equal(firePulse(beyondWing),beyondWing,'a shot outside the enlarged hull still misses');
+let bellyShot=findPulseTarget({...bossStage,snake:[{x:bossStage.boss.x,y:10}],dir:DIRECTIONS.up});
+assert.equal(bellyShot.cell.y,BOSS_ROW+1,'straight shot reaches nearest visible hull cell');
+assert.equal(bossHullCells(bossStage.boss).length,7);
+for(let age=0;age<200;age++){
+ const drifting=tickGame({...bossStage,boss:{...bossStage.boss,age},meteors:[],snake:[{x:9,y:9},{x:8,y:9},{x:7,y:9}]},DIRECTIONS.right,()=>0);
+ assert(drifting.boss.x>=BOSS_HALF_WIDTH+1&&drifting.boss.x<=COLS-2-BOSS_HALF_WIDTH,'enlarged ship stays on-screen');
+}
 g={...g,snake:[{x:g.boss.x,y:10},{x:g.boss.x,y:11},{x:g.boss.x,y:12}],dir:DIRECTIONS.up};
 for(let i=0;i<BOSS_HP;i++)g=firePulse({...g,pulseCooldown:0,meteors:[]});assert.equal(g.status,'won');assert.equal(g.bossDefeated,true);assert.equal(g.score,BOSS_SCORE+BOSS_BONUS);assert.equal(firePulse(g),g);
 g={...base,score:790,meteors:[{id:'trigger',x:11,y:9,warning:0}]};g=firePulse(g);assert.equal(g.boss.hp,BOSS_HP);assert.equal(g.meteors.length,0);
 g={...base,snake:[{x:23,y:5},{x:22,y:5},{x:21,y:5}],food:{x:0,y:5}};g=tickGame(g);assert.equal(g.snake[0].x,0);assert.equal(g.notes,1);assert.equal(interpolateWrapped(23,0,.5,24),23.5);
 g={...base,shields:1,snake:[{x:9,y:9},{x:9,y:8},{x:10,y:8},{x:10,y:9},{x:10,y:10}],food:{x:21,y:15}};assert.equal(tickGame(g,DIRECTIONS.right).status,'over','shield does not protect self collision');
 g={...ready(),notes:0,score:0,pulseCooldown:100};assert.equal(tickGame(g).pulseCooldown,0);
-console.log('PASS: 0 starting shield, five apples, no stacking, body/meteor collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, boss activation and victory, wrapping, self collision.');
+console.log('PASS: 0 starting shield, five apples, no stacking, body/meteor collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
+
 

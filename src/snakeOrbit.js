@@ -1,6 +1,16 @@
 export const COLS=24,ROWS=18;
 export const DIRECTIONS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
 export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=1300;
+// The skyship occupies five columns across its main hull, with its cockpit/body
+// extending one row above and below the center. Rendering shares this grid geometry.
+export const BOSS_ROW=2, BOSS_HALF_WIDTH=2, BOSS_DRAW_SCALE=1.8;
+export function bossHullCells(boss){
+ if(!boss||boss.hp<=0)return [];
+ const cells=[];
+ for(let x=boss.x-BOSS_HALF_WIDTH;x<=boss.x+BOSS_HALF_WIDTH;x++)if(x>=0&&x<COLS)cells.push({x,y:BOSS_ROW});
+ if(boss.x>=0&&boss.x<COLS)cells.push({x:boss.x,y:BOSS_ROW-1},{x:boss.x,y:BOSS_ROW+1});
+ return cells;
+}
 export const equal=(a,b)=>!!a&&!!b&&a.x===b.x&&a.y===b.y;
 const wrap=(n,max)=>(n+max)%max;
 const wrapCell=p=>({x:wrap(p.x,COLS),y:wrap(p.y,ROWS)});
@@ -33,10 +43,7 @@ export function findPulseTarget(game){
    return Infinity;
  };
  const targets=game.meteors.filter(m=>m.warning===0).map(m=>({cell:m,meteor:m}));
- if(game.boss?.hp>0){
-   // The ship is three cells wide, so all visible hull columns are valid hit cells.
-   for(let x=game.boss.x-1;x<=game.boss.x+1;x++)if(x>=0&&x<COLS)targets.push({cell:{x,y:1},boss:true});
- }
+ for(const cell of bossHullCells(game.boss))targets.push({cell,boss:true});
  return targets.map(t=>({...t,distance:range(t.cell)})).filter(t=>Number.isFinite(t.distance)).sort((a,b)=>a.distance-b.distance)[0]||null;
 }
 export function firePulse(game){
@@ -65,7 +72,11 @@ export function tickGame(game,direction=game.dir,rng=Math.random){
  let meteors=game.meteors.map(m=>m.warning>0?{...m,warning:m.warning-1,y:m.warning===1?0:-1}:tick%3===0?{...m,y:m.y+1}:m).filter(m=>m.y<ROWS);
  const strikes=meteors.filter(m=>m.warning===0&&snake.some(p=>equal(p,m)||game.meteors.some(old=>old.id===m.id&&old.warning===0&&equal(old,p))));
  let boss=game.boss;
- if(boss)boss={...boss,age:boss.age+1,x:Math.round((COLS-1)/2+Math.sin((boss.age+1)*.035)*(COLS/2-3))};
+ if(boss){
+   // Keep the enlarged wings entirely inside the board.
+   const margin=BOSS_HALF_WIDTH+1,center=(COLS-1)/2,amplitude=center-margin;
+   boss={...boss,age:boss.age+1,x:Math.round(center+Math.sin((boss.age+1)*.035)*amplitude)};
+ }
  const food=eating?pickFood(snake,meteors,rng):game.food;
  const next={...game,snake,dir,food,meteors,tick,notes,score,shields,pulseCooldown,pulse,flash,shieldFlash,boss};
  if(strikes.length>shields){
@@ -86,4 +97,5 @@ export function tickGame(game,direction=game.dir,rng=Math.random){
  }
  return activateBoss({...next,meteors,shields,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
 }
+
 

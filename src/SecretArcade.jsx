@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {COLS,ROWS,DIRECTIONS,newGame,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,firePulse as launchPulse,findPulseTarget,interpolateWrapped} from './snakeOrbit.js';
+import {COLS,ROWS,DIRECTIONS,newGame,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,BOSS_ROW,BOSS_DRAW_SCALE,firePulse as launchPulse,findPulseTarget,interpolateWrapped} from './snakeOrbit.js';
 import ArcadeLeaderboard from './ArcadeLeaderboard.jsx';
 import './secretArcade.css';
 
@@ -89,23 +89,28 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
  }
  // The final defender: a little brass-and-ceramic skyship, drawn as a hand-painted toy.
  if(g.boss&&g.boss.hp>0){
-   const bx=(previous.boss?previous.boss.x+(g.boss.x-previous.boss.x)*alpha:g.boss.x)*CELL+CELL/2,by=CELL*1.5;
-   c.save();c.translate(bx,by);
+   const bx=(previous.boss?previous.boss.x+(g.boss.x-previous.boss.x)*alpha:g.boss.x)*CELL+CELL/2,by=(BOSS_ROW+.5)*CELL;
+   c.save();c.translate(bx,by);c.scale(BOSS_DRAW_SCALE,BOSS_DRAW_SCALE);
    c.strokeStyle='#503c35';c.lineWidth=2.2;c.lineJoin='round';c.lineCap='round';
    // Warm halo and three exhaust motes.
-   const glow=c.createRadialGradient(0,5,5,0,5,49);glow.addColorStop(0,'#ecc87942');glow.addColorStop(1,'#ecc87900');c.fillStyle=glow;c.fillRect(-49,-44,98,88);
+   const glow=c.createRadialGradient(0,5,5,0,5,49);glow.addColorStop(0,'#ecc87966');glow.addColorStop(.6,'#ecc87920');glow.addColorStop(1,'#ecc87900');c.fillStyle=glow;c.fillRect(-49,-44,98,88);
    for(let i=0;i<3;i++){const a=.45+.25*Math.sin(now/150+i);c.globalAlpha=a;ellipse(c,-17+i*17,16+i%2*3,2.1,4,'#e6be76');c.globalAlpha=1}
    // Shell plates/wings.
    c.fillStyle='#b78557';c.beginPath();c.moveTo(-10,-12);c.quadraticCurveTo(-25,-16,-40,0);c.quadraticCurveTo(-35,13,-15,12);c.lineTo(15,12);c.quadraticCurveTo(35,13,40,0);c.quadraticCurveTo(25,-16,10,-12);c.closePath();c.fill();c.stroke();
    c.fillStyle='#d3a970';c.beginPath();c.moveTo(-36,1);c.quadraticCurveTo(-24,-6,-13,-4);c.lineTo(-18,7);c.quadraticCurveTo(-31,6,-36,1);c.fill();c.beginPath();c.moveTo(36,1);c.quadraticCurveTo(24,-6,13,-4);c.lineTo(18,7);c.quadraticCurveTo(31,6,36,1);c.fill();
+   // Soft enamel highlights and tiny plated seams.
+   c.strokeStyle='#efc998';c.lineWidth=1.25;
+   for(const sign of [-1,1]){c.beginPath();c.moveTo(sign*17,-8);c.quadraticCurveTo(sign*28,-10,sign*37,-1);c.stroke();for(const n of [20,27,33])ellipse(c,sign*n,7,.95,.95,'#76513d');}
    ellipse(c,0,1,23,15,'#e4cfab');c.strokeStyle='#644b40';c.beginPath();c.ellipse(0,1,23,15,0,0,TAU);c.stroke();
    ellipse(c,0,-4,16,12,'#3f6264');c.strokeStyle='#8c654c';c.beginPath();c.ellipse(0,-4,16,12,0,0,TAU);c.stroke();
    ellipse(c,-5,-8,7,3,'#a5bda5',-.3);ellipse(c,0,-1,6,6,'#e8bd70');ellipse(c,-1,-2,3,3,'#fff4cb');
+   c.strokeStyle='#f1d29b';c.lineWidth=.85;c.beginPath();c.arc(0,-1,8,0,TAU);c.stroke();
    ellipse(c,-24,3,4,3,'#8f593f');ellipse(c,24,3,4,3,'#8f593f');ellipse(c,-24,3,2,1.5,'#fce2a1');ellipse(c,24,3,2,1.5,'#fce2a1');
    for(const x of [-20,-12,12,20])ellipse(c,x,9,1.2,1.2,'#927053');
    c.strokeStyle='#7f6d48';c.beginPath();c.moveTo(0,-16);c.lineTo(0,-23);c.stroke();ellipse(c,0,-24,2.5,2.5,'#f4d695');
-   c.fillStyle='#352e33';c.fillRect(-29,22,58,6);
-   for(let i=0;i<BOSS_HP;i++){c.fillStyle=i<g.boss.hp?'#edbf73':'#6d5e58';c.fillRect(-27+i*9,24,7,2.8)}
+   // Six individually readable brass health pips beneath the hull.
+   c.strokeStyle='#a78a55';c.lineWidth=.85;c.fillStyle='#302b26';c.fillRect(-30,22,60,7);c.strokeRect(-30,22,60,7);
+   for(let i=0;i<BOSS_HP;i++){c.fillStyle=i<g.boss.hp?'#f3cb80':'#665950';c.fillRect(-28+i*9.6,24,7.9,3.2)}
    c.restore();
  }
  if(g.food)wrappedSprite(c,sprites.apple,g.food.x*CELL+CELL/2,g.food.y*CELL+CELL/2,.88+.025*Math.sin(now/230));
@@ -195,7 +200,7 @@ export default function SecretArcade({onClose}){
  <div className={'orbit-layout'+(music?' orbit-with-music':'')}>
  <div className="orbit-play">
  <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span><span>Best <strong>{best}</strong></span><span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong aria-label={game.shields?'One shield charged':(game.notes%APPLES_PER_SHIELD)+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shields?'◆ Ready':<i>{'◇ '+game.notes%APPLES_PER_SHIELD+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
- {game.boss&&<div className="orbit-boss-state" role="status"><strong>Final defender</strong><span aria-label={game.boss.hp+' of '+BOSS_HP+' boss health'}>{'■'.repeat(game.boss.hp)}{'□'.repeat(BOSS_HP-game.boss.hp)} · {game.boss.hp}/{BOSS_HP}</span></div>}
+ {game.boss&&<div className="orbit-boss-state" role="status" data-arriving={game.boss.age<18}><strong>{game.boss.hp===0?'Defender defeated':game.boss.age<18?'Final defender approaching':'Final defender'}</strong><span className="orbit-boss-health" aria-label={game.boss.hp+' of '+BOSS_HP+' boss health'}><span className="orbit-boss-pips" aria-hidden="true">{Array.from({length:BOSS_HP},(_,i)=><i key={i} data-filled={i<game.boss.hp}/>)}</span><span>{game.boss.hp}/{BOSS_HP}</span></span></div>}
  <div className="orbit-board" ref={board} tabIndex={0} aria-label="Caterpillar game board. Arrow keys or WASD to steer. F to fire. Space to pause." onPointerDown={e=>{if(e.pointerType!=='mouse'){touch.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)}}} onPointerUp={e=>{if(!touch.current)return;const dx=e.clientX-touch.current.x,dy=e.clientY-touch.current.y;touch.current=null;if(Math.max(Math.abs(dx),Math.abs(dy))>14)turn(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')}} onPointerCancel={()=>{touch.current=null}}>
  <canvas ref={canvas} width={W} height={H} aria-hidden="true"/>
  {(game.status==='ready'||over||paused)&&<div className="orbit-overlay"><div><h3>{over?(game.status==='won'?'Orbit complete':'Lost in space'):paused?'Paused':'Ready to drift?'}</h3><p>{over?game.reason:paused?'Take a breather.':'Eat five apples for a one-hit shield. Line up with a defender and press F. Reach 800 to meet the final defender.'}</p><button type="button" className="orbit-primary" onClick={over?restart:start}>{over?'Play again':paused?'Resume':'Start game'}</button>{over&&game.score>0&&<button type="button" className="orbit-save-run" onClick={showLeaderboard}>Save score / leaderboard</button>}</div></div>}
@@ -207,4 +212,5 @@ export default function SecretArcade({onClose}){
  </div></>}
  </section></dialog>,document.body);
 }
+
 
