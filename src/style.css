@@ -143,3 +143,6 @@ body:has(.lantern-city) .edition-app :is(input:not([type=checkbox]):not([type=ra
 body:has(.lantern-city) .edition-app :is(.eyebrow,.story-meta,.edition-status,.edition-story small,.muted){color:#c1b6a9}
 body:has(.lantern-city) .edition-app .edition-content{color:#eee8e2}
 @media(max-width:700px){body:has(.lantern-city) .edition-app .edition-nav{background:#201e20e8}}
+
+/* Moon follows the selected Kyoto atmosphere without an opaque cutout. */
+body:has(.lantern-city) .orbit-art{--moon-light:#e4d7b6;--moon-shadow:#807a76;--moon-opacity:.76;--orbit-line:#b8a58a;--orbit-opacity:.55;filter:drop-shadow(0 0 14px #d9bc7726)}
