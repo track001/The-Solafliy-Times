@@ -1,16 +1,47 @@
 import assert from 'node:assert/strict';
-import {newGame,tickGame,firePulse,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,BOSS_ROW,BOSS_HALF_WIDTH,bossHullCells,COLS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
+import {newGame,tickGame,firePulse,armShield,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,BOSS_ROW,BOSS_HALF_WIDTH,bossHullCells,COLS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
 const ready=()=>({...newGame(()=>0),status:'running',food:{x:21,y:15}});
 const base=ready();
 assert.equal(base.shields,0);
+assert.equal(base.shieldActive,false);
+assert.equal(base.shieldApples,0);
+assert.equal(armShield(base),base,'cannot arm an empty shield');
+assert.equal(armShield({...base,status:'ready',shields:1}).shieldActive,false,'cannot arm before start');
 assert.equal(firePulse(base),base,'no wasted cooldown');
-let g={...base,notes:4,score:40,food:{x:10,y:9}};
-g=tickGame(g);assert.equal(g.notes,5);assert.equal(g.shields,1);assert.equal(g.score,50);
-g={...g,notes:9,food:{x:11,y:9}};g=tickGame(g);assert.equal(g.shields,1,'shield cannot stack');
+let g={...base};
+for(let i=0;i<5;i++){
+ g=tickGame({...g,food:{x:g.snake[0].x+1,y:9}});
+ assert.equal(g.shieldApples,(i+1)%5);
+ assert.equal(g.shields,i===4?1:0);
+}
+assert.equal(g.notes,5);assert.equal(g.score,50);assert.equal(g.shieldActive,false,'five apples store a charge, not protection');
+for(let i=0;i<6;i++)g=tickGame({...g,food:{x:g.snake[0].x+1,y:9}});
+assert.equal(g.shields,1,'shield cannot stack');
+assert.equal(g.shieldApples,0,'extra apples cannot bank while ready');
+const readyImpact={...base,shields:1,meteors:[{id:'tail',x:8,y:9,warning:0}]};
+let lost=tickGame(readyImpact);
+assert.equal(lost.status,'over','a stored but unarmed shield cannot rescue a tail collision');
+assert.match(lost.reason,/before you armed/);
 g={...base,meteors:[{id:'tail',x:8,y:9,warning:0}]};
-let lost=tickGame(g);assert.equal(lost.status,'over','tail collision must end run');
-g={...g,shields:1};let survived=tickGame(g);assert.equal(survived.status,'running');assert.equal(survived.shields,0);assert.equal(survived.meteors.length,0);assert(survived.shieldFlash>0);
-g={...g,meteors:[{id:'one',x:8,y:9,warning:0},{id:'two',x:9,y:9,warning:0}]};assert.equal(tickGame(g).status,'over','one shield cannot absorb two');
+assert.equal(tickGame(g).status,'over','unprotected tail collision must end run');
+const armed=armShield(readyImpact);
+assert.equal(armed.shieldActive,true);
+assert.equal(armed.shields,1);
+assert.equal(armShield(armed),armed,'repeated E has no effect');
+let survived=tickGame(armed);assert.equal(survived.status,'running');assert.equal(survived.shields,0);assert.equal(survived.shieldActive,false);assert.equal(survived.meteors.length,0);assert(survived.shieldFlash>0);
+assert.equal(survived.shieldApples,0,'consumption starts a fresh five-apple cycle');
+assert.equal(armShield(survived),survived);
+for(let i=0;i<5;i++){
+ survived=tickGame({...survived,food:{x:survived.snake[0].x+1,y:9}});
+ assert.equal(survived.shields,i===4?1:0);
+}
+assert.equal(survived.shieldActive,false,'recharge needs deliberate activation again');
+g=armShield({...base,shields:1});
+for(let i=0;i<7;i++)g=tickGame({...g,food:{x:g.snake[0].x+1,y:9}});
+assert.equal(g.shieldActive,true,'active shield persists until hit, no countdown');
+assert.equal(g.shieldApples,0,'apples while armed never bank a second charge');
+g={...armed,meteors:[{id:'one',x:8,y:9,warning:0},{id:'two',x:9,y:9,warning:0}]};assert.equal(tickGame(g).status,'over','one armed shield cannot absorb two');
+g={...base,shieldApples:4,food:{x:10,y:9},meteors:[{id:'fifthapple',x:10,y:9,warning:0}]};assert.equal(tickGame(g).status,'over','earning a charge on the impact tick cannot auto-arm it');
 g={...base,tick:2,meteors:[{id:'fall',x:8,y:8,warning:0}]};assert.equal(tickGame(g).status,'over','falling path hits tail');
 g={...base,meteors:[{id:'warning',x:8,y:-1,warning:5}]};assert.equal(tickGame(g).status,'running');
 g={...base,meteors:[{id:'behind',x:8,y:9,warning:0},{id:'diagonal',x:20,y:16,warning:0}]};
@@ -40,8 +71,8 @@ g={...g,snake:[{x:g.boss.x,y:10},{x:g.boss.x,y:11},{x:g.boss.x,y:12}],dir:DIRECT
 for(let i=0;i<BOSS_HP;i++)g=firePulse({...g,pulseCooldown:0,meteors:[]});assert.equal(g.status,'won');assert.equal(g.bossDefeated,true);assert.equal(g.score,BOSS_SCORE+BOSS_BONUS);assert.equal(firePulse(g),g);
 g={...base,score:790,meteors:[{id:'trigger',x:11,y:9,warning:0}]};g=firePulse(g);assert.equal(g.boss.hp,BOSS_HP);assert.equal(g.meteors.length,0);
 g={...base,snake:[{x:23,y:5},{x:22,y:5},{x:21,y:5}],food:{x:0,y:5}};g=tickGame(g);assert.equal(g.snake[0].x,0);assert.equal(g.notes,1);assert.equal(interpolateWrapped(23,0,.5,24),23.5);
-g={...base,shields:1,snake:[{x:9,y:9},{x:9,y:8},{x:10,y:8},{x:10,y:9},{x:10,y:10}],food:{x:21,y:15}};assert.equal(tickGame(g,DIRECTIONS.right).status,'over','shield does not protect self collision');
+g={...base,shields:1,shieldActive:true,snake:[{x:9,y:9},{x:9,y:8},{x:10,y:8},{x:10,y:9},{x:10,y:10}],food:{x:21,y:15}};assert.equal(tickGame(g,DIRECTIONS.right).status,'over','shield does not protect self collision');
 g={...ready(),notes:0,score:0,pulseCooldown:100};assert.equal(tickGame(g).pulseCooldown,0);
-console.log('PASS: 0 starting shield, five apples, no stacking, body/meteor collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
+console.log('PASS: empty/ready/armed shield, manual activation, fresh five-apple recharge, no banking or stacking, full-body projectile collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
 
 
