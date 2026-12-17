@@ -1,6 +1,6 @@
 export const COLS=24,ROWS=18;
 export const DIRECTIONS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=2200;
+export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=1300;
 export const equal=(a,b)=>!!a&&!!b&&a.x===b.x&&a.y===b.y;
 const wrap=(n,max)=>(n+max)%max;
 const wrapCell=p=>({x:wrap(p.x,COLS),y:wrap(p.y,ROWS)});
@@ -23,22 +23,33 @@ function activateBoss(game){
  if(game.score<BOSS_SCORE||game.boss||game.bossDefeated||game.status!=='running')return game;
  return {...game,meteors:[],boss:{hp:BOSS_HP,x:Math.floor(COLS/2),age:0},flash:6};
 }
-// Assisted aim: prioritize the meteor closest to any segment; ties favor lower, nearer impacts.
-// No wasted shot or cooldown when nothing is targetable. Update at the input event, not at the next movement tick.
+// Only targets directly ahead of the head, without wrapping across screen edges.
+export function findPulseTarget(game){
+ const head=game.snake[0],dir=game.dir;
+ const range=p=>{
+   const dx=p.x-head.x,dy=p.y-head.y;
+   if(dir.x&&dy===0&&dx*dir.x>0)return Math.abs(dx);
+   if(dir.y&&dx===0&&dy*dir.y>0)return Math.abs(dy);
+   return Infinity;
+ };
+ const targets=game.meteors.filter(m=>m.warning===0).map(m=>({cell:m,meteor:m}));
+ if(game.boss?.hp>0){
+   // The ship is three cells wide, so all visible hull columns are valid hit cells.
+   for(let x=game.boss.x-1;x<=game.boss.x+1;x++)if(x>=0&&x<COLS)targets.push({cell:{x,y:1},boss:true});
+ }
+ return targets.map(t=>({...t,distance:range(t.cell)})).filter(t=>Number.isFinite(t.distance)).sort((a,b)=>a.distance-b.distance)[0]||null;
+}
 export function firePulse(game){
  if(game.status!=='running'||game.pulseCooldown>0)return game;
- const active=game.meteors.filter(m=>m.warning===0);
- const distance=m=>Math.min(...game.snake.map(p=>Math.abs(p.x-m.x)+Math.abs(p.y-m.y)));
- active.sort((a,b)=>distance(a)-distance(b)||b.y-a.y);
- const target=active[0]||(game.boss&&game.boss.hp>0?{x:game.boss.x,y:1,boss:true}:null);
+ const target=findPulseTarget(game);
  if(!target)return game;
- const pulse={from:{...game.snake[0]},to:{x:target.x,y:target.y},life:3};
+ const pulse={from:{...game.snake[0]},to:{x:target.cell.x,y:target.cell.y},life:3};
  let next={...game,pulse,pulseCooldown:PULSE_COOLDOWN_MS,flash:4};
  if(target.boss){
    const hp=game.boss.hp-1;
    next={...next,boss:{...game.boss,hp}};
    if(hp===0)return {...next,bossDefeated:true,meteors:[],score:game.score+BOSS_BONUS,status:'won',reason:'Final defender defeated! Orbit complete.'};
- }else next={...next,meteors:game.meteors.filter(m=>m!==target),score:game.score+10};
+ }else next={...next,meteors:game.meteors.filter(m=>m!==target.meteor),score:game.score+10};
  return activateBoss(next);
 }
 export function tickGame(game,direction=game.dir,rng=Math.random){
@@ -54,7 +65,7 @@ export function tickGame(game,direction=game.dir,rng=Math.random){
  let meteors=game.meteors.map(m=>m.warning>0?{...m,warning:m.warning-1,y:m.warning===1?0:-1}:tick%3===0?{...m,y:m.y+1}:m).filter(m=>m.y<ROWS);
  const strikes=meteors.filter(m=>m.warning===0&&snake.some(p=>equal(p,m)||game.meteors.some(old=>old.id===m.id&&old.warning===0&&equal(old,p))));
  let boss=game.boss;
- if(boss)boss={...boss,age:boss.age+1,x:Math.round((COLS-1)/2+Math.sin((boss.age+1)*.065)*(COLS/2-3))};
+ if(boss)boss={...boss,age:boss.age+1,x:Math.round((COLS-1)/2+Math.sin((boss.age+1)*.035)*(COLS/2-3))};
  const food=eating?pickFood(snake,meteors,rng):game.food;
  const next={...game,snake,dir,food,meteors,tick,notes,score,shields,pulseCooldown,pulse,flash,shieldFlash,boss};
  if(strikes.length>shields){
@@ -75,3 +86,4 @@ export function tickGame(game,direction=game.dir,rng=Math.random){
  }
  return activateBoss({...next,meteors,shields,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
 }
+

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {newGame,tickGame,firePulse,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
+import {newGame,tickGame,firePulse,findPulseTarget,DIRECTIONS,BOSS_SCORE,BOSS_HP,BOSS_BONUS,PULSE_COOLDOWN_MS,interpolateWrapped} from '../src/snakeOrbit.js';
 const ready=()=>({...newGame(()=>0),status:'running',food:{x:21,y:15}});
 const base=ready();
 assert.equal(base.shields,0);
@@ -13,12 +13,20 @@ g={...g,shields:1};let survived=tickGame(g);assert.equal(survived.status,'runnin
 g={...g,meteors:[{id:'one',x:8,y:9,warning:0},{id:'two',x:9,y:9,warning:0}]};assert.equal(tickGame(g).status,'over','one shield cannot absorb two');
 g={...base,tick:2,meteors:[{id:'fall',x:8,y:8,warning:0}]};assert.equal(tickGame(g).status,'over','falling path hits tail');
 g={...base,meteors:[{id:'warning',x:8,y:-1,warning:5}]};assert.equal(tickGame(g).status,'running');
-g={...base,meteors:[{id:'close',x:8,y:9,warning:0},{id:'far',x:20,y:16,warning:0}]};
-let fired=firePulse(g);assert.equal(fired.meteors.length,1);assert.equal(fired.meteors[0].id,'far');assert.equal(fired.score,10);assert.equal(fired.pulseCooldown,PULSE_COOLDOWN_MS);assert.equal(firePulse(fired),fired);assert.deepEqual(fired.pulse.to,{x:8,y:9});
+g={...base,meteors:[{id:'behind',x:8,y:9,warning:0},{id:'diagonal',x:20,y:16,warning:0}]};
+assert.equal(findPulseTarget(g),null,'non-aligned targets must not enable fire');
+assert.equal(firePulse(g),g,'behind and diagonal targets do not consume a shot');
+g={...base,meteors:[{id:'near',x:12,y:9,warning:0},{id:'far',x:20,y:9,warning:0},{id:'diagonal',x:10,y:8,warning:0}]};
+let fired=firePulse(g);assert.equal(fired.meteors.length,2);assert(!fired.meteors.some(m=>m.id==='near'));assert.equal(fired.score,10);assert.equal(fired.pulseCooldown,PULSE_COOLDOWN_MS);assert.equal(firePulse(fired),fired);assert.deepEqual(fired.pulse.to,{x:12,y:9});
+assert.equal(fired.pulse.from.y,fired.pulse.to.y,'horizontal shot stays on row');
+g={...base,dir:DIRECTIONS.up,meteors:[{id:'up',x:9,y:2,warning:0},{id:'off-axis',x:8,y:1,warning:0}]};fired=firePulse(g);assert.deepEqual(fired.pulse.to,{x:9,y:2});assert.equal(fired.pulse.from.x,fired.pulse.to.x);
 g={...base,score:790,notes:42,food:{x:10,y:9}};g=tickGame(g);assert.equal(g.score,BOSS_SCORE);assert.equal(g.boss.hp,BOSS_HP);
+assert.equal(firePulse({...g,pulseCooldown:0,meteors:[]}).boss.hp,BOSS_HP,'boss cannot be hit diagonally');
+g={...g,snake:[{x:g.boss.x,y:10},{x:g.boss.x,y:11},{x:g.boss.x,y:12}],dir:DIRECTIONS.up};
 for(let i=0;i<BOSS_HP;i++)g=firePulse({...g,pulseCooldown:0,meteors:[]});assert.equal(g.status,'won');assert.equal(g.bossDefeated,true);assert.equal(g.score,BOSS_SCORE+BOSS_BONUS);assert.equal(firePulse(g),g);
-g={...base,score:790,meteors:[{id:'trigger',x:8,y:9,warning:0}]};g=firePulse(g);assert.equal(g.boss.hp,BOSS_HP);assert.equal(g.meteors.length,0);
+g={...base,score:790,meteors:[{id:'trigger',x:11,y:9,warning:0}]};g=firePulse(g);assert.equal(g.boss.hp,BOSS_HP);assert.equal(g.meteors.length,0);
 g={...base,snake:[{x:23,y:5},{x:22,y:5},{x:21,y:5}],food:{x:0,y:5}};g=tickGame(g);assert.equal(g.snake[0].x,0);assert.equal(g.notes,1);assert.equal(interpolateWrapped(23,0,.5,24),23.5);
 g={...base,shields:1,snake:[{x:9,y:9},{x:9,y:8},{x:10,y:8},{x:10,y:9},{x:10,y:10}],food:{x:21,y:15}};assert.equal(tickGame(g,DIRECTIONS.right).status,'over','shield does not protect self collision');
 g={...ready(),notes:0,score:0,pulseCooldown:100};assert.equal(tickGame(g).pulseCooldown,0);
-console.log('PASS: 0 starting shield, five apples, no stacking, body/meteor collisions, simultaneous hits, warnings, instant auto aim, cooldown, boss activation and victory, wrapping, self collision.');
+console.log('PASS: 0 starting shield, five apples, no stacking, body/meteor collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, boss activation and victory, wrapping, self collision.');
+
