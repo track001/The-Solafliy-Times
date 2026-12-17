@@ -137,11 +137,15 @@ def publisher_candidates(name):
     return out
 
 def enrich_sections(sections,old):
+    from learning_digest import TOPICS, build_learning_digest, paper_candidates
     print('Free extractive summaries enabled')
     for name,items in sections.items():
         if name in ('Career Opportunities','Restaurants of the Week'): continue
         direct=publisher_candidates(name)
         items=direct+items
+        if name in TOPICS:
+            sections[name]=build_learning_digest(name,paper_candidates(name)+items,old,source_text)
+            continue
         def relevant(a):
             return name!='Competition Climbing' or not re.search(r'\b(job board|job posting|job listing|now hiring|we are hiring|is hiring|hiring alert|help wanted|apply now|career opportunity|employment opportunity)\b|/jobs?/|/job-listings?/|/classifieds/',a.get('title','')+' '+a.get('url',''),re.I)
         items=[a for a in items if relevant(a)]

@@ -33,8 +33,9 @@ jobs:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
         run: |
-          python -m py_compile scripts/collect.py scripts/summarize.py scripts/career_feed.py
+          python -m py_compile scripts/collect.py scripts/summarize.py scripts/learning_digest.py scripts/career_feed.py
           python -m unittest discover -s tests -p "test_career_feed.py"
+          python -m unittest discover -s tests -p "test_learning_digest.py"
           python scripts/collect.py
       - name: Collect current events
         run: python scripts/current_events.py

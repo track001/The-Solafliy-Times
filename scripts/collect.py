@@ -139,7 +139,7 @@ def dsp_news():
             if not context: continue
             # Extract short source passages, not generated claims.
             def short(s): return ' '.join(s.split()[:22])+('…' if len(s.split())>22 else '')
-            found[link]=dict(title=title,url=link,source='arXiv · Preprint',date=item.findtext('pubDate',''),summary='Abstract-based highlights; findings are author-reported, not independently validated.',bullets=['Problem / context: '+short(context),'Method: '+short(method),'Reported result: '+short(result)],summaryType='Extractive abstract highlights')
+            found[link]=dict(title=title,url=link,source='arXiv · Preprint',date=item.findtext('pubDate',''),description=abstract,summary='Abstract-based highlights; findings are author-reported, not independently validated.',bullets=['Problem / context: '+short(context),'Method: '+short(method),'Reported result: '+short(result)],summaryType='Extractive abstract highlights')
     except Exception as e: print('DSP research feed:',e)
     for a in old.get('sections',{}).get('Digital Signal Processing',[]):
         if len(a.get('bullets',[]))>=3 and a.get('summaryType')=='Extractive abstract highlights': found.setdefault(a['url'],a)
@@ -260,7 +260,8 @@ def briefing_pick(items, category, limit=5):
     return out
 
 
-sections={k:briefing_pick(v,k) if k not in ('Restaurants of the Week','The Human Element','Daily Games') and isinstance(v,list) else v for k,v in sections.items()}
+from learning_digest import TOPICS as LEARNING_TOPICS
+sections={k:briefing_pick(v,k) if k not in (*LEARNING_TOPICS,'Restaurants of the Week','The Human Element','Daily Games') and isinstance(v,list) else v for k,v in sections.items()}
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
