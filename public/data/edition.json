@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-17T11:08:31.053695+00:00",
+  "updated": "2026-12-17T11:16:37.729989+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -751,6 +751,17 @@
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Altera Expands Defense-Grade FPGA Portfolio - www.embedded.com",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ObVk4aURFSDVoUDY5Z3pDeUg2eXd4XzM5aVk5YWNJSTVQZkpURGEwdU53WEZoMkVBQlNET1dkQks5czJmUDFEem40c1AzWXQwRVFYLUxZaHgzU0JITTYzZHh2d0Y0MTZDNi1KdjlGX1kyZFZveEQxdQ?oc=5",
+        "source": "www.embedded.com",
+        "date": "Thu, 10 Dec 2026 05:27:51 GMT",
+        "description": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTE5ObVk4aURFSDVoUDY5Z3pDeUg2eXd4XzM5aVk5YWNJSTVQZkpURGEwdU53WEZoMkVBQlNET1dkQks5czJmUDFEem40c1AzWXQwRVFYLUxZaHgzU0JITTYzZHh2d0Y0MTZDNi1KdjlGX1kyZFZveEQxdQ?oc=5\" target=\"_blank\">Altera Expands Defense-Grade FPGA Portfolio</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">www.embedded.com</font>",
+        "summary": "",
+        "bullets": [],
+        "summaryType": "",
+        "summaryStatus": "Source text unavailable"
       }
     ],
     "The Human Element": [],
@@ -1067,7 +1078,7 @@
         "date": "Thu, 10 Dec 2026 21:02:56 GMT",
         "description": "<a href=\"https://news.google.com/rss/articles/CBMiPkFVX3lxTE5kdXI2QkFUd3hCV0FXOUJ5QVhNaUY5T3QzTkZwZld6REhFSmNFNklVODJkelZYS2ZaSHlSTFFB?oc=5\" target=\"_blank\">Climbing Magazine | Bouldering, Sport, Trad, and Alpine Climbing</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Climbing Magazine</font>",
         "summary": "",
-        "lane": "Competition highlights",
+        "lane": "Culture & industry",
         "bullets": [],
         "summaryType": "",
         "summaryStatus": "Source text unavailable"
@@ -2121,7 +2132,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-17T11:08:31.877056+00:00",
+    "updated": "2026-12-17T11:16:38.659838+00:00",
     "stale": false
   },
   "careerFeed": {
