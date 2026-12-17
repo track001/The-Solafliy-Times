@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {regionsOf,rankJobs,careerGroups,priorityJobs,locationLabel,stageOf,savedJobId} from '../src/careerRanking.js';
+import {regionsOf,rankJobs,careerGroups,priorityJobs,locationLabel,stageOf,savedJobId,studentTiming} from '../src/careerRanking.js';
 const day='2026-12-17';
 const row=(i,location,title='Electrical Engineer I',extra={})=>({url:'https://example.com/job/'+i,company:'Company '+i,title,location,workplace:location.includes('Remote')?'Remote':'On-site',fitBand:'recommended',score:90,checked:day,...extra});
 test('Washington DC is never a Seattle lead; multi-region and remote are recognized',()=>{
@@ -37,4 +37,22 @@ test('a previously saved Greenhouse vacancy remains starred after URL changes',(
  const saved={['job:'+old]:{url:old,kind:'job'}};
  assert.equal(savedJobId(j,saved),'job:'+old);
  assert.equal(careerGroups(rankJobs([j],day),{region:'CO',savedOnly:true,saved})[0].rows.length,1);
+});
+
+test('student brief excludes incompatible enrollment, pre-graduation starts and experienced roles',()=>{
+ const grad=row(1,'Chicago, IL','Graduate FPGA Engineer',{requirements:['Graduation December 2026–June 2027'],fitBand:'verify',score:78,profileScore:105});
+ const incompatible=row(2,'Chicago, IL','FPGA Engineer Intern Summer 2027',{requirements:['Graduation December 2027–June 2028'],score:96});
+ const spring=row(3,'Colorado Springs, CO','FPGA Engineer Intern Spring 2027',{score:92});
+ const professional=row(4,'Seattle, WA','RF Engineer',{score:96,requiredYears:2});
+ const rotation=row(5,'Seattle, WA','Electrical Engineer I (2027 Starts)',{score:90});
+ const soon=row(6,'Seattle, WA','Electrical Engineer I',{requirements:['Immediate start'],score:96});
+ const masters=row(7,'Seattle, WA','FPGA Engineer Intern',{requirements:['Must be currently pursuing a Master’s degree'],score:96});
+ assert.equal(studentTiming(grad).status,'aligned');
+ assert.equal(studentTiming(incompatible).status,'mismatch');
+ assert.equal(studentTiming(masters).status,'mismatch');
+ assert.equal(studentTiming(soon).status,'mismatch');
+ const selected=priorityJobs([grad,incompatible,spring,professional,rotation,soon,masters],day);
+ assert.equal(selected.length,3);
+ assert.deepEqual(new Set(selected.map(x=>x.url)),new Set([grad.url,spring.url,rotation.url]));
+ assert.equal(priorityJobs([incompatible,professional,soon,masters],day).length,0);
 });

@@ -1,13 +1,14 @@
 """Public engineering job board collector for Solafliy Times.
-Ranks role fit, source confidence and deadlines; never assumes a graduation date,
-clearance, work authorization, or professional experience.
+Ranks role fit against the supplied undergraduate graduation timeline and documented
+technical skills; never assumes a master’s enrollment, clearance or work authorization.
 """
 import concurrent.futures, datetime, html, json, os, re, urllib.parse, urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
-VERSION=2
+VERSION=3
+GRAD_MONTH=(2027,5)  # Expected undergraduate graduation; not a completed degree.
 REGIONS={
  'CO':r'\b(?:Colorado Springs|Colorado|CO|Denver|Boulder|Centennial|Littleton|Aurora|Broomfield|Longmont|Fort Collins|Golden|Loveland|Castle Rock|Englewood|Louisville|Westminster|Lafayette|Brighton|Berthoud|Schriever|Peterson|Fort Carson)\b',
  'WA':r'\b(?:WA|Washington State|Seattle|Bellevue|Redmond|Everett|Kent|Renton|Tacoma|Kitsap|Keyport|Bremerton|Silverdale|Bothell|Puget Sound|Tukwila|Greater Seattle)\b|\bWashington,\s*(?:United States|USA)\b',
@@ -22,9 +23,9 @@ TRACKS=[
  ('Systems / Test',r'system(?:s)? engineer|systems integration|integration engineer|test engineer|test and evaluation|validation engineer|systems analyst|mission assurance|integration and test|quality engineer'),
 ]
 SKILLS={'DSP':r'\bdsp\b|signal processing','RF':r'\brf\b|radio frequency','FPGA':r'\bfpga\b','VHDL':r'\bvhdl\b','Verilog':r'\bverilog\b|systemverilog',
- 'MATLAB':r'\bmatlab\b','Simulink':r'\bsimulink\b','Python':r'\bpython\b','C/C++':r'\bc\+\+|embedded c|\bc programming\b',
- 'PCB design':r'\bpcb\b|printed circuit board','Altium / KiCad':r'\baltium\b|\bkicad\b','SPICE':r'\bspice\b','LabVIEW':r'\blabview\b',
- 'Embedded systems':r'embedded systems?|microcontrollers?','Electrical test':r'oscilloscope|electrical test|hardware test|spectrum analyzer',
+ 'Vivado':r'\bvivado\b','RTL / testbenches':r'\brtl\b|testbench','Microcontrollers':r'\besp32\b|\bstm32\b|microcontrollers?','Hardware interfaces':r'\bi2c\b|\bi²c\b|\buart\b|\badc\b|\bdac\b','C':r'(?<![\w+])C(?![\w+])(?=\s*(?:language|programming|code|,|/))|embedded c\b','MATLAB':r'\bmatlab\b','Simulink':r'\bsimulink\b','Python':r'\bpython\b','C/C++':r'\bc\+\+|embedded c|\bc programming\b',
+ 'PCB design':r'\bpcb\b|printed circuit board','Altium / KiCad':r'\baltium\b|\bkicad\b','SPICE':r'\b(?:lt)?spice\b','LabVIEW':r'\blabview\b',
+ 'Embedded systems':r'embedded systems?|microcontrollers?','Electrical test':r'oscilloscope|electrical test|hardware test|spectrum analy[sz]er|signal generator|digital multimeter',
  'Systems integration':r'systems? integration|integration and test','Linux':r'\blinux\b','Networking':r'networking|ethernet|\budp\b|\btcp\b',
  'Low latency':r'low.latency|high.frequency trading','ASIC':r'\basic\b','Digital logic':r'digital logic|digital design','Control systems':r'control systems?'}
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|architect|executive|head of|engineer iii|engineer iv|level [345])\b'
@@ -75,6 +76,46 @@ def clean_url(url):
     # A generic employer careers URL's gh_jid can identify the individual vacancy.
     return urllib.parse.urlunsplit((parts.scheme,parts.netloc.lower(),parts.path,urllib.parse.urlencode(params),''))
 
+# This is a minimal skills/timeline profile, not a copy of the résumé.
+# No contact details, employer history or inferred postgraduate enrollment are stored.
+PROFILE_SKILLS={'FPGA','Verilog','Vivado','RTL / testbenches','DSP','MATLAB','Python','C','Embedded systems','Microcontrollers','Hardware interfaces','Electrical test','SPICE','Digital logic','Control systems'}
+MONTHS='January February March April May June July August September October November December'.split()
+MONTH_PATTERN=r'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?'
+GRAD_RANGE=re.compile(r'graduat\w*.{0,80}?('+MONTH_PATTERN+r')\s+(20\d{2})\s*(?:[-–—]|to|through|and)\s*('+MONTH_PATTERN+r')\s+(20\d{2})',re.I)
+def student_timing(title,desc,role_stage):
+    text=title+'. '+desc
+    def result(status,label,reason):return dict(status=status,label=label,reason=reason)
+    # A master's/PhD-only student cohort is not presumed from a bachelor's profile.
+    if role_stage=='Internship / co-op' and re.search(r'\b(?:must be|currently|only|required to be)\s+(?:currently\s+)?(?:enrolled in|pursuing|working toward)\s+(?:an?\s+)?(?:master[’\x27]?s?|ph\.?d\.?|doctoral)\b',text,re.I) and not re.search(r'\b(?:bachelor|undergraduate)\b',text,re.I):
+        return result('mismatch','Graduate enrollment required','Posting requires graduate-school enrollment; no master’s enrollment assumed.')
+    if role_stage=='Graduate / entry level' and re.search(r'\b(?:immediate start|start immediately|start asap|spring 2027 start|start in (?:January|February|March|April) 2027)\b',text,re.I):
+        return result('mismatch','Start before graduation','Advertised start appears to precede expected graduation; check flexibility.')
+    match=GRAD_RANGE.search(text)
+    if match:
+        month=lambda m:next(i+1 for i,v in enumerate(MONTHS) if v[:3].lower()==m[:3].lower())
+        start=(int(match[2]),month(match[1]));end=(int(match[4]),month(match[3]))
+        if not start<=GRAD_MONTH<=end:
+            return result('mismatch','Graduation window mismatch','Advertised graduation window does not include May 2027; do not assume further enrollment.')
+        if role_stage=='Graduate / entry level':
+            return result('aligned','2027 graduate pathway','Advertised graduation window includes May 2027; confirm the exact start date.')
+    if role_stage=='Internship / co-op':
+        summer=re.search(r'\bsummer\s+2027\b|\b2027\s+summer\b|\b(?:May|June|July|August)\s+\d{1,2},?\s+2027\b',text,re.I)
+        returning=re.search(r'\b(?:return(?:ing)? to (?:school|university|college)|returning student|penultimate year|semester remaining|enrolled after (?:the )?internship)\b',text,re.I)
+        if summer and returning:
+            return result('mismatch','Post-graduation enrollment required','Summer 2027 placement requires continued enrollment; no graduate enrollment assumed.')
+        if summer:
+            return result('confirm','Summer 2027 · check enrollment','May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student.')
+        if re.search(r'\b(?:spring|winter)\s+2027\b|\b(?:part.time|flexible hours)\b',text,re.I):
+            return result('aligned','Student-compatible opportunity','Student placement before or around graduation; confirm the schedule fits coursework.')
+        return result('confirm','Internship / co-op · check timing','Confirm term dates, graduation eligibility and ability to balance coursework.')
+    if role_stage=='Graduate / entry level':
+        if re.search(r'\b(?:fall|autumn|summer)\s+2027\b|\b(?:June|July|August|September|October|November|December)\s+2027\b|\b2027\s+(?:starts?|start dates?)\b|\bstart\w*[^.]{0,35}\b2027\b',text,re.I):
+            return result('aligned','2027 graduate pathway','Advertised 2027 hiring; confirm full-time start is after May graduation.')
+        if re.search(r'\b(?:immediate start|start immediately|start asap|spring 2027 start|start in (?:January|February|March|April) 2027)\b',text,re.I):
+            return result('mismatch','Start before graduation','Advertised start appears to precede expected graduation; check flexibility.')
+        return result('confirm','Entry level · confirm start','Apply only if the employer can accommodate graduation before a full-time start.')
+    return result('postgrad','Post-graduation / experience check','Full-time or experience requirements are not clearly aligned with current student status.')
+
 def evaluate(job):
     j=dict(job);title=j.get('title','');cat=j.get('track') or track(title)
     req=j.get('requiredYears')
@@ -87,21 +128,25 @@ def evaluate(job):
     cautions=list(j.get('explicitCautions',[]))
     if req is not None and req>=3:cautions.append(f'{req}+ years of experience; review fit')
     if re.search(r'\b(?:active|current|existing)\b.{0,50}\b(?:secret|clearance|ts/sci)\b|\bpolygraph\b|\bclearance\b.{0,30}\b(?:required at start|must already)\b',clear+' '+desc,re.I):cautions.append('Confirm clearance eligibility; no clearance assumed')
+    timing=student_timing(title,desc,role_stage)
     if re.search(r'graduat\w*.{0,100}(?:202[6-9]|month|semester)|(?:202[6-9]|month).{0,70}graduat\w*|recent grad|cohort',desc+' '+title,re.I):cautions.append('Confirm graduation/start-date eligibility')
     if role_stage=='Internship / co-op' and re.search(r'\b(?:junior standing|senior standing|return to school|returning student|penultimate year)\b',desc,re.I):cautions.append('Confirm enrollment and year-of-study eligibility')
     if role_stage=='Early-career professional' and req is None:cautions.append('Minimum experience not confirmed')
     if 'REMOTE' in j.get('states',[]) and not re.search(r'United States|\bUSA?\b|North America|Worldwide|US remote|remote, US',j.get('location',''),re.I):cautions.append('Confirm remote location restrictions')
+    if timing['status'] in ('mismatch','confirm','postgrad'):cautions.append(timing['reason'])
     cautions=list(dict.fromkeys(cautions))
-    score={'DSP / RF & Communications':76,'FPGA / Digital Design':75,'Embedded / Firmware':72,'Electrical / Hardware':71,'Systems / Test':65,'Quant / Low-latency Engineering':70}.get(cat,40)
-    score+=min(12,len(skills)*2)+(9 if early else 0)+(5 if req is not None and req<=2 else 0)
+    matches=[skill for skill in skills if skill in PROFILE_SKILLS]
+    score={'DSP / RF & Communications':76,'FPGA / Digital Design':82,'Embedded / Firmware':79,'Electrical / Hardware':73,'Systems / Test':70,'Quant / Low-latency Engineering':66}.get(cat,40)
+    score+=min(15,len(matches)*3)+(9 if early else 0)+(5 if req is not None and req<=1 else 0)+(5 if timing['status']=='aligned' else 0)
     if re.search(r'Colorado Springs',j.get('location',''),re.I):score+=2
+    profile_score=score # Preserve technical differences even when a confidence band caps the display score.
     hard=bool(re.search(SENIOR,title,re.I) or re.search(r'intern conversion|returning intern only',title+' '+desc,re.I) or (req is not None and req>=4))
     if hard:band='exclude';score=min(score,40)
-    elif req is not None and req>=3:band='stretch';score=min(score,64)
+    elif timing['status']=='mismatch' or req is not None and req>=3:band='stretch';score=min(score,64)
     elif cautions or j.get('leadType')=='indexed':band='verify';score=min(score,78)
     elif early or req is not None and req<=2:band='recommended';score=min(score,96)
     else:band='verify';score=min(score,74)
-    return dict(j,track=cat,stage=role_stage,requiredYears=req,fitBand=band,score=score,fitCautions=cautions)
+    return dict(j,track=cat,stage=role_stage,requiredYears=req,fitBand=band,score=score,fitCautions=cautions,studentTiming=timing,matchedSkills=matches,profileScore=profile_score)
 
 def make(title,company,loc,url,description,source,mode='',posted='',deadline='',category=None):
     states=regions_for(loc,mode);cat=category or track(title);url=clean_url(url)
@@ -296,7 +341,7 @@ def job_order(j,today=None):
     today=today or date_today()
     try:urgent=max(0,8-(datetime.date.fromisoformat(j.get('deadline','')[:10])-today).days)
     except (ValueError,TypeError):urgent=0
-    return ({'recommended':0,'verify':1,'stretch':2,'exclude':3}.get(j.get('fitBand'),3),1 if j.get('leadType')=='indexed' else 0,-j['score']-.5*urgent,j['title'].lower(),j['company'].lower())
+    return (1 if j.get('studentTiming',{}).get('status')=='mismatch' else 0,{'recommended':0,'verify':1,'stretch':2,'exclude':3}.get(j.get('fitBand'),3),1 if j.get('leadType')=='indexed' else 0,-j.get('profileScore',j['score'])-.5*urgent,j['title'].lower(),j['company'].lower())
 
 def select(jobs,today=None):
     today=today or date_today();unique={}
@@ -340,7 +385,7 @@ def collect_careers(old):
     pages += [('BAE Systems','https://jobs.baesystems.com/global/en/search-results'),('Optiver','https://optiver.com/working-at-optiver/'),('General Dynamics Mission Systems','https://careers-gdms.icims.com/jobs/search')]
     tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in CITIES]+[(employer_page,b) for b in pages]+[(remotive,('Remotive',))]
     areas=['Colorado Springs, CO','Seattle, WA','Chicago, IL','Remote']
-    queries=['electrical engineer','signal processing engineer','FPGA engineer','embedded firmware engineer','RF engineer','electrical engineering intern']
+    queries=['2027 electrical engineering new grad','FPGA Verilog engineer','FPGA intern','embedded firmware intern','electrical engineering co-op','DSP signal processing engineer','RF engineer I','hardware test engineer','electrical engineering intern','graduate FPGA engineer']
     if os.getenv('ADZUNA_APP_ID') and os.getenv('ADZUNA_APP_KEY'):tasks += [(adzuna,(area,q)) for area in areas for q in queries]
     if os.getenv('USAJOBS_EMAIL') and os.getenv('USAJOBS_API_KEY'):tasks += [(usajobs,(area,q)) for area in areas for q in queries]
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:results=list(pool.map(collect_task,tasks))

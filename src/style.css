@@ -232,3 +232,40 @@ body:has(.lantern-city) .edition-app .career-card:hover,body:has(.lantern-city) 
 .career-resource-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 @media(max-width:600px){.career-filters select{max-width:100%}.edition-app .career-resource-panel{padding:14px}}
 @media(prefers-reduced-motion:reduce){.career-card,.career-controls button,.career-actions a,.career-resource-links a{transition:none}}
+
+/* Overview uses the same career cards and save identifiers as the career tab. */
+.brief-jobs .career-card{align-self:stretch}
+.career-card .career-student-timing{color:#e6c98f;font-size:11px;font-weight:600}
+.career-card .career-student-timing[data-status=aligned]{color:#a7dbc0}
+.career-card .career-student-timing[data-status=mismatch]{color:#efaa9a}
+@media (max-width:920px){.brief-jobs{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}}
+
+/* An unobtrusive circuit strip in every tab's footer. */
+.engineering-footer{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.2vw,14px);margin:0 auto 8px;flex-wrap:wrap;color:#d1c6ac}
+.engineering-footer .circuit-symbol{appearance:none;display:grid;place-items:center;width:44px;height:38px;padding:3px;border:1px solid transparent;background:transparent;border-radius:6px;opacity:.55;color:inherit;transition:opacity .2s,color .2s,filter .2s}
+.engineering-footer .circuit-symbol:hover,.engineering-footer .circuit-symbol:focus-visible{opacity:1;color:#efcf8d;filter:drop-shadow(0 0 6px #f4cd8d88)}
+.engineering-footer button.circuit-symbol{cursor:pointer}
+.engineering-footer button.circuit-symbol:focus-visible{outline:1px solid #f4cd8d}
+
+/* An original, softly painted, lantern-lit winter invitation. */
+.christmas-overlay{position:fixed;inset:0;z-index:1000;background:rgba(13,17,17,.83);display:grid;place-items:center;padding:clamp(10px,3vw,24px);backdrop-filter:blur(6px)}
+.edition-app .christmas-overlay .christmas-card{width:min(100%,510px);max-height:90dvh;overflow-y:auto;position:relative;isolation:isolate;padding:clamp(18px,5vw,30px);border:1px solid #cfa965;border-radius:22px 22px 18px 18px;background:radial-gradient(ellipse at 50% 5%,#7756327a,transparent 42%),linear-gradient(165deg,#283c34,#25302c 38%,#3c3029 85%,#443423);color:#f5e7d1;box-shadow:0 14px 60px #0009,0 0 35px #e9b96a26,inset 0 0 42px #e1bc6b14;scrollbar-color:#c7a775 #2b352d;font-family:Georgia,serif;line-height:1.65}
+.christmas-card .gift-landscape{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 10% 4%,#a3aa7d40 0 6%,transparent 24%),radial-gradient(ellipse at 94% 4%,#7d99784f 0 7%,transparent 25%),radial-gradient(ellipse at 12% 23%,#9b775035 0,transparent 27%),radial-gradient(ellipse at 90% 24%,#eac17a20,transparent 26%),linear-gradient(120deg,#ffffff03,transparent 40%);height:340px;background-size:cover;background-position:center bottom;background-repeat:no-repeat;mask-image:linear-gradient(#000 0%,#000 62%,transparent 100%);opacity:.85}
+.christmas-card>:not(.gift-snow):not(.gift-landscape):not(style){position:relative;z-index:1}
+.christmas-card .christmas-lights{display:flex;justify-content:space-around;gap:5px;border-top:1px solid #bc9b6788;margin:10px 0 18px;padding-top:5px}
+.christmas-card .christmas-lights i{display:block;width:9px;height:13px;border-radius:45% 45% 38% 38%;background:linear-gradient(90deg,#c98c3e,#fff0bc 48%,#be7836);box-shadow:0 0 8px #ffd77e,0 0 19px #ffce8266;position:relative;animation:gift-twinkle 4s ease-in-out infinite}
+.christmas-lights i::before{content:"";position:absolute;width:5px;height:3px;background:#aa8255;top:-3px;left:2px;border-radius:2px}
+.christmas-card .christmas-title{font-family:Georgia,serif!important;color:#f8e3b3!important;text-align:center;font-size:clamp(25px,5vw,35px)!important;font-weight:500;letter-spacing:.025em;text-shadow:0 2px 14px #f7bd6060;margin:4px 0}
+.christmas-card .eyebrow{color:#e9cba0;letter-spacing:.11em}
+.christmas-card h3{font-family:Georgia,serif;color:#f6dbaa;letter-spacing:.025em}
+.christmas-card .christmas-greeting{color:#f0d3a3!important;text-align:center;text-shadow:0 0 16px #dd9e5260;font-size:23px!important;font-weight:normal;font-style:italic}
+.christmas-card p{font-size:14px}
+.christmas-card .gift-reservation{background:#322c245c;border:1px solid #e7c18566;border-radius:12px;padding:13px;margin:12px 0;font-size:13px;line-height:1.65}
+.christmas-card a{color:#f2cf91}
+.christmas-card button{color:#f6dfac;border:1px solid #dcb56a88;background:#3b4534;border-radius:8px}
+.christmas-card button:hover,.christmas-card button:focus-visible{border-color:#f6d28c;box-shadow:0 0 12px #f6cf8055}
+.christmas-card .gift-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;border-radius:inherit}
+.christmas-card .gift-snow i{position:absolute;top:-12px;border-radius:50%;background:#ffefc9;box-shadow:0 0 6px #ffd77e;animation:gift-snowfall linear infinite}
+@keyframes gift-twinkle{0%,100%{opacity:.68;filter:brightness(.92)}40%{opacity:1;filter:brightness(1.2)}70%{opacity:.82;filter:brightness(1)}}
+@keyframes gift-snowfall{from{transform:translate(0,-10px)}to{transform:translate(28px,95vh)}}
+@media(prefers-reduced-motion:reduce){.christmas-card .christmas-lights i{animation:none}.christmas-card .gift-snow{display:none}}
