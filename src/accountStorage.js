@@ -24,7 +24,7 @@ export function signIn(connect=false){
  location.assign(URL+'/auth/v1/authorize?'+p);
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='POST'&&path.startsWith('/rest/')&&!path.startsWith('/rest/v1/rpc/')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -131,3 +131,8 @@ export async function initializeAccount(){
 }
 function check(){if(session&&(snapshot.state==='unavailable'||expiry(session.access_token)<=Date.now()+60000))ensureSession().catch(()=>{})}
 window.addEventListener('focus',check);window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+
+// Arcade RPCs use the existing verified session; no email or user ID is published.
+export const loadArcadeLeaderboard=()=>request('/rest/v1/rpc/solafliy_arcade_leaderboard','POST',{});
+export const submitArcadeScore=(alias,run)=>request('/rest/v1/rpc/solafliy_arcade_save','POST',{p_alias:alias,p_score:run.score,p_apples:run.apples,p_boss_defeated:run.bossDefeated});
+export const removeArcadeScore=()=>request('/rest/v1/rpc/solafliy_arcade_remove','POST',{});

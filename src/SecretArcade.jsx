@@ -1,10 +1,13 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {COLS,ROWS,DIRECTIONS,newGame,tickGame,tickMs,steer,speedLevel,MAX_SHIELDS,interpolateWrapped} from './snakeOrbit.js';
+import {COLS,ROWS,DIRECTIONS,newGame,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,firePulse as launchPulse,interpolateWrapped} from './snakeOrbit.js';
+import ArcadeLeaderboard from './ArcadeLeaderboard.jsx';
 import './secretArcade.css';
 
 const tracks=['AeO81mfRook','acA8Rr3gEco','cqsmlQdGCnk','c3VR6IBgWtA','fV8bKLHKLYI','NgsWGfUlwJI','GJkuTz58Ccg','Bv-1BnoB75k'];
 const musicURL='https://www.youtube-nocookie.com/embed/'+tracks[0]+'?autoplay=1&playsinline=1&loop=1&playlist='+tracks.slice(1).join(',');
+const PENDING_KEY='solafliy-orbit-pending-v2',BEST_KEY='solafliy-orbit-best-v2';
+function readPending(){try{const v=JSON.parse(sessionStorage.getItem(PENDING_KEY));return Number.isInteger(v?.score)&&v.score>0&&Number.isInteger(v.apples)&&typeof v.bossDefeated==='boolean'?v:null}catch{return null}}
 const controls={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 const CELL=28,W=COLS*CELL,H=ROWS*CELL;
 const TAU=Math.PI*2;
@@ -77,7 +80,14 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
    const old=previous.meteors.find(p=>p.x===m.x&&p.warning===0);
    let y=((old?old.y+(m.y-old.y)*alpha:m.y)*CELL)+CELL/2;c.fillStyle='#e5694b66';c.beginPath();c.moveTo(x-7,y);c.lineTo(x,y-26);c.lineTo(x+7,y);c.fill();ellipse(c,x,y,9,9,'#f6a15e');ellipse(c,x-3,y+1,3,3,'#812f36');
  }
- for(const b of g.bolts){const old=previous.bolts.find(p=>p.x===b.x-b.dx&&p.y===b.y-b.dy&&p.dx===b.dx&&p.dy===b.dy);const x=(old?old.x+(b.x-old.x)*alpha:b.x)*CELL+CELL/2,y=(old?old.y+(b.y-old.y)*alpha:b.y)*CELL+CELL/2;c.strokeStyle='#a8faff';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(x-b.dx*7,y-b.dy*7);c.lineTo(x+b.dx*7,y+b.dy*7);c.stroke();c.lineCap='butt';}
+ // An original hovering final defender, with a bright armor core and six hit points.
+ if(g.boss&&g.boss.hp>0){
+   const bx=(previous.boss?previous.boss.x+(g.boss.x-previous.boss.x)*alpha:g.boss.x)*CELL+CELL/2,by=CELL*1.5;
+   c.save();c.translate(bx,by);c.strokeStyle='#fb98a8';c.fillStyle='#482c54';c.lineWidth=2;
+   c.beginPath();c.moveTo(-34,5);c.lineTo(-24,-14);c.lineTo(-11,-19);c.lineTo(11,-19);c.lineTo(24,-14);c.lineTo(34,5);c.lineTo(19,12);c.lineTo(-19,12);c.closePath();c.fill();c.stroke();
+   ellipse(c,0,-5,14,10,'#b34d75');ellipse(c,0,-4,6,6,'#ffdab1');ellipse(c,-21,5,5,3,'#8ce6f4');ellipse(c,21,5,5,3,'#8ce6f4');
+   c.fillStyle='#211527';c.fillRect(-27,18,54,5);c.fillStyle='#f48296';c.fillRect(-27,18,54*g.boss.hp/BOSS_HP,5);c.restore();
+ }
  if(g.food)wrappedSprite(c,sprites.apple,g.food.x*CELL+CELL/2,g.food.y*CELL+CELL/2,.88+.025*Math.sin(now/230));
  // A continuous, softly bobbing caterpillar; collision remains on the original grid.
  for(let i=g.snake.length-1;i>=0;i--){
@@ -85,23 +95,35 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
    const x=interpolateWrapped(old.x,p.x,alpha,COLS)*CELL+CELL/2;
    const y=interpolateWrapped(old.y,p.y,alpha,ROWS)*CELL+CELL/2;
    const bob=i?Math.sin(now/150-i*.75)*1.0:0;
+   if(g.shields||g.shieldFlash){c.save();c.globalAlpha=g.shields?.48:Math.max(0,g.shieldFlash/9)*.8;c.strokeStyle=g.shields?'#80f6ff':'#ffc77a';c.fillStyle=g.shields?'#81f2ff35':'#ffc77a22';c.lineWidth=2.3;const sx=(x+W)%W,sy=(y+bob+H)%H;for(const ox of [0,...(sx<24?[W]:sx>W-24?[-W]:[])])for(const oy of [0,...(sy<24?[H]:sy>H-24?[-H]:[])]){c.beginPath();c.arc(sx+ox,sy+oy,19,0,TAU);c.fill();c.stroke()}c.restore();}
    wrappedSprite(c,i===0?sprites.head:sprites.bodies[(i-1)%sprites.bodies.length],x,y+bob,i===0?.82:i===g.snake.length-1?.89:1);
-   if(i===0&&g.flash>0){c.strokeStyle=g.shields?'#8ff9ff':'#ffbf81';c.lineWidth=2;c.beginPath();c.arc((x+W)%W,(y+H)%H,15+Math.min(5,g.flash),0,TAU);c.stroke();}
+ }
+ if(g.pulse){
+   const a=g.pulse.from,b=g.pulse.to;c.save();c.globalAlpha=Math.max(.12,Math.min(1,(g.pulse.life-alpha)/3));c.lineCap='round';
+   const ax=a.x*CELL+CELL/2,ay=a.y*CELL+CELL/2,bx=b.x*CELL+CELL/2,by=b.y*CELL+CELL/2;
+   c.strokeStyle='#57e5ff55';c.lineWidth=10;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();
+   c.strokeStyle='#e0fbff';c.lineWidth=3;c.beginPath();c.moveTo(ax,ay);c.lineTo(bx,by);c.stroke();
+   c.lineWidth=2;c.beginPath();c.arc(bx,by,12+(3-g.pulse.life+alpha)*4,0,TAU);c.stroke();c.restore();
  }
 }
 function ArrowPad({turn}){
  return <div className="orbit-pad" aria-label="Directional controls"><button type="button" className="orbit-up" aria-label="Move up" onClick={()=>turn('up')}>↑</button><button type="button" aria-label="Move left" onClick={()=>turn('left')}>←</button><button type="button" aria-label="Move down" onClick={()=>turn('down')}>↓</button><button type="button" aria-label="Move right" onClick={()=>turn('right')}>→</button></div>
 }
 export default function SecretArcade({onClose}){
- const modal=useRef(null),board=useRef(null),canvas=useRef(null),touch=useRef(null),nextDir=useRef(null),fireRequest=useRef(false);
- const [mode,M]=useState(null),[music,U]=useState(false),[game,G]=useState(()=>newGame()),[paused,P]=useState(false),[best,B]=useState(()=>{try{return Math.max(0,Number(localStorage.getItem('solafliy-orbit-best'))||0)}catch{return 0}});
+ const modal=useRef(null),board=useRef(null),canvas=useRef(null),touch=useRef(null),nextDir=useRef(null);
+ const [mode,M]=useState(null),[music,U]=useState(false),[game,G]=useState(()=>newGame()),[paused,P]=useState(false),[leaderboard,LB]=useState(false),[pending,PN]=useState(readPending),[best,B]=useState(()=>{try{return Math.max(0,Number(localStorage.getItem(BEST_KEY))||0)}catch{return 0}});
  const gameRef=useRef(game);
  const commitGame=next=>{gameRef.current=next;G(next)};
- const isPlaying=mode!==null&&game.status==='running'&&!paused;
+ const isPlaying=mode!==null&&game.status==='running'&&!paused&&!leaderboard;
+ const targetReady=game.meteors.some(m=>m.warning===0)||!!(game.boss?.hp>0);
+ const showLeaderboard=()=>{if(gameRef.current.status==='running')P(true);LB(true)};
+ const closeLeaderboard=()=>{LB(false);requestAnimationFrame(()=>board.current?.focus())};
+ const clearPending=()=>{PN(null);try{sessionStorage.removeItem(PENDING_KEY)}catch{}};
  useEffect(()=>{const dialog=modal.current;dialog.showModal();const prev=document.body.style.overflow;document.body.style.overflow='hidden';document.body.classList.add('arcade-open');return()=>{document.body.style.overflow=prev;document.body.classList.remove('arcade-open');dialog.close()}},[]);
- useEffect(()=>{if(game.score>best){B(game.score);try{localStorage.setItem('solafliy-orbit-best',String(game.score))}catch{}}},[game.score,best]);
+ useEffect(()=>{if(game.score>best){B(game.score);try{localStorage.setItem(BEST_KEY,String(game.score))}catch{}}},[game.score,best]);
+ useEffect(()=>{if((game.status==='over'||game.status==='won')&&game.score>0){const run={score:game.score,apples:game.notes,bossDefeated:game.bossDefeated};PN(old=>{const next=!old||run.score>old.score?run:old;try{sessionStorage.setItem(PENDING_KEY,JSON.stringify(next))}catch{}return next;})}},[game.status,game.score,game.notes,game.bossDefeated]);
  useEffect(()=>{
-   if(mode===null)return;
+   if(mode===null||leaderboard)return;
    if(!isPlaying){draw(canvas.current,gameRef.current);return;}
    // Fixed-step gameplay at the established difficulty, interpolated rendering at display refresh rate.
    let raf=0,last=performance.now(),acc=0,previous=gameRef.current;
@@ -110,45 +132,46 @@ export default function SecretArcade({onClose}){
      let current=gameRef.current,step=tickMs(current.notes);
      if(acc>=step){
        acc-=step;previous=current;
-       const dir=nextDir.current;nextDir.current=null;const fire=fireRequest.current;fireRequest.current=false;
-       current=tickGame(current,dir||current.dir,Math.random,fire);commitGame(current);step=tickMs(current.notes);
+       const dir=nextDir.current;nextDir.current=null;
+       current=tickGame(current,dir||current.dir,Math.random);commitGame(current);step=tickMs(current.notes);
      }
      const ended=current.status!=='running';
      draw(canvas.current,current,previous,ended?1:Math.min(1,acc/step),now);
      if(!ended)raf=requestAnimationFrame(frame);
    }
    raf=requestAnimationFrame(frame);return()=>cancelAnimationFrame(raf);
- },[isPlaying,mode,game.status]);
+ },[isPlaying,mode,game.status,leaderboard]);
  useEffect(()=>{const hide=()=>{if(document.hidden){P(true);U(false)}};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  function choose(withMusic){M(withMusic?'music':'silent');U(withMusic);P(false);requestAnimationFrame(()=>board.current?.focus());}
- function restart(){nextDir.current=null;fireRequest.current=false;commitGame(newGame());P(false);requestAnimationFrame(()=>board.current?.focus())}
+ function restart(){nextDir.current=null;commitGame(newGame());P(false);requestAnimationFrame(()=>board.current?.focus())}
  function start(){if(gameRef.current.status==='ready')commitGame({...gameRef.current,status:'running'});P(false);board.current?.focus()}
  function turn(name){
    const g=gameRef.current;if(g.status==='over'||g.status==='won')return;
-   if(!nextDir.current)nextDir.current=steer(g.dir,DIRECTIONS[name]);
+   if(!nextDir.current){const next=steer(g.dir,DIRECTIONS[name]);if(next!==g.dir)nextDir.current=next;}
    if(g.status==='ready')start();
    board.current?.focus();
  }
- function firePulse(){if(gameRef.current.status!=='running'||paused||gameRef.current.pulseCooldown>0)return;fireRequest.current=true;board.current?.focus()}
+ function firePulse(){if(gameRef.current.status!=='running'||paused||leaderboard)return;const next=launchPulse(gameRef.current);if(next!==gameRef.current)commitGame(next);board.current?.focus()}
  function key(e){
-   if(mode===null)return;
+   if(mode===null||leaderboard||e.target?.matches?.('input,textarea,select'))return;
    const name=controls[e.key]||controls[e.key.toLowerCase()];
    if(name){e.preventDefault();turn(name)}
-   else if(e.key.toLowerCase()==='f'){e.preventDefault();if(!e.repeat)firePulse()}
+   else if(e.key.toLowerCase()==='f'){e.preventDefault();firePulse()}
    else if(e.code==='Space'&&e.target===board.current){e.preventDefault();if(game.status==='ready')start();else if(game.status==='running')P(p=>!p)}
  }
  const over=game.status==='over'||game.status==='won';
  return createPortal(<dialog className="orbit-dialog" data-music={music} ref={modal} aria-label="Eat Your Playlist - Space Defenders Edition" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===modal.current)onClose()}} onKeyDown={key}><section className="orbit-shell">
  <header className="orbit-heading"><div><div className="orbit-kicker">SECRET ARCADE · SOLAFLIY</div><h2>eat your playlist<span>.</span></h2><div className="orbit-edition">SPACE DEFENDERS EDITION</div></div><button type="button" className="orbit-close" aria-label="Close game" title="Close (Esc)" onClick={onClose}>×</button></header>
- {mode===null?<div className="orbit-gate"><div className="orbit-glyph" aria-hidden="true">♪</div><h3>Found the little singer.</h3><p>A little hungry caterpillar in a neon space arcade. Eat apples, grow your trail, and defend yourself while listening to Joji. Would you like music while you play?</p><div className="orbit-choice"><button type="button" autoFocus onClick={()=>choose(false)}>No · play silently</button><button type="button" className="orbit-primary" onClick={()=>choose(true)}>Yes · play Joji</button></div><small>Music is optional each time. YouTube may play ads. Prefer your own player? <a href="https://open.spotify.com/album/7MLyEn1CPizpS8bjZ7zzrT" target="_blank" rel="noopener noreferrer">Open the album on Spotify</a> and choose silent play. Esc or click outside to leave.</small></div>:<>
+ {leaderboard?<ArcadeLeaderboard pending={pending} onSaved={clearPending} onBack={closeLeaderboard}/>:mode===null?<div className="orbit-gate"><div className="orbit-glyph" aria-hidden="true">♪</div><h3>Found the little singer.</h3><p>A little hungry caterpillar in a neon space arcade. Eat apples, grow your trail, and defend yourself while listening to Joji. Would you like music while you play?</p><div className="orbit-choice"><button type="button" autoFocus onClick={()=>choose(false)}>No · play silently</button><button type="button" className="orbit-primary" onClick={()=>choose(true)}>Yes · play Joji</button><button type="button" onClick={showLeaderboard}>Leaderboard{pending?' · unsaved score':''}</button></div><small>Music is optional each time. YouTube may play ads. Prefer your own player? <a href="https://open.spotify.com/album/7MLyEn1CPizpS8bjZ7zzrT" target="_blank" rel="noopener noreferrer">Open the album on Spotify</a> and choose silent play. Esc or click outside to leave.</small></div>:<>
  <div className={'orbit-layout'+(music?' orbit-with-music':'')}>
  <div className="orbit-play">
- <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span><span>Best <strong>{best}</strong></span><span>Speed <strong>{speedLevel(game.notes)}</strong></span><span className="orbit-shields">Shield <strong aria-label={game.shields+' of '+MAX_SHIELDS+' shields'}>{'◆'.repeat(game.shields)}<i>{'◇'.repeat(MAX_SHIELDS-game.shields)}</i></strong></span></div>
+ <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span><span>Best <strong>{best}</strong></span><span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong aria-label={game.shields?'One shield charged':(game.notes%APPLES_PER_SHIELD)+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shields?'◆ Ready':<i>{'◇ '+game.notes%APPLES_PER_SHIELD+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
+ {game.boss&&<div className="orbit-boss-state" role="status"><strong>Final defender</strong><span aria-label={game.boss.hp+' of '+BOSS_HP+' boss health'}>{'■'.repeat(game.boss.hp)}{'□'.repeat(BOSS_HP-game.boss.hp)} · {game.boss.hp}/{BOSS_HP}</span></div>}
  <div className="orbit-board" ref={board} tabIndex={0} aria-label="Caterpillar game board. Arrow keys or WASD to steer. F to fire. Space to pause." onPointerDown={e=>{if(e.pointerType!=='mouse'){touch.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)}}} onPointerUp={e=>{if(!touch.current)return;const dx=e.clientX-touch.current.x,dy=e.clientY-touch.current.y;touch.current=null;if(Math.max(Math.abs(dx),Math.abs(dy))>14)turn(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')}} onPointerCancel={()=>{touch.current=null}}>
  <canvas ref={canvas} width={W} height={H} aria-hidden="true"/>
- {(game.status==='ready'||over||paused)&&<div className="orbit-overlay"><div><h3>{over?(game.status==='won'?'Orbit complete':'Lost in space'):paused?'Paused':'Ready to drift?'}</h3><p>{over?game.reason:paused?'Take a breather.':'Eat apples to grow and recharge your shield. Wrap around edges and fire pulses at incoming meteors.'}</p><button type="button" className="orbit-primary" onClick={over?restart:start}>{over?'Play again':paused?'Resume':'Start game'}</button></div></div>}
+ {(game.status==='ready'||over||paused)&&<div className="orbit-overlay"><div><h3>{over?(game.status==='won'?'Orbit complete':'Lost in space'):paused?'Paused':'Ready to drift?'}</h3><p>{over?game.reason:paused?'Take a breather.':'Every 5 apples earns one whole-body hit shield. F locks onto defenders; reach 800 to face the boss.'}</p><button type="button" className="orbit-primary" onClick={over?restart:start}>{over?'Play again':paused?'Resume':'Start game'}</button>{over&&game.score>0&&<button type="button" className="orbit-save-run" onClick={showLeaderboard}>Save score / leaderboard</button>}</div></div>}
  </div>
- <div className="orbit-under"><p>Arrow keys / WASD or swipe. F fires a pulse. Red lanes warn of incoming meteors; only the head takes damage.</p><div><button type="button" className="orbit-pulse" onClick={firePulse} disabled={!isPlaying||game.pulseCooldown>0} aria-label="Fire defender pulse">{game.pulseCooldown>0?'Pulse '+Math.ceil(game.pulseCooldown*tickMs(game.notes)/1000)+'s':'⚡ Fire pulse · F'}</button><button type="button" onClick={()=>P(p=>!p)} disabled={game.status!=='running'}>{paused?'Resume':'Pause'}</button><button type="button" onClick={restart}>Restart</button><button type="button" onClick={()=>U(m=>!m)} aria-pressed={music}>{music?'Music off':'Music on'}</button></div></div>
+ <div className="orbit-under"><p>Arrows / WASD or swipe. F auto-aims; warnings mark falling defenders. One shield per 5 apples. Any body hit counts.</p><div><button type="button" className="orbit-pulse" onClick={firePulse} disabled={!isPlaying||game.pulseCooldown>0||!targetReady} aria-label="Fire defender pulse">{game.pulseCooldown>0?'Pulse '+(game.pulseCooldown/1000).toFixed(1)+'s':targetReady?'⚡ Fire pulse · F':'No target · F'}</button><button type="button" onClick={()=>P(p=>!p)} disabled={game.status!=='running'}>{paused?'Resume':'Pause'}</button><button type="button" onClick={restart}>Restart</button><button type="button" onClick={()=>U(m=>!m)} aria-pressed={music}>{music?'Music off':'Music on'}</button><button type="button" onClick={showLeaderboard}>Leaderboard</button></div></div>
  <ArrowPad turn={turn}/>
  </div>
  {music&&<aside className="orbit-music"><div className="orbit-kicker">ON THE RECORD</div><h3>Joji radio</h3><p>Piss In The Wind + the ballads.</p><iframe title="Joji official music playlist" src={musicURL} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><small>YouTube may include ads. If playback is blocked, press Play.</small><a href="https://open.spotify.com/album/7MLyEn1CPizpS8bjZ7zzrT" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a></aside>}

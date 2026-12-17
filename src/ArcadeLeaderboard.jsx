@@ -1,0 +1,49 @@
+import React,{useEffect,useState,useSyncExternalStore} from 'react';
+import {subscribeAccount,getAccountSnapshot,signIn,loadArcadeLeaderboard,submitArcadeScore,removeArcadeScore} from './accountStorage.js';
+
+export default function ArcadeLeaderboard({pending,onSaved,onBack}){
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const [rows,R]=useState([]),[alias,A]=useState(''),[busy,B]=useState(false),[message,M]=useState(''),[loading,L]=useState(false);
+ const userId=auth.user?.id;
+ useEffect(()=>{
+   let alive=true;R([]);A('');M('');L(false);
+   if(auth.state!=='signed-in'||!userId)return;
+   L(true);loadArcadeLeaderboard().then(result=>{
+     if(!alive)return;const data=Array.isArray(result)?result:[];R(data);A(data.find(x=>x.is_you)?.alias||'');
+   }).catch(()=>{if(alive)M('Could not load leaderboard. Try again.');}).finally(()=>{if(alive)L(false);});
+   return()=>{alive=false;};
+ },[auth.state,userId]);
+ async function run(task){
+   if(busy||auth.state!=='signed-in')return;B(true);M('');
+   try{await task()}catch{if(getAccountSnapshot().user?.id===userId)M('Unable to complete the request. Please try again.')}
+   finally{B(false)}
+ }
+ async function refresh(){
+   const result=await loadArcadeLeaderboard();
+   if(getAccountSnapshot().user?.id!==userId)return;
+   R(Array.isArray(result)?result:[]);
+ }
+ function save(e){
+   e.preventDefault();const nick=alias.trim();
+   if(!pending||!(/^[A-Za-z0-9 _.-]{2,20}$/.test(nick)))return;
+   run(async()=>{
+     const saved=await submitArcadeScore(nick,pending);
+     if(getAccountSnapshot().user?.id!==userId)return;
+     onSaved();M(Number(saved)>pending.score?'Your higher account record was retained.':'Score saved to your Google account.');await refresh();
+   });
+ }
+ const own=rows.find(x=>x.is_you);
+ return <section className="orbit-leaderboard" aria-label="Arcade leaderboard">
+   <div className="orbit-rank-heading"><h3>Leaderboard</h3><button type="button" onClick={onBack}>← Back</button></div>
+   <p className="orbit-rank-note">Season 2 · Best run per player. Only signed-in readers can view the rankings. Your Google email stays private; choose a nickname.</p>
+   {pending&&<div className="orbit-pending"><strong>Unsaved run: {pending.score.toLocaleString()} pts</strong><span>{pending.apples} apples{pending.bossDefeated?' · Final defender defeated':''}</span></div>}
+   {auth.state!=='signed-in'?<div className="orbit-rank-signin"><p>{auth.state==='unavailable'?'Account connection unavailable.':'Sign in with Google to view rankings or save a run across devices.'}</p><button className="orbit-primary" type="button" onClick={()=>signIn()}>Sign in with Google</button>{pending&&<small>After signing in, reopen the singing firefly and Leaderboard. Your unsaved run stays in this tab until you submit it.</small>}</div>:<>
+     {pending&&<form className="orbit-rank-form" onSubmit={save}><label>Nickname <input value={alias} onChange={e=>A(e.target.value)} maxLength={20} placeholder="e.g. Solafliy" required autoComplete="off" /></label><button type="submit" className="orbit-primary" disabled={busy||!(/^[A-Za-z0-9 _.-]{2,20}$/.test(alias.trim()))}>Save score</button></form>}
+     <div className="orbit-rank-tools"><strong>Top 10 {own&&Number(own.rank)>10?' + your rank':''}</strong><button type="button" disabled={busy||loading} onClick={()=>run(refresh)}>Refresh</button></div>
+     {loading?<p role="status">Loading scores…</p>:rows.length?<div className="orbit-rank-scroll"><table><thead><tr><th>Rank</th><th>Player</th><th>Score</th><th>Apples</th></tr></thead><tbody>{rows.map(r=><tr key={r.rank} className={r.is_you?'orbit-rank-you':''}><td>#{r.rank}</td><td>{r.alias}{r.is_you?' (you)':''}{r.boss_defeated?<span title="Final defender defeated"> ★</span>:null}</td><td>{Number(r.score).toLocaleString()}</td><td>{r.apples}</td></tr>)}</tbody></table></div>:<p>No scores yet. Be the first!</p>}
+     {own&&<button className="orbit-remove-score" type="button" disabled={busy} onClick={()=>{if(confirm('Remove your published leaderboard score? Your local personal best is not affected.'))run(async()=>{await removeArcadeScore();await refresh();M('Your leaderboard entry was removed.');})}}>Remove my score</button>}
+   </>}
+   {message&&<p role="status" className="orbit-rank-note">{message}</p>}
+   <small>Friendly leaderboard; scores are reported by the browser, not independently verified for competitive play.</small>
+ </section>;
+}

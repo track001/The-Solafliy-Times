@@ -1,49 +1,77 @@
 export const COLS=24,ROWS=18;
 export const DIRECTIONS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-export const MAX_SHIELDS=3, PULSE_COOLDOWN=45;
-export const equal=(a,b)=>a&&b&&a.x===b.x&&a.y===b.y;
+export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=2200;
+export const equal=(a,b)=>!!a&&!!b&&a.x===b.x&&a.y===b.y;
 const wrap=(n,max)=>(n+max)%max;
 const wrapCell=p=>({x:wrap(p.x,COLS),y:wrap(p.y,ROWS)});
-// Interpolate short paths across wrapped edges without changing grid collision rules.
 export function interpolateWrapped(from,to,alpha,size){let delta=to-from;if(delta>size/2)delta-=size;if(delta<-size/2)delta+=size;return from+delta*Math.max(0,Math.min(1,alpha));}
 export const tickMs=notes=>Math.max(145,205-Math.floor(notes/4)*7);
 export const speedLevel=notes=>1+Math.min(8,Math.floor(notes/4));
 export function pickFood(snake,meteors,rng=Math.random){
+ const occupied=new Set(snake.map(p=>p.y*COLS+p.x));
+ const dangerous=new Set(meteors.filter(m=>!m.warning).map(m=>m.y*COLS+m.x));
  const cells=[];
- for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(!snake.some(p=>equal(p,{x,y}))&&!meteors.some(m=>m.x===x&&Math.max(0,m.y)===y))cells.push({x,y});
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(!occupied.has(y*COLS+x)&&!dangerous.has(y*COLS+x))cells.push({x,y});
  return cells.length?cells[Math.min(cells.length-1,Math.floor(rng()*cells.length))]:null;
 }
 export function newGame(rng=Math.random){
  const snake=[{x:9,y:9},{x:8,y:9},{x:7,y:9}];
- return {snake,dir:DIRECTIONS.right,food:pickFood(snake,[],rng),meteors:[],bolts:[],tick:0,notes:0,score:0,shields:2,pulseCooldown:0,flash:0,status:'ready',reason:''};
+ return {snake,dir:DIRECTIONS.right,food:pickFood(snake,[],rng),meteors:[],tick:0,notes:0,score:0,shields:0,pulseCooldown:0,pulse:null,flash:0,shieldFlash:0,status:'ready',reason:'',boss:null,bossDefeated:false};
 }
 export function steer(current,next){return next&&!(current.x+next.x===0&&current.y+next.y===0)?next:current;}
-export function tickGame(game,direction=game.dir,rng=Math.random,fire=false){
- if(game.status==='over'||game.status==='won')return game;
+function activateBoss(game){
+ if(game.score<BOSS_SCORE||game.boss||game.bossDefeated||game.status!=='running')return game;
+ return {...game,meteors:[],boss:{hp:BOSS_HP,x:Math.floor(COLS/2),age:0},flash:6};
+}
+// Assisted aim: prioritize the meteor closest to any segment; ties favor lower, nearer impacts.
+// No wasted shot or cooldown when nothing is targetable. Update at the input event, not at the next movement tick.
+export function firePulse(game){
+ if(game.status!=='running'||game.pulseCooldown>0)return game;
+ const active=game.meteors.filter(m=>m.warning===0);
+ const distance=m=>Math.min(...game.snake.map(p=>Math.abs(p.x-m.x)+Math.abs(p.y-m.y)));
+ active.sort((a,b)=>distance(a)-distance(b)||b.y-a.y);
+ const target=active[0]||(game.boss&&game.boss.hp>0?{x:game.boss.x,y:1,boss:true}:null);
+ if(!target)return game;
+ const pulse={from:{...game.snake[0]},to:{x:target.x,y:target.y},life:3};
+ let next={...game,pulse,pulseCooldown:PULSE_COOLDOWN_MS,flash:4};
+ if(target.boss){
+   const hp=game.boss.hp-1;
+   next={...next,boss:{...game.boss,hp}};
+   if(hp===0)return {...next,bossDefeated:true,meteors:[],score:game.score+BOSS_BONUS,status:'won',reason:'Final defender defeated! Orbit complete.'};
+ }else next={...next,meteors:game.meteors.filter(m=>m!==target),score:game.score+10};
+ return activateBoss(next);
+}
+export function tickGame(game,direction=game.dir,rng=Math.random){
+ if(game.status!=='running')return game;
  const dir=steer(game.dir,direction),tick=game.tick+1,head=wrapCell({x:game.snake[0].x+dir.x,y:game.snake[0].y+dir.y});
  const eating=equal(head,game.food),body=eating?game.snake:game.snake.slice(0,-1);
- const fail=reason=>({...game,dir,tick,status:'over',reason});
- if(body.some(p=>equal(p,head)))return fail('You crossed your own trail.');
+ if(body.some(p=>equal(p,head)))return {...game,dir,tick,status:'over',reason:'You crossed your own trail. Shields protect against defenders, not your own body.'};
  const snake=[head,...body],notes=game.notes+Number(eating);
- let score=game.score+(eating?10:0),shields=game.shields,flash=Math.max(0,game.flash-1),pulseCooldown=Math.max(0,game.pulseCooldown-1);
- if(eating||tick%110===0)shields=Math.min(MAX_SHIELDS,shields+1);
+ let score=game.score+(eating?10:0),shields=game.shields,flash=Math.max(0,game.flash-1),shieldFlash=Math.max(0,game.shieldFlash-1);
+ const pulseCooldown=Math.max(0,game.pulseCooldown-tickMs(game.notes)),pulse=game.pulse?.life>1?{...game.pulse,life:game.pulse.life-1}:null;
+ if(eating&&notes%APPLES_PER_SHIELD===0)shields=MAX_SHIELDS;
+ // A collision is checked against the entire new body, including crossing a meteor's previous cell.
  let meteors=game.meteors.map(m=>m.warning>0?{...m,warning:m.warning-1,y:m.warning===1?0:-1}:tick%3===0?{...m,y:m.y+1}:m).filter(m=>m.y<ROWS);
- // Pulse bolts travel one cell every tick, in the direction of the snake's head.
- let bolts=game.bolts.map(b=>({...b,x:b.x+b.dx,y:b.y+b.dy})).filter(b=>b.x>=0&&b.x<COLS&&b.y>=0&&b.y<ROWS);
- if(fire&&pulseCooldown===0){const target=wrapCell({x:head.x+dir.x,y:head.y+dir.y});bolts.push({...target,dx:dir.x,dy:dir.y});pulseCooldown=PULSE_COOLDOWN;}
- meteors=meteors.filter(m=>{const hit=m.warning===0&&bolts.findIndex(b=>equal(b,m));if(hit!==false&&hit>=0){bolts.splice(hit,1);score+=5;flash=4;return false}return true});
- // Only the pilot (head) can take meteor damage. A growing musical trail does not.
- const strikes=meteors.filter(m=>m.warning===0&&(equal(m,head)||game.meteors.some(old=>old.x===m.x&&old.warning===0&&equal(old,head))));
- if(strikes.length){
-   if(shields<1)return fail('Your shields ran out. Try collecting more apples or firing a pulse.');
-   shields--;flash=8;meteors=meteors.filter(m=>!strikes.includes(m));
- }
- // A long opening runway and a slower, capped encounter rate prevent crowded lanes.
- const interval=notes>=12?52:notes>=6?65:85,maxMeteors=notes>=12?2:1;
- if(tick>=85&&tick%interval===0&&meteors.length<maxMeteors){
-   const cols=Array.from({length:COLS},(_,i)=>i).filter(x=>!meteors.some(m=>m.x===x)&&game.food?.x!==x&&Math.abs(x-head.x)>2);
-   if(cols.length)meteors.push({x:cols[Math.min(cols.length-1,Math.floor(rng()*cols.length))],y:-1,warning:12});
- }
+ const strikes=meteors.filter(m=>m.warning===0&&snake.some(p=>equal(p,m)||game.meteors.some(old=>old.id===m.id&&old.warning===0&&equal(old,p))));
+ let boss=game.boss;
+ if(boss)boss={...boss,age:boss.age+1,x:Math.round((COLS-1)/2+Math.sin((boss.age+1)*.065)*(COLS/2-3))};
  const food=eating?pickFood(snake,meteors,rng):game.food;
- return {snake,dir,food,meteors,bolts,tick,notes,score,shields,pulseCooldown,flash,status:food?'running':'won',reason:food?'':'You ate every apple!'};
+ const next={...game,snake,dir,food,meteors,tick,notes,score,shields,pulseCooldown,pulse,flash,shieldFlash,boss};
+ if(strikes.length>shields){
+   return {...next,shields:0,shieldFlash:shields?8:0,status:'over',reason:shields?'Two defenders struck in quick succession. Your shield absorbed only one hit.':'A defender struck your caterpillar. Eat five apples to earn a one-hit shield.'};
+ }
+ if(strikes.length){shields-=strikes.length;shieldFlash=9;meteors=meteors.filter(m=>!strikes.includes(m));}
+ // Standard encounters are spaced out; the boss introduces two warned lanes at a time.
+ const interval=notes>=12?54:notes>=6?66:85,maxMeteors=notes>=12?2:1;
+ const spawn=boss?boss.age>=20&&boss.age%44===20:tick>=85&&tick%interval===0;
+ if(spawn&&meteors.length<(boss?2:maxMeteors)){
+   const slots=boss?Math.min(2-meteors.length,2):1;
+   for(let i=0;i<slots;i++){
+     const cols=Array.from({length:COLS},(_,x)=>x).filter(x=>!meteors.some(m=>Math.abs(m.x-x)<(boss?3:1))&&game.food?.x!==x&&Math.abs(x-head.x)>2);
+     if(!cols.length)break;
+     const x=cols[Math.min(cols.length-1,Math.floor(rng()*cols.length))];
+     meteors.push({id:tick+':'+x,x,y:-1,warning:boss?12:14});
+   }
+ }
+ return activateBoss({...next,meteors,shields,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
 }
