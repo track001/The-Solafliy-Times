@@ -2,6 +2,15 @@ import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime
 from pathlib import Path
 p=Path('public/data/edition.json')
 old=json.loads(p.read_text()) if p.exists() else {}
+from zoneinfo import ZoneInfo
+today=datetime.datetime.now(ZoneInfo('America/Denver')).date()
+def period(value, weekly=False):
+    try:
+        dt=datetime.datetime.fromisoformat(value.replace('Z','+00:00')).astimezone(ZoneInfo('America/Denver')).date()
+        return tuple(dt.isocalendar()[:2]) if weekly else dt
+    except (ValueError,TypeError,AttributeError): return None
+career_due=period(old.get('careerFeed',{}).get('updated'))!=today
+dining_due=period(old.get('diningUpdated'),True)!=tuple(today.isocalendar()[:2])
 queries={'Chess':'chess tournament grandmaster chess.com','Quantitative Finance':'Jane Street quantitative finance probability research','Speedcubing':'WCA speedcubing Rubiks cube records algorithms','Digital Signal Processing':'digital signal processing research filters FPGA','Electrical Engineering':'electrical engineering embedded hardware IEEE','Career Opportunities':'entry level electrical engineer signal processing Colorado Seattle jobs','The Human Element':'psychology emotional intelligence communication Greater Good Psyche Substack','Competition Climbing':'competition climbing USA Climbing Colorado events','Restaurant of the Week':'omakase Japanese restaurant Denver Colorado Springs'}
 def collect(pair):
     name,q=pair
@@ -28,9 +37,9 @@ def regional(pair):
 queries.pop('Career Opportunities')
 queries.pop('Restaurant of the Week')
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-    jobs=list(pool.map(regional,[(region,roles+' '+location+' hiring jobs') for region,location in regions]))
+    jobs=list(pool.map(regional,[(region,roles+' '+location+' hiring jobs') for region,location in regions])) if career_due else []
     sections=dict(pool.map(collect,queries.items()))
-    dining=list(pool.map(regional,[('Colorado Springs','"Colorado Springs" (Japanese OR Korean OR Vietnamese OR Taiwanese OR omakase) restaurant'),('Denver metro','Denver (omakase OR Japanese OR Korean OR Taiwanese OR Asian) restaurant')]))
+    dining=list(pool.map(regional,[('Colorado Springs','"Colorado Springs" (Japanese OR Korean OR Vietnamese OR Taiwanese OR omakase) restaurant'),('Denver metro','Denver (omakase OR Japanese OR Korean OR Taiwanese OR Asian) restaurant')])) if dining_due else []
 sections={'Career Opportunities':[a for group in jobs for a in group] or old.get('sections',{}).get('Career Opportunities',[]),'Restaurants of the Week':[dict(a,summary='Dining discovery lead; cuisine, menu and standout details require verification.') for group in dining for a in group[:1]] or old.get('sections',{}).get('Restaurants of the Week',[]),**sections}
 if not any(sections.values()): raise SystemExit('No feeds available; retaining previous edition')
 
@@ -288,4 +297,14 @@ sections['AI & Emerging Technology']=list(ai_stories.values())[:100]
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
-p.write_text(json.dumps({'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career_feed()},indent=2,ensure_ascii=False))
+career=old.get('careerFeed',{})
+if career_due:
+    fresh=career_feed()
+    if fresh.get('checked',0)>0 and fresh.get('jobs'):
+        career=fresh
+    elif not career:
+        career=fresh
+dining_updated=old.get('diningUpdated')
+if dining_due and any(dining):
+    dining_updated=datetime.datetime.now(datetime.timezone.utc).isoformat()
+p.write_text(json.dumps({'diningUpdated':dining_updated,'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career},indent=2,ensure_ascii=False))
