@@ -1,3 +1,4 @@
+import {deskURLIdentity} from './deskLinks.js';
 export const REGIONS=[['COS','Colorado Springs'],['DEN','Denver Metro'],['WA','Seattle / Bellevue'],['IL','Chicago Metro']];
 export const REGION_NOTES={COS:'Local priority',DEN:'Intermediate option · includes nearby Boulder',WA:'Long-term option · Puget Sound',IL:'Long-term option'};
 export const TRACKS=['DSP / RF & Communications','FPGA / Digital Design','Embedded / Firmware','Electrical / Hardware','Systems / Test','Quant / Low-latency Engineering'];
@@ -71,13 +72,7 @@ export function jobPay(job,region='All'){
  const named=markets.map(m=>REGIONS.find(([k])=>k===m.key)[1]).join(' / ');
  return {kind:'estimate',label:'Est. $'+low+'–'+high+'k/yr',reason:missing+' Approximate '+named+' EE market benchmark: 2025 BLS occupational '+(experienced?'25th to 50th':'10th to 25th')+' wage percentiles, rounded outward. These are not experience-specific salary data; specialty, employer, location and total compensation can differ.',sources:[...new Map(markets.map(m=>[m.url,{label:'BLS 2025 EE wage data · '+REGIONS.find(([k])=>k===m.key)[1],url:m.url}])).values()]};
 }
-export function jobIdentity(url){
- try{const u=new URL(url);const id=u.searchParams.get('gh_jid')||(/greenhouse\.io$/i.test(u.hostname)?u.pathname.match(/\/jobs\/(\d+)/)?.[1]:null);
- if(id)return 'greenhouse:'+id;
- for(const k of [...u.searchParams.keys()])if(/^utm_|^(gh_src|lever-source|source|ref)$/i.test(k))u.searchParams.delete(k);
- u.hash='';u.searchParams.sort();return u.toString().replace(/\/$/,'');
- }catch{return String(url||'')}
-}
+export function jobIdentity(url){return deskURLIdentity(url,'job');}
 export function savedJobId(job,saved){
  const direct='job:'+job.url;
  if(saved[direct])return direct;
