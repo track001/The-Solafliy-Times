@@ -294,6 +294,48 @@ for lane,articles in ai_groups.items():
 for a in old.get('sections',{}).get('AI & Emerging Technology',[]):
     if a.get('lane'): ai_stories.setdefault(a['url'],a)
 sections['AI & Emerging Technology']=list(ai_stories.values())[:100]
+
+def briefing_pick(items, category, limit=5):
+    import re
+    from datetime import datetime, timezone
+    from email.utils import parsedate_to_datetime
+    routine = r'\b(patch notes|changelog|release notes|hotfix|bug fixes|maintenance update|weekly update|minor update|driver update)\b'
+    impact = r'\b(exploited|zero.day|breach|ransomware|critical|emergency|outage|recall|contract award|awarded|launch|mission|breakthrough|first ascent|world record|championship|major release|regulation|sanction|deadline|vulnerability|exploit|acquisition|benchmark|research|study|demonstrat\w*|architecture|prototype)\b'
+    topics = r'\b(fpga|asic|dsp|signal processing|embedded|radar|rf|semiconductor|hardware|market microstructure|quantitative|low.latency|electrical engineering|chess|speedcubing|climbing|bouldering|artificial intelligence|llm)\b'
+    ranked=[]
+    seen=[]
+    for a in items:
+        title=a.get('title','')
+        if not title: continue
+        body=title+' '+str(a.get('summary',''))[:500]
+        if re.search(routine,title,re.I) and not re.search(r'\b(exploited|zero.day|critical|security advisory|emergency)\b',title,re.I): continue
+        raw=a.get('published') or a.get('date') or ''
+        try:
+            stamp=datetime.fromisoformat(raw.replace('Z','+00:00'))
+        except Exception:
+            try: stamp=parsedate_to_datetime(raw)
+            except Exception: continue
+        if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
+        age=(datetime.now(timezone.utc)-stamp).total_seconds()/86400
+        if age>14 or age < -1: continue
+        hits=len(re.findall(impact,title,re.I))
+        relevance=len(re.findall(topics,title,re.I))
+        research='arxiv' in str(a.get('source','')).lower()
+        score=hits*4+relevance*3+min(2,len(re.findall(topics,body,re.I)))+ (2 if research else 0)
+        if score<5: continue
+        ranked.append((score,stamp,a,research))
+    out=[]
+    papers=0
+    for score,stamp,a,research in sorted(ranked,key=lambda x:(x[0],x[1]),reverse=True):
+        words=set(re.findall(r'[a-z0-9]{3,}',a['title'].lower()))
+        if any(len(words & prior)/max(1,len(words | prior))>=.55 for prior in seen): continue
+        if research and papers>=2: continue
+        seen.append(words);out.append(a);papers+=int(research)
+        if len(out)>=limit: break
+    return out
+
+
+sections={k:briefing_pick(v,k) if k not in ('Restaurants of the Week','The Human Element','Daily Games') and isinstance(v,list) else v for k,v in sections.items()}
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
