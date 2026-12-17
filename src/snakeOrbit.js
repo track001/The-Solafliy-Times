@@ -4,6 +4,8 @@ export const MAX_SHIELDS=3, PULSE_COOLDOWN=45;
 export const equal=(a,b)=>a&&b&&a.x===b.x&&a.y===b.y;
 const wrap=(n,max)=>(n+max)%max;
 const wrapCell=p=>({x:wrap(p.x,COLS),y:wrap(p.y,ROWS)});
+// Interpolate short paths across wrapped edges without changing grid collision rules.
+export function interpolateWrapped(from,to,alpha,size){let delta=to-from;if(delta>size/2)delta-=size;if(delta<-size/2)delta+=size;return from+delta*Math.max(0,Math.min(1,alpha));}
 export const tickMs=notes=>Math.max(145,205-Math.floor(notes/4)*7);
 export const speedLevel=notes=>1+Math.min(8,Math.floor(notes/4));
 export function pickFood(snake,meteors,rng=Math.random){
@@ -33,7 +35,7 @@ export function tickGame(game,direction=game.dir,rng=Math.random,fire=false){
  // Only the pilot (head) can take meteor damage. A growing musical trail does not.
  const strikes=meteors.filter(m=>m.warning===0&&(equal(m,head)||game.meteors.some(old=>old.x===m.x&&old.warning===0&&equal(old,head))));
  if(strikes.length){
-   if(shields<1)return fail('Your shields ran out. Try collecting more notes or firing a pulse.');
+   if(shields<1)return fail('Your shields ran out. Try collecting more apples or firing a pulse.');
    shields--;flash=8;meteors=meteors.filter(m=>!strikes.includes(m));
  }
  // A long opening runway and a slower, capped encounter rate prevent crowded lanes.
@@ -43,5 +45,5 @@ export function tickGame(game,direction=game.dir,rng=Math.random,fire=false){
    if(cols.length)meteors.push({x:cols[Math.min(cols.length-1,Math.floor(rng()*cols.length))],y:-1,warning:12});
  }
  const food=eating?pickFood(snake,meteors,rng):game.food;
- return {snake,dir,food,meteors,bolts,tick,notes,score,shields,pulseCooldown,flash,status:food?'running':'won',reason:food?'':'You collected every note!'};
+ return {snake,dir,food,meteors,bolts,tick,notes,score,shields,pulseCooldown,flash,status:food?'running':'won',reason:food?'':'You ate every apple!'};
 }
