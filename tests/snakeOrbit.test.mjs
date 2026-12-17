@@ -7,7 +7,7 @@ assert.equal(base.shieldActive,false);
 assert.equal(base.shieldApples,0);
 assert.equal(armShield(base),base,'cannot arm an empty shield');
 assert.equal(armShield({...base,status:'ready',shields:1}).shieldActive,false,'cannot arm before start');
-assert.equal(firePulse(base),base,'no wasted cooldown');
+assert.equal(firePulse(base).pulse.hit,false,'empty lane still fires');assert.deepEqual(firePulse(base).pulse.to,{x:COLS-1,y:9});
 let g={...base};
 for(let i=0;i<5;i++){
  g=tickGame({...g,food:{x:g.snake[0].x+1,y:9}});
@@ -45,8 +45,8 @@ g={...base,shieldApples:4,food:{x:10,y:9},meteors:[{id:'fifthapple',x:10,y:9,war
 g={...base,tick:2,meteors:[{id:'fall',x:8,y:8,warning:0}]};assert.equal(tickGame(g).status,'over','falling path hits tail');
 g={...base,meteors:[{id:'warning',x:8,y:-1,warning:5}]};assert.equal(tickGame(g).status,'running');
 g={...base,meteors:[{id:'behind',x:8,y:9,warning:0},{id:'diagonal',x:20,y:16,warning:0}]};
-assert.equal(findPulseTarget(g),null,'non-aligned targets must not enable fire');
-assert.equal(firePulse(g),g,'behind and diagonal targets do not consume a shot');
+assert.equal(findPulseTarget(g),null,'non-aligned targets cannot be hit');
+const miss=firePulse(g);assert.equal(miss.pulse.hit,false);assert.deepEqual(miss.meteors,g.meteors,'behind and diagonal threats remain');assert.equal(miss.score,g.score);
 g={...base,meteors:[{id:'near',x:12,y:9,warning:0},{id:'far',x:20,y:9,warning:0},{id:'diagonal',x:10,y:8,warning:0}]};
 let fired=firePulse(g);assert.equal(fired.meteors.length,2);assert(!fired.meteors.some(m=>m.id==='near'));assert.equal(fired.score,10);assert.equal(fired.pulseCooldown,PULSE_COOLDOWN_MS);assert.equal(firePulse(fired),fired);assert.deepEqual(fired.pulse.to,{x:12,y:9});
 assert.equal(fired.pulse.from.y,fired.pulse.to.y,'horizontal shot stays on row');
@@ -59,7 +59,7 @@ let wingShot=firePulse({...bossStage,snake:[{x:wingX,y:10},{x:wingX,y:11},{x:win
 assert.equal(wingShot.boss.hp,BOSS_HP-1,'enlarged wing is a valid straight-shot target');
 assert.deepEqual(wingShot.pulse.to,{x:wingX,y:BOSS_ROW});
 let beyondWing={...bossStage,snake:[{x:wingX+1,y:10},{x:wingX+1,y:11},{x:wingX+1,y:12}],dir:DIRECTIONS.up};
-assert.equal(firePulse(beyondWing),beyondWing,'a shot outside the enlarged hull still misses');
+assert.equal(firePulse(beyondWing).pulse.hit,false,'a shot outside the enlarged hull still misses');assert.equal(firePulse(beyondWing).boss.hp,BOSS_HP);
 let bellyShot=findPulseTarget({...bossStage,snake:[{x:bossStage.boss.x,y:10}],dir:DIRECTIONS.up});
 assert.equal(bellyShot.cell.y,BOSS_ROW+1,'straight shot reaches nearest visible hull cell');
 assert.equal(bossHullCells(bossStage.boss).length,7);
@@ -73,6 +73,11 @@ g={...base,score:790,meteors:[{id:'trigger',x:11,y:9,warning:0}]};g=firePulse(g)
 g={...base,snake:[{x:23,y:5},{x:22,y:5},{x:21,y:5}],food:{x:0,y:5}};g=tickGame(g);assert.equal(g.snake[0].x,0);assert.equal(g.notes,1);assert.equal(interpolateWrapped(23,0,.5,24),23.5);
 g={...base,shields:1,shieldActive:true,snake:[{x:9,y:9},{x:9,y:8},{x:10,y:8},{x:10,y:9},{x:10,y:10}],food:{x:21,y:15}};assert.equal(tickGame(g,DIRECTIONS.right).status,'over','shield does not protect self collision');
 g={...ready(),notes:0,score:0,pulseCooldown:100};assert.equal(tickGame(g).pulseCooldown,0);
+for(const [name,dir] of Object.entries(DIRECTIONS)){
+ const from={x:9,y:9},ahead={x:from.x+3*dir.x,y:from.y+3*dir.y},side={x:ahead.x+(dir.y?1:0),y:ahead.y+(dir.x?1:0)};
+ const shot=firePulse({...base,dir,meteors:[{...ahead,id:'ahead',warning:0},{...side,id:'side',warning:0}]});
+ assert.equal(shot.pulse.hit,true,name);assert.deepEqual(shot.pulse.to,ahead);assert.equal(shot.meteors[0].id,'side');
+}
 console.log('PASS: empty/ready/armed shield, manual activation, fresh five-apple recharge, no banking or stacking, full-body projectile collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
 
 

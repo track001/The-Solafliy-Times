@@ -18,6 +18,67 @@ function schedule(delay){clearTimeout(timer);if(session)timer=setTimeout(()=>{en
 function clearAccount(message=''){epoch++;clearTimeout(timer);session=null;cache.clear();persist();publish('signed-out',message)}
 const oauth=new URLSearchParams(location.hash.slice(1));
 export const returningFromOAuth=oauth.has('access_token');
+const ARCADE_RESUME=STORE+':arcade-resume',ARCADE_POPUP=STORE+':arcade-popup',ARCADE_TAB=STORE+':arcade-tab';
+const readIntent=key=>{try{const v=JSON.parse(sessionStorage.getItem(key)||'null');return v&&Date.now()-v.at<10*60*1000?v:null}catch{return null}};
+const callback=returningFromOAuth||oauth.has('error')||oauth.has('error_description');
+const popupIntent=readIntent(ARCADE_POPUP);
+const resumeIntent=readIntent(ARCADE_RESUME);
+export const arcadePopupReturn=!!(callback&&popupIntent?.nonce);
+export const returningFromArcadeOAuth=!!(callback&&resumeIntent&&!arcadePopupReturn);
+export const returningArcadeTab=returningFromArcadeOAuth?resumeIntent.tab:null;
+export function rememberArcadeTab(tab){try{sessionStorage.setItem(ARCADE_TAB,tab)}catch{}}
+const authURL=()=>URL+'/auth/v1/authorize?'+new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL});
+function clearIntent(key){try{sessionStorage.removeItem(key)}catch{}}
+function stripCallback(){history.replaceState(null,'',location.pathname+location.search)}
+function oauthSession(){return {access_token:oauth.get('access_token'),refresh_token:oauth.get('refresh_token'),provider_token:oauth.get('provider_token')}}
+function discardOAuth(){for(const k of ['access_token','refresh_token','provider_token','provider_refresh_token'])oauth.delete(k)}
+// A random, short-lived same-origin channel lets the original arcade stay mounted.
+// No credentials are placed in query strings, localStorage, or cross-origin messages.
+export async function completeArcadePopup(){
+ stripCallback();clearIntent(ARCADE_POPUP);
+ const result=returningFromOAuth&&!oauth.has('error')?oauthSession():null;discardOAuth();
+ try{const channel=new BroadcastChannel('solafliy-arcade-auth:'+popupIntent.nonce);channel.postMessage({type:'oauth-result',session:result});channel.close()}catch{}
+ window.close();
+}
+export function signInForArcade({signal,redirectOnly=false}={}){
+ const redirect=()=>{
+   try{sessionStorage.setItem(ARCADE_RESUME,JSON.stringify({at:Date.now(),tab:sessionStorage.getItem(ARCADE_TAB)||'Overview'}))}catch{}
+   location.assign(authURL());
+ };
+ if(redirectOnly||typeof BroadcastChannel==='undefined'||!crypto.randomUUID){redirect();return Promise.resolve('redirect')}
+ const nonce=crypto.randomUUID(),popup=window.open('about:blank','_blank','popup,width=520,height=700');
+ if(!popup){redirect();return Promise.resolve('redirect')}
+ let channel;
+ try{
+   popup.sessionStorage.setItem(ARCADE_POPUP,JSON.stringify({nonce,at:Date.now()}));
+   channel=new BroadcastChannel('solafliy-arcade-auth:'+nonce);
+ }catch{try{popup.close()}catch{}redirect();return Promise.resolve('redirect')}
+ return new Promise((resolve,reject)=>{
+   let settled=false,timer;
+   const stop=()=>{clearTimeout(timer);signal?.removeEventListener('abort',cancel);channel.close();try{popup.close()}catch{}};
+   const cancel=()=>{if(settled)return;settled=true;stop();reject(Error('Google sign-in cancelled. Your score is still here.'))};
+   signal?.addEventListener('abort',cancel,{once:true});
+   timer=setTimeout(()=>{if(settled)return;settled=true;stop();reject(Error('Sign-in window expired. Try again.'))},180000);
+   channel.onmessage=async e=>{
+     if(settled||e.data?.type!=='oauth-result')return;
+     settled=true;stop();
+     const next=e.data.session;
+     if(!next?.access_token){reject(Error('Google sign-in was cancelled. Your score is still here.'));return}
+     try{await adoptArcadeSession(next);resolve('signed-in')}catch{reject(Error('Sign-in could not be verified. Your score is still here.'))}
+   };
+   try{popup.location.replace(authURL())}catch{settled=true;stop();redirect();resolve('redirect')}
+ });
+}
+async function adoptArcadeSession(next){
+ const priorGeneration=epoch;
+ const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
+ if(priorGeneration!==epoch||!user?.id)throw Error('Session changed');
+ const generation=++epoch;clearTimeout(timer);
+ const verified={...next,user};
+ try{await hydrate(verified,generation,false)}catch(e){if(generation===epoch){if(session)schedule();else clearAccount('Google sign-in could not be verified. Try again.')}throw e}
+ if(generation!==epoch)throw Error('Session changed');
+ session=verified;persist();publish('signed-in');schedule();
+}
 export function signIn(connect=false){
  const p=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL});
  if(connect){p.set('scopes',scopes);p.set('prompt','consent')}
@@ -114,10 +175,11 @@ export async function signOut(){
  if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
 }
 export async function initializeAccount(){
- if(oauth.has('access_token')||oauth.has('error'))history.replaceState(null,'',location.pathname+location.search);
- if(oauth.has('error')){clearAccount('Google sign-in was not completed. Try again.');return}
+ if(callback)stripCallback();
+ if(returningFromArcadeOAuth)clearIntent(ARCADE_RESUME);
+ if(oauth.has('error')||oauth.has('error_description')){clearAccount('Google sign-in was not completed. Try again.');return}
  try{
- if(returningFromOAuth){session={access_token:oauth.get('access_token'),refresh_token:oauth.get('refresh_token'),provider_token:oauth.get('provider_token')};for(const key of ['access_token','refresh_token','provider_token','provider_refresh_token'])oauth.delete(key);persist()}
+ if(returningFromOAuth){session=oauthSession();discardOAuth();persist()}
  else {try{session=JSON.parse(sessionStorage.getItem(STORE)||'null')}catch{session=null}}
  if(!session?.access_token){clearAccount();return}
  if(expiry(session.access_token)<=Date.now()+60000&&session.refresh_token){await ensureSession();return}
@@ -125,7 +187,7 @@ export async function initializeAccount(){
  try{
  const user=await raw('/auth/v1/user','GET',undefined,session.access_token);
  if(generation!==epoch)return;
- session={...session,user};persist();await hydrate(session,generation,true);publish('signed-in');schedule();
+ session={...session,user};persist();await hydrate(session,generation,!returningFromArcadeOAuth);publish('signed-in');schedule();
  }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount('Your session expired or was revoked. Sign in again.');return}throw e}
  }catch(e){if(session){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}}
 }

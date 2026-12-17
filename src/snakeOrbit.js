@@ -1,6 +1,6 @@
 export const COLS=24,ROWS=18;
 export const DIRECTIONS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=1300;
+export const MAX_SHIELDS=1, APPLES_PER_SHIELD=5, BOSS_SCORE=800, BOSS_HP=6, BOSS_BONUS=200, PULSE_COOLDOWN_MS=420;
 // The flying fortress occupies five columns across its main hull, with its cockpit/body
 // extending one row above and below the center. Rendering shares this grid geometry.
 export const BOSS_ROW=2, BOSS_HALF_WIDTH=2, BOSS_DRAW_SCALE=1.8;
@@ -55,9 +55,12 @@ export function findPulseTarget(game){
 export function firePulse(game){
  if(game.status!=='running'||game.pulseCooldown>0)return game;
  const target=findPulseTarget(game);
- if(!target)return game;
- const pulse={from:{...game.snake[0]},to:{x:target.cell.x,y:target.cell.y},life:3};
- let next={...game,pulse,pulseCooldown:PULSE_COOLDOWN_MS,flash:4};
+ const head=game.snake[0],dir=game.dir;
+ // Fire on demand, including an empty lane. A shot never wraps, homes, or bends.
+ const edge={x:dir.x>0?COLS-1:dir.x<0?0:head.x,y:dir.y>0?ROWS-1:dir.y<0?0:head.y};
+ const pulse={from:{...head},to:target?{x:target.cell.x,y:target.cell.y}:edge,direction:{...dir},hit:!!target,life:3};
+ let next={...game,pulse,pulseCooldown:PULSE_COOLDOWN_MS,flash:target?4:0};
+ if(!target)return next;
  if(target.boss){
    const hp=game.boss.hp-1;
    next={...next,boss:{...game.boss,hp}};
