@@ -78,3 +78,5 @@
 
 /* AI topic accent: copper rose, distinct from DSP blue, EE green, and quant gold. */
 .edition-app[data-topic="AI & Emerging Technology"]{--tech-accent:#d49a8b}
+
+button.save-star{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;padding:0;margin:0 4px;border:0;background:transparent;color:#91a9be;font-size:23px;line-height:1;box-shadow:none;vertical-align:middle;cursor:pointer}button.save-star[aria-pressed="true"]{color:#e8bc69}button.save-star:hover,button.save-star:focus-visible{color:#e8bc69;background:#63baff15;outline:1px solid #63baff66;border-radius:6px}
