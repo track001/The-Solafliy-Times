@@ -1,0 +1,359 @@
+"""Public engineering job board collector for Solafliy Times.
+Ranks role fit, source confidence and deadlines; never assumes a graduation date,
+clearance, work authorization, or professional experience.
+"""
+import concurrent.futures, datetime, html, json, os, re, urllib.parse, urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from html.parser import HTMLParser
+
+VERSION=2
+REGIONS={
+ 'CO':r'\b(?:Colorado Springs|Colorado|CO|Denver|Boulder|Centennial|Littleton|Aurora|Broomfield|Longmont|Fort Collins|Golden|Loveland|Castle Rock|Englewood|Louisville|Westminster|Lafayette|Brighton|Berthoud|Schriever|Peterson|Fort Carson)\b',
+ 'WA':r'\b(?:WA|Washington State|Seattle|Bellevue|Redmond|Everett|Kent|Renton|Tacoma|Kitsap|Keyport|Bremerton|Silverdale|Bothell|Puget Sound|Tukwila|Greater Seattle)\b|\bWashington,\s*(?:United States|USA)\b',
+ 'IL':r'\b(?:IL|Illinois|Chicago|Schaumburg|Rolling Meadows|Arlington Heights|Naperville|Downers Grove|Elk Grove|Des Plaines|Lake Forest|Lombard|Northbrook)\b',
+}
+TRACKS=[
+ ('Quant / Low-latency Engineering',r'quantitative (?:engineer|developer|software)|quant developer|low.latency (?:engineer|developer|systems)|trading systems engineer'),
+ ('DSP / RF & Communications',r'\bdsp\b|signal processing|\brf\b|radio frequency|microwave|radar engineer|antenna|communications?(?: systems)? engineer|signal integrity|electromagnetic'),
+ ('FPGA / Digital Design',r'\bfpga\b|\bhdl\b|\basic\b|rtl design|digital design|digital logic|verification engineer'),
+ ('Embedded / Firmware',r'embedded|firmware|microcontroller|avionics software|real.time software'),
+ ('Electrical / Hardware',r'electrical|electronics|hardware|avionics|\bpcb\b|circuit design|power engineer|instrumentation|controls engineer'),
+ ('Systems / Test',r'system(?:s)? engineer|systems integration|integration engineer|test engineer|test and evaluation|validation engineer|systems analyst|mission assurance|integration and test|quality engineer'),
+]
+SKILLS={'DSP':r'\bdsp\b|signal processing','RF':r'\brf\b|radio frequency','FPGA':r'\bfpga\b','VHDL':r'\bvhdl\b','Verilog':r'\bverilog\b|systemverilog',
+ 'MATLAB':r'\bmatlab\b','Simulink':r'\bsimulink\b','Python':r'\bpython\b','C/C++':r'\bc\+\+|embedded c|\bc programming\b',
+ 'PCB design':r'\bpcb\b|printed circuit board','Altium / KiCad':r'\baltium\b|\bkicad\b','SPICE':r'\bspice\b','LabVIEW':r'\blabview\b',
+ 'Embedded systems':r'embedded systems?|microcontrollers?','Electrical test':r'oscilloscope|electrical test|hardware test|spectrum analyzer',
+ 'Systems integration':r'systems? integration|integration and test','Linux':r'\blinux\b','Networking':r'networking|ethernet|\budp\b|\btcp\b',
+ 'Low latency':r'low.latency|high.frequency trading','ASIC':r'\basic\b','Digital logic':r'digital logic|digital design','Control systems':r'control systems?'}
+SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|architect|executive|head of|engineer iii|engineer iv|level [345])\b'
+EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad(?:uate)?|graduate engineer|graduate hardware|graduate fpga|engineer i(?!i)|level 1|university graduate|intern(?:ship)?|co.op)\b'
+YEAR=r'\b(\d{1,2})(?:\s*[-–—]\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)\b'
+BOARDS=[('andurilindustries','Anduril'),('spacex','SpaceX'),('rocketlab','Rocket Lab'),('vast','Vast'),('astranis','Astranis'),('sierraware','Sierra Space'),('shieldai','Shield AI'),('impulsespace','Impulse Space'),('redwire','Redwire'),('trueanomaly','True Anomaly'),('k2space','K2 Space'),('lunaroutpost','Lunar Outpost'),('ursa-major','Ursa Major'),('ursamajor','Ursa Major'),('helionenergy','Helion'),('stokespace','Stoke Space'),('ionq','IonQ'),('quantinuum','Quantinuum'),('boom','Boom Supersonic'),('dlrgroup','DLR Group'),('imc','IMC Trading'),('drweng','DRW'),('hudsonrivertrading','Hudson River Trading'),('agilityrobotics','Agility Robotics')]
+LEVER=[('loftorbital','Loft Orbital'),('cesiumastro','CesiumAstro'),('orbitfab','Orbit Fab'),('ispace','ispace'),('capellaspace','Capella Space'),('shieldai','Shield AI'),('lunaroutpost','Lunar Outpost'),('quantinuum','Quantinuum')]
+ASHBY=[('helion','Helion'),('crusoe','Crusoe'),('stoke-space','Stoke Space'),('apex-technology-inc','Apex'),('katalyst-space-technologies','Katalyst Space Technologies'),('leolabs','LeoLabs')]
+WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris'),('leidos','wd5','External','Leidos'),('motorolasolutions','wd5','Careers','Motorola Solutions')]
+CITIES=['Colorado Springs','Denver','Boulder','Seattle','Redmond','Chicago','Remote']
+PROFILES={'Anduril':'Defense technology and autonomous systems.','SpaceX':'Launch, spacecraft and satellite communications.','Blue Origin':'Launch vehicles and space systems.','IonQ':'Quantum computing systems.','Loft Orbital':'Satellite platforms and mission integration.','Helion':'Fusion-energy engineering.','Optiver':'Technology-driven trading and low-latency hardware.','IMC Trading':'Electronic trading and hardware systems.','DLR Group':'Integrated architecture and engineering design.','Ursa Major':'Propulsion systems.','Crusoe':'Energy and computing infrastructure.','Northrop Grumman':'Aerospace and defense systems.','Boeing':'Aerospace, avionics and defense engineering.','RTX':'Aerospace and defense technology.'}
+
+def regions_for(loc,mode=''):
+    loc=str(loc or '');mode=str(mode or '')
+    if not loc and not mode:return []
+    joined=loc+' '+mode
+    explicit_remote=bool(re.search(r'\bremote\b|work from home|home.based|telecommut',joined,re.I)) and not re.search(r'\bhybrid\b|no remote|not remote|non.remote|on.site|onsite|remote sensing',joined,re.I)
+    foreign=bool(re.search(r'\b(?:Canada|United Kingdom|UK|Europe|EMEA|India|Germany|Australia|APAC|Philippines|Brazil|Mexico|France|Poland)\b',loc,re.I))
+    if explicit_remote and not foreign:return ['REMOTE']
+    found=[]
+    for part in re.split(r';|\s+\|\s+|\n',loc):
+        if re.search(r'Washington\s*,?\s*(?:D\.?\s*C\.?|District of Columbia)|\bDistrict of Columbia\b',part,re.I):
+            part=re.sub(r'Washington\s*,?\s*(?:D\.?\s*C\.?|District of Columbia)|\bDistrict of Columbia\b','',part,flags=re.I)
+        explicit=[key for key,pattern in [('CO',r'\bColorado\b|,\s*CO\b'),('WA',r'\bWashington State\b|,\s*WA\b|\bWashington,\s*(?:United States|USA)\b'),('IL',r'\bIllinois\b|,\s*IL\b')] if re.search(pattern,part,re.I)]
+        other_state=bool(re.search(r',\s*(?:California|CA|Texas|TX|Oregon|OR|Ohio|OH|Kentucky|KY|Utah|UT|Arizona|AZ|Virginia|VA|Georgia|GA|New York|NY|Massachusetts|MA|Florida|FL|Alabama|AL|Maryland|MD|Nevada|NV|Michigan|MI|Indiana|IN|Wisconsin|WI|District of Columbia)\b',part,re.I))
+        for key,pattern in REGIONS.items():
+            if explicit and key not in explicit or other_state and not explicit:continue
+            if key=='WA' and re.search(r'\b(Spokane|Yakima|Walla Walla|Richland|Kennewick|Pasco)\b',part,re.I) and not re.search(r'Seattle|Redmond|Bellevue|Tacoma',part,re.I):continue
+            if key=='IL' and re.search(r'\b(Peoria|Springfield|Champaign|Urbana|Rockford|Decatur|Carbondale)\b',part,re.I) and 'Chicago' not in part:continue
+            if key=='CO' and re.search(r'\b(Pueblo|Grand Junction|Durango)\b',part,re.I) and not re.search(r'Denver|Colorado Springs|Boulder',part,re.I):continue
+            if key not in found and re.search(pattern,part,re.I): found.append(key)
+    return found
+
+def region(loc,mode=''):
+    return next(iter(regions_for(loc,mode)),None)
+
+def track(title):return next((key for key,pattern in TRACKS if re.search(pattern,title or '',re.I)),None)
+
+def stage(title):
+    if re.search(r'\bintern(?:ship)?\b|\bco.op\b',title,re.I):return 'Internship / co-op'
+    if re.search(EARLY,title,re.I) or re.search(r'\b(?:graduate|2027|2028)\b',title,re.I):return 'Graduate / entry level'
+    return 'Early-career professional'
+
+def clean_url(url):
+    parts=urllib.parse.urlsplit(url)
+    if parts.scheme!='https' or not parts.netloc:return ''
+    params=[(k,v) for k,v in urllib.parse.parse_qsl(parts.query,keep_blank_values=True) if not k.lower().startswith('utm_') and k.lower() not in ('gh_src','lever-source','source','ref')]
+    # A generic employer careers URL's gh_jid can identify the individual vacancy.
+    return urllib.parse.urlunsplit((parts.scheme,parts.netloc.lower(),parts.path,urllib.parse.urlencode(params),''))
+
+def evaluate(job):
+    j=dict(job);title=j.get('title','');cat=j.get('track') or track(title)
+    req=j.get('requiredYears')
+    if not isinstance(req,int):req=required_years(j.get('experience',[]))
+    role_stage=j.get('stage') or stage(title)
+    skills=j.get('skills') or []
+    early=role_stage!='Early-career professional'
+    desc=' '.join([j.get('about','')]+j.get('requirements',[]))
+    clear=' '.join(j.get('clearance',[]))
+    cautions=list(j.get('explicitCautions',[]))
+    if req is not None and req>=3:cautions.append(f'{req}+ years of experience; review fit')
+    if re.search(r'\b(?:active|current|existing)\b.{0,50}\b(?:secret|clearance|ts/sci)\b|\bpolygraph\b|\bclearance\b.{0,30}\b(?:required at start|must already)\b',clear+' '+desc,re.I):cautions.append('Confirm clearance eligibility; no clearance assumed')
+    if re.search(r'graduat\w*.{0,100}(?:202[6-9]|month|semester)|(?:202[6-9]|month).{0,70}graduat\w*|recent grad|cohort',desc+' '+title,re.I):cautions.append('Confirm graduation/start-date eligibility')
+    if role_stage=='Internship / co-op' and re.search(r'\b(?:junior standing|senior standing|return to school|returning student|penultimate year)\b',desc,re.I):cautions.append('Confirm enrollment and year-of-study eligibility')
+    if role_stage=='Early-career professional' and req is None:cautions.append('Minimum experience not confirmed')
+    if 'REMOTE' in j.get('states',[]) and not re.search(r'United States|\bUSA?\b|North America|Worldwide|US remote|remote, US',j.get('location',''),re.I):cautions.append('Confirm remote location restrictions')
+    cautions=list(dict.fromkeys(cautions))
+    score={'DSP / RF & Communications':76,'FPGA / Digital Design':75,'Embedded / Firmware':72,'Electrical / Hardware':71,'Systems / Test':65,'Quant / Low-latency Engineering':70}.get(cat,40)
+    score+=min(12,len(skills)*2)+(9 if early else 0)+(5 if req is not None and req<=2 else 0)
+    if re.search(r'Colorado Springs',j.get('location',''),re.I):score+=2
+    hard=bool(re.search(SENIOR,title,re.I) or re.search(r'intern conversion|returning intern only',title+' '+desc,re.I) or (req is not None and req>=4))
+    if hard:band='exclude';score=min(score,40)
+    elif req is not None and req>=3:band='stretch';score=min(score,64)
+    elif cautions or j.get('leadType')=='indexed':band='verify';score=min(score,78)
+    elif early or req is not None and req<=2:band='recommended';score=min(score,96)
+    else:band='verify';score=min(score,74)
+    return dict(j,track=cat,stage=role_stage,requiredYears=req,fitBand=band,score=score,fitCautions=cautions)
+
+def make(title,company,loc,url,description,source,mode='',posted='',deadline='',category=None):
+    states=regions_for(loc,mode);cat=category or track(title);url=clean_url(url)
+    if not states or not cat or not title or not company or not url or re.search(SENIOR,title,re.I):return None
+    if re.search(r'\b(technician|inspector|electrician|installer|intern conversion)\b',title,re.I):return None
+    desc=clean(description)
+    if not desc or re.search(r'(?:job|position|posting) (?:is no longer active|has been filled|is closed)|no longer accepting applications',desc,re.I):return None
+    required,preferred=experience_data(description)
+    req=required_years(required)
+    if req is not None and req>=4:return None
+    early=stage(title)!='Early-career professional'
+    if not early and req is None and not re.search(r'\b(?:early career|entry.level|engineer i\b|associate|new grad|0\s*[-–]\s*2 years|1\s*[-–]\s*3 years)\b',desc,re.I):return None
+    requirements=[line[:280] for line in lines(description) if re.search(r'\b(?:required|minimum|bachelor|degree|enroll|graduat\w*|experience|clearance|qualifications|standing)\b',line,re.I)][:12]
+    clear=list(dict.fromkeys(re.findall(r'(?:active\s+(?:final\s+)?(?:U\.S\.\s+)?(?:TS(?:/SCI)?|Top Secret|Secret)(?:\s+security clearance)?|(?:TS/SCI|Top Secret|Secret)\s+(?:clearance|eligibility)|security clearance|polygraph|U\.S\. citizen|ITAR)',desc,re.I)))[:6]
+    salary=re.search(r'\$[\d,]+(?:\.\d{1,2})?\s*(?:[-–—]|to)\s*\$?\s*[\d,]+(?:\.\d{1,2})?(?:\s*(?:per hour|/hr|hourly|annually|per year))?|\$[\d,]+(?:\.\d{1,2})?\s*(?:/hr|per hour|hourly|/hour|per year|annually)',desc,re.I)
+    skills=[k for k,p in SKILLS.items() if re.search(p,desc,re.I)]
+    mode={'onsite':'On-site','on-site':'On-site','hybrid':'Hybrid','remote':'Remote'}.get(str(mode).lower(),mode or ('Remote' if states[0]=='REMOTE' else 'Not specified'))
+    return evaluate(dict(title=title.strip(),company=company,location=loc,state=states[0],states=states,workplace=mode,url=url,track=cat,stage=stage(title),source=source,about=desc[:600],companyDescription=PROFILES.get(company,''),requirements=requirements,experience=required,preferredExperience=preferred,requiredYears=req,clearance=clear,skills=skills,salary=salary.group() if salary else '',posted=posted,deadline=deadline,checked=date_today().isoformat(),leadType='direct'))
+
+def date_today(): return datetime.datetime.now(ZoneInfo('America/Denver')).date()
+def get(url,payload=None,as_json=True,headers=None):
+    req=urllib.request.Request(url,data=json.dumps(payload).encode() if payload is not None else None,
+          headers={'User-Agent':'Mozilla/5.0 SolafliyCareer/2.0','Accept':'application/json' if as_json else 'text/html','Content-Type':'application/json',**(headers or {})})
+    with urllib.request.urlopen(req,timeout=10) as response:
+        return json.load(response) if as_json else response.read(1800000).decode('utf-8','replace')
+def clean(s):
+    s=html.unescape(str(s or ''))
+    return ' '.join(re.sub(r'<[^>]+>',' ',s).split())
+def lines(s):
+    s=html.unescape(str(s or ''))
+    s=re.sub(r'<(?:br\s*/?|/p|/div|/li|/h[1-6]|/ul|/ol|/tr)\s*>','\n',s,flags=re.I)
+    return [clean(x) for x in re.split(r'\n|[•▪]',s) if clean(x)]
+def experience_data(description):
+    required=[];preferred=[];mode='required'
+    for line in lines(description):
+        if re.search(r'\b(?:preferred|desired|nice.to.have(?:s)?|bonus)\s*(?:qualifications|skills|experience|requirements|:)',line,re.I): mode='preferred'
+        if re.search(r'\b(?:basic|required|minimum|mandatory|must.have(?:s)?)\s*(?:qualifications|skills|experience|requirements|:)',line,re.I): mode='required'
+        parts=re.split(r'(?<=[.;])\s+|\s+[|]\s+',line)
+        for part in parts:
+            if not re.search(YEAR,part,re.I) or not re.search(r'experience|background|professional|engineering|(?:years?|yrs?) (?:of |in |with )|\+?\s*(?:years?|yrs?)\s*$',part,re.I): continue
+            dest=preferred if mode=='preferred' or re.search(r'\b(preferred|desired|a plus|nice to have)\b',part,re.I) else required
+            dest.append(part[:300])
+    return list(dict.fromkeys(required))[:12],list(dict.fromkeys(preferred))[:8]
+def required_years(requirements):
+    estimates=[]
+    for s in requirements:
+        # For degree alternatives, select the bachelor's clause rather than the master's lower threshold.
+        clauses=re.split(r'\s+(?:OR|or)\s+|\s*;\s*',s)
+        bs=[c for c in clauses if re.search(r"bachelor|\bB\.?S\.?\b",c,re.I) and re.search(YEAR,c,re.I)]
+        if bs: search=bs[0]
+        elif len(clauses)>1 and re.search(r'\b(?:master|doctoral|degree|education)\b',s,re.I): search=clauses[0]
+        else: search=s
+        vals=[int(m.group(1)) for m in re.finditer(YEAR,search,re.I)]
+        if vals: estimates.append(max(vals))
+    return max(estimates,default=None)
+def greenhouse(spec):
+    slug,company=spec; rows=get('https://boards-api.greenhouse.io/v1/boards/'+slug+'/jobs?content=true')['jobs']
+    return [make(j.get('title',''),company,j.get('location',{}).get('name',''),j.get('absolute_url',''),j.get('content',''),'Employer careers · Greenhouse',posted=str(j.get('first_published') or '')[:10]) for j in rows]
+def lever(spec):
+    slug,company=spec;rows=get('https://api.lever.co/v0/postings/'+slug+'?mode=json')
+    out=[]
+    for j in rows:
+        loc=j.get('categories',{}).get('location','');mode=j.get('workplaceType','')
+        if not region(loc,mode) or not track(j.get('text','')):continue
+        description=j.get('description','')+''.join('<h3>'+x.get('text','')+'</h3>'+x.get('content','') for x in j.get('lists',[]))
+        out.append(make(j.get('text',''),company,loc,j.get('hostedUrl',''),description,'Employer careers · Lever',mode))
+    return out
+def ashby(spec):
+    slug,company=spec;rows=get('https://api.ashbyhq.com/posting-api/job-board/'+slug+'?includeCompensation=true')['jobs'];out=[]
+    for j in rows:
+        if j.get('isListed') is False:continue
+        loc=j.get('location','');mode=j.get('workplaceType') or ('Remote' if j.get('isRemote') else '')
+        if not region(loc,mode) or not track(j.get('title','')):continue
+        item=make(j.get('title',''),company,loc,j.get('jobUrl') or j.get('hostedUrl',''),j.get('descriptionHtml','') or j.get('descriptionPlain',''),'Employer careers · Ashby',mode,posted=(j.get('publishedAt') or '')[:10])
+        if item:
+            item['salary']=(j.get('compensation') or {}).get('compensationTierSummary') or item['salary'];out.append(item)
+    return out
+def workday(spec):
+    tenant,host,site,company,city=spec
+    origin='https://'+tenant+'.'+host+'.myworkdayjobs.com';api=origin+'/wday/cxs/'+tenant+'/'+site
+    rows=get(api+'/jobs',{'appliedFacets':{},'limit':20,'offset':0,'searchText':city}).get('jobPostings',[]);out=[]
+    candidates=[r for r in rows if track(r.get('title','')) and not re.search(SENIOR,r.get('title',''),re.I)]
+    for row in candidates[:8]:
+        path=row.get('externalPath','')
+        if not path.startswith('/job/'):continue
+        try:
+            jd=get(api+path).get('jobPostingInfo',{})
+            if jd.get('canApply') is False:continue
+            loc='; '.join(dict.fromkeys([str(x) for x in [jd.get('location',''),row.get('locationsText',''),*(jd.get('additionalLocations') or [])] if isinstance(x,str) and x]))
+            mode=jd.get('remoteType') or ''
+            out.append(make(row.get('title',''),company,loc,origin+'/en-US/'+site+path,jd.get('jobDescription',''),'Employer careers · Workday',mode,deadline=str(jd.get('endDate') or '')[:10]))
+        except Exception as e: print(company,'detail',type(e).__name__)
+    return out
+class Links(HTMLParser):
+    def __init__(self):super().__init__();self.links=[];self.active=None
+    def handle_starttag(self,tag,attrs):
+        if tag=='a':self.active=(dict(attrs).get('href',''),[])
+    def handle_data(self,data):
+        if self.active:self.active[1].append(data)
+    def handle_endtag(self,tag):
+        if tag=='a' and self.active:self.links.append((self.active[0],clean(' '.join(self.active[1]))));self.active=None
+def job_schema(page):
+    for raw in re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',page,re.I|re.S):
+        try:
+            d=json.loads(raw)
+            for x in (d if isinstance(d,list) else [d]+d.get('@graph',[])):
+                if isinstance(x,dict) and (x.get('@type')=='JobPosting' or isinstance(x.get('@type'),list) and 'JobPosting' in x['@type']):return x
+        except (ValueError,AttributeError,TypeError):pass
+    return {}
+def employer_page(spec):
+    company,url=spec;page=get(url,as_json=False);parser=Links();parser.feed(page);out=[];seen=set()
+    for href,title in parser.links:
+        link=urllib.parse.urljoin(url,href)
+        if not track(title) or link in seen or not re.search(r'/jobs/\d+[\-/]|/job/\w|/jobs/[\w-]+-[0-9a-f]{8}-',link): continue
+        if urllib.parse.urlsplit(link).netloc!=urllib.parse.urlsplit(url).netloc:continue
+        if re.search(SENIOR,title,re.I) and not re.search(EARLY,title,re.I):continue
+        seen.add(link)
+        if len(seen)>12:break
+        try:
+            page=get(link,as_json=False)
+            if re.search(r'this job posting is no longer active|no longer accepting applications|this position has been filled',clean(page),re.I):continue
+            d=job_schema(page)
+            if not d:continue
+            locations=d.get('jobLocation',[]);locations=locations if isinstance(locations,list) else [locations]
+            loc='; '.join(', '.join(str(a.get(k,'')) for k in ('addressLocality','addressRegion','addressCountry') if a.get(k)) for x in locations if isinstance(x,dict) for a in [x.get('address',{})] if isinstance(a,dict))
+            mode='Remote' if d.get('jobLocationType')=='TELECOMMUTE' else ''
+            if mode and not loc:
+                loc='United States · remote' if 'United States' in str(d.get('applicantLocationRequirements','')) or 'US' in str(d.get('applicantLocationRequirements','')) else 'Remote · location restrictions not stated'
+            out.append(make(d.get('title',title),company,loc,link,d.get('description',''),'Employer careers · structured posting',mode,posted=str(d.get('datePosted',''))[:10],deadline=str(d.get('validThrough',''))[:10]))
+        except Exception as e:print(company,'detail',type(e).__name__)
+    return out
+def remotive(_):
+    rows=get('https://remotive.com/api/remote-jobs').get('jobs',[]);out=[]
+    for j in rows:
+        loc=j.get('candidate_required_location','')
+        # No assumptions about US eligibility for globally ambiguous or foreign-only roles.
+        if not re.search(r'United States|\bUSA?\b|Worldwide|North America|Anywhere',loc,re.I):continue
+        if re.search(r'Canada only|UK only|Europe only|Canada,?\s*only|US excluded|not US',loc,re.I):continue
+        item=make(j.get('title',''),j.get('company_name',''),'Remote · '+loc,j.get('url',''),j.get('description',''),'Remotive','Remote',posted=str(j.get('publication_date',''))[:10])
+        if item:
+            item['salary']=j.get('salary') or item['salary'];item['leadType']='indexed';out.append(evaluate(item))
+    return out
+def adzuna(spec):
+    city,query=spec
+    params={'app_id':os.environ['ADZUNA_APP_ID'],'app_key':os.environ['ADZUNA_APP_KEY'],'what':query,'results_per_page':30,'max_days_old':21,'content-type':'application/json'}
+    if city!='Remote':params['where']=city
+    else:params['what']=query+' remote'
+    rows=get('https://api.adzuna.com/v1/api/jobs/us/search/1?'+urllib.parse.urlencode(params)).get('results',[]);out=[]
+    for j in rows:
+        loc=j.get('location',{}).get('display_name','')
+        if city=='Remote' and not re.search(r'\bremote\b',j.get('title','')+' '+loc,re.I):continue
+        item=make(j.get('title',''),j.get('company',{}).get('display_name',''),loc,j.get('redirect_url',''),j.get('description',''),'Adzuna · verify original employer',posted=str(j.get('created',''))[:10])
+        if item:
+            item['leadType']='indexed'
+            # Adzuna may provide predicted salary; never present estimates as posted compensation.
+            if not j.get('salary_is_predicted') and j.get('salary_min') and j.get('salary_max'):
+                item['salary']=f"${j['salary_min']:,.0f} – ${j['salary_max']:,.0f}"
+            out.append(evaluate(item))
+    return out
+def usajobs(spec):
+    city,query=spec
+    params={'Keyword':query,'ResultsPerPage':50,'DatePosted':30}
+    if city=='Remote':params['RemoteIndicator']='True'
+    else:params['LocationName']=city
+    result=get('https://data.usajobs.gov/api/Search?'+urllib.parse.urlencode(params),headers={'Host':'data.usajobs.gov','User-Agent':os.environ['USAJOBS_EMAIL'],'Authorization-Key':os.environ['USAJOBS_API_KEY']})
+    out=[]
+    for row in result.get('SearchResult',{}).get('SearchResultItems',[]):
+        j=row.get('MatchedObjectDescriptor',{});d=j.get('UserArea',{}).get('Details',{})
+        loc=j.get('PositionLocationDisplay','');mode='Remote' if d.get('RemoteIndicator') is True else ''
+        if city=='Remote' and mode!='Remote':continue
+        desc=' '.join(str(x or '') for x in [d.get('JobSummary'),j.get('QualificationSummary'),d.get('Requirements')])
+        item=make(j.get('PositionTitle',''),j.get('OrganizationName',''),loc,j.get('PositionURI',''),desc,'USAJOBS · federal posting',mode,posted=str(j.get('PublicationStartDate',''))[:10],deadline=str(j.get('ApplicationCloseDate',''))[:10])
+        if item:
+            salaries=j.get('PositionRemuneration',[])
+            if salaries:
+                pay=salaries[0]
+                if pay.get('MinimumRange') and pay.get('MaximumRange'):item['salary']=str(pay['MinimumRange'])+' – '+str(pay['MaximumRange'])+' '+str(pay.get('RateIntervalCode',''))
+            out.append(item)
+    return out
+def collect_task(task):
+    fn,spec=task
+    try:return True,[j for j in fn(spec) if j]
+    except Exception as e: print(spec[:2],type(e).__name__);return False,[]
+def live_enough(job,today):
+    try:
+        if job.get('deadline') and datetime.date.fromisoformat(job['deadline'][:10])<today:return False
+        stamp=job.get('verified') or job.get('checked')
+        return bool(stamp and 0<=(today-datetime.date.fromisoformat(stamp[:10])).days<=14)
+    except (ValueError,TypeError):return False
+
+def job_order(j,today=None):
+    today=today or date_today()
+    try:urgent=max(0,8-(datetime.date.fromisoformat(j.get('deadline','')[:10])-today).days)
+    except (ValueError,TypeError):urgent=0
+    return ({'recommended':0,'verify':1,'stretch':2,'exclude':3}.get(j.get('fitBand'),3),1 if j.get('leadType')=='indexed' else 0,-j['score']-.5*urgent,j['title'].lower(),j['company'].lower())
+
+def select(jobs,today=None):
+    today=today or date_today();unique={}
+    for row in jobs:
+        if row.get('leadType')=='directory' or not live_enough(row,today):continue
+        states=regions_for(row.get('location',''),row.get('workplace',''))
+        url=clean_url(row.get('url',''))
+        cat=track(row.get('title','')) or row.get('track')
+        if not states or not url or not cat or re.search(r'\b(technician|inspector|electrician|installer)\b',row.get('title',''),re.I):continue
+        j=evaluate(dict(row,url=url,state=states[0],states=states,track=cat))
+        if j['fitBand']=='exclude':continue
+        key=(j['company'].lower(),re.sub(r'[^a-z0-9]+',' ',j['title'].lower()).strip(),tuple(sorted(states)))
+        if key not in unique or job_order(j,today)<job_order(unique[key],today):unique[key]=j
+    out={}
+    # Each region × specialty × career-stage pool is retained independently.
+    # Ten are displayed for whichever grouping/filter the reader selects.
+    for state in [*REGIONS,'REMOTE']:
+        for cat,_ in TRACKS:
+            for step in ['Internship / co-op','Graduate / entry level','Early-career professional']:
+                rows=sorted((j for j in unique.values() if state in j['states'] and j['track']==cat and j['stage']==step),key=lambda j:job_order(j,today))
+                for j in rows[:12]:out.setdefault(j['url'],j)
+    return sorted(out.values(),key=lambda j:job_order(j,today))
+
+def legacy_rows(old):
+    stamp=str(old.get('updated',''))[:10]
+    for row in old.get('jobs',[]):
+        if row.get('track') and row.get('checked'):
+            yield row;continue
+        if not row.get('url') or not stamp:continue
+        reqs=row.get('requirements',[])
+        exp=[line for line in reqs if line.startswith('Experience:')]
+        # Legacy parsing did not distinguish mandatory and preferred requirements.
+        yield dict(row,checked=stamp,leadType='indexed',experience=exp,requiredYears=required_years(exp),skills=[],
+                   explicitCautions=['Earlier collection; review current posting and required versus preferred experience'],
+                   requirements=reqs,about=row.get('companyDescription',''),stage=stage(row.get('title','')))
+
+def collect_careers(old):
+    today=date_today()
+    pages=[('SAIC','https://jobs.saic.com/search/jobs/in/'+city) for city in ('colorado-springs','seattle','chicago')]
+    pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','seattle','chicago')]
+    pages += [('BAE Systems','https://jobs.baesystems.com/global/en/search-results'),('Optiver','https://optiver.com/working-at-optiver/'),('General Dynamics Mission Systems','https://careers-gdms.icims.com/jobs/search')]
+    tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in CITIES]+[(employer_page,b) for b in pages]+[(remotive,('Remotive',))]
+    areas=['Colorado Springs, CO','Seattle, WA','Chicago, IL','Remote']
+    queries=['electrical engineer','signal processing engineer','FPGA engineer','embedded firmware engineer','RF engineer','electrical engineering intern']
+    if os.getenv('ADZUNA_APP_ID') and os.getenv('ADZUNA_APP_KEY'):tasks += [(adzuna,(area,q)) for area in areas for q in queries]
+    if os.getenv('USAJOBS_EMAIL') and os.getenv('USAJOBS_API_KEY'):tasks += [(usajobs,(area,q)) for area in areas for q in queries]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:results=list(pool.map(collect_task,tasks))
+    jobs={clean_url(j['url']):j for ok,rows in results for j in rows if j}
+    seed=Path('public/data/career-leads.json')
+    if seed.exists():
+        for j in json.loads(seed.read_text()).get('jobs',[]):
+            if live_enough(j,today):jobs.setdefault(clean_url(j['url']),j)
+    # Preserve only recently checked old leads on partial outages. Do not invent
+    # vacancies from search result pages or re-date old checks.
+    if not all(ok for ok,_ in results):
+        for j in legacy_rows(old):
+            if live_enough(j,today):jobs.setdefault(clean_url(j['url']),j)
+    return dict(version=VERSION,jobs=select(jobs.values(),today),checked=sum(ok for ok,_ in results),total=len(results),
+                updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),collectionNote='Public employer postings and recently checked individual leads. Confirm graduation, clearance, work authorization and application status. Restricted boards are targeted search links, not automated imports.')
+

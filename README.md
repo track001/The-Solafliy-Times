@@ -74,3 +74,7 @@ currently in development for christmas 2026.
 ---
 
 ♡ ti
+
+### Career desk
+
+The morning edition collects public employer ATS postings, including Greenhouse, Lever, Ashby, Workday and public structured listings. Each region × engineering specialty × career-stage pool retains up to twelve leads; the UI displays at most ten per group. Colorado Front Range, Seattle metro, Chicago and US-compatible remote jobs have separate groups. Roles are ranked by technical alignment, early-career fit, source confidence and explicit deadlines; graduation windows, clearance, and unknown experience are flagged. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter are targeted search links rather than automated imports. Optional Action secrets enable authorized USAJOBS and Adzuna searches. Recent individually reviewed leads can be retained for up to 14 days when sources fail.

@@ -1,0 +1,49 @@
+import datetime, sys, unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from career_feed import regions_for,track,stage,make,evaluate,select,legacy_rows,required_years,experience_data
+TODAY=datetime.date(2026,12,17)
+def row(i,location='Colorado Springs, CO',title=None,stage_value=None):
+    return dict(title=title or f'Electrical Engineer I - Team {i}',company='Company '+str(i),location=location,workplace='Remote' if 'Remote' in location else 'On-site',url=f'https://example.com/jobs/{i}',about='Electrical hardware testing',requirements=['Bachelor’s in electrical engineering'],experience=['0–2 years of experience'],requiredYears=0,skills=['DSP','PCB design'],checked=TODAY.isoformat(),leadType='direct',**({'stage':stage_value} if stage_value else {}))
+class CareerTests(unittest.TestCase):
+    def test_locations(self):
+        self.assertEqual(regions_for('Washington, District of Columbia, United States'),[])
+        self.assertEqual(regions_for('Seattle, WA; Washington, D.C.; Denver, CO'),['WA','CO'])
+        self.assertEqual(regions_for('Louisville, Kentucky'),[])
+        self.assertEqual(regions_for('Aurora, Illinois'),['IL'])
+        self.assertEqual(regions_for('Remote, United States','Remote'),['REMOTE'])
+        self.assertEqual(regions_for('Remote, Canada','Remote'),[])
+        self.assertEqual(regions_for('Remote sensing engineer, Denver, CO'),['CO'])
+    def test_relevant_tracks(self):
+        self.assertEqual(track('DSP Engineer I'),'DSP / RF & Communications')
+        self.assertEqual(track('FPGA Engineer Intern'),'FPGA / Digital Design')
+        self.assertEqual(track('Firmware Engineer'),'Embedded / Firmware')
+        self.assertEqual(stage('FPGA Engineer Intern 2027'),'Internship / co-op')
+    def test_fit_and_eligibility(self):
+        base=evaluate(row(1));self.assertEqual(base['fitBand'],'recommended')
+        self.assertEqual(evaluate(dict(row(2),requiredYears=3))['fitBand'],'stretch')
+        self.assertEqual(evaluate(dict(row(3),requiredYears=4))['fitBand'],'exclude')
+        self.assertEqual(evaluate(dict(row(4),title='Senior FPGA Engineer'))['fitBand'],'exclude')
+        cohort=evaluate(dict(row(5),title='Graduate FPGA Engineer',requirements=['Graduating December 2027 to June 2028']))
+        self.assertEqual(cohort['fitBand'],'verify')
+        self.assertIn('Confirm graduation/start-date eligibility',cohort['fitCautions'])
+    def test_ten_independent_pools(self):
+        rows=[row(i,loc,title=f'{title} - Team {i}') for i,(loc,title) in enumerate((loc,title) for loc in ['Colorado Springs, CO','Seattle, WA','Chicago, IL','Remote, United States'] for title in ['FPGA Engineer I','Electrical Engineer I','DSP Engineer I'] for _ in range(14))]
+        result=select(rows,TODAY)
+        for state in ['CO','WA','IL','REMOTE']:
+            for cat in ['FPGA / Digital Design','Electrical / Hardware','DSP / RF & Communications']:
+                self.assertEqual(sum(state in j['states'] and j['track']==cat for j in result),12)
+    def test_filter_out_expired_and_directories(self):
+        valid=row(1)
+        self.assertEqual(len(select([valid,dict(row(2),deadline='2026-12-16'),dict(row(3),leadType='directory'),dict(row(4),checked='2026-10-01'),row(5,'Washington, District of Columbia')],TODAY)),1)
+    def test_student_internship_and_experience(self):
+        desc='<h3>Required Qualifications</h3><p>Currently enrolled in electrical engineering.</p><p>0–2 years of experience.</p><h3>Preferred Qualifications</h3><p>4 years of experience with VHDL.</p>'
+        req,pref=experience_data(desc)
+        self.assertEqual(required_years(req),0)
+        self.assertEqual(required_years(pref),4)
+        j=make('FPGA Engineer Intern','Test Co','Seattle, WA','https://example.com/job/1',desc,'Employer',mode='On-site')
+        self.assertIsNotNone(j);self.assertEqual(j['stage'],'Internship / co-op');self.assertEqual(j['requiredYears'],0)
+    def test_old_dc_lead_removed(self):
+        old={'updated':'2026-12-17T00:00:00Z','jobs':[row(9,'Washington, District of Columbia')]}
+        self.assertEqual(select(list(legacy_rows(old)),TODAY),[])
+if __name__=='__main__':unittest.main()
