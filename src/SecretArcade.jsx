@@ -12,7 +12,7 @@ const controls={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a
 const CELL=28,W=COLS*CELL,H=ROWS*CELL;
 const TAU=Math.PI*2;
 const palettes=[['#298854','#70af50'],['#2a996b','#90c96b'],['#176d56','#55a95e'],['#4e9949','#a1c968'],['#287f7b','#64bb83'],['#367b38','#80b957']];
-let sprites=null,backdrop=null,backdropNotes=-1;
+let sprites=null,backdrop=null,backdropNotes=-1,shieldLayer=null;
 const ellipse=(c,x,y,rx,ry,fill,rotation=0)=>{c.fillStyle=fill;c.beginPath();c.ellipse(x,y,rx,ry,rotation,0,TAU);c.fill();};
 function texture(c,x,y,rx,ry,color){
  for(let i=0;i<16;i++){const a=i*2.4,r=Math.sqrt((i+1)/17)*.83;ellipse(c,x+Math.cos(a)*rx*r,y+Math.sin(a)*ry*r,.7+(i%3)*.25,.6,color,i);}
@@ -86,6 +86,54 @@ function wrappedSprite(c,img,x,y,scale=1){
  const xs=[x],ys=[y];if(x<w/2)xs.push(x+W);if(x>W-w/2)xs.push(x-W);if(y<h/2)ys.push(y+H);if(y>H-h/2)ys.push(y-H);
  for(const px of xs)for(const py of ys)c.drawImage(img,px-w/2,py-h/2,w,h);
 }
+// Build one joined, round-ended path along the entire caterpillar. Each
+// segment is traced across the nearest wrapped edge instead of across the board.
+function traceShield(c,points){
+ c.beginPath();
+ for(let i=0;i<points.length;i++){
+   const a=points[i],b=points[Math.min(i+1,points.length-1)];
+   const x=(a.x+W)%W,y=(a.y+H)%H;
+   let dx=b.x-a.x,dy=b.y-a.y;
+   if(dx>W/2)dx-=W;else if(dx<-W/2)dx+=W;
+   if(dy>H/2)dy-=H;else if(dy<-H/2)dy+=H;
+   const xs=[0],ys=[0],margin=34;
+   if(Math.min(x,x+dx)<margin)xs.push(W);
+   if(Math.max(x,x+dx)>W-margin)xs.push(-W);
+   if(Math.min(y,y+dy)<margin)ys.push(H);
+   if(Math.max(y,y+dy)>H-margin)ys.push(-H);
+   for(const ox of xs)for(const oy of ys){c.moveTo(x+ox,y+oy);c.lineTo(x+ox+dx+(dx===0&&dy===0?.01:0),y+oy+dy);}
+ }
+}
+function paintShield(c,points,now){
+ if(!shieldLayer){shieldLayer=document.createElement('canvas');shieldLayer.width=W;shieldLayer.height=H;}
+ const f=shieldLayer.getContext('2d');f.clearRect(0,0,W,H);
+ traceShield(f,points);
+ f.lineCap='round';f.lineJoin='round';f.globalCompositeOperation='source-over';
+ // Multiple inexpensive wide strokes create a vivid glow without a per-segment blur.
+ const shimmer=.88+.12*Math.sin(now/280);
+ for(const [width,color,opacity] of [[62,'#43d9ff',.09],[54,'#59e9ff',.19],[48,'#249fc8',.64],[45,'#8ff6ff',.98],[43,'#ecffff',.95]]){
+   f.lineWidth=width;f.strokeStyle=color;f.globalAlpha=opacity*shimmer;f.stroke();
+ }
+ // Punch out the shared inner corridor so there are no overlapping bubble edges.
+ f.globalCompositeOperation='destination-out';f.globalAlpha=1;f.lineWidth=39;f.strokeStyle='#000';f.stroke();f.globalCompositeOperation='source-over';
+ c.drawImage(shieldLayer,0,0);
+}
+function spentSparks(c,points,flash){
+ // The outline is gone the instant the charge is spent. Gold fragments then
+ // disperse and fade, making the transition unmistakable without implying protection.
+ if(flash<=0)return;
+ const life=flash/9,elapsed=1-life;
+ c.save();c.globalAlpha=life*.95;
+ for(let i=0;i<points.length;i+=2){
+   const p=points[i];
+   for(let j=0;j<2;j++){
+     const angle=i*2.399+j*Math.PI,dist=20+elapsed*22;
+     const x=(p.x+Math.cos(angle)*dist+W)%W,y=(p.y+Math.sin(angle)*dist+H)%H;
+     c.fillStyle=j?'#ffcf73':'#fff4c8';c.beginPath();c.arc(x,y,1.1+life*2,0,TAU);c.fill();
+   }
+ }
+ c.restore();
+}
 function draw(canvas,g,previous=g,alpha=1,now=0){
  const c=canvas?.getContext('2d');if(!c)return;if(!sprites)sprites=makeSprites();
  c.drawImage(background(g.notes),0,0);
@@ -129,14 +177,17 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
  }
  if(g.food)wrappedSprite(c,sprites.apple,g.food.x*CELL+CELL/2,g.food.y*CELL+CELL/2,.88+.025*Math.sin(now/230));
  // A continuous, softly bobbing caterpillar; collision remains on the original grid.
- for(let i=g.snake.length-1;i>=0;i--){
-   const p=g.snake[i],old=previous.snake[Math.min(i,previous.snake.length-1)]||p;
-   const x=interpolateWrapped(old.x,p.x,alpha,COLS)*CELL+CELL/2;
-   const y=interpolateWrapped(old.y,p.y,alpha,ROWS)*CELL+CELL/2;
-   const bob=i?Math.sin(now/150-i*.75)*1.0:0;
-   if(g.shieldActive||g.shieldFlash){c.save();c.globalAlpha=g.shieldActive?.48:Math.max(0,g.shieldFlash/9)*.8;c.strokeStyle=g.shieldActive?'#80f6ff':'#ffc77a';c.fillStyle=g.shieldActive?'#81f2ff35':'#ffc77a22';c.lineWidth=2.3;const sx=(x+W)%W,sy=(y+bob+H)%H;for(const ox of [0,...(sx<24?[W]:sx>W-24?[-W]:[])])for(const oy of [0,...(sy<24?[H]:sy>H-24?[-H]:[])]){c.beginPath();c.arc(sx+ox,sy+oy,19,0,TAU);c.fill();c.stroke()}c.restore();}
-   wrappedSprite(c,i===0?sprites.head:sprites.bodies[(i-1)%sprites.bodies.length],x,y+bob,i===0?.82:i===g.snake.length-1?.89:1);
+ const positions=g.snake.map((p,i)=>{
+   const old=previous.snake[Math.min(i,previous.snake.length-1)]||p;
+   return {x:interpolateWrapped(old.x,p.x,alpha,COLS)*CELL+CELL/2,
+     y:interpolateWrapped(old.y,p.y,alpha,ROWS)*CELL+CELL/2+(i?Math.sin(now/150-i*.75):0)};
+ });
+ if(g.shieldActive)paintShield(c,positions,now);
+ for(let i=positions.length-1;i>=0;i--){
+   const {x,y}=positions[i];
+   wrappedSprite(c,i===0?sprites.head:sprites.bodies[(i-1)%sprites.bodies.length],x,y,i===0?.82:i===positions.length-1?.89:1);
  }
+ if(!g.shieldActive&&g.shieldFlash)spentSparks(c,positions,g.shieldFlash);
  const head=g.snake[0];
  if(head&&g.status==='running'){
    const old=previous.snake[0]||head;
@@ -215,7 +266,7 @@ export default function SecretArcade({onClose}){
  {leaderboard?<ArcadeLeaderboard pending={pending} onSaved={clearPending} onBack={closeLeaderboard}/>:mode===null?<div className="orbit-gate"><div className="orbit-glyph" aria-hidden="true">♪</div><h3>Found the little singer.</h3><p>A tiny caterpillar, a sky full of aircraft, and a little music for the journey. Eat apples and dodge enemy fire. Shall we put on a record?</p><div className="orbit-choice"><button type="button" autoFocus onClick={()=>choose(false)}>No, quiet please</button><button type="button" className="orbit-primary" onClick={()=>choose(true)}>Yes, play Joji</button><button type="button" onClick={showLeaderboard}>Leaderboard{pending?' · unsaved score':''}</button></div><small>Music is optional each time. YouTube may play ads. Prefer your own player? <a href="https://open.spotify.com/album/7MLyEn1CPizpS8bjZ7zzrT" target="_blank" rel="noopener noreferrer">Open the album on Spotify</a> and choose silent play. Esc or click outside to leave.</small></div>:<>
  <div className={'orbit-layout'+(music?' orbit-with-music':'')}>
  <div className="orbit-play">
- <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span><span>Best <strong>{best}</strong></span><span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} aria-label={game.shieldActive?'Shield armed for next impact':game.shields?'Shield ready; press E to arm':game.shieldApples+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shieldActive?'◆ Armed':game.shields?'◇ Ready · E':<i>{'◇ '+game.shieldApples+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
+ <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span><span>Best <strong>{best}</strong></span><span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} aria-label={game.shieldActive?'Shield armed for next impact':game.shields?'Shield ready; press E to arm':(game.shieldFlash?'Shield spent. ':'')+game.shieldApples+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shieldActive?'◆ Armed':game.shields?'◇ Ready · E':<i>{(game.shieldFlash?'Spent · ':'◇ ')+game.shieldApples+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
  {game.boss&&<div className="orbit-boss-state" role="status" data-arriving={game.boss.age<18}><strong>{game.boss.hp===0?'Fortress defeated':game.boss.age<18?'Flying fortress approaching':'Flying fortress'}</strong><span className="orbit-boss-health" aria-label={game.boss.hp+' of '+BOSS_HP+' boss health'}><span className="orbit-boss-pips" aria-hidden="true">{Array.from({length:BOSS_HP},(_,i)=><i key={i} data-filled={i<game.boss.hp}/>)}</span><span>{game.boss.hp}/{BOSS_HP}</span></span></div>}
  <div className="orbit-board" ref={board} tabIndex={0} aria-label="Caterpillar game board. Arrow keys or WASD to steer. F to fire. E to arm a shield. Space to pause." onPointerDown={e=>{if(e.pointerType!=='mouse'){touch.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)}}} onPointerUp={e=>{if(!touch.current)return;const dx=e.clientX-touch.current.x,dy=e.clientY-touch.current.y;touch.current=null;if(Math.max(Math.abs(dx),Math.abs(dy))>14)turn(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')}} onPointerCancel={()=>{touch.current=null}}>
  <canvas ref={canvas} width={W} height={H} aria-hidden="true"/>
