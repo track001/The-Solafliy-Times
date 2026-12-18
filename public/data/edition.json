@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T17:26:40.709871+00:00",
+  "updated": "2026-12-18T17:29:55.560916+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -829,6 +829,15 @@
     ],
     "Gaming": [
       {
+        "title": "Roblox Revives Its 2007 Holiday Event With Global Gift Exchange - Net Influencer",
+        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMkNiVnllc210ZElYNEk3aHB2WThyYTF1d2RVbE9nZEVDY2Q4WVVlWjA5dDhxd2lPdUdsOHNtbmFUQmdlYXpLWUMxcDdaWUFTZ0R6SjlRckRKN2J4OTVuX2tLOHk5QTB0RUI4WXlzYXU2S3FXa3JXZzduOHhHakpFOEU5QUJRUDNORlM2czJ6d1IyZ1ZyQnRxQnJB?oc=5",
+        "source": "Net Influencer",
+        "game": "Roblox",
+        "date": "2026-12-18T12:52:40+00:00",
+        "summary": "Roblox Revives Its 2007 Holiday Event With Global Gift Exchange Net Influencer",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Roblox Giftsplosion 2026 Event: Start Date, Rewards, and More - Beebom",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqc3JjVmhTMWJ5UkxSVWxsdlBYTWVibHRTbjBZVWEyZzB3LXo5d19lOWFvU0hoWmNrSXhKWEF5UHdvZE1wbDFBTHZXdkZrRVVSeE9TMG0xYWRkOGtlck5F0gFkQVVfeXFMTTRrSlhKTFNybFBWTFB6aVlkUnVndXF1cGhmc2RvTndJV0hmemhjVWlnVVRmRHR0RHRpMzhkX09VRHBBRWpla2VRVzFyYUd5TFNkTEdwU2hMcy14RldvWnRHZ2ZaXw?oc=5",
         "source": "Beebom",
@@ -934,15 +943,6 @@
         "game": "Roblox",
         "date": "2026-12-17T01:05:20+00:00",
         "summary": "Key Takeaways The new Game Server API lets you start a Team Test or Team Create server for any place you can edit, without opening…",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "New Open Cloud APIs for Automating Your Game Workflows",
-        "url": "https://devforum.roblox.com/t/new-open-cloud-apis-for-automating-your-game-workflows/5035761",
-        "source": "Roblox · Official developer announcements",
-        "game": "Roblox",
-        "date": "2026-12-17T00:36:43+00:00",
-        "summary": "Key Takeaways Open Cloud is introducing 350+ new endpoints across 20+ categories to help you build officially supported API automations and and use them from…",
         "summaryType": "Publisher description"
       },
       {
@@ -1474,7 +1474,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T17:26:41.641406+00:00",
+    "updated": "2026-12-18T17:29:56.474147+00:00",
     "stale": false
   },
   "careerFeed": {
