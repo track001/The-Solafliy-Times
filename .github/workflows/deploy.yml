@@ -38,7 +38,9 @@ jobs:
           python -m unittest discover -s tests -p "test_learning_digest.py"
           python scripts/collect.py
       - name: Collect current events
-        run: python scripts/current_events.py
+        run: |
+          python -m unittest discover -s tests -p 'test_current_events.py'
+          python scripts/current_events.py
       - name: Persist collected edition
         run: |
           git config user.name "github-actions[bot]"

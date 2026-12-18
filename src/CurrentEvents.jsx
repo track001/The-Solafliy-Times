@@ -11,7 +11,16 @@ const tones = {
   humanitarian: {color:'#e6ad76', label:'High humanitarian concern'},
   diplomacy: {color:'#8ec4a8', label:'Diplomatic development · Monitor'},
   disaster: {color:'#e6ad76', label:'Elevated concern · Emergency'},
+  policy: {color:'#a9c9ee', label:'Public policy · Informational'},
   watch: {color:'#a9c9ee', label:'Developing · Monitor'}
+};
+const context = {
+  policy: 'Public decisions can shape budgets, regulation, civil liberties, and government services. Check whether a measure is proposed, passed, or implemented before drawing conclusions.',
+  diplomacy: 'Diplomatic developments can shape international cooperation, trade, and civilian relief. Watch for confirmed decisions and implementation.',
+  humanitarian: 'Civilian needs and aid access help explain the international response, including relief funding and regional cooperation.',
+  disaster: 'Emergency response and recovery can influence local services, travel, and infrastructure. Refer to official local guidance for practical decisions.',
+  security: 'Regional developments can affect diplomatic priorities, trade, and travel. Public reporting alone does not establish an individual threat or predict escalation.',
+  watch: 'Follow confirmed changes and their practical policy or community implications; one headline is not a forecast.'
 };
 const validLink = value => { try {return new URL(value).protocol === 'https:';} catch {return false;} };
 
@@ -32,20 +41,21 @@ export default function CurrentEvents() {
   return <section aria-label="Current events" style={{maxWidth:1000,margin:'16px auto 28px'}}>
     <header style={{marginBottom:16}}>
       <h2 style={{margin:'0 0 6px'}}>Current Events</h2>
-      <p style={{margin:'0 0 8px',opacity:.85}}>Three significant world developments at most, with a focus on the Middle East and broader international news.</p>
+      <p style={{margin:'0 0 8px',opacity:.85}}>A concise look at United States policy, Middle East developments, and international affairs. Up to three distinct stories, with context rather than speculation.</p>
       <p className="muted" style={{fontSize:12,margin:0}}>Morning and evening editions · {data?.updated ? 'Last collected: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
     </header>
     {data && !fresh && <p className="panel" role="status" style={{padding:12,fontSize:13}}>The latest refresh is unavailable or delayed. Recent reports are shown with their original dates.</p>}
-    {failed ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the world briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. This does not mean conditions are safe.</p> : <div style={{display:'grid',gap:12}}>
+    {failed ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>
       {stories.map(story => {
         const tone = tones[story.kind] || tones.watch;
-        return <article className="panel" key={story.url} style={{margin:0,padding:'16px 18px',borderInlineStart:'3px solid '+tone.color}}>
+        return <article className="panel" key={story.url} style={{margin:0,padding:'16px 18px'}}>
           <div style={{display:'flex',gap:'6px 14px',flexWrap:'wrap',alignItems:'center',fontSize:12,marginBottom:8}}>
             <strong style={{color:tone.color}}>{tone.label}</strong>
             <span className="muted">{story.region}</span>
           </div>
           <h3 style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
           {story.summary && <p style={{margin:'0 0 12px',lineHeight:1.55}}>{displayProse(story.summary)}</p>}
+          <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}><strong style={{color:tone.color,fontSize:13}}>Why it matters</strong><p style={{margin:'5px 0 0',lineHeight:1.55,fontSize:14}}>{displayProse(story.whyItMatters || context[story.kind] || context.watch)}</p></div>
           <div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source ↗</a>
@@ -53,6 +63,6 @@ export default function CurrentEvents() {
         </article>;
       })}
     </div>}
-    <p className="muted" style={{fontSize:12,lineHeight:1.6,marginTop:16}}>Labels are editorial context, not official threat levels. Public regional reporting cannot establish anyone's individual safety or location. A pause in updates is not an all-clear. Headlines are collected automatically from established public news sources; open the original article for full context.</p>
+    <p className="muted" style={{fontSize:12,lineHeight:1.6,marginTop:16}}>Editorial labels describe the subject of a report, not a personal safety assessment. Publication dates and original sources are provided. Open the source for the full context.</p>
   </section>;
 }

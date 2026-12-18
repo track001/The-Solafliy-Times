@@ -2,82 +2,40 @@
 
 *a collection of things that remind me why i love you, and a little something to make life more manageable.*
 
-made for cameron, christmas 2026.
+## Architecture and features
 
-## about
+- Solafliy Times: chess, speedcubing, DSP, electrical engineering, quantitative finance, competition climbing, early-career engineering jobs, restaurant recommendations, and The Human Element.
+- Appearance: painted backgrounds, companion, fireflies, rain, cars, and optional game animation.
+- Arcade: original caterpillar game with directional pulse, shield and boss mechanics; optional music, score submission via Google sign-in, and an account-backed leaderboard.
+- Signed-in collections: saved reading, jobs, competitions, learning progress, drawings, reflections, and other private desk records.
+- TRON Telemetry is a separate Rainmeter desktop widget project linked from the newspaper.
 
-a personal newspaper that updates daily based on your interests, with a few additional tools for keeping track of life outside of them.
+Both newspapers offer Current Events with at most three distinct reports, a US policy slot when available, and calm Why it matters context. Flight Tracker supports selected trips and flights, route visualization, official status information, international travel checklists, and a copyable flight summary. The whiteboard has adjustable drawing tools and a private dated gallery. A collapsible shared grocery panel links to Google Keep and shows a dated, read-only snapshot.
 
-## the daily edition
-
-- **chess:** puzzles, openings, endgames, player statistics, and tournament news
-- **quantitative finance:** jane street puzzles, probability, market mechanics, and research
-- **speedcubing:** algorithms, interactive visualizations, records, and competitions
-- **digital signal processing:** signal theory, interactive diagrams, research, and practical applications
-- **electrical engineering:** circuits, hardware, emerging technologies, and hands-on learning
-- **career opportunities:** early-career engineering positions in colorado and washington, with salary ranges, company backgrounds, and direct application links
-- **the human element:** psychology, emotional intelligence, personal growth, and interesting substack reads
-- **competition climbing:** highlights, upcoming competitions, and occasional technical insights
-- **restaurant of the week:** asian restaurants and omakase recommendations in colorado springs and denver
-
-## personal workspace
-
-- camendar integration
-- persistent to-do lists and notes
-- daily emotional check-ins
-- weekly averages, trends, and reflections
-- optional communication prompts and helpful resources
-- customizable sections and reading preferences
-
-personal entries are intended to remain private, with no automatic sharing or external reporting.
-
-## other projects
-
-### [TRON Telemetry](https://github.com/track001/TRON-Telemetry)
-
-a custom rainmeter desktop interface.
-
-- latest known version: v8.1
-- last updated: november 2, 2026
-- [github repository](https://github.com/track001/TRON-Telemetry)
-
-## technical implementation
-
-| component | planned technology |
+| Component | Implementation |
 | --- | --- |
-| frontend | react, vite |
-| styling | css, svg |
-| content collection | python, rss, public apis |
-| automation | github actions |
-| hosting | github pages |
-| personal data | browser localStorage |
-| calendar | google calendar api, oauth 2.0 |
-| chess visualizations | chess.js |
-| cube visualizations | cubing.js |
-| emotional analytics | client-side javascript |
-| project updates | github api |
+| Interface | React, Vite, CSS, Lucide icons |
+| Public content | Python collection, RSS, public APIs, JSON |
+| Automation | GitHub Actions, twice daily at 01:00 and 13:00 UTC |
+| Hosting | GitHub Pages over HTTPS |
+| Identity | Supabase Auth and Google OAuth |
+| Session | Tab-scoped session storage, automatic Supabase renewal |
+| Account data | PostgreSQL, PostgREST, row-level ownership policies |
+| Personal workspace | Separate optional Calendar read-only and Tasks permissions |
+| Flight services | Authenticated Supabase Edge Functions, public flight/airport sources |
+| Whiteboard | Canvas and owner-scoped gallery records |
 
-## design
+## Account privacy
 
-- dark navy and lunar blue
-- responsive desktop and mobile layouts
-- interactive educational diagrams
-- collapsible and customizable categories
-- persistent personal workspace
-- automated daily content updates
-- no intended recurring hosting or subscription costs
+The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. A private allowlist is not implemented; current access is governed by identity and row ownership. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
 
-## development
+## Build and maintenance
 
-currently in development for christmas 2026.
-
----
-
-♡ ti
+Run `npm install`, `npm run build`, and the repository's Node and Python tests. See GitHub Actions for collection and deployment status. Public data is dated and may be retained when upstream sources are unavailable. The Technical Overview in the newspaper illustrates the current system and trust boundaries, not live service health. A live authorized account test is still required to verify OAuth consent and third-party API access.
 
 ### Career desk
 
-The morning edition collects public employer ATS postings, including Greenhouse, Lever, Ashby, Workday and public structured listings. Each region × engineering specialty × career-stage pool retains up to twelve leads; the UI displays at most ten per group. Colorado Front Range, Seattle metro, Chicago and US-compatible remote jobs have separate groups. Roles are ranked by technical alignment, early-career fit, source confidence and explicit deadlines; graduation windows, clearance, and unknown experience are flagged. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter are targeted search links rather than automated imports. Optional Action secrets enable authorized USAJOBS and Adzuna searches. Recent individually reviewed leads can be retained for up to 14 days when sources fail.
+The morning edition collects public employer ATS postings, including Greenhouse, Lever, Ashby, Workday and public structured listings. Each region × engineering specialty × career-stage pool retains up to twelve leads; the UI displays at most ten per group. Colorado Springs is prioritized, followed by Denver Metro, Seattle/Bellevue, and Chicago Metro. Remote is not a primary engineering location. Roles are ranked by technical alignment, early-career fit, source confidence and explicit deadlines; graduation windows, clearance, and unknown experience are flagged. LinkedIn, Indeed, Glassdoor, Handshake, ClearanceJobs and ZipRecruiter are targeted search links rather than automated imports. Optional Action secrets enable authorized USAJOBS and Adzuna searches. Recent individually reviewed leads can be retained for up to 14 days when sources fail.
 
 
 ### Competition desk
