@@ -376,3 +376,8 @@ body:has(.briefing-companion.companion-lit) .companion-lantern{
   to {box-shadow:0 0 15px #ef606d4d,0 0 19px #75e39b87,inset 0 0 9px #a4f0b642;}
 }
 @media(prefers-reduced-motion:reduce){.engineering-footer button.christmas-circuit-glow{animation:none}}
+
+/* Article pairs share row height; leave text and expanded details unconstrained. */
+.edition-news.compact-news{align-items:stretch}
+.edition-news.compact-news>.edition-story{align-self:stretch;min-width:0;overflow-wrap:anywhere}
+.edition-news.compact-news>.edition-story>.compact-disclosure{margin-top:auto;width:100%}
