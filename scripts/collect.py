@@ -160,6 +160,7 @@ for a in old.get('sections',{}).get('Digital Signal Processing',[]):
     if a.get('lane'): dsp_combined.setdefault(a['url'],a)
 sections['Digital Signal Processing']=list(dsp_combined.values())[:60]
 
+from gaming_digest import select_gaming_updates
 game_queries={'Fortnite':'Fortnite (update OR patch OR event OR season)','Roblox':'Roblox (update OR event OR platform)','Rocket League':'"Rocket League" (season OR update OR event)'}
 def steam_game_news(name,appid):
     out=[]
@@ -172,7 +173,7 @@ def steam_game_news(name,appid):
             if item.get('feedname')!='steam_community_announcements': continue
             link=item.get('url','')
             if not link.startswith('https://'): continue
-            out.append(dict(title=item['title'],url=link,source='Steam · Official announcements',date=datetime.datetime.fromtimestamp(item['date'],datetime.timezone.utc).isoformat(),game=name,summary='Open official announcement for details.'))
+            out.append(dict(title=item['title'],url=link,source='Steam · Official announcements',date=datetime.datetime.fromtimestamp(item['date'],datetime.timezone.utc).isoformat(),game=name,description=item.get('contents',''),summary=''))
     except Exception as e: print(name,'Steam feed unavailable:',type(e).__name__)
     # Retain only previously collected official entries, not unrelated publisher news.
     for item in old.get('sections',{}).get('Gaming',[]):
@@ -181,9 +182,39 @@ def steam_game_news(name,appid):
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     gaming=dict(pool.map(collect,game_queries.items()))
 sections['Gaming']=[dict(a,game=name) for name,articles in gaming.items() for a in articles]
-for name,appid in [('Deadlock',1422450),('Counter-Strike 2',730),('Geometry Dash',322170)]:
+for name,appid in [('Deadlock',1422450),('Counter-Strike 2',730),('Rocket League',252950),('Geometry Dash',322170)]:
     sections['Gaming'].extend(steam_game_news(name,appid))
     print(name,'official announcements:',sum(a.get('game')==name for a in sections['Gaming']))
+# Direct publisher RSS feeds complement search and official Steam news during outages.
+def direct_game_feed(record):
+    game,source,url=record
+    out=[]
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'SolafliyTimes/1.0'})
+        with urllib.request.urlopen(req,timeout=15) as response:
+            root=ET.fromstring(response.read(2_000_000))
+        for item in root.findall('.//item')[:25]:
+            title=(item.findtext('title') or '').strip()
+            link=(item.findtext('link') or '').strip()
+            if title and link.startswith('https://'):
+                out.append(dict(game=game,source=source,title=title,url=link,date=item.findtext('pubDate') or '',description=item.findtext('description') or ''))
+    except Exception as e: print(game,source,'feed unavailable:',type(e).__name__)
+    return out
+
+game_feeds=[
+    ('Fortnite','PC Gamer','https://www.pcgamer.com/feeds/tag/fortnite/'),
+    ('Roblox','Roblox · Official developer announcements','https://devforum.roblox.com/c/updates/announcements/36.rss'),
+    ('Roblox','PC Gamer','https://www.pcgamer.com/feeds/tag/roblox/'),
+    ('Counter-Strike 2','PC Gamer','https://www.pcgamer.com/feeds/tag/counter-strike-2/'),
+]
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    for group in pool.map(direct_game_feed,game_feeds):sections['Gaming'].extend(group)
+try:
+    reviewed=json.loads((p.parent/'gaming-reviewed.json').read_text())
+    sections['Gaming'].extend(a for a in reviewed if isinstance(a,dict))
+except (OSError,ValueError,TypeError):pass
+sections['Gaming']=select_gaming_updates(sections['Gaming'],old.get('sections',{}).get('Gaming',[]))
+print('Gaming combined digest:',len(sections['Gaming']),'stories')
 # Climbing editorial lanes: elite performance, culture and local community.
 climb_queries={
  'Elite ascents':'(site:8a.nu OR site:climbing.com OR site:ukclimbing.com OR site:gripped.com) (V18 OR V17 OR V16 OR "9A" OR "8C+" OR "9c" OR "9b+" OR "first ascent" OR flash)',
@@ -261,7 +292,7 @@ def briefing_pick(items, category, limit=5):
 
 
 from learning_digest import TOPICS as LEARNING_TOPICS
-sections={k:briefing_pick(v,k) if k not in (*LEARNING_TOPICS,'Restaurants of the Week','The Human Element','Daily Games') and isinstance(v,list) else v for k,v in sections.items()}
+sections={k:briefing_pick(v,k) if k not in (*LEARNING_TOPICS,'Restaurants of the Week','The Human Element','Daily Games','Gaming') and isinstance(v,list) else v for k,v in sections.items()}
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
