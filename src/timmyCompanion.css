@@ -154,6 +154,7 @@
 .timmy-stage--rail {
   position:fixed;
   top:calc(48% - 70px);
+  left:auto;
   right:10px;
   z-index:3;
   height:176px;

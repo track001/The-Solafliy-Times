@@ -1,4 +1,5 @@
 import React from 'react';
+import {createPortal} from 'react-dom';
 import {timmyBeat,timmyIdle} from './timmyCompanion.js';
 import './timmyCompanion.css';
 
@@ -22,7 +23,7 @@ export default function TimmyCompanion(){
   const [paused,setPaused]=React.useState(false);
   const [reduced,setReduced]=React.useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [visible,setVisible]=React.useState(()=>!document.hidden);
-  const [wide,setWide]=React.useState(()=>window.matchMedia('(min-width: 1600px)').matches);
+  const [wide,setWide]=React.useState(false);
   const [bannerVisible,setBannerVisible]=React.useState(true);
   const [beat,setBeat]=React.useState(()=>timmyIdle());
   const anchor=React.useRef(null);
@@ -33,16 +34,27 @@ export default function TimmyCompanion(){
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     const viewport=window.matchMedia('(min-width: 1600px)');
     const onMotion=()=>setReduced(motion.matches);
-    const onWidth=()=>setWide(viewport.matches);
+    const main=anchor.current?.closest('main.edition-app');
+    const onWidth=()=>{
+      // Measure the actual empty gutter, not merely the viewport breakpoint.
+      const right=main?.getBoundingClientRect().right;
+      setWide(viewport.matches&&Number.isFinite(right)&&document.documentElement.clientWidth-right>=116);
+    };
     const onVisibility=()=>setVisible(!document.hidden);
     motion.addEventListener('change',onMotion);
     viewport.addEventListener('change',onWidth);
+    window.addEventListener('resize',onWidth);
+    const resizeObserver=typeof ResizeObserver==='function'&&main?new ResizeObserver(onWidth):null;
+    if(main)resizeObserver?.observe(main);
+    onWidth();
     document.addEventListener('visibilitychange',onVisibility);
     const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(([entry])=>setBannerVisible(entry.isIntersecting),{threshold:0.05}):null;
     if(anchor.current)observer?.observe(anchor.current);
     return ()=>{
       motion.removeEventListener('change',onMotion);
       viewport.removeEventListener('change',onWidth);
+      window.removeEventListener('resize',onWidth);
+      resizeObserver?.disconnect();
       document.removeEventListener('visibilitychange',onVisibility);
       observer?.disconnect();
     };
@@ -80,6 +92,6 @@ export default function TimmyCompanion(){
         <span aria-hidden="true">{paused?'▶':'Ⅱ'}</span>
       </button>}
     </div>
-    {rail&&<TimmyStage beat={beat} rail/>}
+    {rail&&createPortal(<TimmyStage beat={beat} rail/>,document.body)}
   </div>;
 }

@@ -103,9 +103,10 @@ def check_timmy_motion(page):
     expect(rail).to_be_visible()
     bounds=rail.bounding_box()
     main=page.locator("main.edition-app").bounding_box()
-    assert bounds["x"] >= main["x"] + main["width"] - 1, "Timmy overlaps the main newspaper"
+    assert bounds["x"] >= main["x"] + main["width"] - 1, f"Timmy overlaps the main newspaper: rail={bounds}, main={main}"
     navigate(page, "Overview")
     expect(page.locator(".timmy-companion")).to_have_count(0)
+    expect(page.locator(".timmy-stage--rail")).to_have_count(0)
 
 def check_gaming(page, width):
     pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
@@ -297,7 +298,7 @@ def main():
                             print(f"FAIL {failures[-1]}", flush=True)
                     context.close()
                 if not TI:
-                    motion = browser.new_context(viewport={"width": 1720, "height": 900}, reduced_motion="no-preference", device_scale_factor=1)
+                    motion = browser.new_context(viewport={"width": 1920, "height": 900}, reduced_motion="no-preference", device_scale_factor=1)
                     motion.route("https://**/*", lambda route: route.abort())
                     page = motion.new_page()
                     try:

@@ -28,6 +28,8 @@ test('Timmy is scoped to Speedcubing and leaves the simulator intact',()=>{
   assert.match(component,/prefers-reduced-motion/);
   assert.match(component,/visibilitychange/);
   assert.match(component,/clearTimeout/);
+  assert.match(component,/createPortal/);
+  assert.match(component,/clientWidth-right>=116/);
   assert.match(component,/Pause Soup Timmy/);
   const css=readFileSync(new URL('../src/timmyCompanion.css',import.meta.url),'utf8');
   assert.match(css,/pointer-events:none/);
