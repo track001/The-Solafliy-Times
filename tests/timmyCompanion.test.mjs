@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,TIMMY_STRIDE,TIMMY_STANCE} from '../src/timmyCompanion.js';
+import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,TIMMY_STRIDE,TIMMY_STANCE,TIMMY_SPEED,timmyReadFocus,timmyReadingSpot,timmyPracticeStep,TIMMY_CELEBRATION} from '../src/timmyCompanion.js';
 test('Timmy has walking, reading, soup, trip, sneeze, and celebration routines',()=>{
  const actions=new Set(TIMMY_ACTIONS.map(a=>a.action));
- for(const a of ['walk','read','sip','trip','sneeze','cheer'])assert.ok(actions.has(a));
+ for(const a of ['walk','read','sip','trip','sneeze','fart'])assert.ok(actions.has(a));
  for(const beat of TIMMY_ACTIONS)assert.ok(beat.rest>=400);
+ assert.equal(TIMMY_CELEBRATION.action,'cheer');
+ assert.ok(!actions.has('cheer'));
 });
 test('Timmy explores both edges, crosses the viewport, and stays within the screen',()=>{
  for(const [w,h,s,main] of [[375,812,62,{left:12,right:363}],[1920,900,82,{left:280,right:1640}],[1440,900,82,{left:40,right:1400}]]){
@@ -22,9 +24,9 @@ test('Timmy explores both edges, crosses the viewport, and stays within the scre
 });
 test('Timmy is articulated, scoped to Speedcubing, pausable, and leaves the simulator intact',()=>{
  const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
- assert.equal((main.match(/<TimmyCompanion\s*\/>/g)||[]).length,1);
+ assert.equal((main.match(/<TimmyCompanion\s+celebration={celebration}\s*\/>/g)||[]).length,1);
  const lab=main.slice(main.indexOf('function SpeedcubingLab('),main.indexOf('function PracticeResources('));
- assert.ok(lab.indexOf('<TimmyCompanion/>')<lab.indexOf('<CubeSpotlight'));
+ assert.ok(lab.indexOf('<TimmyCompanion ')<lab.indexOf('<CubeSpotlight'));
  const component=readFileSync(new URL('../src/TimmyCompanion.jsx',import.meta.url),'utf8');
  for(const pattern of [/prefers-reduced-motion/,/visibilitychange/,/clearTimeout/,/cancelAnimationFrame/,/createPortal/,/Pause Soup Timmy/,/timmy-foot-left/,/timmy-pupils/,/timmy-bowl/])assert.match(component,pattern);
  const css=readFileSync(new URL('../src/timmyCompanion.css',import.meta.url),'utf8');
@@ -61,4 +63,32 @@ test('Walking has actual planted-foot stance, independent alternating lift, and 
  assert.ok(TIMMY_STANCE>.5);
  const css=readFileSync(new URL('../src/timmyCompanion.css',import.meta.url),'utf8');
  assert.doesNotMatch(css,/timmy-step|timmy-flail|timmy-bounce/);
+});
+
+test('Reading targets actual visible text, respects sticky navigation, and faces inward',()=>{
+ const rect=(left,top,right,bottom)=>({left,top,right,bottom,width:right-left,height:bottom-top});
+ const hidden=rect(30,20,200,50),far=rect(100,650,300,675),focus=rect(180,350,520,372);
+ assert.equal(timmyReadFocus([hidden,far,focus],1440,900,90),focus);
+ assert.equal(timmyReadFocus([hidden],390,844,90),null);
+ const left=timmyReadingSpot(focus,1440,900,82,90);
+ assert.ok(left.x+82<focus.left&&left.face===1);
+ const right=timmyReadingSpot(rect(16,350,110,365),1440,900,82,90);
+ assert.ok(right.x>110&&right.face===-1);
+ const phone=timmyReadingSpot(rect(20,340,370,360),390,844,62,90);
+ assert.ok(phone.y>=370&&phone.x>=0&&phone.x+62<=390&&phone.face===1);
+ assert.ok(TIMMY_SPEED>25);
+});
+test('New algorithm celebration requires every contiguous step and ignores direct completion jumps',()=>{
+ const key='Sune|R U R’ U R U2 R’';
+ let state=timmyPracticeStep(null,key,0,7);
+ state=timmyPracticeStep(state,key,7,7);assert.equal(state.completed,false);
+ state=timmyPracticeStep(state,key,0,7);
+ for(let i=1;i<=7;i++){state=timmyPracticeStep(state,key,i,7);assert.equal(state.completed,i===7)}
+ assert.equal(timmyPracticeStep(state,key,7,7).completed,false);
+ assert.equal(timmyPracticeStep(state,'Other',4,4).completed,false);
+ const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+ assert.match(main,/celebrated.current.has\(practiceKey\)/);
+ assert.match(main,/onAlgorithmComplete={setCelebration}/);
+ const css=readFileSync(new URL('../src/timmyCompanion.css',import.meta.url),'utf8');
+ assert.match(css,/timmy-jump/);assert.match(css,/timmy-toot/);
 });

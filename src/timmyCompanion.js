@@ -1,16 +1,16 @@
 // A small character's route and gait, independent of rendering.
 export const TIMMY_ACTIONS=Object.freeze([
  {action:'walk',rest:400,message:'Taking a little stroll.'},
- {action:'read',duration:4300,rest:1800,message:'Hmm… that looks like a good alg.'},
+ {action:'read',duration:4300,rest:1800,message:'I love learning with you!'},
  {action:'walk',rest:650,message:'One step at a time.'},
- {action:'sip',duration:5700,rest:2200,message:'A well-earned soup break.'},
- {action:'walk',rest:450,message:'Let’s try another algorithm.'},
+ {action:'sip',duration:4700,rest:1100,message:'A well-earned soup break.'},
+ {action:'fart',duration:1900,rest:2000,message:'Oops… excuse me!'},
+ {action:'walk',rest:450,message:'You’ve got this, Cameron.'},
  {action:'trip',duration:3400,rest:1600,message:'Oof! Back on your feet.'},
  {action:'walk',rest:950,message:'Another little adventure.'},
- {action:'read',duration:3900,rest:1500,message:'Slow is smooth.'},
+ {action:'read',duration:3900,rest:1500,message:'Look at us learning!'},
  {action:'sneeze',duration:2600,rest:1600,message:'Achoo!'},
- {action:'sip',duration:5100,rest:2200,message:'Mmm. Soup.'},
- {action:'cheer',duration:2100,rest:2600,message:'Every solve counts.'}
+ {action:'sip',duration:5100,rest:2200,message:'Mmm. Soup.'}
 ].map(Object.freeze));
 
 export function timmyBounds(width,height,size){
@@ -41,9 +41,9 @@ export function timmyTargets(width,height,size,main){
 }
 export const TIMMY_STRIDE=27; // SVG units of body travel per complete two-step gait
 export const TIMMY_STANCE=.62;
-export const TIMMY_SPEED=25; // CSS px/s, not a slide across the page
-export function timmyTravelDuration(from,to){
- return Math.round(Math.hypot(to.x-from.x,to.y-from.y)/TIMMY_SPEED*1000);
+export const TIMMY_SPEED=37; // CSS px/s, not a slide across the page
+export function timmyTravelDuration(from,to,speed=TIMMY_SPEED){
+ return Math.round(Math.hypot(to.x-from.x,to.y-from.y)/speed*1000);
 }
 export function timmyFacing(from,to,previous=1){
  return Math.abs(to.x-from.x)>5?(to.x>from.x?1:-1):previous;
@@ -66,3 +66,36 @@ export function timmyGait(distance,scale=1,direction={x:1,y:0}){
  };
  return {left:foot(phase),right:foot(phase+.5),bob:-.8*(1-Math.cos(phase*4*Math.PI))/2};
 }
+
+// Choose a visible text line near the reader's viewport center, rather than
+// guessing which words a person is looking at. Never record scroll or text.
+export function timmyReadFocus(rects,width,height,navBottom=90){
+ const focus=height*.43,top=Math.max(0,navBottom+8),bottom=height-22;
+ const visible=rects.filter(r=>r.width>8&&r.height>3&&r.right>0&&r.left<width&&r.bottom>top&&r.top<bottom);
+ if(!visible.length)return null;
+ return visible.reduce((best,r)=>{
+  const score=Math.abs(Math.max(top,Math.min(bottom,(r.top+r.bottom)/2))-focus);
+  return !best||score<best.score?{rect:r,score}:best;
+ },null).rect;
+}
+export function timmyReadingSpot(rect,width,height,size,navBottom=90){
+ const pad=12,center=Math.max(pad,Math.min(width-pad,(rect.left+rect.right)/2));
+ const besideLeft=rect.left-size-pad,besideRight=rect.right+pad;
+ // Prefer a margin beside the line. On a narrow phone, settle below the
+ // line and look inward, not on top of the words.
+ const x=besideLeft>=pad?besideLeft:besideRight+size<=width-pad?besideRight:center>=width/2?pad:width-size-pad;
+ const side=besideLeft>=pad||besideRight+size<=width-pad;
+ let y=side?(rect.top+rect.bottom)/2-size*.65:rect.bottom+10;
+ if(!side&&y+size>height-pad)y=rect.top-size-10;
+ const point=clampTimmy({x,y:Math.max(navBottom+8,y)},width,height,size);
+ const face=center>=point.x+size/2?1:-1;
+ return {...point,face,readingX:center,readingY:(rect.top+rect.bottom)/2};
+}
+// Advance only through the contiguous sequence. Clicking directly on the
+// final move is not a new completed practice session.
+export function timmyPracticeStep(state,key,step,total){
+ const frontier=state?.key===key&&step!==0?state.frontier:0;
+ const next=step===frontier+1?step:frontier;
+ return {key,frontier:next,completed:total>0&&step===total&&next===total&&frontier<total};
+}
+export const TIMMY_CELEBRATION=Object.freeze({action:'cheer',duration:2400,rest:1800,message:'You did it, Cameron!'});

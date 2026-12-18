@@ -53,6 +53,29 @@ def test_live(browser, width, height, mobile):
                     a,b,c,d,*_=map(float,matrix[7:-1].split(","))
                     assert abs(b)<.001 and abs(c)<.001 and abs(a-1)<.001 and abs(d-1)<.001, matrix
         assert actor.evaluate("e=>getComputedStyle(e).pointerEvents")=="none"
+        # Scroll to a specific lesson paragraph; wait for Timmy to walk to
+        # the visible lines rather than read in a random corner.
+        page.locator(".cube-next").evaluate("e => e.scrollIntoView({block:'center'})")
+        expect(actor).to_have_attribute("data-action","read",timeout=22000)
+        focus=actor.evaluate("""e=>({x:Number(e.dataset.readingX),y:Number(e.dataset.readingY),face:Number(e.style.getPropertyValue('--timmy-face')),actorX:e.getBoundingClientRect().x,actorY:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width})""")
+        assert 90 < focus["y"] < height and 0 < focus["x"] < width, focus
+        assert abs(focus["y"]-focus["actorY"])<170, focus
+        assert focus["face"] == (1 if focus["x"]>=focus["actorX"]+focus["w"]/2 else -1),focus
+        expect(actor.locator(".timmy-speech")).to_be_visible()
+        trainer=page.locator(".cube-trainer")
+        trainer.get_by_role("button",name=re.compile("^Sexy move")).click()
+        # Jumping straight to the last move must not count as learning.
+        trainer.locator(".cube-moves button").last.click()
+        assert actor.get_attribute("data-action")!="cheer"
+        trainer.get_by_role("button",name="Reset",exact=True).click()
+        for _ in range(4):trainer.get_by_role("button",name="Next",exact=True).click()
+        expect(actor).to_have_attribute("data-action","cheer",timeout=3000)
+        expect(actor.locator(".timmy-speech")).to_have_text("You did it, Cameron!")
+        assert actor.locator(".timmy-puppet").evaluate("e=>getComputedStyle(e).animationName")=="timmy-jump"
+        expect(actor).not_to_have_attribute("data-action","cheer",timeout=6000)
+        trainer.get_by_role("button",name="Reset",exact=True).click()
+        for _ in range(4):trainer.get_by_role("button",name="Next",exact=True).click()
+        assert actor.get_attribute("data-action")!="cheer", "Same algorithm celebrated twice"
         # Actual touch/small-viewport behavior and portal pause/cleanup.
         page.get_by_role("button",name="Pause Soup Timmy").click()
         expect(actor).to_have_count(0)
@@ -61,7 +84,7 @@ def test_live(browser, width, height, mobile):
         expect(actor).to_be_visible()
         navigate(page,"Feed")
         expect(actor).to_have_count(0)
-        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, bounds, pause, tab cleanup.",flush=True)
+        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, reading focus, new algorithm cheer, replay dedupe, bounds, pause, tab cleanup.",flush=True)
     finally:
         context.close()
 
