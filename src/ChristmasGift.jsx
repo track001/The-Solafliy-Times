@@ -30,16 +30,19 @@ export default function ChristmasGift({open,setOpen}){
     </div>
     <div className="gift-body">
      <div className="gift-message">
-      <p>For our love of omakase, I wanted to make this one extra special. We’re going to Kizaki, the only sushi omakase on Colorado’s 2026 Michelin-starred list.</p>
-      <p>About 20 courses of Edomae sushi, prepared with traditional Tokyo techniques. A night to dress up, slow down, and enjoy every bite together. Dinner is taken care of.</p>
+      <p>For our love of omakase, I wanted to make this one extra special (: We’re going to Kizaki, the only sushi omakase on Colorado’s 2026 Michelin-starred list.</p>
+      <p>About 20 courses of Edomae sushi, prepared with traditional Tokyo techniques. Dinner is taken care of.</p>
      </div>
-     <div className="gift-reservation">
-      <strong className="gift-confirmed">✓ Reservation confirmed · OpenTable</strong>
-      <span>Omakase table · 2 guests</span>
-      <span>Reserved under Tiana Schwarz</span>
-      <span>1551 S Pearl St, Denver, CO 80210</span>
-      <div className="gift-directions"><a href="tel:+17205122753">(720) 512-2753</a><a href="https://www.google.com/maps/search/?api=1&query=1551+S+Pearl+St+Denver+CO" target="_blank" rel="noreferrer">Directions ↗</a></div>
-     </div>
+     <details className="gift-reservation">
+      <summary className="gift-confirmed">✓ Reservation confirmed · OpenTable</summary>
+      <div className="gift-reservation-details">
+       <strong>Kizaki · Omakase table</strong>
+       <span>Wednesday, December 23, 2026 · 8:00 PM</span>
+       <span>2 guests · Reserved under Tiana Schwarz</span>
+       <span>1551 S Pearl St, Denver, CO 80210</span>
+       <div className="gift-directions"><a href="tel:+17205122753">(720) 512-2753</a><a href="https://www.google.com/maps/search/?api=1&query=1551+S+Pearl+St+Denver+CO" target="_blank" rel="noreferrer">Directions ↗</a></div>
+      </div>
+     </details>
     </div>
     <details className="gift-chef"><summary>Meet Chef Toshi Kizaki <span>Why he matters</span></summary><p>Chef Kizaki helped establish Denver’s modern sushi scene when he opened Sushi Den in 1984. This namesake counter is the culmination of more than four decades of craftsmanship, honoring Edomae sushi through curing, aging, and carefully seasoned rice. <a href="https://www.kizakiden.com/" target="_blank" rel="noreferrer">Meet the chef ↗</a> · <a href="https://guide.michelin.com/us/en/colorado/denver_1261491/restaurant/kizaki" target="_blank" rel="noreferrer">Michelin Guide ↗</a></p></details>
     <div className="gift-footer">

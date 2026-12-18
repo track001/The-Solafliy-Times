@@ -138,18 +138,28 @@ def check_hidden_features(page, width):
     invitation = page.get_by_role("dialog", name="Christmas dinner invitation")
     expect(invitation).to_be_visible()
     expect(invitation.locator(".gift-date")).to_contain_text("December 23, 2026")
-    expect(invitation.locator(".gift-reservation")).to_contain_text("Reservation confirmed")
+    reservation = invitation.locator(".gift-reservation")
+    expect(reservation.locator("summary")).to_have_text("✓ Reservation confirmed · OpenTable")
+    expect(invitation.locator(".gift-message p").nth(0)).to_have_text("For our love of omakase, I wanted to make this one extra special (: We’re going to Kizaki, the only sushi omakase on Colorado’s 2026 Michelin-starred list.")
+    expect(invitation.locator(".gift-message p").nth(1)).to_have_text("About 20 courses of Edomae sushi, prepared with traditional Tokyo techniques. Dinner is taken care of.")
+    expect(reservation.locator(".gift-reservation-details")).not_to_be_visible()
     assert invitation.get_by_role("button", name="Close invitation").evaluate("el => getComputedStyle(el).position") == "absolute"
     card = invitation.locator(".christmas-card")
     metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight,w:el.clientWidth,sw:el.scrollWidth})")
     assert metrics["sw"] <= metrics["w"] + 1, f"{width}px gift horizontal overflow {metrics}"
     if width >= 1000:
         assert metrics["sh"] <= metrics["h"] + 1, f"{width}px gift requires desktop scrolling {metrics}"
+    reservation.locator("summary").click()
+    expect(reservation.locator(".gift-reservation-details")).to_be_visible()
+    expect(reservation).to_contain_text("2 guests")
+    expect(reservation).to_contain_text("December 23, 2026 · 8:00 PM")
     invitation.locator(".gift-chef summary").click()
     expect(invitation.locator(".gift-chef p")).to_be_visible()
     if width >= 1000:
         metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight})")
         assert metrics["sh"] <= metrics["h"] + 1, f"{width}px expanded gift requires desktop scrolling {metrics}"
+    reservation.locator("summary").click()
+    expect(reservation.locator(".gift-reservation-details")).not_to_be_visible()
     invitation.get_by_role("button", name="Close invitation").click()
     expect(invitation).not_to_be_visible()
 

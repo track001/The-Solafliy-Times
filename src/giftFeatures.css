@@ -34,8 +34,11 @@
 .gift-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:16px;margin:14px 0}
 .gift-message p{line-height:1.5;margin:0 0 8px;font-family:Georgia,serif;font-size:15px;color:#f4e6d0}
 .gift-message p:last-child{margin-bottom:0}
-.christmas-card.gift-compact .gift-reservation{display:flex;flex-direction:column;gap:5px;margin:0;padding:12px;font:12px/1.4 system-ui,sans-serif;align-self:center;overflow-wrap:anywhere}
-.gift-confirmed{color:#ffe0a0;font-size:13px}
+.christmas-card.gift-compact .gift-reservation{display:block;min-width:0;margin:0;padding:11px 12px;font:12px/1.4 system-ui,sans-serif;align-self:start;overflow-wrap:anywhere}
+.gift-confirmed{color:#ffe0a0;font-size:13px;font-weight:700;cursor:pointer}
+.gift-reservation[open] .gift-confirmed{padding-bottom:8px;border-bottom:1px solid #ecd2a640}
+.gift-reservation-details{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.gift-reservation .gift-confirmed:focus-visible{outline:2px solid #ffdd98;outline-offset:4px;border-radius:3px}
 .gift-directions{display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:3px}
 .christmas-card .gift-chef{margin:0;border:1px solid #d9b97d55;border-radius:8px;padding:9px 12px;background:#242e25b0;color:#f4e0bd;min-width:0}
 .gift-chef summary{font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}
