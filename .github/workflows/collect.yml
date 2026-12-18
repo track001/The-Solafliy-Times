@@ -1,8 +1,10 @@
 name: Legacy collector (retired)
 on:
   workflow_dispatch:
+permissions: {}
 jobs:
   notice:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - run: echo 'Use Deploy Solafliy Times to collect and publish the edition.'

@@ -58,7 +58,7 @@ function CheckInCalendar({openDesk}){
      try{
        token=await googleAccessToken();
        const request=async(path)=>{
-         const response=await fetch('https://www.googleapis.com/calendar/v3/'+path,{signal:controller.signal,headers:{Authorization:'Bearer '+token}});
+         const response=await fetch('https://www.googleapis.com/calendar/v3/'+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,headers:{Authorization:'Bearer '+token}});
          if(!response.ok){if(response.status===401)clearGoogleAccess(token);throw Error('Calendar access unavailable');}
          return response.json();
        };
