@@ -7,10 +7,12 @@ export default function ChristmasGift({open,setOpen}){
  const closeRef=React.useRef(null);
  React.useEffect(()=>{
   if(!open)return;
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
   closeRef.current?.focus({preventScroll:true});
   const dismiss=e=>{if(e.key==='Escape'){e.stopPropagation();setOpen(false)}};
   document.addEventListener('keydown',dismiss);
-  return()=>{document.removeEventListener('keydown',dismiss);requestAnimationFrame(()=>document.querySelector('.christmas-circuit-spark')?.focus({preventScroll:true}))};
+  return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',dismiss);requestAnimationFrame(()=>document.querySelector('.christmas-circuit-spark')?.focus({preventScroll:true}))};
  },[open,setOpen]);
  if(!open)return null;
  return <div role="dialog" aria-modal="true" aria-label="Christmas dinner invitation" className="christmas-overlay" onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
@@ -28,7 +30,7 @@ export default function ChristmasGift({open,setOpen}){
     </div>
     <div className="gift-body">
      <div className="gift-message">
-      <p>For all the nights we’ve spent dreaming about our next omakase, we’re going to one of Colorado’s finest: Kizaki, the Michelin-starred sushi omakase on the 2026 Colorado list.</p>
+      <p>For our love of omakase, I wanted to make this one extra special. We’re going to Kizaki, the only sushi omakase on Colorado’s 2026 Michelin-starred list.</p>
       <p>About 20 courses of Edomae sushi, prepared with traditional Tokyo techniques. A night to dress up, slow down, and enjoy every bite together. Dinner is taken care of.</p>
      </div>
      <div className="gift-reservation">

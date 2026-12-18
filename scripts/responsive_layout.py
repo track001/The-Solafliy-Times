@@ -120,6 +120,7 @@ def check_hidden_features(page, width):
     expect(invitation).to_be_visible()
     expect(invitation.locator(".gift-date")).to_contain_text("December 23, 2026")
     expect(invitation.locator(".gift-reservation")).to_contain_text("Reservation confirmed")
+    assert invitation.get_by_role("button", name="Close invitation").evaluate("el => getComputedStyle(el).position") == "absolute"
     card = invitation.locator(".christmas-card")
     metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight,w:el.clientWidth,sw:el.scrollWidth})")
     assert metrics["sw"] <= metrics["w"] + 1, f"{width}px gift horizontal overflow {metrics}"
@@ -133,7 +134,14 @@ def check_hidden_features(page, width):
     invitation.get_by_role("button", name="Close invitation").click()
     expect(invitation).not_to_be_visible()
 
-    page.get_by_role("button", name="Singing firefly").press("Enter")
+    # Reduced-motion mode intentionally starts with fireflies disabled. Opt in
+    # through Appearance, just as a reader can, without changing OS preferences.
+    singer = page.get_by_role("button", name="Singing firefly")
+    if not singer.count():
+        page.get_by_role("button", name="Appearance", exact=True).click()
+        page.get_by_role("checkbox", name="Fireflies", exact=True).check()
+        page.get_by_role("button", name="Close appearance", exact=True).click()
+    singer.press("Enter")
     arcade = page.get_by_role("dialog", name="Eat Your Playlist - Sky Force Edition")
     expect(arcade).to_be_visible()
     expect(arcade.get_by_role("heading", name="Congratulations, you found a hidden feature!")).to_be_visible()
