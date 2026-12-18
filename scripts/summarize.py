@@ -140,7 +140,7 @@ def enrich_sections(sections,old):
     from learning_digest import TOPICS, build_learning_digest, paper_candidates
     print('Free extractive summaries enabled')
     for name,items in sections.items():
-        if name in ('Career Opportunities','Restaurants of the Week','Gaming'): continue
+        if name in ('Career Opportunities','Restaurants of the Week','Gaming','Speedcubing'): continue
         direct=publisher_candidates(name)
         items=direct+items
         if name in TOPICS:

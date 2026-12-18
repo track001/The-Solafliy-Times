@@ -40,6 +40,7 @@ jobs:
           python -m unittest discover -s tests -p "test_career_feed.py"
           python -m unittest discover -s tests -p "test_learning_digest.py"
           python -m unittest discover -s tests -p "test_gaming_digest.py"
+          python -m unittest discover -s tests -p "test_speedcubing_news.py"
           python scripts/collect.py
       - name: Collect current events
         run: |

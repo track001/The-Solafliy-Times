@@ -35,6 +35,7 @@ def regional(pair):
     return [dict(a,region=region,summary='Discovery lead only; verify employer, posting date, salary, defense affiliation and application on the original site.') for a in items]
 queries.pop('Career Opportunities')
 queries.pop('Restaurant of the Week')
+queries.pop('Speedcubing')
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     sections=dict(pool.map(collect,queries.items()))
     dining=list(pool.map(regional,[('Colorado Springs','"Colorado Springs" (Japanese OR Korean OR Vietnamese OR Taiwanese OR omakase) restaurant'),('Denver metro','Denver (omakase OR Japanese OR Korean OR Taiwanese OR Asian) restaurant')])) if dining_due else []
@@ -85,24 +86,23 @@ def chess_calendar():
 
 
 def cubing_news():
-    from email.utils import parsedate_to_datetime
+    from speedcubing_news import direct_cubing_news, select_cubing_updates
     topics=['speedcubing OR speedcubers OR "Rubik\'s Cube"','"World Cube Association" OR "cubing world record"','"speedcubing" (competition OR algorithm OR tutorial)']
-    found={}
+    found=direct_cubing_news()
+    previous=old.get('sections',{}).get('Speedcubing',[])
+    reviewed_path=Path('public/data/speedcubing-reviewed.json')
+    reviewed=json.loads(reviewed_path.read_text()) if reviewed_path.exists() else []
+    direct=select_cubing_updates(found)
+    # The dedicated publisher is preferred to broad headline search when current.
+    now=datetime.datetime.now(datetime.timezone.utc)
+    if len(direct)==3 and all(now-datetime.datetime.fromisoformat(a['date'])<=datetime.timedelta(days=14) for a in direct):
+        return direct
     for q in topics:
-        try:
-            url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:60d','hl':'en-US','gl':'US','ceid':'US:en'})
-            with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=15) as response: root=ET.fromstring(response.read())
-            for item in root.findall('./channel/item')[:15]:
-                title=item.findtext('title',''); link=item.findtext('link',''); source=item.findtext('source','Google News')
-                if not link.startswith('https://') or not re.search(r'cubing|cuber|rubik|cube association|cube world record',title,re.I): continue
-                key=re.sub(r'[^a-z0-9]','',title.lower().removesuffix(' - '+source.lower()))
-                found[key]=dict(title=title,url=link,source=source,date=item.findtext('pubDate',''),summary='Open the original article for details.')
-        except Exception as e: print('Cubing news:',e)
-    def stamp(a):
-        try: return parsedate_to_datetime(a['date']).timestamp()
-        except Exception: return 0
-    return sorted(found.values(),key=stamp,reverse=True)[:5] or old.get('sections',{}).get('Speedcubing',[])[:5]
+        _,articles=collect(('Speedcubing',q))
+        found.extend(a for a in articles if re.search(r'cubing|cuber|rubik|cube association|cube world record',a.get('title',''),re.I))
+    return select_cubing_updates(found,previous,reviewed)
 sections['Speedcubing']=cubing_news()
+
 
 def quant_news():
     from email.utils import parsedate_to_datetime
@@ -292,7 +292,7 @@ def briefing_pick(items, category, limit=5):
 
 
 from learning_digest import TOPICS as LEARNING_TOPICS
-sections={k:briefing_pick(v,k) if k not in (*LEARNING_TOPICS,'Restaurants of the Week','The Human Element','Daily Games','Gaming') and isinstance(v,list) else v for k,v in sections.items()}
+sections={k:briefing_pick(v,k) if k not in (*LEARNING_TOPICS,'Restaurants of the Week','The Human Element','Daily Games','Gaming','Speedcubing') and isinstance(v,list) else v for k,v in sections.items()}
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 p.parent.mkdir(parents=True,exist_ok=True)
