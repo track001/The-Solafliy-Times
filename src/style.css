@@ -363,19 +363,16 @@ body:has(.briefing-companion.companion-lit) .companion-lantern{
 .gift-not-now{margin-top:13px;background:transparent;border:1px solid #a09c9755;color:#ded9cf;padding:7px 12px}
 @media(max-width:719px){.gift-masthead{margin-top:0;padding:3px 0 8px;gap:8px}.gift-masthead .masthead-left{gap:8px!important}.gift-masthead .masthead-left>button[aria-pressed]{padding:8px 12px!important;min-height:44px!important;font-size:14px!important}.edition-app .edition-hero{padding:10px 0 14px}.edition-app .edition-hero h1{font-size:clamp(31px,8.5vw,52px)}.edition-app .edition-hero-compact h1{font-size:clamp(24px,6vw,34px)}.gift-quick-links a{min-height:36px}.desk-welcome{grid-template-columns:1fr;gap:12px}.desk-welcome .desk-login-note{margin:12px 0}.masthead-account{font-size:11px}.masthead-email{max-width:220px}}
 
-/* A quiet festive clue among the engineering footer symbols. */
-.engineering-footer button.christmas-circuit-glow {
-  opacity:1;color:#f3deb0;border-color:#8acf905c;
-  background:radial-gradient(ellipse at 18% 32%,#ff696431,transparent 64%),radial-gradient(ellipse at 84% 74%,#7bd9a533,transparent 66%),#241b2080;
-  box-shadow:0 0 11px #e85b665c,0 0 17px #58c58b43,inset 0 0 8px #ffcb8531;
-  animation:christmas-circuit-light 3.6s ease-in-out infinite alternate;
-}
-.engineering-footer button.christmas-circuit-glow:hover,.engineering-footer button.christmas-circuit-glow:focus-visible { color:#fff0c9;opacity:1;box-shadow:0 0 15px #ed626eaa,0 0 21px #62d69a99;filter:none; }
-@keyframes christmas-circuit-light {
-  from {box-shadow:0 0 8px #ef606d65,0 0 15px #75e39b3d,inset 0 0 8px #ffcb8531;}
-  to {box-shadow:0 0 15px #ef606d4d,0 0 19px #75e39b87,inset 0 0 9px #a4f0b642;}
-}
-@media(prefers-reduced-motion:reduce){.engineering-footer button.christmas-circuit-glow{animation:none}}
+/* An occasional tiny electrical fault is the only visual clue. */
+.engineering-footer button.christmas-circuit-spark{position:relative;overflow:visible}
+.circuit-sparks{position:absolute;inset:0;pointer-events:none}
+.circuit-sparks i{position:absolute;top:47%;left:65%;width:2px;height:7px;border-radius:2px;background:#fff0b2;box-shadow:0 0 5px #fbd57e;opacity:0;transform-origin:center;animation:circuit-fault-spark 8.8s linear infinite}
+.circuit-sparks i:nth-child(1){--spark-x:13px;--spark-y:-13px;--spark-r:45deg}
+.circuit-sparks i:nth-child(2){--spark-x:7px;--spark-y:-20px;--spark-r:14deg;animation-delay:.05s}
+.circuit-sparks i:nth-child(3){--spark-x:18px;--spark-y:5px;--spark-r:95deg;animation-delay:.11s;background:#b6e8ff}
+.circuit-sparks i:nth-child(4){--spark-x:-6px;--spark-y:-12px;--spark-r:-35deg;animation-delay:.14s}
+@keyframes circuit-fault-spark{0%,83%,87%,100%{opacity:0;transform:translate(0,0) scale(.3)}84%{opacity:1;transform:translate(1px,-1px) rotate(var(--spark-r)) scale(.9)}86%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.35)}}
+@media(prefers-reduced-motion:reduce){.circuit-sparks i{animation:none}}
 
 /* Article pairs share row height; leave text and expanded details unconstrained. */
 .edition-news.compact-news{align-items:stretch}

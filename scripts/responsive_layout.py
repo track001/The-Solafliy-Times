@@ -77,7 +77,7 @@ def check_width(page, label):
 def check_dining(page, width):
     cards = page.locator(".dining-region .dining-card")
     expect(cards).to_have_count(6)
-    groups = page.locator(".dining-region .dining-grid").evaluate_all("""grids => grids.map(grid => ({
+    groups = page.locator(".dining-region .dining-grid").evaluate_all(r"""grids => grids.map(grid => ({
         columns: getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length,
         cards: [...grid.children].map(card => {
             const r = card.getBoundingClientRect();
@@ -102,6 +102,49 @@ def check_dining(page, width):
         check_width(page, f"{width}px expanded calendar form")
     cards.first.locator("summary.dining-summary").click()
     expect(cards.first).not_to_have_attribute("open", "")
+
+
+def check_hidden_features(page, width):
+    """Exercise the public discovery UI, without accepting or making a booking."""
+    navigate(page, "Restaurants of the Week")
+    spotlight = page.locator(".michelin-card")
+    expect(spotlight).to_be_visible()
+    expect(spotlight.locator(".dining-preview span")).to_have_count(3)
+    spotlight.locator("summary").click()
+    expect(spotlight.locator(".michelin-dishes .dining-dish")).to_have_count(3)
+    check_width(page, f"{width}px Michelin spotlight")
+    spotlight.locator("summary").click()
+
+    page.get_by_role("button", name="D flip-flop").click()
+    invitation = page.get_by_role("dialog", name="Christmas dinner invitation")
+    expect(invitation).to_be_visible()
+    expect(invitation.locator(".gift-date")).to_contain_text("December 23, 2026")
+    expect(invitation.locator(".gift-reservation")).to_contain_text("Reservation confirmed")
+    card = invitation.locator(".christmas-card")
+    metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight,w:el.clientWidth,sw:el.scrollWidth})")
+    assert metrics["sw"] <= metrics["w"] + 1, f"{width}px gift horizontal overflow {metrics}"
+    if width >= 1000:
+        assert metrics["sh"] <= metrics["h"] + 1, f"{width}px gift requires desktop scrolling {metrics}"
+    invitation.locator(".gift-chef summary").click()
+    expect(invitation.locator(".gift-chef p")).to_be_visible()
+    if width >= 1000:
+        metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight})")
+        assert metrics["sh"] <= metrics["h"] + 1, f"{width}px expanded gift requires desktop scrolling {metrics}"
+    invitation.get_by_role("button", name="Close invitation").click()
+    expect(invitation).not_to_be_visible()
+
+    page.get_by_role("button", name="Singing firefly").press("Enter")
+    arcade = page.get_by_role("dialog", name="Eat Your Playlist - Sky Force Edition")
+    expect(arcade).to_be_visible()
+    expect(arcade.get_by_role("heading", name="Congratulations, you found a hidden feature!")).to_be_visible()
+    expect(arcade.locator(".orbit-tesla-tribute")).to_be_visible()
+    metrics = arcade.evaluate("el => ({w:el.clientWidth,sw:el.scrollWidth,art:getComputedStyle(el.querySelector('.orbit-heading')).backgroundImage})")
+    assert metrics["sw"] <= metrics["w"] + 1, f"{width}px arcade horizontal overflow {metrics}"
+    assert "arcade-discovery-sky.webp" in metrics["art"], "Missing arcade title artwork"
+    arcade.get_by_role("button", name="No, quiet please").click()
+    expect(arcade.locator("canvas")).to_be_visible()
+    arcade.get_by_role("button", name="Close game").click()
+    expect(arcade).not_to_be_visible()
 
 
 def main():
@@ -144,6 +187,17 @@ def main():
                         print(f"PASS {width}px My Desk", flush=True)
                     except Exception as exc:
                         failures.append(f"{width}px My Desk: {exc}")
+                    if not TI:
+                        try:
+                            check_hidden_features(page, width)
+                            print(f"PASS {width}px Michelin and hidden features", flush=True)
+                            if width == 1440:
+                                page.set_viewport_size({"width": 1280, "height": 720})
+                                check_hidden_features(page, 1280)
+                                print("PASS 1280x720 desktop gift and hidden features", flush=True)
+                        except Exception as exc:
+                            failures.append(f"{width}px hidden features: {exc}")
+                            print(f"FAIL {failures[-1]}", flush=True)
                     context.close()
                 browser.close()
                 if failures:
