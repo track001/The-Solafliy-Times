@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T00:49:32.123199+00:00",
+  "updated": "2026-12-18T01:22:51.882035+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -370,6 +370,19 @@
     "The Human Element": [],
     "Competition Climbing": [
       {
+        "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+        "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
+        "source": "Gripped",
+        "date": "Fri, 18 Dec 2026 01:19:26 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé</p>\n<p>The post <a href=\"https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/\">Mélissa Le Nevé Climbs Greenspit 5.14a Trad</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Mélissa Le Nevé recently climbed Didier Berthod’s Greenspit 5.14a trad.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Climbing Fighting for a Place at 2032 Olympics",
         "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
         "source": "Gripped",
@@ -479,18 +492,6 @@
         "date": "Tue, 15 Dec 2026 15:21:12 +0000",
         "lane": "Culture & industry",
         "summary": "In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge.",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "Daniel Woods Climbing Sword of Damocles V16",
-        "url": "https://gripped.com/news/daniel-woods-climbing-sword-of-damocles-v16/",
-        "source": "Gripped",
-        "date": "Tue, 15 Dec 2026 14:51:22 +0000",
-        "lane": "Culture & industry",
-        "summary": "In October, Daniel Woods made the fourth ascent of Sword of Damocles V16 (8C+), a boulder established by Austin Purdy on Mount Blue Sky, Colorado.",
         "bullets": [],
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
@@ -613,6 +614,18 @@
         "date": "Sat, 05 Dec 2026 21:51:35 +0000",
         "lane": "Culture & industry",
         "summary": "The goal of establishing a strong presence in Indianapolis’s climbing culture was achieved through successful partnerships with USA Climbing, the Indiana Climbing Coalition, and North…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "Daniel Woods Climbing Sword of Damocles V16",
+        "url": "https://gripped.com/news/daniel-woods-climbing-sword-of-damocles-v16/",
+        "source": "Gripped",
+        "date": "Tue, 15 Dec 2026 14:51:22 +0000",
+        "lane": "Culture & industry",
+        "summary": "In October, Daniel Woods made the fourth ascent of Sword of Damocles V16 (8C+), a boulder established by Austin Purdy on Mount Blue Sky, Colorado.",
         "bullets": [],
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
@@ -1154,7 +1167,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T00:49:32.859918+00:00",
+    "updated": "2026-12-18T01:22:52.756267+00:00",
     "stale": false
   },
   "careerFeed": {
