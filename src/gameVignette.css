@@ -9,13 +9,27 @@
 .mini-pitch-controls { display:grid; grid-template-columns:repeat(3,1fr) 1.6fr; gap:4px; }
 .mini-pitch-controls button,.smoke-vignette button { min-width:0; min-height:32px; padding:3px 6px; font-size:12px; border:1px solid #87adc456; background:#162633; color:#e4edf1; border-radius:5px; touch-action:manipulation; }
 .mini-pitch-controls button:disabled { opacity:.4; cursor:default; }
-.gaming-footer-scene { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid #a4b6c32b; margin-top:24px; padding-top:12px; color:#b9c6d2; font-size:12px; }
-.smoke-vignette { display:flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:100%; }
-.smoke-vignette .game-vignette { width:208px; }
+.mini-pitch-pips {display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;margin:5px 0 2px}
+.mini-pitch-pips i {height:3px;border-radius:2px;background:#b8d4e024}
+.mini-pitch-pips i.current {background:#e8ca85}
+.mini-pitch-pips i.cleared {background:#91c5aa}
+.mini-pitch-note {color:#b8d4e0;font-size:10px;text-align:center;margin:0 0 5px;min-height:14px}
+.gaming-footer-scene { display:flex; flex-direction:column; align-items:center; text-align:center; justify-content:center; gap:7px; border-top:1px solid #a4b6c32b; margin-top:24px; padding-top:16px; color:#d6c5a2; font-size:14px; font-weight:600; }
+.smoke-vignette { display:flex; flex-direction:column; align-items:center; gap:5px; width:252px; max-width:100%; }
+.cs-scene-label {font-size:11px;color:#a9c2d5;font-weight:400;min-height:15px}
+.smoke-vignette .cs-scene-button {display:flex;flex-direction:column;align-items:center;width:100%;padding:4px 7px 7px;background:#101a24a8;border-radius:9px;cursor:pointer}
+.cs-scene-button .game-vignette { width:232px; }
+.cs-scene-button span {font-size:11px;color:#c9dce5}
 .cs-smoke-cloud { opacity:0; }
-.is-smoking :is(.cs-grenade,.cs-smoke-cloud) { transform-box:fill-box; transform-origin:center; animation-duration:3.2s; animation-fill-mode:both; }
-.is-smoking .cs-grenade { animation-name:cs-grenade-roll; }
-.is-smoking .cs-smoke-cloud { animation-name:cs-smoke-puff; }
+.cs-playing :is(.cs-grenade,.cs-smoke-cloud,.cs-flash,.cs-defuse-progress,.cs-defused,.cs-case-roll,.cs-case-select,.cs-round-win) { transform-box:fill-box; transform-origin:center; animation-fill-mode:both; animation-iteration-count:1; animation-duration:2.8s; }
+.cs-playing .cs-grenade { animation-name:cs-grenade-roll; }
+.cs-playing .cs-smoke-cloud { animation-name:cs-smoke-puff; }
+.cs-playing .cs-flash {animation-name:cs-flash-bloom;animation-duration:1.8s}
+.cs-playing .cs-defuse-progress {animation-name:cs-progress;transform-origin:left;animation-duration:1.9s}
+.cs-playing .cs-defused {animation-name:cs-complete}
+.cs-playing .cs-case-roll {animation-name:cs-case-slide;animation-duration:1.8s}
+.cs-playing .cs-case-select {animation-name:cs-complete}
+.cs-playing .cs-round-win {animation-name:cs-round-reveal;animation-duration:1.6s}
 @keyframes cs-grenade-roll {
   0% { transform:translateX(0) rotate(0deg); opacity:1; }
   25% { transform:translateX(123px) rotate(360deg); opacity:1; }
@@ -27,12 +41,16 @@
   42%,70% { transform:scale(1); opacity:.9; }
   100% { transform:scale(1.08); opacity:0; }
 }
+@keyframes cs-flash-bloom {0%{transform:scale(.15);opacity:.15}35%{transform:scale(1.12);opacity:.9}100%{transform:scale(.82);opacity:.55}}
+@keyframes cs-progress {0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes cs-complete {0%,60%{opacity:0}85%,100%{opacity:1}}
+@keyframes cs-case-slide {0%{transform:translateX(-14px)}50%{transform:translateX(12px)}100%{transform:translateX(0)}}
+@keyframes cs-round-reveal {0%{transform:scale(.55);opacity:0}65%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
 @media(max-width:560px) {
   .mini-pitch { width:100%; max-width:290px; }
   .mini-pitch-controls button,.smoke-vignette button { min-height:44px; }
-  .smoke-vignette .game-vignette { width:176px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .game-vignette * { animation:none!important; }
-  .is-smoking .cs-smoke-cloud { opacity:.9; }
+  .cs-playing .cs-smoke-cloud { opacity:.9; }
 }

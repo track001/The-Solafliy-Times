@@ -75,21 +75,41 @@ def check_width(page, label):
 
 
 def check_gaming(page, width):
-    pitch = page.get_by_role("group", name=re.compile("Car football pitch"))
+    pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
     expect(pitch).to_be_visible()
-    expect(page.locator(".mini-pitch output")).to_have_text("Goals: 0")
+    expect(page.locator(".mini-pitch output")).to_have_text("Level 1/20")
+    expect(page.locator(".mini-pitch-pips i")).to_have_count(20)
+    # Real click bursts (the ordinary touchscreen interaction) clear level one.
+    drive = page.get_by_role("button", name="Drive right", exact=True)
+    for _ in range(9):
+        if page.locator(".mini-pitch output").inner_text() == "Goal! · 1/20":
+            break
+        drive.click()
+        page.wait_for_timeout(360)
+    expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 1/20", timeout=5000)
+    page.get_by_role("button", name="Next level", exact=True).click()
+    expect(page.locator(".mini-pitch output")).to_have_text("Level 2/20")
+    expect(page.locator(".mini-pitch-pips .cleared")).to_have_count(1)
     pitch.focus()
     page.keyboard.down("ArrowRight")
     try:
-        expect(page.locator(".mini-pitch output")).to_have_text("Goal! · Goals: 1", timeout=7000)
+        expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 2/20", timeout=7000)
     finally:
         page.keyboard.up("ArrowRight")
-    page.get_by_role("button", name="Next shot", exact=True).click()
-    expect(page.locator(".mini-pitch output")).to_have_text("Goals: 1")
-    page.get_by_role("button", name="Drive right", exact=True).click()
-    expect(page.locator(".mini-pitch .game-vignette")).to_be_visible()
-    page.get_by_role("button", name="Release smoke", exact=True).click()
-    expect(page.locator(".gaming-footer-scene .is-smoking")).to_be_visible()
+    footer = page.locator(".gaming-footer-scene")
+    button = footer.get_by_role("button", name="Cycle Counter-Strike 2 animation")
+    for name in ("Smoke", "Flash", "Defuse", "Case reveal", "Round win", "Smoke"):
+        button.click()
+        expect(footer.locator("svg[data-scene]")).to_have_attribute("data-scene", name)
+        expect(footer.locator(".cs-scene-label")).to_contain_text(name)
+    # The title must be above and aligned with the centered vignette.
+    layout = footer.evaluate("""el => {
+        const t=el.querySelector(':scope > span').getBoundingClientRect();
+        const b=el.querySelector('.cs-scene-button').getBoundingClientRect();
+        const f=el.getBoundingClientRect();
+        return {above:t.bottom<=b.top,centered:Math.abs((b.left+b.right-f.left-f.right)/2)<2};
+    }""")
+    assert layout["above"] and layout["centered"], layout
     check_width(page, f"{width}px gaming interactions")
 
 
