@@ -30,3 +30,10 @@ test('Timmy is articulated, scoped to Speedcubing, pausable, and leaves the simu
  const css=readFileSync(new URL('../src/timmyCompanion.css',import.meta.url),'utf8');
  for(const pattern of [/pointer-events:none/,/prefers-reduced-motion:reduce/,/timmy-step/,/timmy-drink/,/timmy-trip/,/timmy-scan/])assert.match(css,pattern);
 });
+
+test('Timmy displays two small dark bead eyes without white sclera or shine',()=>{
+ const component=readFileSync(new URL('../src/TimmyCompanion.jsx',import.meta.url),'utf8');
+ assert.equal((component.match(/className="timmy-bead-eye"/g)||[]).length,2);
+ assert.doesNotMatch(component,/timmy-eye-shine/);
+ assert.match(component,/className="timmy-pupils" fill="#29231e"/);
+});

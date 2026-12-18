@@ -20,11 +20,9 @@ function TimmyFigure(){
     <path d="M87 24 89 98M97 19 99 94M79 54 107 39M80 79 108 64"/>
    </g>
    <g className="timmy-eyes" stroke="none">
-    <ellipse cx="33" cy="54" rx="9" ry="10" fill="#fff5de"/><ellipse cx="63" cy="60" rx="9" ry="10" fill="#fff5de"/>
-    <g className="timmy-pupils" fill="#33251e"><circle cx="35" cy="55" r="6"/><circle cx="65" cy="61" r="6"/></g>
-    <g className="timmy-eye-shine" fill="#fff"><circle cx="37" cy="52" r="2"/><circle cx="67" cy="58" r="2"/></g>
-    <ellipse cx="25" cy="65" rx="5" ry="3.6" fill="#f67549"/><ellipse cx="72" cy="72" rx="5" ry="3.6" fill="#f67549"/>
+    <g className="timmy-pupils" fill="#29231e"><circle className="timmy-bead-eye" cx="34" cy="55" r="4.7"/><circle className="timmy-bead-eye" cx="63" cy="60" r="4.7"/></g>
    </g>
+   <g stroke="none" fill="#f67549"><ellipse cx="25" cy="65" rx="5" ry="3.6"/><ellipse cx="72" cy="72" rx="5" ry="3.6"/></g>
    <path className="timmy-mouth" d="M44 65 Q49 71 55 67 Q54 78 48 76 Q43 74 44 65Z" fill="#a9442b" strokeWidth="1.7"/>
    <path className="timmy-closed-eyes" d="M25 53q8-8 15 0M55 59q8-8 15 0" fill="none" strokeWidth="2.2"/>
    <g className="timmy-arm timmy-arm-left" fill="none" stroke="#e6a02c" strokeWidth="6"><path d="M20 75q-9 4-7 14t11 1" stroke="#39291d" strokeWidth="9"/><path d="M20 75q-9 4-7 14t11 1"/></g>
