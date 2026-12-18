@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T18:17:48.881337+00:00",
+  "updated": "2026-12-18T21:54:54.647380+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -915,6 +915,13 @@
     ],
     "Gaming": [
       {
+        "title": "Leaks indicate Rocket League may jump straight from UE3 to UE6 in March 2027 - Notebookcheck",
+        "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTW5LZkYydXpzaWpfc3hIdWZMUExiUkE0VnNNYlU0TTFCeElWbE56bjQwb0lHSENEOURVTThfbFNYSkVhWVU5Smlzd0VnVF94bm5YaVpvek5nRmh5ZTFkV2JqWnMwTDNtLVh4UG1lbUxlRmhhblFGNmNRM0otaFVZYXl2RXdqWFdqZlItbmpNUUNGWVFMbUlmcjA4eXFaV3Z3bG4zTnV0d3NNdmlvTzc2b3doRk1wLVRIN3Y0QmNn?oc=5",
+        "source": "Notebookcheck",
+        "game": "Rocket League",
+        "date": "2026-12-18T18:34:00+00:00"
+      },
+      {
         "title": "All 20 Rocket League teams in the RLCS 2027 Club Championship: Rosters, format - Esports.gg",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSXl0YjNVR1F2WXg2TnhRSnRjeDhZVnI3NmI3ZEgxQ0NLN1pXaVNFcmN2c0NpNFo5dTl0TzJqTENtT0Nna3BSdlJjTkdBclhpNUd5U0g4ZldDYkp5azJ5R25Ib3otaTRQUWRSWG0yZlJzQjN3SWRhYzVZdjdtSXA5UWlpZE1jWkQw?oc=5",
         "source": "Esports.gg",
@@ -1008,13 +1015,6 @@
         "date": "2026-12-16T22:48:11+00:00",
         "summary": "Key Takeaways You can now use Roblox’s newly redesigned, formerly internal Flag Editor plugin directly inside Studio. Easily toggle and inspect Fast Flags to troubleshoot…",
         "summaryType": "Publisher description"
-      },
-      {
-        "title": "Nissan Skyline Leaks in Rocket League Before Dec. 14 Reveal - shattered.io",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZDB5ZGZ2UkZhSWNBTGxBWm5nQ2Z6T2E1U0dlV05Qd0MyZkZ5bHpXY29rREtCY3lYb250QVc3QVV2MktmU2ZMLVFKRHdldVlmemVqT3ZhM09FS0lFRkswQnlLeTBmUkVYN0c2YXJZSS0zbVVEU2I1dHN1NHBmckZZZFBiWmtaMHhyNGFSdVZn?oc=5",
-        "source": "shattered.io",
-        "game": "Rocket League",
-        "date": "2026-12-16T15:23:30+00:00"
       },
       {
         "title": "Rocket League S25 Patch Notes v2.80",
@@ -1190,6 +1190,22 @@
     ],
     "AI & Emerging Technology": [
       {
+        "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+        "url": "https://openai.com/index/human-oversight-of-ai-research",
+        "source": "OpenAI",
+        "date": "2026-12-18T11:30:00+00:00",
+        "lane": "",
+        "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+        "category": "AI & Emerging Technology",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Reliability and safety",
+          "evidence": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them."
+        }
+      },
+      {
         "title": "Concept Erasure Is a Finite-Sample Problem: The In-Sample Illusion, and Sparse Autoencoders as a Label-Efficient Prior",
         "url": "https://arxiv.org/abs/2612.27328",
         "source": "arXiv · Preprint",
@@ -1264,21 +1280,6 @@
           "concept": "Architecture",
           "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
           "question": "How does the meaning of a token change with its surrounding words?"
-        }
-      },
-      {
-        "title": "From tokens to model outputs",
-        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Inference",
-          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
-          "question": "Where could tokenization introduce errors?"
         }
       }
     ]
@@ -1550,7 +1551,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T18:17:49.759276+00:00",
+    "updated": "2026-12-18T21:54:55.376609+00:00",
     "stale": false
   },
   "careerFeed": {
