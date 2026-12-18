@@ -1,10 +1,11 @@
 """Guest-only check of the actual deployed GitHub Pages companion."""
+import os
 import math
 import re
 import shutil
 from playwright.sync_api import expect, sync_playwright
 
-URL = "https://track001.github.io/The-Solafliy-Times/"
+URL = os.environ.get("TIMMY_TEST_URL", "https://track001.github.io/The-Solafliy-Times/")
 
 def navigate(page, route):
     nav = page.get_by_role("navigation", name="Newspaper sections")
@@ -32,7 +33,25 @@ def test_live(browser, width, height, mobile):
         assert distance >= 20, f"{width}px: Timmy did not roam (moved {distance:.1f}px)"
         assert 0 <= second["x"] and second["x"]+second["width"] <= width+1, second
         assert 0 <= second["y"] and second["y"]+second["height"] <= height+1, second
-        assert actor.locator(".timmy-foot-left").evaluate("e => getComputedStyle(e).animationName")=="timmy-step"
+        # Measure each foot in screen coordinates; one foot should stay planted
+        # while the other lifts, and neither foot should pivot outward.
+        samples=actor.evaluate("""async el=>{
+         let a=[],start=performance.now();const l=el.querySelector('.timmy-foot-left'),r=el.querySelector('.timmy-foot-right');
+         await new Promise(resolve=>{function tick(now){
+          const rect=e=>{let b=e.getBoundingClientRect();return {x:b.x,y:b.y}};
+          a.push({t:now-start,l:rect(l),r:rect(r),body:rect(el),
+           left:getComputedStyle(l).transform,right:getComputedStyle(r).transform});
+          if(now-start<1050)requestAnimationFrame(tick);else resolve();
+         }requestAnimationFrame(tick)});return a;
+        }""")
+        for side,transform in [("l","left"),("r","right")]:
+            assert max(s[side]["y"] for s in samples)-min(s[side]["y"] for s in samples)>2, "Foot never lifted"
+            assert any(abs(b[side]["x"]-a[side]["x"])<.6 and b["body"]["x"]-a["body"]["x"]>.7 for a,b in zip(samples,samples[3:])), "Foot slid instead of planting"
+            for s in samples:
+                matrix=s[transform]
+                if matrix.startswith("matrix("):
+                    a,b,c,d,*_=map(float,matrix[7:-1].split(","))
+                    assert abs(b)<.001 and abs(c)<.001 and abs(a-1)<.001 and abs(d-1)<.001, matrix
         assert actor.evaluate("e=>getComputedStyle(e).pointerEvents")=="none"
         # Actual touch/small-viewport behavior and portal pause/cleanup.
         page.get_by_role("button",name="Pause Soup Timmy").click()
@@ -42,7 +61,7 @@ def test_live(browser, width, height, mobile):
         expect(actor).to_be_visible()
         navigate(page,"Feed")
         expect(actor).to_have_count(0)
-        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, gait, bounds, pause, tab cleanup.",flush=True)
+        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, bounds, pause, tab cleanup.",flush=True)
     finally:
         context.close()
 
