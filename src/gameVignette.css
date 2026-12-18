@@ -1,74 +1,38 @@
-.game-updates-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:5px 12px;
-}
+.game-updates-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
 .game-updates-heading h3 { margin:0; }
-.game-vignette {
-  display:block;
-  flex:0 1 232px;
-  width:232px;
-  max-width:100%;
-  height:64px;
-  overflow:hidden;
-  pointer-events:none;
-}
-.game-vignette :is(.cs-grenade,.cs-smoke-cloud,.rl-car,.rl-ball,.rl-boost,.rl-goal-glow) {
-  transform-box:fill-box;
-  transform-origin:center;
-  animation-duration:36s;
-  animation-iteration-count:infinite;
-  animation-delay:.35s;
-  animation-fill-mode:both;
-}
-.cs-grenade { animation-name:cs-grenade-roll; }
-.cs-smoke-cloud { opacity:0; animation-name:cs-smoke-puff; }
-.rl-car { animation-name:rl-car-jump; }
-.rl-ball { animation-name:rl-ball-score; }
-.rl-boost { opacity:0; animation-name:rl-boost-trail; }
-.rl-goal-glow { opacity:0; animation-name:rl-goal-score; }
+.game-vignette { display:block; width:232px; max-width:100%; height:auto; overflow:hidden; pointer-events:none; }
+.mini-pitch { width:268px; max-width:100%; min-width:0; border:1px solid #8db1c334; border-radius:10px; padding:7px 9px; background:#101a24a8; }
+.mini-pitch-top { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; font-size:11px; color:#b8d4e0; }
+.mini-pitch-top output { color:#e8ca85; font-variant-numeric:tabular-nums; }
+.mini-pitch-board { outline-offset:2px; border-radius:4px; }
+.mini-pitch-board .game-vignette { width:100%; }
+.mini-pitch-controls { display:grid; grid-template-columns:repeat(3,1fr) 1.6fr; gap:4px; }
+.mini-pitch-controls button,.smoke-vignette button { min-width:0; min-height:32px; padding:3px 6px; font-size:12px; border:1px solid #87adc456; background:#162633; color:#e4edf1; border-radius:5px; touch-action:manipulation; }
+.mini-pitch-controls button:disabled { opacity:.4; cursor:default; }
+.gaming-footer-scene { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid #a4b6c32b; margin-top:24px; padding-top:12px; color:#b9c6d2; font-size:12px; }
+.smoke-vignette { display:flex; flex-wrap:wrap; align-items:center; gap:8px; max-width:100%; }
+.smoke-vignette .game-vignette { width:208px; }
+.cs-smoke-cloud { opacity:0; }
+.is-smoking :is(.cs-grenade,.cs-smoke-cloud) { transform-box:fill-box; transform-origin:center; animation-duration:3.2s; animation-fill-mode:both; }
+.is-smoking .cs-grenade { animation-name:cs-grenade-roll; }
+.is-smoking .cs-smoke-cloud { animation-name:cs-smoke-puff; }
 @keyframes cs-grenade-roll {
   0% { transform:translateX(0) rotate(0deg); opacity:1; }
-  3% { transform:translateX(123px) rotate(360deg); opacity:1; }
-  4%,13% { transform:translateX(123px) rotate(360deg); opacity:0; }
-  14%,100% { transform:translateX(0) rotate(0deg); opacity:1; }
+  25% { transform:translateX(123px) rotate(360deg); opacity:1; }
+  26%,85% { transform:translateX(123px) rotate(360deg); opacity:0; }
+  100% { transform:translateX(0) rotate(0deg); opacity:1; }
 }
 @keyframes cs-smoke-puff {
-  0%,2.6% { transform:scale(.12); opacity:0; }
-  5%,8% { transform:scale(1); opacity:.9; }
-  13%,100% { transform:scale(1.08); opacity:0; }
+  0%,24% { transform:scale(.12); opacity:0; }
+  42%,70% { transform:scale(1); opacity:.9; }
+  100% { transform:scale(1.08); opacity:0; }
 }
-@keyframes rl-car-jump {
-  0% { transform:translate(0,0) rotate(0deg); opacity:1; }
-  2% { transform:translate(43px,0) rotate(0deg); opacity:1; }
-  4.2% { transform:translate(62px,-9px) rotate(-16deg); opacity:1; }
-  5.2% { transform:translate(84px,-17px) rotate(8deg); opacity:1; }
-  7% { transform:translate(126px,0) rotate(0deg); opacity:1; }
-  9% { transform:translate(126px,0) rotate(0deg); opacity:0; }
-  9.5% { transform:translate(0,0) rotate(0deg); opacity:0; }
-  11%,100% { transform:translate(0,0) rotate(0deg); opacity:1; }
-}
-@keyframes rl-ball-score {
-  0%,4.2% { transform:translate(0,0) rotate(0deg); opacity:1; }
-  5.8% { transform:translate(47px,-20px) rotate(105deg); opacity:1; }
-  7% { transform:translate(84px,-7px) rotate(190deg); opacity:1; }
-  8.5% { transform:translate(84px,3px) rotate(230deg); opacity:0; }
-  9.5% { transform:translate(0,0) rotate(0deg); opacity:0; }
-  11%,100% { transform:translate(0,0) rotate(0deg); opacity:1; }
-}
-@keyframes rl-boost-trail {
-  0%,6%,100% { opacity:0; }
-  .6%,4.2% { opacity:.95; }
-}
-@keyframes rl-goal-score {
-  0%,6.7%,10%,100% { opacity:0; }
-  7%,8% { opacity:1; }
-}
-@media(max-width:480px) {
-  .game-vignette { flex-basis:176px; width:176px; height:49px; }
+@media(max-width:560px) {
+  .mini-pitch { width:100%; max-width:290px; }
+  .mini-pitch-controls button,.smoke-vignette button { min-height:44px; }
+  .smoke-vignette .game-vignette { width:176px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .game-vignette * { animation:none!important; }
+  .is-smoking .cs-smoke-cloud { opacity:.9; }
 }

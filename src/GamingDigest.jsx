@@ -23,7 +23,7 @@ export default function GamingDigest({articles,saved,savedIdFor,toggle}){
   <section className="panel game-digest-header">
    <div className="game-updates-heading">
     <h2 style={{margin:0}}>Gaming</h2>
-    <div className="gaming-scenes"><GameVignette game="Counter-Strike 2"/><GameVignette game="Rocket League"/></div>
+    <GameVignette game="Rocket League"/>
    </div>
    <p className="muted" style={{margin:'8px 0'}}>Patch notes, news, and events from the six games below. {ordered.length} collected updates, newest first.</p>
    <div className="game-coverage"><strong>Following:</strong> {sources.map(([name,url],i)=><React.Fragment key={name}>{i>0&&<span aria-hidden="true"> · </span>}<a href={url} target="_blank" rel="noreferrer" title={name+' official updates'}>{name}</a></React.Fragment>)}</div>
@@ -44,6 +44,7 @@ export default function GamingDigest({articles,saved,savedIdFor,toggle}){
   </div>
   {!ordered.length&&<p className="muted">No dated gaming updates are available yet. The official sources above are available directly.</p>}
   {ordered.length>limit&&<button onClick={()=>setLimit(n=>n+12)}>Show more updates ({ordered.length-limit} remaining)</button>}
-  <style>{`.gaming-scenes{display:flex;align-items:center;gap:6px;flex:0 1 440px;max-width:100%;min-width:0}.gaming-scenes .game-vignette{flex:1 1 0;width:50%;min-width:0}.game-coverage{font-size:13px;line-height:1.8}.game-coverage a{color:#a9c9ee;white-space:nowrap}.gaming-summary{font-size:13px;line-height:1.45;margin:6px 0 0;opacity:.87}.gaming-news{margin:12px 0}@media(max-width:480px){.gaming-scenes{flex-basis:100%}.game-digest-header .game-updates-heading{gap:4px}}`}</style>
+  <div className="gaming-footer-scene"><span>Counter-Strike 2</span><GameVignette game="Counter-Strike 2"/></div>
+  <style>{`.game-coverage{font-size:13px;line-height:1.8}.game-coverage a{color:#a9c9ee;white-space:nowrap}.gaming-summary{font-size:13px;line-height:1.45;margin:6px 0 0;opacity:.87}.gaming-news{margin:12px 0}`}</style>
  </section>;
 }

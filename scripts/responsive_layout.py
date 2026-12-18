@@ -74,6 +74,25 @@ def check_width(page, label):
     assert not metrics["navOverflow"], f"{label}: navigation extends beyond its container"
 
 
+def check_gaming(page, width):
+    pitch = page.get_by_role("group", name=re.compile("Car football pitch"))
+    expect(pitch).to_be_visible()
+    expect(page.locator(".mini-pitch output")).to_have_text("Goals: 0")
+    pitch.focus()
+    page.keyboard.down("ArrowRight")
+    try:
+        expect(page.locator(".mini-pitch output")).to_have_text("Goal! · Goals: 1", timeout=7000)
+    finally:
+        page.keyboard.up("ArrowRight")
+    page.get_by_role("button", name="Next shot", exact=True).click()
+    expect(page.locator(".mini-pitch output")).to_have_text("Goals: 1")
+    page.get_by_role("button", name="Drive right", exact=True).click()
+    expect(page.locator(".mini-pitch .game-vignette")).to_be_visible()
+    page.get_by_role("button", name="Release smoke", exact=True).click()
+    expect(page.locator(".gaming-footer-scene .is-smoking")).to_be_visible()
+    check_width(page, f"{width}px gaming interactions")
+
+
 def check_dining(page, width):
     cards = page.locator(".dining-region .dining-card")
     expect(cards).to_have_count(6)
@@ -181,6 +200,8 @@ def main():
                             check_width(page, f"{width}px {route}")
                             if route == "Restaurants of the Week":
                                 check_dining(page, width)
+                            if not TI and route == "Gaming":
+                                check_gaming(page, width)
                             print(f"PASS {width}px {route}", flush=True)
                         except Exception as exc:
                             failures.append(f"{width}px {route}: {exc}")
