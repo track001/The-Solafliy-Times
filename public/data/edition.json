@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T05:32:15.033723+00:00",
+  "updated": "2026-12-18T06:23:42.183322+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -59,6 +59,24 @@
       }
     ],
     "Quantitative Finance": [
+      {
+        "title": "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
+        "url": "https://arxiv.org/abs/2605.28359",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-18T00:00:00-05:00",
+        "lane": "",
+        "category": "Quantitative Finance",
+        "summary": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
+        "summaryType": "Editorial learning context",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Research design",
+          "takeaway": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
+          "evidence": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…",
+          "question": "What data would you keep untouched until the final test?"
+        }
+      },
       {
         "title": "Combinatorial Arbitrage in Prediction Markets",
         "url": "https://arxiv.org/abs/2610.23517",
@@ -136,48 +154,15 @@
           "takeaway": "A research process starts with a testable hypothesis, then evaluates signals, realistic trading costs, and risk. Positive historical returns alone do not establish robustness.",
           "question": "What realistic costs would you include in an initial simulation?"
         }
-      },
-      {
-        "title": "Probability distributions and tail risk",
-        "url": "https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html",
-        "source": "SciPy",
-        "category": "Quantitative Finance",
-        "lane": "",
-        "summary": "A probability distribution describes possible outcomes, not just their average. Comparing empirical tails with model assumptions can identify risk that a normal approximation misses.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Probability",
-          "takeaway": "A probability distribution describes possible outcomes, not just their average. Comparing empirical tails with model assumptions can identify risk that a normal approximation misses.",
-          "question": "Which sample quantile would you examine for rare large losses?"
-        }
       }
     ],
     "Speedcubing": [],
     "Digital Signal Processing": [
       {
-        "title": "K-Radar+: 4D Radar Raw ADC Dataset and Array-Informed Network for Autonomous Driving",
-        "url": "https://arxiv.org/abs/2612.25174",
+        "title": "Channel-State-Aware Decoder Routing Using Conformal Prediction",
+        "url": "https://arxiv.org/abs/2612.27253",
         "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
-        "lane": "Research",
-        "category": "Digital Signal Processing",
-        "summary": "Signals above half the sample rate can fold into the measured band. Conversion noise and analog filtering matter before the digital processing begins.",
-        "summaryType": "Editorial learning context",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Sampling and conversion",
-          "takeaway": "Signals above half the sample rate can fold into the measured band. Conversion noise and analog filtering matter before the digital processing begins.",
-          "evidence": "Four-dimensional (4D) radar remains robust under adverse weather that degrades cameras and LiDAR, yet most public datasets are tapped far downstream of the…",
-          "question": "What would an anti-alias filter need to reject?"
-        }
-      },
-      {
-        "title": "Bias-Aware Uncertainty for Doppler Weather Radar: Biased Cramer-Rao Lower Bounds for the Statistical Moments of a Gaussian Random Process",
-        "url": "https://arxiv.org/abs/2612.25441",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
+        "date": "2026-12-18T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
         "summary": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
@@ -187,8 +172,26 @@
           "kind": "preprint",
           "concept": "Signals and systems",
           "takeaway": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
-          "evidence": "The resulting bound provides a practical uncertainty model for calibration, dwell-time selection, and adaptive radar processing when estimator bias cannot be neglected.",
+          "evidence": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet.",
           "question": "What assumption about timing or phase is most important here?"
+        }
+      },
+      {
+        "title": "Repeater Jamming Discrimination in the Instantaneous Correlation Domain via Relative Doppler Spectrum",
+        "url": "https://arxiv.org/abs/2612.27826",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-18T00:00:00-05:00",
+        "lane": "Research",
+        "category": "Digital Signal Processing",
+        "summary": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
+        "summaryType": "Editorial learning context",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Frequency analysis",
+          "takeaway": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
+          "evidence": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios.",
+          "question": "How would doubling the observation window change the frequency bins?"
         }
       },
       {
@@ -254,10 +257,10 @@
     ],
     "Electrical Engineering": [
       {
-        "title": "HPIC: A High Performance Instruction Cache for RISC-V manycores",
-        "url": "https://arxiv.org/abs/2612.26480",
+        "title": "A Transaction-Identity Framework for Deterministic Timeout Root-Cause Isolation in Subsystem and SoC Verification",
+        "url": "https://arxiv.org/abs/2612.27919",
         "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
+        "date": "2026-12-18T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
         "summary": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
@@ -267,15 +270,15 @@
           "kind": "preprint",
           "concept": "Embedded systems",
           "takeaway": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-          "evidence": "Its logic is redistributed into 4 stages that allows to increase its frequency up to 2.3 GHz in 7nm technology while maintaining a…",
+          "evidence": "We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct…",
           "question": "Which interrupt or interface could become the bottleneck?"
         }
       },
       {
-        "title": "Triptych: Benchmarking LLM Agents on RTL Bugs with Linked Root Causes, Assertions, and Stimuli",
-        "url": "https://arxiv.org/abs/2612.26821",
+        "title": "RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation",
+        "url": "https://arxiv.org/abs/2612.28436",
         "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
+        "date": "2026-12-18T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
         "summary": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
@@ -285,7 +288,7 @@
           "kind": "preprint",
           "concept": "Digital design",
           "takeaway": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
-          "evidence": "We introduce Triptych, a repository-level benchmark that annotates each of 130 RTL bugs with three linked references, namely its root-cause statements, a violation-detecting…",
+          "evidence": "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of…",
           "question": "What would you verify after synthesis besides functional correctness?"
         }
       },
@@ -358,6 +361,128 @@
     ],
     "The Human Element": [],
     "Competition Climbing": [
+      {
+        "title": "ClimbingCoaches.com Launches Global Directory",
+        "url": "https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 17 Dec 2026 15:46:27 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Exciting news for the global climbing community! I&#8217;m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists, dietitians, doctors, and other specialists who serve the climbing community. Climbers can easily search the directory by city, country, name, experience, and specialty to connect with the professionals who can [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/\">ClimbingCoaches.com Launches Global Directory</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "I’m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists, dietitians, doctors, and other specialists who serve…",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "All-LED Bouldering Gym Opening in Berlin",
+        "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
+        "source": "Climbing Business Journal",
+        "date": "Wed, 16 Dec 2026 10:35:51 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of climbs. Fabian Ludwig, Founder and Owner of Mega Bouldering, has founded three other unaffiliated gyms in Germany, and he owns this facility with his wife, Leonie [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/\">All-LED Bouldering Gym Opening in Berlin</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of…",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "CBJ Supercharges Map and Market Analysis Tools",
+        "url": "https://climbingbusinessjournal.com/cbj-supercharges-map-and-market-analysis-tools/",
+        "source": "Climbing Business Journal",
+        "date": "Sun, 13 Dec 2026 17:42:55 +0000",
+        "lane": "Culture & industry",
+        "summary": "As dedicated climbers ourselves and trusted experts in our fields, we’re constantly upgrading these industry resources—this is the fifth iteration of our mapping tools—and have…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
+        "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 10 Dec 2026 19:21:07 +0000",
+        "lane": "Culture & industry",
+        "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50%…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "Introducing Spark: Your Climbing Gym Now Has Its Own Business Analyst",
+        "url": "https://climbingbusinessjournal.com/introducing-spark-your-climbing-gym-now-has-its-own-business-analyst/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 10 Dec 2026 19:13:00 +0000",
+        "lane": "Culture & industry",
+        "summary": "December 2026 —Redpoint HQ announces the launch of Spark Analyst, the first business analyst built specifically for climbing gyms, and Spark Support, your very own…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "Traveling Wall Installer Opportunity with Experiential Systems Inc.  – Climbing Jobs Weekly 2026 December 10",
+        "url": "https://climbingbusinessjournal.com/traveling-wall-installer-opportunity-with-experiential-systems-inc-climbing-jobs-weekly-2026-december-10/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 10 Dec 2026 18:58:16 +0000",
+        "lane": "Culture & industry",
+        "summary": "CBJ hosts the most active job board for climbing businesses and organizations.",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "Climb Insider: careers, gyms, setting",
+        "url": "https://climbingbusinessjournal.com/climb-insider-careers-gyms-setting/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 10 Dec 2026 18:35:49 +0000",
+        "lane": "Culture & industry",
+        "summary": "- “I’m your boss, you owe me obedience” – tense departures in two climbing gyms in Strasbourg (Marine Dumeny, Vertige Media)",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "From Interested to Invested (Part 1): 5 Steps to Help First-Time Climbers Return",
+        "url": "https://climbingbusinessjournal.com/from-interested-to-invested-part-1-5-steps-to-help-first-time-climbers-return/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 10 Dec 2026 08:56:09 +0000",
+        "lane": "Culture & industry",
+        "summary": "In CBJ’s Gyms and Trends survey, 87% of surveyed operators said day and punch pass revenues at their facility were flat or lower in 2025…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "Bouldering, Fitness and Pizza in South Bali",
+        "url": "https://climbingbusinessjournal.com/bouldering-fitness-and-pizza-in-south-bali/",
+        "source": "Climbing Business Journal",
+        "date": "Wed, 09 Dec 2026 10:05:59 +0000",
+        "lane": "Culture & industry",
+        "summary": "Specs: In late April, Toko Bloc—a bouldering gym owned by Linnea Kransén, her husband, Dimitri Tran, Paco Tran Tien and Adrien Portier—opened in southern Bali.",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "Indy’s Leading Fitness Center Changes Name to “North Mass” for Sub-Branding Inclusion",
+        "url": "https://climbingbusinessjournal.com/indys-leading-fitness-center-changes-name-to-north-mass-for-sub-branding-inclusion/",
+        "source": "Climbing Business Journal",
+        "date": "Sat, 05 Dec 2026 21:51:35 +0000",
+        "lane": "Culture & industry",
+        "summary": "The goal of establishing a strong presence in Indianapolis’s climbing culture was achieved through successful partnerships with USA Climbing, the Indiana Climbing Coalition, and North…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
       {
         "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
         "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
@@ -481,128 +606,6 @@
         "date": "Tue, 15 Dec 2026 15:21:12 +0000",
         "lane": "Culture & industry",
         "summary": "In December 2006, Mike Doyle made the first ascent of Lucifer 5.14c at Kentucky’s Red River Gorge.",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "ClimbingCoaches.com Launches Global Directory",
-        "url": "https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/",
-        "source": "Climbing Business Journal",
-        "date": "Thu, 17 Dec 2026 15:46:27 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Exciting news for the global climbing community! I&#8217;m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists, dietitians, doctors, and other specialists who serve the climbing community. Climbers can easily search the directory by city, country, name, experience, and specialty to connect with the professionals who can [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/climbingcoaches-com-launches-global-directory/\">ClimbingCoaches.com Launches Global Directory</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
-        "summary": "I’m thrilled to announce the launch of ClimbingCoaches.com — a global directory of climbing coaches, guides, physical therapists, dietitians, doctors, and other specialists who serve…",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "All-LED Bouldering Gym Opening in Berlin",
-        "url": "https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/",
-        "source": "Climbing Business Journal",
-        "date": "Wed, 16 Dec 2026 10:35:51 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Mega Bouldering Berlin, Germany Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of climbs. Fabian Ludwig, Founder and Owner of Mega Bouldering, has founded three other unaffiliated gyms in Germany, and he owns this facility with his wife, Leonie [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/all-led-bouldering-gym-opening-in-berlin/\">All-LED Bouldering Gym Opening in Berlin</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
-        "summary": "Specs: Mega Bouldering, an all-LED bouldering gym in Berlin, is expected to open on December 18, with a custom climbing app and digital library of…",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "CBJ Supercharges Map and Market Analysis Tools",
-        "url": "https://climbingbusinessjournal.com/cbj-supercharges-map-and-market-analysis-tools/",
-        "source": "Climbing Business Journal",
-        "date": "Sun, 13 Dec 2026 17:42:55 +0000",
-        "lane": "Culture & industry",
-        "summary": "As dedicated climbers ourselves and trusted experts in our fields, we’re constantly upgrading these industry resources—this is the fifth iteration of our mapping tools—and have…",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide",
-        "url": "https://climbingbusinessjournal.com/usa-climbing-introduces-try-climbing-to-welcome-new-climbers-into-gyms-nationwide/",
-        "source": "Climbing Business Journal",
-        "date": "Thu, 10 Dec 2026 19:21:07 +0000",
-        "lane": "Culture & industry",
-        "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50%…",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "Introducing Spark: Your Climbing Gym Now Has Its Own Business Analyst",
-        "url": "https://climbingbusinessjournal.com/introducing-spark-your-climbing-gym-now-has-its-own-business-analyst/",
-        "source": "Climbing Business Journal",
-        "date": "Thu, 10 Dec 2026 19:13:00 +0000",
-        "lane": "Culture & industry",
-        "summary": "December 2026 —Redpoint HQ announces the launch of Spark Analyst, the first business analyst built specifically for climbing gyms, and Spark Support, your very own…",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "Traveling Wall Installer Opportunity with Experiential Systems Inc.  – Climbing Jobs Weekly 2026 December 10",
-        "url": "https://climbingbusinessjournal.com/traveling-wall-installer-opportunity-with-experiential-systems-inc-climbing-jobs-weekly-2026-december-10/",
-        "source": "Climbing Business Journal",
-        "date": "Thu, 10 Dec 2026 18:58:16 +0000",
-        "lane": "Culture & industry",
-        "summary": "CBJ hosts the most active job board for climbing businesses and organizations.",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "Climb Insider: careers, gyms, setting",
-        "url": "https://climbingbusinessjournal.com/climb-insider-careers-gyms-setting/",
-        "source": "Climbing Business Journal",
-        "date": "Thu, 10 Dec 2026 18:35:49 +0000",
-        "lane": "Culture & industry",
-        "summary": "- “I’m your boss, you owe me obedience” – tense departures in two climbing gyms in Strasbourg (Marine Dumeny, Vertige Media)",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "From Interested to Invested (Part 1): 5 Steps to Help First-Time Climbers Return",
-        "url": "https://climbingbusinessjournal.com/from-interested-to-invested-part-1-5-steps-to-help-first-time-climbers-return/",
-        "source": "Climbing Business Journal",
-        "date": "Thu, 10 Dec 2026 08:56:09 +0000",
-        "lane": "Culture & industry",
-        "summary": "In CBJ’s Gyms and Trends survey, 87% of surveyed operators said day and punch pass revenues at their facility were flat or lower in 2025…",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "Bouldering, Fitness and Pizza in South Bali",
-        "url": "https://climbingbusinessjournal.com/bouldering-fitness-and-pizza-in-south-bali/",
-        "source": "Climbing Business Journal",
-        "date": "Wed, 09 Dec 2026 10:05:59 +0000",
-        "lane": "Culture & industry",
-        "summary": "Specs: In late April, Toko Bloc—a bouldering gym owned by Linnea Kransén, her husband, Dimitri Tran, Paco Tran Tien and Adrien Portier—opened in southern Bali.",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
-      },
-      {
-        "title": "Indy’s Leading Fitness Center Changes Name to “North Mass” for Sub-Branding Inclusion",
-        "url": "https://climbingbusinessjournal.com/indys-leading-fitness-center-changes-name-to-north-mass-for-sub-branding-inclusion/",
-        "source": "Climbing Business Journal",
-        "date": "Sat, 05 Dec 2026 21:51:35 +0000",
-        "lane": "Culture & industry",
-        "summary": "The goal of establishing a strong presence in Indianapolis’s climbing culture was achieved through successful partnerships with USA Climbing, the Indiana Climbing Coalition, and North…",
         "bullets": [],
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
@@ -1072,10 +1075,10 @@
     ],
     "AI & Emerging Technology": [
       {
-        "title": "Neural Posterior Inference by Bayesian-Informed Losses",
-        "url": "https://arxiv.org/abs/2612.25367",
+        "title": "Concept Erasure Is a Finite-Sample Problem: The In-Sample Illusion, and Sparse Autoencoders as a Label-Efficient Prior",
+        "url": "https://arxiv.org/abs/2612.27328",
         "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
+        "date": "2026-12-18T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
         "summary": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
@@ -1085,61 +1088,25 @@
           "kind": "preprint",
           "concept": "Inference efficiency",
           "takeaway": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
-          "evidence": "Experiments on masking, convolutional responses, and lognormal signals show close agreement with conventional state-of-the-art reference solutions, achieving reconstruction peak signal-to-noise ratios (PSNRs) of…",
+          "evidence": "The debiasing benefit arrives earlier than erasure: accuracy on balanced out-of-distribution data plateaus by about 1000 examples while leakage is still 0.66 to…",
           "question": "Would you compare time to first token or sustained throughput?"
         }
       },
       {
-        "title": "Capturing High-Frequency Features Using HF-Boost Based Spectrally Adaptive Physics-Informed Neural Networks",
-        "url": "https://arxiv.org/abs/2612.25426",
+        "title": "Score Accuracy and the Query Complexity of Diffusion Sampling",
+        "url": "https://arxiv.org/abs/2612.27482",
         "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
+        "date": "2026-12-18T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "Architecture controls how information travels through a model. Training data, parameter count, and inference settings complicate comparisons between models.",
+        "summary": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
         "summaryType": "Editorial learning context",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Model architecture",
-          "takeaway": "Architecture controls how information travels through a model. Training data, parameter count, and inference settings complicate comparisons between models.",
-          "evidence": "On Burgers' equation and additional benchmark PDEs, the method improves high-frequency-region accuracy relative to fixed-weight PINN baselines.",
-          "question": "What would a controlled ablation tell you?"
-        }
-      },
-      {
-        "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-        "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-        "source": "OpenAI",
-        "date": "2026-12-14T00:00:00+00:00",
-        "lane": "",
-        "summary": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Editorial learning context",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Reliability and safety",
-          "takeaway": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
-          "evidence": "Increasing accuracy with the Decisions API In a separate pilot, Ollive translated one customer’s internal evaluations into rules for the same agent.",
-          "question": "What failure case would you intentionally include in a test suite?"
-        }
-      },
-      {
-        "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-        "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-        "source": "Hugging Face",
-        "date": "2026-12-17T00:00:00+00:00",
-        "lane": "",
-        "summary": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Editorial learning context",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
           "concept": "Model evaluation",
           "takeaway": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
-          "evidence": "We introduce the Third-Party AI Evaluator Rolodex, an interactive directory of 72 organizations involved in AI evaluation, alongside guidance on openness and disclosure…",
+          "evidence": "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$.",
           "question": "Which independent test would give you confidence in the reported result?"
         }
       },
@@ -1171,6 +1138,36 @@
           "concept": "Training",
           "takeaway": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
           "question": "What would you compare when deciding whether to fine-tune a model?"
+        }
+      },
+      {
+        "title": "Why transformers use attention",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter1/4",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Architecture",
+          "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
+          "question": "How does the meaning of a token change with its surrounding words?"
+        }
+      },
+      {
+        "title": "From tokens to model outputs",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Inference",
+          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+          "question": "Where could tokenization introduce errors?"
         }
       }
     ]
@@ -1442,7 +1439,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T05:32:16.512378+00:00",
+    "updated": "2026-12-18T06:23:43.534330+00:00",
     "stale": false
   },
   "careerFeed": {
