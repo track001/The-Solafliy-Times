@@ -118,7 +118,7 @@ def summarize(a):
 def publisher_candidates(name):
     feeds={
         'AI & Emerging Technology':[('OpenAI','https://openai.com/news/rss.xml'),('Google DeepMind','https://deepmind.google/blog/rss.xml'),('Hugging Face','https://huggingface.co/blog/feed.xml')],
-        'Chess':[('ChessBase','https://en.chessbase.com/rss')],
+        'Chess':[('Chess.com','https://www.chess.com/rss/news'),('ChessBase','https://en.chessbase.com/feed')],
         'Quantitative Finance':[('QuantStart','https://www.quantstart.com/feed/')],
         'Competition Climbing':[('Gripped','https://gripped.com/feed/'),('Climbing Business Journal','https://climbingbusinessjournal.com/feed/'),('UKClimbing','https://www.ukclimbing.com/news/rss.php')],
         'Electrical Engineering':[('All About Circuits','https://www.allaboutcircuits.com/rss/news/'),('Embedded','https://www.embedded.com/feed/')],
