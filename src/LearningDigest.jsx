@@ -17,7 +17,7 @@ function readingDate(a){
   return Number.isNaN(d.getTime())?'':d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 }
 export default function LearningDigest({topic,articles=[],saved={},toggle,savedIdFor=(id)=>id,limit=6}){
-  const rows=articles.filter(a=>a?.url&&a.title).slice(0,limit);
+  const rows=articles.filter(a=>a?.url&&a.title&&(a.learningBrief?.kind==='study'||cleanBrief(a.learningBrief?.evidence||(!a.learningBrief&&a.summary)))).slice(0,limit);
   const study=rows.filter(a=>a.learningBrief?.kind==='study').length;
   return <section className="reading-digest" style={{'--reading-accent':tones[topic]||'#e9c886'}} aria-label={topic+' reading digest'}>
     <div className="reading-digest-heading"><h3>Reading digest</h3><small>{rows.length?rows.length+' reads'+(study?' · '+study+' study picks':''):'No matching reads'}</small></div>
@@ -28,7 +28,8 @@ export default function LearningDigest({topic,articles=[],saved={},toggle,savedI
         const id='article:'+a.url;
         const starred=!!saved[savedIdFor(id,item)];
         const title=a.title.endsWith(' - '+a.source)?a.title.slice(0,-a.source.length-3):a.title;
-        const context=cleanBrief(brief.takeaway||a.summary);
+        const studyCard=brief.kind==='study';
+        const context=cleanBrief(studyCard?brief.takeaway||a.summary:brief.evidence||a.summary);
         const kind=brief.kind==='study'?'Study pick':brief.kind==='preprint'?'Research preprint':'Article';
         return <article className="reading-brief" key={a.url}>
           <div className="reading-meta"><span className="reading-kind">{kind}</span>{brief.concept&&<span>{brief.concept}</span>}</div>
@@ -36,13 +37,12 @@ export default function LearningDigest({topic,articles=[],saved={},toggle,savedI
           <h4><a href={a.url} target="_blank" rel="noreferrer">{displayTitle(title)}</a></h4>
           <small className="reading-source">{[a.source,brief.kind==='study'?'':readingDate(a)].filter(Boolean).join(' · ')}</small>
           {brief.evidence?<p className="reading-takeaway"><span className="reading-evidence-label">{brief.kind==='preprint'?'Authors report:':'Source insight:'}</span> “{brief.evidence}”</p>:context&&<p className="reading-takeaway">{context}</p>}
-          <details className="reading-details">
-            <summary>{brief.kind==='study'?'Try the idea':brief.evidence?'Why it matters & quick question':'Read details'}</summary>
-            {brief.evidence&&context&&<div className="reading-extra"><strong>Learning context</strong><p>{context}</p>{brief.kind==='preprint'&&<small>Author-reported findings; not peer-reviewed.</small>}</div>}
-            {brief.question&&<div className="reading-extra"><strong>Think it through</strong><p>{brief.question}</p></div>}
-            {!brief.evidence&&!brief.question&&a.bullets?.length>0&&<ul>{a.bullets.slice(0,3).map((b,i)=><li key={i}>{displayProse(b)}</li>)}</ul>}
-            <a className="reading-open" href={a.url} target="_blank" rel="noreferrer">{brief.kind==='study'?'Open learning resource':'Read original source'} ↗</a>
-          </details>
+          {studyCard&&brief.question?<details className="reading-details">
+            <summary>Try the idea</summary>
+            <div className="reading-extra"><strong>Think it through</strong><p>{brief.question}</p></div>
+            <a className="reading-open" href={a.url} target="_blank" rel="noreferrer">Open learning resource ↗</a>
+          </details>:<a className="reading-open" href={a.url} target="_blank" rel="noreferrer">{studyCard?'Open learning resource':'Read original source'} ↗</a>}
+
         </article>
       })}
     </div>}

@@ -35,7 +35,8 @@ def gaming_excerpt(record):
         phrase=clean(value)
         if len(phrase.split())<7 or phrase.lower()==title or re.match(r'^(open|read|view) (the )?(official|original|full)',phrase,re.I): continue
         if title and phrase.lower().startswith(title):phrase=phrase[len(title):].lstrip(' :.-')
-        if len(phrase.split())<7:continue
+        from summarize import useful
+        if not useful(phrase,record):continue
         words=phrase.split()
         return ' '.join(words[:25])+('…' if len(words)>25 else '')
     return ''
@@ -58,7 +59,7 @@ def select_gaming_updates(fresh,previous=(),now=None,per_game=6):
         if url not in entries or summary or not entries[url].get('summary'):entries[url]=entry
     by_game={game:[] for game in GAMES}
     seen=set()
-    for row in sorted(entries.values(),key=lambda a:stamp(a),reverse=True):
+    for row in sorted(entries.values(),key=lambda a:(bool(a.get("summary")),stamp(a)),reverse=True):
         key=(row['game'],re.sub(r'\W+',' ',clean(row['title']).lower()).strip(),stamp(row).date())
         if key in seen:continue
         seen.add(key);by_game[row['game']].append(row)

@@ -156,7 +156,7 @@ def build_learning_digest(topic, items, old, read_source, now=None):
     def enrich(record):
         _,date,a,(concept,takeaway,question)=record
         old_brief=a.get('learningBrief',{})
-        evidence=old_brief.get('evidence') or ''
+        evidence=source_detail(old_brief.get('evidence'),a['title'])
         if not evidence and 'news.google.com' not in a['url']:
             evidence=source_detail(a.get('description'),a['title'])
         if not evidence and a.get('summaryType')=='Extractive abstract highlights':
@@ -166,9 +166,11 @@ def build_learning_digest(topic, items, old, read_source, now=None):
         if not evidence and a.get('excerptVersion')==2: evidence=source_detail(a.get('summary'),a['title'])
         if not evidence: evidence=source_detail(read_source(a),a['title'])
         if not evidence: return None
-        return {**{k:v for k,v in a.items() if k!='description'},'title':clean(a['title']),'category':topic,'date':date.isoformat(),'summary':takeaway,'summaryType':'Editorial learning context','bullets':[],'learningBrief':{'kind':'preprint' if 'arxiv' in a['url'].lower() or 'arxiv' in str(a.get('source')).lower() else 'article','concept':concept,'takeaway':takeaway,'evidence':evidence,'question':question}}
+        return {**{k:v for k,v in a.items() if k!='description'},'title':clean(a['title']),'category':topic,'date':date.isoformat(),'summary':evidence,'summaryType':'Source excerpt','bullets':[],'learningBrief':{'kind':'preprint' if 'arxiv' in a['url'].lower() or 'arxiv' in str(a.get('source')).lower() else 'article','concept':concept,'evidence':evidence}}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         enriched=list(pool.map(enrich,ranking[:12]))
+        if sum(a is not None for a in enriched)<4:
+            enriched.extend(pool.map(enrich,ranking[12:24]))
     picked=[]
     concepts=set()
     publishers={}

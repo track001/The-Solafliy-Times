@@ -96,6 +96,9 @@ def publisher_excerpt(value,a):
     return ' '.join(words[:25])+('…' if len(words)>25 else '')
 
 def summarize(a):
+    if 'news.google.com' not in a.get('url',''):
+        excerpt=publisher_excerpt(a.get('description',''),a)
+        if excerpt: return dict(a,summary=excerpt,summaryType='Publisher description',bullets=[],excerptVersion=2)
     body=source_text(a)
     candidates=[]
     for i,s in enumerate(re.split(r'(?<=[.!?])\s+|\n+',body or '')):
@@ -156,13 +159,11 @@ def enrich_sections(sections,old):
             enriched=list(pool.map(lambda a: previous.get(a['url']) or summarize(a),[a for a in candidates if a.get('url','').startswith('https://')]))
         selected={a['url']:a for a in enriched if a}
         for url,a in previous.items(): selected.setdefault(url,a)
-        for a in candidates:
-            selected.setdefault(a['url'],dict(a,summary='',bullets=[],summaryType='') if not useful(a.get('summary',''),a) or a.get('excerptVersion')!=2 else a)
         for a in selected.values():
             if not a.get('summary') and not a.get('bullets'):
                 a['summaryStatus']='Source text unavailable'
             else:
                 a['summaryStatus']='Source text retrieved'
         sections[name]=list(selected.values())[:100]
-        print(name,':',sum(a.get('summaryType') in ('AI summary of retrieved source text','Extractive publisher highlights','Extractive abstract highlights') for a in sections[name]),'source highlights /',len(sections[name]),'stories;',len(direct),'direct publisher candidates')
+        print(name,':',sum(bool(a.get('summary')) for a in sections[name]),'source highlights /',len(sections[name]),'stories;',len(direct),'direct publisher candidates')
     return sections
