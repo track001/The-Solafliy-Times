@@ -81,7 +81,7 @@ def check_timmy(page, width):
     expect(companion).to_be_visible()
     expect(companion.locator(".timmy-stage")).to_have_attribute("data-action", "idle")
     expect(companion.get_by_role("button", name="Pause Soup Timmy")).to_have_count(0)
-    page.wait_for_function("document.querySelector('.timmy-character img')?.naturalWidth === 320")
+    expect(companion.locator(".timmy-figure")).to_have_count(1)
     assert companion.locator(".timmy-stage").evaluate("e => getComputedStyle(e).pointerEvents") == "none"
     assert page.locator(".cube-trainer").count() == 1
     check_width(page, f"{width}px Speedcubing companion")
@@ -89,24 +89,27 @@ def check_timmy(page, width):
 def check_timmy_motion(page):
     navigate(page, "Speedcubing")
     page.locator(".timmy-companion").scroll_into_view_if_needed()
-    stage = page.locator(".timmy-companion > .timmy-stage").first
-    expect(stage).to_have_attribute("data-action", "tumble", timeout=8000)
+    stage = page.locator(".timmy-roamer")
+    expect(stage).to_have_attribute("data-action", "walk", timeout=8000)
+    before = stage.bounding_box()
+    page.wait_for_timeout(600)
+    after = stage.bounding_box()
+    assert abs(after["x"] - before["x"]) + abs(after["y"] - before["y"]) > 10, "Timmy did not actually travel"
+    assert stage.locator(".timmy-foot-left").evaluate("e => getComputedStyle(e).animationName") == "timmy-step"
     page.get_by_role("button", name="Pause Soup Timmy").click()
-    expect(stage).to_have_attribute("data-action", "idle")
+    expect(stage).to_have_count(0)
+    expect(page.locator(".timmy-companion > .timmy-stage")).to_have_attribute("data-action","idle")
     page.get_by_role("button", name="Resume Soup Timmy").click()
-    expect(page.get_by_role("button", name="Pause Soup Timmy")).to_be_visible()
-    page.evaluate("""() => {
-        const anchor=document.querySelector('.timmy-companion');
-        window.scrollTo(0, window.scrollY+anchor.getBoundingClientRect().bottom+120);
-    }""")
-    rail=page.locator(".timmy-stage--rail")
-    expect(rail).to_be_visible()
-    bounds=rail.bounding_box()
-    main=page.locator("main.edition-app").bounding_box()
-    assert bounds["x"] >= main["x"] + main["width"] - 1, f"Timmy overlaps the main newspaper: rail={bounds}, main={main}"
+    expect(stage).to_be_visible()
+    page.evaluate("window.scrollBy(0, 500)")
+    expect(stage).to_be_visible()
+    bounds = stage.bounding_box()
+    assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= 1921
+    assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= 901
     navigate(page, "Overview")
     expect(page.locator(".timmy-companion")).to_have_count(0)
-    expect(page.locator(".timmy-stage--rail")).to_have_count(0)
+    expect(stage).to_have_count(0)
+
 
 def check_gaming(page, width):
     pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
@@ -305,7 +308,7 @@ def main():
                         page.goto(url, wait_until="domcontentloaded")
                         page.locator("main[data-topic]").wait_for()
                         check_timmy_motion(page)
-                        print("PASS Timmy motion, pause, margin, and tab cleanup", flush=True)
+                        print("PASS Timmy actual walking, pause, and tab cleanup", flush=True)
                     except Exception as exc:
                         failures.append(f"Timmy motion: {exc}")
                         print(f"FAIL {failures[-1]}", flush=True)
