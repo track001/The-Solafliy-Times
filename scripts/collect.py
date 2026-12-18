@@ -181,7 +181,7 @@ def steam_game_news(name,appid):
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     gaming=dict(pool.map(collect,game_queries.items()))
 sections['Gaming']=[dict(a,game=name) for name,articles in gaming.items() for a in articles]
-for name,appid in [('Deadlock',1422450),('Geometry Dash',322170)]:
+for name,appid in [('Deadlock',1422450),('Counter-Strike 2',730),('Geometry Dash',322170)]:
     sections['Gaming'].extend(steam_game_news(name,appid))
     print(name,'official announcements:',sum(a.get('game')==name for a in sections['Gaming']))
 # Climbing editorial lanes: elite performance, culture and local community.
