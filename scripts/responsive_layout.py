@@ -74,6 +74,39 @@ def check_width(page, label):
     assert not metrics["navOverflow"], f"{label}: navigation extends beyond its container"
 
 
+def check_timmy(page, width):
+    # Every breakpoint exercises the actual asset and reduced-motion behavior.
+    companion = page.locator(".timmy-companion")
+    expect(companion).to_have_count(1)
+    expect(companion).to_be_visible()
+    expect(companion.locator(".timmy-stage")).to_have_attribute("data-action", "idle")
+    expect(companion.get_by_role("button", name="Pause Soup Timmy")).to_have_count(0)
+    page.wait_for_function("document.querySelector('.timmy-character img')?.naturalWidth === 320")
+    assert companion.locator(".timmy-stage").evaluate("e => getComputedStyle(e).pointerEvents") == "none"
+    assert page.locator(".cube-trainer").count() == 1
+    check_width(page, f"{width}px Speedcubing companion")
+
+def check_timmy_motion(page):
+    navigate(page, "Speedcubing")
+    page.locator(".timmy-companion").scroll_into_view_if_needed()
+    stage = page.locator(".timmy-companion > .timmy-stage").first
+    expect(stage).to_have_attribute("data-action", "tumble", timeout=8000)
+    page.get_by_role("button", name="Pause Soup Timmy").click()
+    expect(stage).to_have_attribute("data-action", "idle")
+    page.get_by_role("button", name="Resume Soup Timmy").click()
+    expect(page.get_by_role("button", name="Pause Soup Timmy")).to_be_visible()
+    page.evaluate("""() => {
+        const anchor=document.querySelector('.timmy-companion');
+        window.scrollTo(0, window.scrollY+anchor.getBoundingClientRect().bottom+120);
+    }""")
+    rail=page.locator(".timmy-stage--rail")
+    expect(rail).to_be_visible()
+    bounds=rail.bounding_box()
+    main=page.locator("main.edition-app").bounding_box()
+    assert bounds["x"] >= main["x"] + main["width"] - 1, "Timmy overlaps the main newspaper"
+    navigate(page, "Overview")
+    expect(page.locator(".timmy-companion")).to_have_count(0)
+
 def check_gaming(page, width):
     pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
     expect(pitch).to_be_visible()
@@ -232,6 +265,8 @@ def main():
                                 check_dining(page, width)
                             if not TI and route == "Gaming":
                                 check_gaming(page, width)
+                            if not TI and route == "Speedcubing":
+                                check_timmy(page, width)
                             print(f"PASS {width}px {route}", flush=True)
                         except Exception as exc:
                             failures.append(f"{width}px {route}: {exc}")
@@ -261,6 +296,20 @@ def main():
                             failures.append(f"{width}px hidden features: {exc}")
                             print(f"FAIL {failures[-1]}", flush=True)
                     context.close()
+                if not TI:
+                    motion = browser.new_context(viewport={"width": 1720, "height": 900}, reduced_motion="no-preference", device_scale_factor=1)
+                    motion.route("https://**/*", lambda route: route.abort())
+                    page = motion.new_page()
+                    try:
+                        page.goto(url, wait_until="domcontentloaded")
+                        page.locator("main[data-topic]").wait_for()
+                        check_timmy_motion(page)
+                        print("PASS Timmy motion, pause, margin, and tab cleanup", flush=True)
+                    except Exception as exc:
+                        failures.append(f"Timmy motion: {exc}")
+                        print(f"FAIL {failures[-1]}", flush=True)
+                    finally:
+                        motion.close()
                 browser.close()
                 if failures:
                     raise AssertionError("\n".join(failures))

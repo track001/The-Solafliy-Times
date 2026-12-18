@@ -3,6 +3,7 @@ import ChristmasGift from './ChristmasGift.jsx';
 import DiningPicks,{SavedDining} from './DiningPicks.jsx';
 import {useSharedDining} from './useSharedDining.js';
 import {speedcubingUpdates} from "./speedcubingNews.js";
+import TimmyCompanion from './TimmyCompanion.jsx';
 import SecurityOverview from './SecurityOverview.jsx';
 import FlightTracker from './FlightTracker.jsx';
 import TogetherToday from './TogetherToday.jsx';
@@ -219,7 +220,7 @@ function TronSpotlight(){const [release,R]=React.useState(null),[checked,C]=Reac
 function SpeedcubingLab({articles=[], saved, toggle, savedIdFor}){
  const news=speedcubingUpdates(articles);
  return <section className="edition-content speedcubing-lab" aria-label="Speedcubing practice lab">
-  <div className="cube-page-banner"><h2>Speedcubing</h2><p>Algorithm library, move notation, and interactive simulator.</p></div>
+  <div className="cube-page-banner cube-page-with-timmy"><div className="cube-banner-copy"><h2>Speedcubing</h2><p>Algorithm library, move notation, and interactive simulator.</p></div><TimmyCompanion/></div>
   <CubeSpotlight saved={saved} toggle={toggle}/>
   <CubeNotation/>
   <section className="panel"><h3>Training resources</h3>
