@@ -1,0 +1,34 @@
+/* Lantern warmth in the section headings, without changing the reading cards. */
+.edition-app .edition-heading:not(.edition-heading-filter),.edition-app .topic-heading{
+  align-items:center;gap:12px;flex-wrap:wrap;
+  margin:20px 0 15px;padding:12px 0 14px;
+  border-bottom:1px solid color-mix(in srgb,var(--section-accent) 42%,transparent);
+}
+.edition-app .edition-heading:empty{display:none}
+.edition-app .edition-heading-filter{margin:12px 0;border:0;padding:0;justify-content:flex-end}
+.edition-app :is(.edition-heading,.topic-heading,.tech-banner,.cube-page-banner,.game-updates-heading,.ft-heading,.wb-header,.career-board>div:first-child,[aria-label="Current events"]>header) h2,
+.edition-app .dining-page>h2{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(25px,3vw,34px);
+  font-weight:600;line-height:1.16;letter-spacing:-.025em;
+  color:#f2e9d9;text-wrap:balance;
+}
+.edition-app :is(.edition-heading,.topic-heading) h2{margin:0}
+.edition-app .topic-heading p{margin:7px 0 0}
+.edition-app .tech-banner{
+  background:linear-gradient(110deg,color-mix(in srgb,var(--tech-accent) 17%,#1c191a),#15191e 85%);
+  border-color:color-mix(in srgb,var(--tech-accent) 50%,transparent);
+}
+body:has(.lantern-city) .edition-app .tech-banner{
+  background:linear-gradient(110deg,color-mix(in srgb,var(--tech-accent) 13%,#24201c),#191719ed 85%);
+}
+.edition-app .dining-page>h2{padding:8px 0 10px;border-bottom:1px solid color-mix(in srgb,var(--section-accent) 42%,transparent)}
+.edition-app .saved-study-activity{padding:10px 0;border-bottom:1px solid #8883}
+.edition-app .saved-study-activity:last-child{border-bottom:0}
+.edition-app .saved-study-activity button{margin:4px}
+.edition-app .learning-hub .learning-activities{margin:12px 0}
+.edition-app .reading-digest-heading{border-bottom:1px solid color-mix(in srgb,var(--reading-accent) 35%,transparent);padding-bottom:7px}
+@media(max-width:719px){.edition-app .edition-heading:not(.edition-heading-filter),.edition-app .topic-heading{margin:14px 0 12px;padding:8px 0 10px}.edition-app .edition-heading input{width:100%;max-width:none}.edition-app .topic-heading h2{font-size:27px}}
+.edition-app[data-topic="Daily Games"]>section.panel>h2,.edition-app[data-topic="Technical Overview"]>section h2:first-of-type{
+  font-family:Georgia,'Times New Roman',serif;font-size:clamp(25px,3vw,34px);font-weight:600;letter-spacing:-.025em;line-height:1.16;color:#f2e9d9;
+}

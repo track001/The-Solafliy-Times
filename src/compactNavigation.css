@@ -24,3 +24,8 @@ body:has(.lantern-city) .cam-topic-nav{background:#1b191bef;border-color:#b7a28b
 .cam-nav-popover{top:calc(100% + 8px)}
 #reading-start{scroll-margin-top:8px}
 @media(max-width:719px){.cam-topic-nav{padding:6px 5px;gap:4px}.cam-topic-nav button{min-height:40px}.cam-nav-popover{top:calc(100% + 6px);right:-5px}}
+
+/* Show every overflow topic once, grouped by purpose. */
+@media(min-width:720px){.cam-nav-popover{grid-template-columns:repeat(2,minmax(0,1fr));width:min(620px,calc(100vw - 84px))}.cam-nav-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cam-nav-trigger.active span{max-width:clamp(60px,18vw,180px)}
+@media(max-width:359px){.cam-nav-trigger.active span{max-width:55px}}

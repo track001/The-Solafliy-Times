@@ -6,7 +6,7 @@ import {speedcubingUpdates} from '../src/speedcubingNews.js';
 const source=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
 test('Speedcubing navigation mounts the practice lab rather than the generic article view',()=>{
   assert.match(source, /tab==='Speedcubing'\?<SpeedcubingLab articles=\{items\('Speedcubing'\)\}/);
-  assert.match(source, /topic==='Speedcubing'&&<SpeedcubingLab/);
+  assert.equal((source.match(/<SpeedcubingLab\b/g)||[]).length,1);
   const lab=source.slice(source.indexOf('function SpeedcubingLab('),source.indexOf('function LearningHub('));
   const trainer=lab.indexOf('<CubeSpotlight'), notation=lab.indexOf('<CubeNotation'), news=lab.indexOf('className="speedcubing-news"');
   assert.ok(trainer>=0 && notation>trainer && news>notation);

@@ -15,3 +15,14 @@ test('groups use stable, distinct route IDs and preserve direct DSP and chess li
  const ids=TOPIC_GROUPS.flatMap(([,routes])=>routes);
  assert.equal(ids.length,new Set(ids).size);assert.ok(ids.includes('Competition Climbing'));
 });
+
+import {readFileSync} from 'node:fs';
+test('Learning has unique study activities and engineering pathways; subject digests and labs have one mount',()=>{
+ const s=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
+ const hub=s.slice(s.indexOf('function LearningHub('),s.indexOf('const ghibliGallery='));
+ assert.match(hub,/<EngineeringPaths/);assert.match(hub,/Saved activities/);
+ assert.doesNotMatch(hub,/<(?:LearningDigest|SpeedcubingLab|DailyGames|QuantHardwareLab|QuantPaths)\b/);
+ for(const component of ['LearningDigest','SpeedcubingLab','DailyGames','QuantHardwareLab','QuantPaths','EngineeringPaths'])assert.equal((s.match(new RegExp('<'+component+'\\b','g'))||[]).length,1,component);
+ assert.match(s,/tab==='Quantitative Finance'&&<details[^>]*><summary>Quantitative finance labs/);
+ assert.match(s,/open\(destination\)/);
+});
