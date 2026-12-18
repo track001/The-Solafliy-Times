@@ -39,6 +39,7 @@ test('restaurant route bypasses article UI and retains spotlight; cards are nati
   assert.doesNotMatch(main,/function DiningPicks\(/);
   assert.match(dining,/<details className=/);
   assert.doesNotMatch(dining,/<details[^>]*\bopen=/);
-  assert.match(dining, /pick\.savedName\|\|pick\.name/);
-  assert.match(dining, /kind:'restaurant'/);
+  const logic=readFileSync(new URL('../src/sharedDiningLogic.js',import.meta.url),'utf8');
+  assert.match(logic, /pick\.savedName\|\|pick\.name/);
+  assert.match(logic, /kind:'restaurant'/);
 });
