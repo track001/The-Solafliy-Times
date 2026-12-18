@@ -1,6 +1,6 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
-import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,timmyReadFocus,timmyReadingSpot,TIMMY_CELEBRATION} from './timmyCompanion.js';
+import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,timmyReadFocus,timmyReadingSpot,timmyLook,timmySpeechOffset,TIMMY_GREETING,TIMMY_CELEBRATION} from './timmyCompanion.js';
 import './timmyCompanion.css';
 
 // An original hand-drawn little cube puppet. Its legs are separate from the
@@ -12,6 +12,7 @@ function TimmyFigure(){
    <g className="timmy-foot timmy-foot-right"><path d="M69 94 Q77 94 77 101 L77 108 Q87 108 87 113 Q87 117 79 117 H70 Q66 117 66 112 L67 101Z" fill="#d98c24"/></g>
    <g className="timmy-foot timmy-foot-left"><path d="M40 94 Q48 93 48 101 L48 108 Q58 108 58 113 Q58 117 50 117 H41 Q36 117 36 112 L38 101Z" fill="#ffb338"/></g>
    <g className="timmy-body">
+    <g className="timmy-cube-front" transform="translate(120 0) scale(-1 1)">
     <path d="M77 26 99 14 100 85 79 100Z" fill="#74b849"/>
     <path d="M19 16 41 5 99 14 77 26Z" fill="#fff4d9"/>
     <path d="M19 16 77 26 79 100 20 90Z" fill="#fbb43b"/>
@@ -25,8 +26,8 @@ function TimmyFigure(){
     <path className="timmy-mouth" d="M44 64 Q49 69 54 65" fill="none" strokeWidth="2.2"/>
     <path className="timmy-closed-eyes" d="M31 54q4 3 8 0M57 58q4 3 8 0" fill="none" strokeWidth="1.8"/>
     <g className="timmy-bowl">
-     <path className="timmy-handle" d="M24 76q-10 0-8 9t11 4M77 79q10-2 10 6t-10 5" fill="none" stroke="#39291d" strokeWidth="8"/>
-     <path d="M24 76q-10 0-8 9t11 4M77 79q10-2 10 6t-10 5" fill="none" stroke="#f6ab35" strokeWidth="5"/>
+     <g className="timmy-bowl-arm-front"><path d="M24 76q-10 0-8 9t11 4" fill="none" stroke="#39291d" strokeWidth="8"/><path d="M24 76q-10 0-8 9t11 4" fill="none" stroke="#f6ab35" strokeWidth="5"/></g>
+     <g><path d="M77 79q10-2 10 6t-10 5" fill="none" stroke="#39291d" strokeWidth="8"/><path d="M77 79q10-2 10 6t-10 5" fill="none" stroke="#f6ab35" strokeWidth="5"/></g>
      <path d="M24 84Q28 105 50 105Q71 105 77 84Z" fill="#fff7e3"/>
      <path d="M29 91q4 10 19 11" stroke="#e6dac0" fill="none" strokeWidth="1.3"/>
      <ellipse cx="50.5" cy="84" rx="26.5" ry="7" fill="#fff0c2"/>
@@ -35,10 +36,15 @@ function TimmyFigure(){
      <g className="timmy-spoon"><path d="M54 83 73 70" fill="none" stroke="#766857" strokeWidth="3.3"/><ellipse cx="74" cy="69" rx="5.4" ry="2.8" transform="rotate(-30 74 69)" fill="#e8dbbe"/></g>
      <g className="timmy-steam" stroke="#fff4d9" fill="none" strokeWidth="1.7"><path d="M42 76q-4-6 1-12"/><path d="M55 76q-4-6 1-12"/></g>
     </g>
+    <g className="timmy-wave-arm" fill="none">
+     <path d="M21 76 Q12 76 11 65" stroke="#39291d" strokeWidth="8"/><path d="M21 76 Q12 76 11 65" stroke="#f6ab35" strokeWidth="5.5"/>
+     <g className="timmy-wave-hand"><path d="M11 65 Q9 59 11 54" stroke="#39291d" strokeWidth="8"/><path d="M11 65 Q9 59 11 54" stroke="#f6ab35" strokeWidth="5.5"/><path d="M7 54 Q3 51 6 47 Q8 45 10 49 L10 44 Q12 40 14 44L14 49 Q18 47 18 51Q17 58 12 58Z" fill="#f6ab35" stroke="#39291d" strokeWidth="1.6"/></g>
+    </g>
+    </g>
    </g>
   </g>
-  <g className="timmy-puffs" fill="#d8e9e6"><circle cx="14" cy="50" r="2.4"/><circle cx="8" cy="42" r="1.7"/><circle cx="5" cy="56" r="1.8"/></g>
-  <g className="timmy-toot" fill="#e8dfba"><circle cx="106" cy="103" r="3.4"/><circle cx="112" cy="98" r="2.2"/><circle cx="116" cy="103" r="1.3"/></g>
+  <g className="timmy-puffs" fill="#d8e9e6"><circle cx="106" cy="50" r="2.4"/><circle cx="112" cy="42" r="1.7"/><circle cx="115" cy="56" r="1.8"/></g>
+  <g className="timmy-toot" fill="#e8dfba"><circle cx="14" cy="103" r="3.4"/><circle cx="8" cy="98" r="2.2"/><circle cx="4" cy="103" r="1.3"/></g>
   <g className="timmy-stars" fill="#f4d28b"><path d="M9 19l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/><path d="M106 29l2 3 3 2-3 2-2 3-2-3-3-2 3-2z"/></g>
  </svg>;
 }
@@ -48,7 +54,7 @@ export default function TimmyCompanion({celebration}){
  const [paused,setPaused]=React.useState(false);
  const [reduced,setReduced]=React.useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [visible,setVisible]=React.useState(()=>!document.hidden);
- const [pose,setPose]=React.useState({action:'idle',x:8,y:0,duration:0,face:1,message:'I love to learn with Cameron!'});
+ const [pose,setPose]=React.useState({action:'idle',x:8,y:0,duration:0,face:1,gazeX:0,gazeY:0,message:'I love to learn with Cameron!'});
  const actor=React.useRef(pose);
  const routine=React.useRef(0),destination=React.useRef(0);
  const metrics=()=>{const width=document.documentElement.clientWidth,height=window.innerHeight,size=width<=600?62:82;return {width,height,size,main:anchor.current?.closest('main.edition-app')?.getBoundingClientRect()}};
@@ -64,14 +70,33 @@ export default function TimmyCompanion({celebration}){
  const active=!paused&&!reduced&&visible;
  React.useEffect(()=>{
   if(!active){publish({...actor.current,action:'idle',duration:0});return}
-  let timer,scrollTimer,frame=0,stopped=false,pendingRead=false;
+  let timer,scrollTimer,hoverTimer,frame=0,stopped=false,pendingRead=false;
+  let activeControl=null,controlAt=0,hoverPoint=null,readCount=0,watchCount=0;
   const started=performance.now();
   const cancel=()=>{window.clearTimeout(timer);window.cancelAnimationFrame(frame)};
   const schedule=delay=>{timer=window.setTimeout(run,delay)};
+  const center=rect=>({x:(rect.left+rect.right)/2,y:(rect.top+rect.bottom)/2});
+  const interior=()=>{const m=metrics();return {x:m.width/2,y:m.height*.45}};
+  const aim=(point,target)=>timmyLook(point,target,metrics().size,point.face);
+  const ambientFocus=()=>{const spot=readingSpot();return spot?{x:spot.readingX,y:spot.readingY}:interior()};
+  const visibleControl=()=>{
+   if(!activeControl?.isConnected)return null;
+   const r=activeControl.getBoundingClientRect(),m=metrics();
+   return r.width&&r.height&&r.top>65&&r.bottom<m.height&&r.left>=0&&r.right<=m.width?center(r):null;
+  };
+  const lookPaint=(el,p)=>{
+   if(!el)return;
+   for(const [key,value] of Object.entries({'--timmy-face':p.face,'--timmy-gaze-x':(p.gazeX||0)+'px','--timmy-gaze-y':(p.gazeY||0)+'px'}))el.style.setProperty(key,value);
+   if(Number.isFinite(p.readingX)){el.dataset.readingX=p.readingX;el.dataset.readingY=p.readingY}
+  };
   const paint=(point,gait)=>{
    const el=stage.current;if(!el)return;
+   const m=metrics();
    el.style.setProperty('--timmy-x',point.x+'px');
    el.style.setProperty('--timmy-y',point.y+'px');
+   el.style.setProperty('--speech-offset',timmySpeechOffset(point,m.width,m.size)+'px');
+   el.dataset.speechPlacement=point.y<170?'below':'above';
+   lookPaint(el,point);
    for(const side of ['left','right']){
     el.style.setProperty('--timmy-'+side+'-x',(gait?.[side].x||0)+'px');
     el.style.setProperty('--timmy-'+side+'-y',(gait?.[side].y||0)+'px');
@@ -80,7 +105,9 @@ export default function TimmyCompanion({celebration}){
   };
   const settle=()=>{
    const m=metrics(),point=clampTimmy(actor.current,m.width,m.height,m.size);
-   paint(point);publish({...actor.current,...point,action:'idle',duration:0});
+   const target=visibleControl()||ambientFocus();
+   const next={...actor.current,...point,...aim({...actor.current,...point},target),action:'idle',focusKind:undefined,duration:0};
+   paint(next);publish(next);
   };
   function finish(rest){
    if(stopped)return;
@@ -89,7 +116,7 @@ export default function TimmyCompanion({celebration}){
   }
   function perform(beat,extra={}){
    cancel();
-   const next={...actor.current,...extra,...beat,duration:beat.duration||0};
+   const next={...actor.current,focusKind:undefined,...aim(actor.current,visibleControl()||ambientFocus()),...(beat.action==='wave'?{gazeX:-.4,gazeY:0}:{}),...extra,...beat,duration:beat.duration||0};
    paint(next);publish(next);timer=window.setTimeout(()=>finish(beat.rest),next.duration);
   }
   function walkTo(target,beat,arrive,speed){
@@ -99,29 +126,32 @@ export default function TimmyCompanion({celebration}){
    const dx=point.x-current.x,dy=point.y-current.y,distance=Math.hypot(dx,dy);
    if(distance<8){arrive();return}
    const duration=timmyTravelDuration(current,point,speed),face=timmyFacing(current,point,current.face);
-   const next={...current,...beat,action:'walk',duration,face};
+   const focus=beat.focusKind==='move'?visibleControl():beat.focusKind==='read'?{x:target.readingX,y:target.readingY}:null;
+   const next={...current,focusKind:undefined,...beat,action:'walk',duration,face,gazeX:-2.6,gazeY:0,...(focus?aim(current,focus):{})};
    publish(next);
-   const start=performance.now(),direction={x:dx/distance*face,y:dy/distance};
+   const start=performance.now();
    const tick=now=>{
     if(stopped)return;
     const progress=Math.min(1,(now-start)/Math.max(1,duration)),m=metrics();
     const point=clampTimmy({x:current.x+dx*progress,y:current.y+dy*progress},m.width,m.height,m.size);
-    actor.current={...next,...point};
+    const liveFocus=beat.focusKind==='move'?visibleControl():focus;
+    const look=liveFocus?aim({...next,...point},liveFocus):{face,gazeX:-2.6,gazeY:0};
+    actor.current={...next,...point,...look};
+    const direction={x:dx/distance*look.face,y:dy/distance};
     const gait=timmyGait(distance*progress,m.size/120,direction);
     const ramp=Math.min(1,progress*distance/6,(1-progress)*distance/6);
     for(const side of ['left','right']){gait[side].x*=ramp;gait[side].y*=ramp}
-    gait.bob*=ramp;paint(point,gait);
+    gait.bob*=ramp;paint(actor.current,gait);
     if(progress<1)frame=window.requestAnimationFrame(tick);else{settle();arrive()}
    };
    frame=window.requestAnimationFrame(tick);
   }
-  function readingSpot(){
+  function readingSpot(preferred){
    const m=metrics(),nav=document.querySelector('nav[aria-label="Newspaper sections"]')?.getBoundingClientRect();
    const navBottom=nav&&nav.top<120?Math.max(90,nav.bottom):90;
    const lab=anchor.current?.closest('.speedcubing-lab');if(!lab)return null;
-   // Actual text line rectangles, not the center of a huge card. Respect
-   // scroll clipping in the nested algorithm library.
    const rects=[];
+   // Use the actual rendered text lines, including nested library clipping.
    for(const el of lab.querySelectorAll('p,h2,h3,h4,.cube-result-title,.cube-notation-text')){
     if(el.closest('.timmy-companion')||!el.getClientRects().length)continue;
     const box=el.getBoundingClientRect();if(box.bottom<navBottom||box.top>m.height)continue;
@@ -132,36 +162,68 @@ export default function TimmyCompanion({celebration}){
      rects.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height});
     }
    }
-   const rect=timmyReadFocus(rects,m.width,m.height,navBottom);
+   // A deliberate pointer pause/tap over a word takes priority over the
+   // viewport estimate. Otherwise follow the line near the reading area.
+   const direct=preferred&&rects.find(r=>preferred.x>=r.left-3&&preferred.x<=r.right+3&&preferred.y>=r.top-3&&preferred.y<=r.bottom+3&&r.top>navBottom);
+   const rect=direct||timmyReadFocus(rects,m.width,m.height,navBottom);
    return rect?timmyReadingSpot(rect,m.width,m.height,m.size,navBottom):null;
   }
-  const readLines=['I love to learn with you!','Look at us learning!','You’ve got this, Cameron.','One alg at a time.','I love watching you learn.'];
-  let readCount=0;
-  function readAlong(){
+  const readLines=['I love learning with you!','Look at us learning!','You’ve got this, Cameron.','One alg at a time.','I love watching you learn.'];
+  function readAlong(preferred){
    if(stopped)return;
-   pendingRead=false;
-   const spot=readingSpot();
-   const beat={action:'read',duration:4800,rest:1200,message:readLines[readCount++%readLines.length]};
-   if(!spot){perform(beat,{face:actor.current.x<metrics().width/2?1:-1,readingX:undefined,readingY:undefined});return}
+   pendingRead=false;activeControl=null;
+   const spot=readingSpot(preferred);
+   const beat={action:'read',duration:6500,rest:700,message:readLines[readCount++%readLines.length],focusKind:'read'};
+   if(!spot){perform({...beat,focusKind:undefined});return}
    const arrive=()=>{
-    // Check the live viewport again; the reader may have scrolled while
-    // Timmy was walking. Face the currently visible line, then read.
-    const fresh=readingSpot()||spot;
-    if(Math.hypot(fresh.x-actor.current.x,fresh.y-actor.current.y)>70){walkTo(fresh,{message:'Coming to read with you…'},()=>perform(beat,{face:fresh.face,readingX:fresh.readingX,readingY:fresh.readingY}),55);return}
-    perform(beat,{face:fresh.readingX>=actor.current.x+metrics().size/2?1:-1,readingX:fresh.readingX,readingY:fresh.readingY});
+    const fresh=readingSpot(preferred)||spot;
+    const look=()=>aim(actor.current,{x:fresh.readingX,y:fresh.readingY});
+    if(Math.hypot(fresh.x-actor.current.x,fresh.y-actor.current.y)>70){walkTo(fresh,beat,()=>perform(beat,look()),65);return}
+    perform(beat,look());
    };
-   walkTo(spot,{message:'Coming to read with you…'},arrive,55);
+   walkTo(spot,beat,arrive,65);
+  }
+  const watchLines=['I’m watching!','Nice move, Cameron!','We’re getting there!','You’ve got this!'];
+  function watchControl(button){
+   if(stopped)return;
+   const now=performance.now(),newBurst=now-controlAt>6500;
+   activeControl=button;controlAt=now;
+   const focus=visibleControl();
+   if(!focus)return;
+   window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);pendingRead=false;
+   if(actor.current.action==='cheer'){
+    const next={...actor.current,...aim(actor.current,focus)};paint(next);publish(next);return;
+   }
+   const message=newBurst||actor.current.focusKind!=='move'?watchLines[watchCount++%watchLines.length]:actor.current.message;
+   // During a catch-up walk, rapid button presses update the live eye
+   // target without restarting the footsteps or flickering the bubble.
+   if(actor.current.action==='walk'&&actor.current.focusKind==='move'){
+    const next={...actor.current,...aim(actor.current,focus)};actor.current=next;lookPaint(stage.current,next);return;
+   }
+   const beat={action:'watch',duration:6500,rest:1100,message,focusKind:'move'};
+   const m=metrics(),spot=timmyReadingSpot(button.getBoundingClientRect(),m.width,m.height,m.size);
+   const arrive=()=>{
+    const nextFocus=visibleControl();
+    if(!nextFocus){readAlong();return}
+    const m=metrics(),nextSpot=timmyReadingSpot(activeControl.getBoundingClientRect(),m.width,m.height,m.size);
+    if(Math.hypot(nextSpot.x-actor.current.x,nextSpot.y-actor.current.y)>120){walkTo(nextSpot,beat,()=>perform(beat,aim(actor.current,visibleControl()||interior())),82);return}
+    perform(beat,aim(actor.current,nextFocus));
+   };
+   if(Math.hypot(spot.x-actor.current.x,spot.y-actor.current.y)>55)walkTo(spot,beat,arrive,82);
+   else perform(beat,aim(actor.current,focus));
   }
   function run(){
    if(stopped)return;
+   // Keep watching a practice burst rather than wander away mid-sequence.
+   if(visibleControl()&&performance.now()-controlAt<6500){watchControl(activeControl);return}
+   activeControl=null;
    const m=metrics(),current=actor.current,beat=TIMMY_ACTIONS[routine.current++%TIMMY_ACTIONS.length];
    if(beat.action==='read'){readAlong();return}
    if(beat.action==='walk'){
     const targets=timmyTargets(m.width,m.height,m.size,m.main);
     let target=targets[++destination.current%targets.length];
     if(Math.hypot(target.x-current.x,target.y-current.y)<15)target=targets[++destination.current%targets.length];
-    if(Number.isFinite(current.readingY)&&Math.abs(current.y-current.readingY)<160){
-     // Explore near the current reading area, not a long march back to the floor.
+    if(routine.current>1&&Number.isFinite(current.readingY)&&Math.abs(current.y-current.readingY)<160){
      const direction=current.x+m.size/2<m.width/2?1:-1;
      target=clampTimmy({x:current.x+direction*Math.min(125,m.width*.3),y:current.y+18},m.width,m.height,m.size);
     }
@@ -171,21 +233,38 @@ export default function TimmyCompanion({celebration}){
   }
   const onScroll=()=>{
    if(performance.now()-started<1600)return;
-   window.clearTimeout(scrollTimer);
+   window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);
    scrollTimer=window.setTimeout(()=>{
     if(['cheer','sneeze','fart','trip','sip'].includes(actor.current.action)){pendingRead=true;return}
+    if(visibleControl()&&performance.now()-controlAt<6500){watchControl(activeControl);return}
     readAlong();
-   },850);
+   },550);
   };
-  // Capture both the document's scrolling and the algorithm list's own
-  // scroll container. No tracking or persistence, just local viewport state.
+  const onClick=event=>{
+   if(!(event.target instanceof Element)||!event.target.closest('.speedcubing-lab'))return;
+   const button=event.target.closest('button');
+   if(button&&(button.closest('.cube-moves,.cube-results,.cube-notation')||(button.closest('.cube-trainer')&&/^(Next|Previous|Play|Pause|Reset|Next algorithm|Previous algorithm|Load into simulator)$/.test(button.textContent.trim())))){
+    watchControl(button);return;
+   }
+   if(!button&&event.target.closest('p,h2,h3,h4,.cube-notation-text')&&event.clientY>90&&actor.current.action!=='cheer')readAlong({x:event.clientX,y:event.clientY});
+  };
+  const onPointer=event=>{
+   if(event.pointerType!=='mouse'||performance.now()-controlAt<2500||!(event.target instanceof Element)||!event.target.closest('.speedcubing-lab p,.speedcubing-lab h2,.speedcubing-lab h3,.speedcubing-lab h4')||event.target.closest('.timmy-companion'))return;
+   const point={x:event.clientX,y:event.clientY};
+   if(hoverPoint&&Math.hypot(hoverPoint.x-point.x,hoverPoint.y-point.y)<14)return;
+   hoverPoint=point;window.clearTimeout(hoverTimer);
+   hoverTimer=window.setTimeout(()=>{if(!['cheer','sneeze','fart','trip','sip','wave'].includes(actor.current.action))readAlong(point)},650);
+  };
+  const lab=anchor.current?.closest('.speedcubing-lab');
   window.addEventListener('scroll',onScroll,{passive:true,capture:true});
+  lab?.addEventListener('click',onClick,true);
+  lab?.addEventListener('pointermove',onPointer,{passive:true});
   controller.current={celebrate:()=>{
-   window.clearTimeout(scrollTimer);pendingRead=false;
-   perform(TIMMY_CELEBRATION);
+   window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);pendingRead=false;
+   perform({...TIMMY_CELEBRATION,focusKind:'move'});
   }};
-  schedule(850);
-  return()=>{stopped=true;cancel();window.clearTimeout(scrollTimer);controller.current=null;window.removeEventListener('scroll',onScroll,true)};
+  timer=window.setTimeout(()=>perform(TIMMY_GREETING,{...aim(actor.current,interior()),gazeX:-.4,gazeY:0}),300);
+  return()=>{stopped=true;cancel();window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);controller.current=null;window.removeEventListener('scroll',onScroll,true);lab?.removeEventListener('click',onClick,true);lab?.removeEventListener('pointermove',onPointer)};
  },[active]);
  React.useEffect(()=>{
   if(!celebration)return;
@@ -196,6 +275,6 @@ export default function TimmyCompanion({celebration}){
   <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':pose.message}</small></div>
   {!reduced&&<button type="button" className="timmy-pause" aria-pressed={paused} aria-label={paused?'Resume Soup Timmy':'Pause Soup Timmy'} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}</div>
   {(paused||reduced)&&<div className="timmy-stage" data-action="idle"><TimmyFigure/></div>}
-  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-reading-x={pose.action==='read'?pose.readingX:undefined} data-reading-y={pose.action==='read'?pose.readingY:undefined} style={{'--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face}}><div className="timmy-facing"><TimmyFigure/></div>{['read','cheer','sneeze','fart'].includes(pose.action)&&<span className="timmy-speech" style={{'--speech-offset':Math.max(8-pose.x,Math.min(12,metrics().width-pose.x-136))+'px'}}>{pose.message}</span>}</div></div>,document.body)}
+  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} style={{'--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}><div className="timmy-facing"><TimmyFigure/></div>{(['read','watch','wave','cheer','sneeze','fart'].includes(pose.action)||(pose.action==='walk'&&pose.focusKind))&&<span className="timmy-speech">{pose.message}</span>}</div></div>,document.body)}
  </div>;
 }

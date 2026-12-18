@@ -25,6 +25,13 @@ def test_live(browser, width, height, mobile):
         navigate(page, "Speedcubing")
         actor = page.locator(".timmy-roamer")
         expect(actor.locator(".timmy-bead-eye")).to_have_count(2,timeout=10000)
+        expect(actor).to_have_attribute("data-action","wave",timeout=7000)
+        bubble=actor.locator(".timmy-speech")
+        expect(bubble).to_have_text("Hi Cameron!")
+        assert float(bubble.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"))>=12
+        bb=bubble.bounding_box()
+        assert bb["x"]>=0 and bb["y"]>=0 and bb["x"]+bb["width"]<=width+1 and bb["y"]+bb["height"]<=height+1, bb
+        assert actor.locator(".timmy-wave-hand").evaluate("e=>getComputedStyle(e).animationName")=="timmy-wave"
         expect(actor).to_have_attribute("data-action","walk",timeout=10000)
         first = actor.bounding_box()
         page.wait_for_timeout(1050)
@@ -62,13 +69,36 @@ def test_live(browser, width, height, mobile):
         assert abs(focus["y"]-focus["actorY"])<170, focus
         assert focus["face"] == (1 if focus["x"]>=focus["actorX"]+focus["w"]/2 else -1),focus
         expect(actor.locator(".timmy-speech")).to_be_visible()
+        def assert_looking(target=None):
+            gaze=actor.evaluate("""e=>{
+              const r=e.getBoundingClientRect(),b=e.querySelector('.timmy-body').getBoundingClientRect(),eyes=e.querySelector('.timmy-pupils').getBoundingClientRect();
+              return {x:Number(e.dataset.readingX),y:Number(e.dataset.readingY),face:Number(e.style.getPropertyValue('--timmy-face')),cx:r.x+r.width/2,ey:r.y+r.width*.46,bodyCenter:b.x+b.width/2,eyeCenter:eyes.x+eyes.width/2,gx:parseFloat(e.style.getPropertyValue('--timmy-gaze-x')),gy:parseFloat(e.style.getPropertyValue('--timmy-gaze-y'))}
+            }""")
+            if target:
+                box=target.bounding_box()
+                assert abs(gaze["x"]-(box["x"]+box["width"]/2))<6 and abs(gaze["y"]-(box["y"]+box["height"]/2))<6,gaze
+            if abs(gaze["x"]-gaze["cx"])>5:
+                assert gaze["face"]==(1 if gaze["x"]>gaze["cx"] else -1),gaze
+                assert (gaze["eyeCenter"]-gaze["bodyCenter"])*gaze["face"]>0,gaze
+            assert gaze["gx"]<=0,gaze
+            if abs(gaze["y"]-gaze["ey"])>5: assert gaze["gy"]*(gaze["y"]-gaze["ey"])>=0,gaze
+            return gaze
+        assert_looking()
         trainer=page.locator(".cube-trainer")
         trainer.get_by_role("button",name=re.compile("^Sexy move")).click()
         # Jumping straight to the last move must not count as learning.
-        trainer.locator(".cube-moves button").last.click()
+        move=trainer.locator(".cube-moves button").last
+        move.click()
+        expect(actor).to_have_attribute("data-focus-kind","move",timeout=3000)
+        expect(actor.locator(".timmy-speech")).to_be_visible()
+        assert_looking(move)
         assert actor.get_attribute("data-action")!="cheer"
         trainer.get_by_role("button",name="Reset",exact=True).click()
-        for _ in range(4):trainer.get_by_role("button",name="Next",exact=True).click()
+        next_move=trainer.get_by_role("button",name="Next",exact=True)
+        next_move.click()
+        expect(actor).to_have_attribute("data-focus-kind","move",timeout=3000)
+        assert_looking(next_move)
+        for _ in range(3):next_move.click()
         expect(actor).to_have_attribute("data-action","cheer",timeout=3000)
         expect(actor.locator(".timmy-speech")).to_have_text("You did it, Cameron!")
         assert actor.locator(".timmy-puppet").evaluate("e=>getComputedStyle(e).animationName")=="timmy-jump"
@@ -84,7 +114,7 @@ def test_live(browser, width, height, mobile):
         expect(actor).to_be_visible()
         navigate(page,"Feed")
         expect(actor).to_have_count(0)
-        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, reading focus, new algorithm cheer, replay dedupe, bounds, pause, tab cleanup.",flush=True)
+        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, reading focus, visible greeting and wave, actual move-control gaze, new algorithm cheer, replay dedupe, bounds, pause, tab cleanup.",flush=True)
     finally:
         context.close()
 

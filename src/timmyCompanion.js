@@ -9,6 +9,7 @@ export const TIMMY_ACTIONS=Object.freeze([
  {action:'trip',duration:3400,rest:1600,message:'Oof! Back on your feet.'},
  {action:'walk',rest:950,message:'Another little adventure.'},
  {action:'read',duration:3900,rest:1500,message:'Look at us learning!'},
+ {action:'wave',duration:2800,rest:1200,message:'Hi Cameron!'},
  {action:'sneeze',duration:2600,rest:1600,message:'Achoo!'},
  {action:'sip',duration:5100,rest:2200,message:'Mmm. Soup.'}
 ].map(Object.freeze));
@@ -98,4 +99,18 @@ export function timmyPracticeStep(state,key,step,total){
  const next=step===frontier+1?step:frontier;
  return {key,frontier:next,completed:total>0&&step===total&&next===total&&frontier<total};
 }
-export const TIMMY_CELEBRATION=Object.freeze({action:'cheer',duration:2400,rest:1800,message:'You did it, Cameron!'});
+export const TIMMY_CELEBRATION=Object.freeze({action:'cheer',duration:3800,rest:1800,message:'You did it, Cameron!'});
+
+// Logical direction is right = +1. The front face is drawn facing right
+// by mirroring its original three-quarter artwork; the feet stay forward.
+// Eye translations are in that mirrored face's local coordinate system.
+export function timmyLook(point,target,size,previous=1){
+ const dx=target.x-(point.x+size/2),dy=target.y-(point.y+size*.46);
+ const face=Math.abs(dx)>3?(dx>=0?1:-1):previous;
+ const hypot=Math.max(1,Math.hypot(dx,dy));
+ return {face,gazeX:-Math.min(3.6,Math.abs(dx)/hypot*3.6),gazeY:Math.max(-2.8,Math.min(2.8,dy/hypot*2.8)),readingX:target.x,readingY:target.y};
+}
+export function timmySpeechOffset(point,width,size){
+ return Math.max(8-point.x,Math.min(size/2-76,width-point.x-168));
+}
+export const TIMMY_GREETING=Object.freeze({action:'wave',duration:3000,rest:450,message:'Hi Cameron!'});

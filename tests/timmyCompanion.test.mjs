@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,TIMMY_STRIDE,TIMMY_STANCE,TIMMY_SPEED,timmyReadFocus,timmyReadingSpot,timmyPracticeStep,TIMMY_CELEBRATION} from '../src/timmyCompanion.js';
+import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,TIMMY_STRIDE,TIMMY_STANCE,TIMMY_SPEED,timmyReadFocus,timmyReadingSpot,timmyPracticeStep,timmyLook,timmySpeechOffset,TIMMY_GREETING,TIMMY_CELEBRATION} from '../src/timmyCompanion.js';
 test('Timmy has walking, reading, soup, trip, sneeze, and celebration routines',()=>{
  const actions=new Set(TIMMY_ACTIONS.map(a=>a.action));
- for(const a of ['walk','read','sip','trip','sneeze','fart'])assert.ok(actions.has(a));
+ for(const a of ['walk','read','sip','trip','sneeze','fart','wave'])assert.ok(actions.has(a));
  for(const beat of TIMMY_ACTIONS)assert.ok(beat.rest>=400);
  assert.equal(TIMMY_CELEBRATION.action,'cheer');
  assert.ok(!actions.has('cheer'));
@@ -91,4 +91,25 @@ test('New algorithm celebration requires every contiguous step and ignores direc
  assert.match(main,/onAlgorithmComplete={setCelebration}/);
  const css=readFileSync(new URL('../src/timmyCompanion.css',import.meta.url),'utf8');
  assert.match(css,/timmy-jump/);assert.match(css,/timmy-toot/);
+});
+
+test('Timmy aims his inward-facing eyes at the actual target, including vertical gaze',()=>{
+ const size=82,point={x:300,y:300},lookRight=timmyLook(point,{x:500,y:200},size),lookLeft=timmyLook(point,{x:100,y:500},size);
+ assert.equal(lookRight.face,1);assert.equal(lookLeft.face,-1);
+ // Local X is mirrored inside the forward-facing cube; Y is not.
+ assert.ok(lookRight.gazeX<0&&lookLeft.gazeX<0);
+ assert.ok(lookRight.gazeY<0&&lookLeft.gazeY>0);
+ assert.equal(lookRight.readingX,500);
+ for(const width of [320,390,1440]){
+  for(const x of [12,width-size-12]){
+   const offset=timmySpeechOffset({x},width,size);
+   assert.ok(x+offset>=8&&x+offset+152<=width-8);
+  }
+ }
+ assert.equal(TIMMY_GREETING.action,'wave');
+ const component=readFileSync(new URL('../src/TimmyCompanion.jsx',import.meta.url),'utf8');
+ assert.match(component,/className="timmy-cube-front" transform="translate\(120 0\) scale\(-1 1\)"/);
+ assert.match(component,/lab\?\.addEventListener\('click',onClick,true\)/);
+ assert.match(component,/watchControl\(button\)/);
+ assert.match(component,/timmy-wave-hand/);
 });
