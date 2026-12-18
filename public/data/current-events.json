@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-18T06:23:43.695971+00:00",
+  "updated": "2026-12-18T14:20:46.347947+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -15,11 +15,11 @@
     {
       "region": "United States",
       "kind": "policy",
-      "title": "Lutnick grilling, Epstein rebuke serve as preview of Trump's headaches to come in Congress: Analysis",
+      "title": "Defying Trump, Republican Congress quickly overrides his Epstein veto",
       "summary": "A United States policy or government development is being reported. The source distinguishes proposals, votes, and enacted changes.",
-      "source": "BBC",
-      "published": "2026-12-18T02:38:57+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kU3FLMlRLa3dmcWljMllkcDlQbWFDdExBSU40aWl4V0ZnMlp1eDVsbXNOTFp1aUdrTWUwNlo5YnpSRzVFb2ktUlVKWTNiTjRlNWczR01vVUZ6SVU?oc=5"
+      "source": "Reuters",
+      "published": "2026-12-18T11:32:02+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMWZGTFVXMjliT1ZYVjkwcWNxZk9jbkJJN0llVzNVWURUTFBRcEI4d1lPcW9Ba1UzZmJXWVhfUnhLeWVqUl82YUF6RUFRUHVha0FGazZsSGUxUlNfb0Y1X3B5VE1QajNDdy1aN2hSTWxabVNZY2JRZWFTWDBDVlZIdEVITV9GMjJoVFJ1Z3J3VlJGU1o4YnVPVG5WcThqSVNES1hPTUhUWlp2bkQzMFln?oc=5"
     },
     {
       "region": "Europe",
@@ -32,5 +32,5 @@
       "whyItMatters": "Negotiations affect European security and international diplomacy. Watch for independently confirmed agreements and implementation rather than predictions about escalation."
     }
   ],
-  "attemptedAt": "2026-12-18T06:23:43.695971+00:00"
+  "attemptedAt": "2026-12-18T14:20:46.347947+00:00"
 }
