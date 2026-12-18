@@ -95,7 +95,23 @@ def check_timmy_motion(page):
     page.wait_for_timeout(600)
     after = stage.bounding_box()
     assert abs(after["x"] - before["x"]) + abs(after["y"] - before["y"]) > 10, "Timmy did not actually travel"
-    assert stage.locator(".timmy-foot-left").evaluate("e => getComputedStyle(e).animationName") == "timmy-step"
+    # Feet are translated by the distance-driven gait, not rotated by CSS.
+    samples = stage.evaluate("""async el => {
+      const left=el.querySelector('.timmy-foot-left'),right=el.querySelector('.timmy-foot-right');
+      const result=[],start=performance.now();
+      await new Promise(resolve=>{function tick(now){
+        result.push([left,right].map(foot=>{
+          const m=new DOMMatrix(getComputedStyle(foot).transform);
+          return {x:m.e,y:m.f,rotated:Math.abs(m.b)>.001||Math.abs(m.c)>.001};
+        }));
+        if(now-start<900)requestAnimationFrame(tick);else resolve();
+      }requestAnimationFrame(tick)});
+      return result;
+    }""")
+    for side in range(2):
+        assert all(not sample[side]["rotated"] for sample in samples), "A foot rotated like a wing"
+        assert max(sample[side]["y"] for sample in samples)-min(sample[side]["y"] for sample in samples)>3, "A foot never lifted"
+        assert any(abs(sample[side]["y"])<.1 for sample in samples), "A foot never touched down"
     page.get_by_role("button", name="Pause Soup Timmy").click()
     expect(stage).to_have_count(0)
     expect(page.locator(".timmy-companion > .timmy-stage")).to_have_attribute("data-action","idle")
