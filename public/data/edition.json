@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T21:54:54.647380+00:00",
+  "updated": "2026-12-18T22:06:23.237461+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1013,7 +1013,7 @@
         "source": "Roblox · Official developer announcements",
         "game": "Roblox",
         "date": "2026-12-16T22:48:11+00:00",
-        "summary": "Key Takeaways You can now use Roblox’s newly redesigned, formerly internal Flag Editor plugin directly inside Studio. Easily toggle and inspect Fast Flags to troubleshoot…",
+        "summary": "Key Takeaways You can now use Roblox’s newly redesigned, formerly internal Flag Editor plugin directly inside Studio. Easily toggle and inspect Fast Flags without manually…",
         "summaryType": "Publisher description"
       },
       {
@@ -1551,7 +1551,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T21:54:55.376609+00:00",
+    "updated": "2026-12-18T22:06:24.400494+00:00",
     "stale": false
   },
   "careerFeed": {
