@@ -189,6 +189,9 @@ def main():
                         failures.append(f"{width}px My Desk: {exc}")
                     if not TI:
                         try:
+                            # My Desk intentionally hides the topic bar. Reopen the public edition.
+                            page.goto(url, wait_until="domcontentloaded")
+                            page.locator("main[data-topic]").wait_for()
                             check_hidden_features(page, width)
                             print(f"PASS {width}px Michelin and hidden features", flush=True)
                             if width == 1440:
