@@ -13,13 +13,13 @@ export default function CompactNavigation({active,navigate}){
  const close=()=>{setPinned(false);setHovered(false)};
  useEffect(()=>{const update=()=>setPrimary(primaryTopics(window.innerWidth));window.addEventListener('resize',update);return()=>window.removeEventListener('resize',update)},[]);
  useEffect(()=>{const outside=e=>{if(!menu.current?.contains(e.target))close()};const esc=e=>{if(e.key==='Escape'){const inside=menu.current?.contains(document.activeElement);close();if(inside)trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc)}},[]);
- const choose=route=>{navigate(route);close()};
+ const choose=route=>{const fromMenu=menu.current?.contains(document.activeElement);navigate(route);close();if(fromMenu)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))};
  const topicButton=(route,compact=false)=>{const t=TOPICS[route];return <button key={route} type="button" className={active===route?'active':''} style={{'--tab-accent':t.color}} aria-current={active===route?'page':undefined} aria-pressed={active===route} title={t.label} onClick={()=>choose(route)}><TopicIcon icon={t.icon}/><span>{compact?t.short||t.label:t.label}</span></button>};
  return <nav className="cam-topic-nav" aria-label="Newspaper sections">
   <div className="cam-nav-primary">{primary.map(route=>topicButton(route,true))}</div>
   <div className="cam-nav-more" ref={menu} onPointerEnter={e=>{if(e.pointerType==='mouse')setHovered(true)}} onPointerLeave={e=>{if(e.pointerType==='mouse')setHovered(false)}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))close()}}>
-   <button ref={trigger} type="button" className={'cam-nav-trigger'+(hidden?' active':'')} style={{'--tab-accent':hidden?TOPICS[active].color:'#e8bc69'}} aria-expanded={open} aria-controls="cam-topic-menu" aria-label={hidden?TOPICS[active].label+', more topics':'More topics'} title={hidden?TOPICS[active].label:'More topics'} onClick={()=>{if(pinned)close();else setPinned(true)}}>
-    <span>{hidden?TOPICS[active].short||TOPICS[active].label:'More'}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+   <button ref={trigger} type="button" className={'cam-nav-trigger'+(hidden?' active':'')} style={{'--tab-accent':hidden?TOPICS[active].color:'#e8bc69'}} aria-expanded={open} aria-current={hidden?'page':undefined} aria-controls="cam-topic-menu" aria-label={hidden?TOPICS[active].label+', more topics':'More topics'} title={hidden?TOPICS[active].label:'More topics'} onClick={()=>{if(pinned)close();else setPinned(true)}}>
+    <span>{hidden?'More · '+(TOPICS[active].short||TOPICS[active].label):'More'}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
    </button>
    {open&&<div className="cam-nav-popover" id="cam-topic-menu">{groupedRemaining(primary).map(([label,routes])=><div key={label}><h3>{label}</h3><div className="cam-nav-group">{routes.map(route=>topicButton(route))}</div></div>)}</div>}
   </div>

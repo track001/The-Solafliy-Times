@@ -16,3 +16,11 @@
 @media(max-width:719px){.cam-topic-nav{gap:5px}.cam-nav-primary{gap:5px}.cam-topic-nav button{padding:7px;font-size:12px;min-height:40px}.cam-nav-primary svg{display:none}.cam-nav-trigger span{max-width:clamp(48px,20vw,145px)}.cam-nav-popover{width:min(420px,calc(100vw - 32px));grid-template-columns:1fr;gap:10px;max-height:65dvh;padding:12px}.cam-nav-group{grid-template-columns:1fr 1fr}.cam-nav-popover h3{margin:0 0 6px}}
 @media(max-width:359px){.cam-topic-nav button{padding:6px;font-size:11px}.cam-nav-primary{gap:4px}.cam-nav-trigger span{max-width:50px}}
 @media(prefers-reduced-motion:reduce){.cam-topic-nav button{transition:none}}
+
+/* Keep topic switching available while reading without duplicating the masthead. */
+.cam-topic-nav{position:sticky;top:0;z-index:30;background:#171b24f4;border:1px solid #b7a28b44;border-radius:10px;padding:8px;margin:10px 0 15px;box-shadow:0 4px 13px #0003}
+body:has(.lantern-city) .cam-topic-nav{background:#1b191bef;border-color:#b7a28b44}
+.cam-topic-nav button:hover,.cam-topic-nav button:focus-visible{transform:none}
+.cam-nav-popover{top:calc(100% + 8px)}
+#reading-start{scroll-margin-top:8px}
+@media(max-width:719px){.cam-topic-nav{padding:6px 5px;gap:4px}.cam-topic-nav button{min-height:40px}.cam-nav-popover{top:calc(100% + 6px);right:-5px}}

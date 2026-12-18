@@ -63,7 +63,7 @@ jobs:
           node-version: '22'
       - run: npm install
       - name: Test arcade gameplay
-        run: node --test tests/snakeOrbit.test.mjs tests/arcadeAuth.test.mjs tests/careerRanking.test.mjs tests/deskLinks.test.mjs tests/deskLinkAccount.test.mjs tests/flightTracker.test.mjs tests/flightAlerts.test.mjs tests/climbingCompetitions.test.mjs tests/whiteboard.test.mjs tests/whiteboardGallery.test.mjs tests/compactNavigation.test.mjs
+        run: node --test tests/snakeOrbit.test.mjs tests/arcadeAuth.test.mjs tests/oauthOnboarding.test.mjs tests/careerRanking.test.mjs tests/deskLinks.test.mjs tests/deskLinkAccount.test.mjs tests/flightTracker.test.mjs tests/flightAlerts.test.mjs tests/climbingCompetitions.test.mjs tests/whiteboard.test.mjs tests/whiteboardGallery.test.mjs tests/compactNavigation.test.mjs
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
