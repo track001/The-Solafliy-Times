@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T18:00:57.406186+00:00",
+  "updated": "2026-12-18T18:02:34.888641+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -23,41 +23,7 @@
         "region": "Denver metro"
       }
     ],
-    "Chess": [
-      {
-        "title": "Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21 - Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPV2RRMTFHeHlpdGdnRHFyRlFoNHg2dTROTWVsV083aUhVeDF1NEJWYjMyUXhtdXd2VlBtRXJnWDM2RERFNFkxMUk5aEQySWtkZmNCNEFWZHdoSEhzaWJyWW5QYVhjbm1ZMGNlTjNMZHVrZm1pUzhReWhzTU9kMWxfc2lsT1ZQbkpMdWpONDhVUHJ4LUpXSGtNaU1NSGU?oc=5",
-        "source": "Yahoo Sports",
-        "date": "Fri, 11 Dec 2026 01:42:00 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxPV2RRMTFHeHlpdGdnRHFyRlFoNHg2dTROTWVsV083aUhVeDF1NEJWYjMyUXhtdXd2VlBtRXJnWDM2RERFNFkxMUk5aEQySWtkZmNCNEFWZHdoSEhzaWJyWW5QYVhjbm1ZMGNlTjNMZHVrZm1pUzhReWhzTU9kMWxfc2lsT1ZQbkpMdWpONDhVUHJ4LUpXSGtNaU1NSGU?oc=5\" target=\"_blank\">Uzbekistan’s Javokhir Sindarov wins World Chess Championship at 21</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Sports</font>",
-        "summary": "",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      },
-      {
-        "title": "Who Is Javokhir Sindarov? Meet the New World Chess Champion - World Chess",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9xdnF6d2Y4RzBjZjRJSzVXN291SXNidkQwcFc0TlB5WDBkMHgxSzFlUFVPeU5uSUNSS2VXMnNYWkk2RkJkZTFTVmNEbkFEVnpkV05KeDh5Q0xrby1aRmRLQVBB?oc=5",
-        "source": "World Chess",
-        "date": "Thu, 10 Dec 2026 20:51:55 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE9xdnF6d2Y4RzBjZjRJSzVXN291SXNidkQwcFc0TlB5WDBkMHgxSzFlUFVPeU5uSUNSS2VXMnNYWkk2RkJkZTFTVmNEbkFEVnpkV05KeDh5Q0xrby1aRmRLQVBB?oc=5\" target=\"_blank\">Who Is Javokhir Sindarov? Meet the New World Chess Champion</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">World Chess</font>",
-        "summary": "",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      },
-      {
-        "title": "Javokhir Sindarov wins World Chess Championship with draw against Gukesh Dommaraju - The Athletic - The New York Times",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeE5DZHhEN3dPQmg0M2xDSmFSS1ZQRmdIOWlSeUFlQlZBMnU5VFN6UDlmb0RadVRaNmxFVmgtRnB0QjdobFhkMXBNakM3VWpFV3lzNTlVQkQwT01pejdTek9hNHp3M1hrbW42N1ctZEd4d3FaRkQ0bldLQVpzSGpzM0MtaldETW1GYm1FOE85TkdFUnhaY3FyeHJHM3psLTlSR0pRTzhyenhoY2I2UlFWZGVR?oc=5",
-        "source": "The New York Times",
-        "date": "Thu, 10 Dec 2026 08:00:00 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxNeE5DZHhEN3dPQmg0M2xDSmFSS1ZQRmdIOWlSeUFlQlZBMnU5VFN6UDlmb0RadVRaNmxFVmgtRnB0QjdobFhkMXBNakM3VWpFV3lzNTlVQkQwT01pejdTek9hNHp3M1hrbW42N1ctZEd4d3FaRkQ0bldLQVpzSGpzM0MtaldETW1GYm1FOE85TkdFUnhaY3FyeHJHM3psLTlSR0pRTzhyenhoY2I2UlFWZGVR?oc=5\" target=\"_blank\">Javokhir Sindarov wins World Chess Championship with draw against Gukesh Dommaraju - The Athletic</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The New York Times</font>",
-        "summary": "",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      }
-    ],
+    "Chess": [],
     "Quantitative Finance": [
       {
         "title": "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
@@ -66,15 +32,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "",
         "category": "Quantitative Finance",
-        "summary": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
-        "summaryType": "Editorial learning context",
+        "summary": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Research design",
-          "takeaway": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
-          "evidence": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…",
-          "question": "What data would you keep untouched until the final test?"
+          "evidence": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…"
         }
       },
       {
@@ -84,15 +48,13 @@
         "date": "2026-12-17T00:00:00-05:00",
         "lane": "",
         "category": "Quantitative Finance",
-        "summary": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
-        "summaryType": "Editorial learning context",
+        "summary": "Using venue metadata and semantic analysis of resolution criteria, we recover 1.9 million logical relations and compile them into constraint systems covering more…",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Research design",
-          "takeaway": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
-          "evidence": "Using venue metadata and semantic analysis of resolution criteria, we recover 1.9 million logical relations and compile them into constraint systems covering more…",
-          "question": "What data would you keep untouched until the final test?"
+          "evidence": "Using venue metadata and semantic analysis of resolution criteria, we recover 1.9 million logical relations and compile them into constraint systems covering more…"
         }
       },
       {
@@ -164,15 +126,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
-        "summaryType": "Editorial learning context",
+        "summary": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet.",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "takeaway": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
-          "evidence": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet.",
-          "question": "What assumption about timing or phase is most important here?"
+          "evidence": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet."
         }
       },
       {
@@ -182,15 +142,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
-        "summaryType": "Editorial learning context",
+        "summary": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios.",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Frequency analysis",
-          "takeaway": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
-          "evidence": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios.",
-          "question": "How would doubling the observation window change the frequency bins?"
+          "evidence": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios."
         }
       },
       {
@@ -262,15 +220,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-        "summaryType": "Editorial learning context",
+        "summary": "We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct…",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Embedded systems",
-          "takeaway": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-          "evidence": "We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct…",
-          "question": "Which interrupt or interface could become the bottleneck?"
+          "evidence": "We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct…"
         }
       },
       {
@@ -280,15 +236,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
-        "summaryType": "Editorial learning context",
+        "summary": "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of…",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Digital design",
-          "takeaway": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
-          "evidence": "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of…",
-          "question": "What would you verify after synthesis besides functional correctness?"
+          "evidence": "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of…"
         }
       },
       {
@@ -297,16 +251,14 @@
         "source": "Embedded",
         "date": "2026-12-16T19:30:18+00:00",
         "lane": "",
-        "summary": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
+        "summary": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
         "category": "Electrical Engineering",
-        "summaryType": "Editorial learning context",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "article",
           "concept": "Hardware tradeoffs",
-          "takeaway": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
+          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators."
         }
       },
       {
@@ -315,16 +267,14 @@
         "source": "Embedded",
         "date": "2026-12-15T14:00:00+00:00",
         "lane": "",
-        "summary": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
+        "summary": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
         "category": "Electrical Engineering",
-        "summaryType": "Editorial learning context",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "article",
           "concept": "Embedded systems",
-          "takeaway": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-          "evidence": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
-          "question": "Which interrupt or interface could become the bottleneck?"
+          "evidence": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment."
         }
       },
       {
@@ -742,66 +692,6 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
-      },
-      {
-        "title": "Climbing Magazine | Bouldering, Sport, Trad, and Alpine Climbing - Climbing Magazine",
-        "url": "https://news.google.com/rss/articles/CBMiPkFVX3lxTE5kdXI2QkFUd3hCV0FXOUJ5QVhNaUY5T3QzTkZwZld6REhFSmNFNklVODJkelZYS2ZaSHlSTFFB?oc=5",
-        "source": "Climbing Magazine",
-        "date": "Tue, 15 Dec 2026 23:54:40 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMiPkFVX3lxTE5kdXI2QkFUd3hCV0FXOUJ5QVhNaUY5T3QzTkZwZld6REhFSmNFNklVODJkelZYS2ZaSHlSTFFB?oc=5\" target=\"_blank\">Climbing Magazine | Bouldering, Sport, Trad, and Alpine Climbing</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Climbing Magazine</font>",
-        "summary": "",
-        "lane": "Competition highlights",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      },
-      {
-        "title": "USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide - USA Climbing",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGF3MTgxcU56UWRwUDN5R09sbDE2WG9YOTFJVFFFb1RrQXVEZVlaTVJzMVdrTWNHdG4tdF9jem5NTkROMXVTTmwxcHkwZF9lcWFjbnlKejViSC04a2tvZlNEczFuN2Y2Q3NacEVwZVFXUDN1dmVRWmhwclV1ODZjZWFSeThWUHJfcUp3eFliZzdrTndUUFpQRDJlN3Nob240T1pENHJrcl9INEVGQk9sUA?oc=5",
-        "source": "USA Climbing",
-        "date": "Fri, 11 Dec 2026 17:43:56 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQNGF3MTgxcU56UWRwUDN5R09sbDE2WG9YOTFJVFFFb1RrQXVEZVlaTVJzMVdrTWNHdG4tdF9jem5NTkROMXVTTmwxcHkwZF9lcWFjbnlKejViSC04a2tvZlNEczFuN2Y2Q3NacEVwZVFXUDN1dmVRWmhwclV1ODZjZWFSeThWUHJfcUp3eFliZzdrTndUUFpQRDJlN3Nob240T1pENHJrcl9INEVGQk9sUA?oc=5\" target=\"_blank\">USA Climbing Introduces Try Climbing to Welcome New Climbers into Gyms Nationwide</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">USA Climbing</font>",
-        "summary": "",
-        "lane": "Competition highlights",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      },
-      {
-        "title": "Map of Commercial Climbing Gyms and Facilities With Climbing Walls - Climbing Business Journal",
-        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE83Q3ktLU5acXJfU0NndHJQQU5tTXd0c0ZobmZGSzJSWG5zTE80TjhGYmx6QmR6SVFIMmVjVXNjeFY4M21LVFY4eDNBTU8tYjR4ZWc?oc=5",
-        "source": "Climbing Business Journal",
-        "date": "Fri, 11 Dec 2026 08:00:00 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE83Q3ktLU5acXJfU0NndHJQQU5tTXd0c0ZobmZGSzJSWG5zTE80TjhGYmx6QmR6SVFIMmVjVXNjeFY4M21LVFY4eDNBTU8tYjR4ZWc?oc=5\" target=\"_blank\">Map of Commercial Climbing Gyms and Facilities With Climbing Walls</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Climbing Business Journal</font>",
-        "summary": "",
-        "lane": "Culture & industry",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      },
-      {
-        "title": "Day two | World Climbing Summit 2026 | Day one | World Climbing Summit 2026 - World Climbing",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zd0s2N2xwVTFKcDg2WHAwZDAtRGhKNTViLXJ0WTBMMWFKOXY3WWhrUjJGb2FxbzJRcXYyRkQzLXQ2YWIxZGhMOFNlaWJPUHpZTGJWYkFfZ1B4Z3lFNElr?oc=5",
-        "source": "World Climbing",
-        "date": "Sat, 05 Dec 2026 08:00:00 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zd0s2N2xwVTFKcDg2WHAwZDAtRGhKNTViLXJ0WTBMMWFKOXY3WWhrUjJGb2FxbzJRcXYyRkQzLXQ2YWIxZGhMOFNlaWJPUHpZTGJWYkFfZ1B4Z3lFNElr?oc=5\" target=\"_blank\">Day two | World Climbing Summit 2026 | Day one | World Climbing Summit 2026</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">World Climbing</font>",
-        "summary": "",
-        "lane": "Competition highlights",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
-      },
-      {
-        "title": "Climbing awaiting Olympic confirmation for Brisbane 2032 - Vertical-Life | Climbing",
-        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZrZlExb3d6WklVdVF1aV9kUGh4Mnhfc1lDTWtHWE1sY3YwRUlzRlNJSk1LbkFjdXFYdDVndldxc2otTkRGNkZMVnhXcURiNU4yRHRWVEJrZ1lxWFZxWlBaNXEtY2xaZU5KR1pjSUdZdlZ0T1hMYUVNbFFQbFdhUnVpTnkwZw?oc=5",
-        "source": "Vertical-Life | Climbing",
-        "date": "Thu, 17 Dec 2026 10:04:47 GMT",
-        "description": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxPUUZrZlExb3d6WklVdVF1aV9kUGh4Mnhfc1lDTWtHWE1sY3YwRUlzRlNJSk1LbkFjdXFYdDVndldxc2otTkRGNkZMVnhXcURiNU4yRHRWVEJrZ1lxWFZxWlBaNXEtY2xaZU5KR1pjSUdZdlZ0T1hMYUVNbFFQbFdhUnVpTnkwZw?oc=5\" target=\"_blank\">Climbing awaiting Olympic confirmation for Brisbane 2032</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Vertical-Life | Climbing</font>",
-        "summary": "",
-        "lane": "Elite ascents",
-        "bullets": [],
-        "summaryType": "",
-        "summaryStatus": "Source text unavailable"
       }
     ],
     "Speedcubing": [
@@ -829,112 +719,18 @@
     ],
     "Gaming": [
       {
-        "title": "Roblox Revives Its 2007 Holiday Event With Global Gift Exchange - Net Influencer",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMkNiVnllc210ZElYNEk3aHB2WThyYTF1d2RVbE9nZEVDY2Q4WVVlWjA5dDhxd2lPdUdsOHNtbmFUQmdlYXpLWUMxcDdaWUFTZ0R6SjlRckRKN2J4OTVuX2tLOHk5QTB0RUI4WXlzYXU2S3FXa3JXZzduOHhHakpFOEU5QUJRUDNORlM2czJ6d1IyZ1ZyQnRxQnJB?oc=5",
-        "source": "Net Influencer",
-        "game": "Roblox",
-        "date": "2026-12-18T12:52:40+00:00",
-        "summary": "Roblox Revives Its 2007 Holiday Event With Global Gift Exchange Net Influencer",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Roblox Giftsplosion 2026 Event: Start Date, Rewards, and More - Beebom",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqc3JjVmhTMWJ5UkxSVWxsdlBYTWVibHRTbjBZVWEyZzB3LXo5d19lOWFvU0hoWmNrSXhKWEF5UHdvZE1wbDFBTHZXdkZrRVVSeE9TMG0xYWRkOGtlck5F0gFkQVVfeXFMTTRrSlhKTFNybFBWTFB6aVlkUnVndXF1cGhmc2RvTndJV0hmemhjVWlnVVRmRHR0RHRpMzhkX09VRHBBRWpla2VRVzFyYUd5TFNkTEdwU2hMcy14RldvWnRHZ2ZaXw?oc=5",
-        "source": "Beebom",
-        "game": "Roblox",
-        "date": "2026-12-18T02:34:45+00:00",
-        "summary": "Roblox Giftsplosion 2026 Event: Start Date, Rewards, and More Beebom",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "More ads are coming to Roblox, and measurement technology is coming with them - Tubefilter",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbjJ4RW5mVVRvNy01MFhaNnl3QmtIU2NIVHhBNTVVSUlKdzc4NHE4YjlkVjkyQWVGSHBYOTk2cXhfb0p2cElsUW5vY0hSOTJOazZFWnB1YThhN2syMjJyaEIyLTNQQUs2cDlkbDBFcUJfb0VkbDloX2h6ejNkWnlZaXRtQ2NzR2hYTVdzYkJPLTY3M1BZSVRGcExKS2Ezb0lIRW5ndlEyM2h4TFZEVzdmMVB1UjVSZw?oc=5",
-        "source": "Tubefilter",
-        "game": "Roblox",
-        "date": "2026-12-17T23:17:04+00:00",
-        "summary": "More ads are coming to Roblox, and measurement technology is coming with them Tubefilter",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Roblox Giftsplosion Returns With Free Avatar Items Until the End of December - IGN",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWVdxT2RBLVBqQzJhN2RRcThDaHRHSzloM09Rd2RvSFd3bElZX1M1V0ZvWFVRQnJ1ZmlBVERTcnZHTGtibENicFk5XzBpbkdXSDR3Z05FM0xHUFVsVmdfZE9QRDJEZGEzWGo1SS01a29ScXM0Z3FCQTJoSzdvaEs2SVBfREpjTWRvR0xVLWZsZ1NZcGs1QnYwUVJtWWZMMVJBcEhVZGRlTWI?oc=5",
-        "source": "IGN",
-        "game": "Roblox",
-        "date": "2026-12-17T22:16:23+00:00",
-        "summary": "Roblox Giftsplosion Returns With Free Avatar Items Until the End of December IGN",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "‘Jumanji: Open World’ Sets Dual Fortnite-Roblox Tie-In Events With ‘Steal a Brainrot’ Game Creator (EXCLUSIVE) - Variety",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSWp5dGZlVjlmbGtjX3ZNSzRSS3phUzNyRk9qNHAwTFg3c1o0TEVaM2VMc0dseUlZNVZRRjVyREJhUHZQT3ROc1VmQ0c0Z0puNnZUVFlHQnpFQkxPQ1ZYODhGVXBvUkRWblhQcVR4R1djR2Q4OWN0SGZpbFRRc3p4b3JrV0szeUc2eHh1V3picHJCR2FPamFCcVZpRTNWQUU?oc=5",
-        "source": "Variety",
-        "game": "Roblox",
-        "date": "2026-12-17T16:00:00+00:00",
-        "summary": "‘Jumanji: Open World’ Sets Dual Fortnite-Roblox Tie-In Events With ‘Steal a Brainrot’ Game Creator (EXCLUSIVE) Variety",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "All new sprites in Fortnite Infinite Season 1 - Polygon.com",
-        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdnpxYjdrR0R1eVNNQ2hCNFJRQkNPcWpyZTFhcFVFMWstRnU5U0FXRlV5a0RMRTh1YzI3Tk80bGNsMmF3bmFDUDRpT2tUckpxR1kyaW90RmJzbklFMFZDMVVEeE5JNnJsZ2g1MXFuUktneklxeFR5eklTTzhIVktlc3ZQS1hZWXYza1FR?oc=5",
-        "source": "Polygon.com",
-        "game": "Fortnite",
-        "date": "2026-12-17T15:35:31+00:00",
-        "summary": "All new sprites in Fortnite Infinite Season 1 Polygon.com",
-        "summaryType": "Publisher description"
-      },
-      {
         "title": "All 20 Rocket League teams in the RLCS 2027 Club Championship: Rosters, format - Esports.gg",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSXl0YjNVR1F2WXg2TnhRSnRjeDhZVnI3NmI3ZEgxQ0NLN1pXaVNFcmN2c0NpNFo5dTl0TzJqTENtT0Nna3BSdlJjTkdBclhpNUd5U0g4ZldDYkp5azJ5R25Ib3otaTRQUWRSWG0yZlJzQjN3SWRhYzVZdjdtSXA5UWlpZE1jWkQw?oc=5",
         "source": "Esports.gg",
         "game": "Rocket League",
-        "date": "2026-12-17T14:00:25+00:00",
-        "summary": "All 20 Rocket League teams in the RLCS 2027 Club Championship: Rosters, format Esports.gg",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Fortnite Winterfest 2026 Patch Notes – Everything New in Update 44.10 - VICE",
-        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY0pkRWNGR2NfVUk4XzVVYXg3S1JCb2FUdEs4M3RSeDJsX0JjVzNjZEV0T3pIanIxU2VZTmpoV0ZEQ2xXOWJEaUdwR2d1RVQ3NjE2S0lxYkozUmN2UzdzU3otcEdEY2U2c29CVGJUQWhXalVicHNGTkJoS2d5Y2xMSF9hN3pUNGNGeWpGLS0ySks0a25zczRKMVJHTjUzbmdjX0E?oc=5",
-        "source": "VICE",
-        "game": "Fortnite",
-        "date": "2026-12-17T13:00:20+00:00",
-        "summary": "Fortnite Winterfest 2026 Patch Notes – Everything New in Update 44.10 VICE",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "All 22 New Fortnite Sprites Added in Winterfest 2026 Update - VICE",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbHZJZmRnSkNNU1NUTllmbFhSMWUydWpUVVlER2thcDV5YXc5emVJTjc0NzdwVHRnQWxkSjFXaHAxS0J6RGVvTzNISGdQM1RKbzRoYmdaSkZQaDQ4bkZub09yT3NuNUVwQXY2QXgzQ3BlM2ZMME5wMjlONlk0TThwZ3F3?oc=5",
-        "source": "VICE",
-        "game": "Fortnite",
-        "date": "2026-12-17T12:04:53+00:00",
-        "summary": "All 22 New Fortnite Sprites Added in Winterfest 2026 Update VICE",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Fortnite Update 44.10 Patch Notes: Winterfest 2026, New Sprites, and More - Beebom",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8tdzdaR1hVdWRxZ1MyU3h3VEdXOHpsQ0pwWEx1OThseFNOZXYxN29iLWlSdkxKYjRwNUxxRnUxVnBJNUc0endjdWhRY2Z3dG5JSy00Q1oxNDNsck9WV1F6bDVuLW41R1ZJOWFGbmF3WUlRZS1UcHQzNNIBfkFVX3lxTE05MmZGaW1MQWFMdFdoVHNQdG9zYUdDdUppSEs5d0pHZzdKN1lqaTJJTU44SksxSFRZc3ZJaWJfa3Etb3lGdXJsMGRwaWIxREVJWXg2Y19vaE1JeEFMS1J4TW9BSnZmb2FseXpkYzMzNzk4ellEaHJobEJsUGtIdw?oc=5",
-        "source": "Beebom",
-        "game": "Fortnite",
-        "date": "2026-12-17T10:44:43+00:00",
-        "summary": "Fortnite Update 44.10 Patch Notes: Winterfest 2026, New Sprites, and More Beebom",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Fortnite Update v44.10 Released as Patch 1.000.242 | 5.31 With Winterfest 2026 Content - MP1st",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQc0JwRThvallHRC16aTJjNVVMMEFzZGVYYmxibVh1MXZlQnJrc1JLVFpNcXVDVGU4VnhIY1NaVmFfXy1BS3ZyT05rdzBfdW9NRnlVT0g1a19OMUZvbUlWa054S0hCUWoyRUI4SDhTUTltdVdvaVhJMDBZeEpMT0lsVklydUpiajBOTVJQMUZrYjdjajNVaEFNeHRB?oc=5",
-        "source": "MP1st",
-        "game": "Fortnite",
-        "date": "2026-12-17T10:42:42+00:00",
-        "summary": "Fortnite Update v44.10 Released as Patch 1.000.242 | 5.31 With Winterfest 2026 Content MP1st",
-        "summaryType": "Publisher description"
+        "date": "2026-12-17T14:00:25+00:00"
       },
       {
         "title": "Rocket League could move to Unreal Engine 6 in Season 26, dataminer claims - TweakTown",
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbGgzbGk1clU3UXBSV05UbnE3WkZmV185SE1ZTzRTUnlSRlN2LXZxd2oyUTVhUXJxV3VZRzA0VnIxMlVJRHpUM0Jac25qN2hFZDNPLWNxb2dvQkZXel95ZlUxdTUzOTBONXE3MFVGdDhlLXc5TjYwejVzTHJYaVliZlR3ZEluSGVyQ2xDSkh1SmJQWEVZQXViVDNiZU9WTWZ3UUlKRTFIajAwSW5HRkxwVk4tXzhJQk40bDhVdFJfaw?oc=5",
         "source": "TweakTown",
         "game": "Rocket League",
-        "date": "2026-12-17T04:09:02+00:00",
-        "summary": "Rocket League could move to Unreal Engine 6 in Season 26, dataminer claims TweakTown",
-        "summaryType": "Publisher description"
+        "date": "2026-12-17T04:09:02+00:00"
       },
       {
         "title": "[Beta] Game Server APIs for Team Test and Team Create",
@@ -946,6 +742,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "New Open Cloud APIs for Automating Your Game Workflows",
+        "url": "https://devforum.roblox.com/t/new-open-cloud-apis-for-automating-your-game-workflows/5035761",
+        "source": "Roblox · Official developer announcements",
+        "game": "Roblox",
+        "date": "2026-12-17T00:36:43+00:00",
+        "summary": "Key Takeaways Open Cloud is introducing 350+ new endpoints across 20+ categories to help you build officially supported API automations and and use them from…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Fortnite Winterfest 2026: There’s Snow Place Like Home",
         "url": "https://www.fortnite.com/news/fortnite-winterfest-2026-theres-snow-place-like-home",
         "source": "Fortnite · Official news",
@@ -953,6 +758,24 @@
         "date": "2026-12-17T00:00:00+00:00",
         "summary": "Winterfest runs December 17 through January 8, featuring a holiday map makeover, 14 cabin presents, and new cosmetics.",
         "summaryType": "Reviewed official announcement"
+      },
+      {
+        "title": "Run More Than One Team Test for a Place",
+        "url": "https://devforum.roblox.com/t/run-more-than-one-team-test-for-a-place/5035727",
+        "source": "Roblox · Official developer announcements",
+        "game": "Roblox",
+        "date": "2026-12-16T23:59:34+00:00",
+        "summary": "Key Takeaways You can now test your change while a collaborator tests theirs, in the same place, at the same time with multiple Team Test…",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "[Beta] New Ad Goal for Longer Play Sessions: Playtest With Real Players",
+        "url": "https://devforum.roblox.com/t/beta-new-ad-goal-for-longer-play-sessions-playtest-with-real-players/5035700",
+        "source": "Roblox · Official developer announcements",
+        "game": "Roblox",
+        "date": "2026-12-16T23:35:11+00:00",
+        "summary": "Key Takeaways You can now choose Only longer plays under Maximize for in Ads Manager, a new beta goal built to help you launch new…",
+        "summaryType": "Publisher description"
       },
       {
         "title": "Counter-Strike 2 Update",
@@ -973,31 +796,29 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "Studio Updates: Better Studio Performance and New MCP Capabilities",
+        "url": "https://devforum.roblox.com/t/studio-updates-better-studio-performance-and-new-mcp-capabilities/5035671",
+        "source": "Roblox · Official developer announcements",
+        "game": "Roblox",
+        "date": "2026-12-16T23:07:40+00:00",
+        "summary": "Key Takeaways Studio now uses up to 18% less memory at startup, and MCP agents can edit during playtests, request permissions, build and test plugins…",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "Flag Editor Now Available in Studio",
+        "url": "https://devforum.roblox.com/t/flag-editor-now-available-in-studio/5035650",
+        "source": "Roblox · Official developer announcements",
+        "game": "Roblox",
+        "date": "2026-12-16T22:48:11+00:00",
+        "summary": "Key Takeaways You can now use Roblox’s newly redesigned, formerly internal Flag Editor plugin directly inside Studio. Easily toggle and inspect Fast Flags to troubleshoot…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Nissan Skyline Leaks in Rocket League Before Dec. 14 Reveal - shattered.io",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZDB5ZGZ2UkZhSWNBTGxBWm5nQ2Z6T2E1U0dlV05Qd0MyZkZ5bHpXY29rREtCY3lYb250QVc3QVV2MktmU2ZMLVFKRHdldVlmemVqT3ZhM09FS0lFRkswQnlLeTBmUkVYN0c2YXJZSS0zbVVEU2I1dHN1NHBmckZZZFBiWmtaMHhyNGFSdVZn?oc=5",
         "source": "shattered.io",
         "game": "Rocket League",
-        "date": "2026-12-16T15:23:30+00:00",
-        "summary": "Nissan Skyline Leaks in Rocket League Before Dec. 14 Reveal shattered.io",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Psyonix Releases Rocket League Season 25: Hall of Fame, New Cars, and Ranked Updates - Players",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ21HamFUV2hVUUdfOUtDTDhSUm14b0hlMVdiaFB4NFh3Q0owY3NuemNGWEhrR1RTQXZkWFdaZ1hGMndtXzVKYnlseGRTOTg3eXpoRXZwc25oLTFCQTNIQ2pCeWI5bWtrLTUxZ2Y2Rl9oeGloN0kySFBoOEQ1Z0RxM0pISHpNMHdKYVJSaDhOVWZwYmlTeXNrb0lzZFZyRE9YRHVsSTIydU9aSGdvQkJ2Y2ptUdIBuwFBVV95cUxQNks2Sk50dk50QjVhaGlnUkF3bEVtSlBTWUNPRGZYWHE4bGM4YnczOTR4WVdqZFVFcUJQZks2RkRQVGRNNXlEOU5UOFVhdzJuaTZTdUNtV0RwUFhMYnROMWpvTHBucWR5ekhZS3JGbW93bGJ0Qi1oZkJlN29qV09EWXFhemZuR1R0eHY2ZHM2VWJ5X0RBckVBNmZ6M2tWYWlCSzJsZ21kVUtTdUNqNTNHVjB1RWl4d2hPVF9B?oc=5",
-        "source": "Players",
-        "game": "Rocket League",
-        "date": "2026-12-16T12:45:11+00:00",
-        "summary": "Psyonix Releases Rocket League Season 25: Hall of Fame, New Cars, and Ranked Updates Players",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Everything New in Rocket League Season 25 - Insider Gaming",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9JRFcxQU5RV3UwMlgwTldXMmVPTURObW84MWYzNk5VWHc1dng4NFlBelE0VmtBc29TQVA0Y3FjaGROblFja2hhWUM2SEZzS0JYTVpUVjNReUgwdGhGam9xcnBKNjBENENBQUIwMFNzZGVWNzFl?oc=5",
-        "source": "Insider Gaming",
-        "game": "Rocket League",
-        "date": "2026-12-15T22:22:32+00:00",
-        "summary": "Everything New in Rocket League Season 25 Insider Gaming",
-        "summaryType": "Publisher description"
+        "date": "2026-12-16T15:23:30+00:00"
       },
       {
         "title": "Rocket League S25 Patch Notes v2.80",
@@ -1007,6 +828,24 @@
         "date": "2026-12-15T16:56:36+00:00",
         "summary": "[p] Version: Rocket League 2.80[/p][p align=\"start\"] Scheduled Release: [/p][p align=\"start\"]Season Start - December 14, 2026 @ 9am PT / 5pm UTC[/p] NEW THIS SEASON [p]…",
         "summaryType": "Publisher description"
+      },
+      {
+        "title": "Rocket League Season 25 Celebrates the Legends",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137134348",
+        "source": "Steam · Official announcements",
+        "game": "Rocket League",
+        "date": "2026-12-15T16:53:23+00:00",
+        "summary": "[p]Season 25 celebrates the Legends: the players, the plays, and the community that built Rocket League.[/p][p][/p][p]The Season 25 Rocket Pass has arrived. It’s available until…",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "Doomsday Descends into Fortnite Reload",
+        "url": "https://www.fortnite.com/news/doomsday-descends-into-fortnite-reload",
+        "source": "Fortnite · Official news",
+        "game": "Fortnite",
+        "date": "2026-12-14T00:00:00+00:00",
+        "summary": "Reload receives a Marvel-themed Doomsday Island on December 17, introducing team rivalries, returning locations, and themed equipment.",
+        "summaryType": "Reviewed official announcement"
       },
       {
         "title": "The PGL Singapore Major Grand Finals",
@@ -1034,6 +873,33 @@
         "date": "2026-12-08T17:21:42+00:00",
         "summary": "https://clan.fastly.steamstatic.com/images/3381077/337a1000a0f1527221309a0505207d3b464f07de.png The Playoffs of the PGL Major Singapore 2026 are upon us, and eight teams have advanced to Singapore Indoor Stadium to compete for a…",
         "summaryType": "Publisher description"
+      },
+      {
+        "title": "Fortnite Infinite: Victory Is Only the Beginning",
+        "url": "https://www.fortnite.com/news/fortnite-infinite-victory-is-only-the-beginning",
+        "source": "Fortnite · Official news",
+        "game": "Fortnite",
+        "date": "2026-12-05T00:00:00+00:00",
+        "summary": "The new Barrier Bay map introduces a win-streak mechanic, collectible Sprites, and a first-person Zero Build limited-time mode.",
+        "summaryType": "Reviewed official announcement"
+      },
+      {
+        "title": "Epic gets Fortnite’s anti-cheat working on Linux, but gets passive aggressive with Valve over SteamOS",
+        "url": "https://www.pcgamer.com/software/linux/epic-gets-fortnites-anti-cheat-working-on-linux-but-gets-passive-aggressive-with-valve-over-steamos/",
+        "source": "PC Gamer",
+        "game": "Fortnite",
+        "date": "2026-12-02T16:08:12+00:00",
+        "summary": "You can't yet enter tournaments on Linux, though, which I'm sure is devastating.",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "Custom player character outfits are coming to UEFN",
+        "url": "https://www.fortnite.com/news/custom-player-character-outfits-are-coming-to-uefn",
+        "source": "Fortnite · Official news",
+        "game": "Fortnite",
+        "date": "2026-12-02T00:00:00+00:00",
+        "summary": "UEFN creators can publish islands using custom playable characters from December 5, with revised rules for developer engagement payouts.",
+        "summaryType": "Reviewed official announcement"
       },
       {
         "title": "Minor Update - 11-30-2026",
@@ -1099,12 +965,30 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "'Yes, we are vibe-coding things': Epic confirms it's using AI tools to code Unreal Engine 6, Fortnite, and more",
+        "url": "https://www.pcgamer.com/software/ai/yes-we-are-vibe-coding-things-epic-confirms-its-using-ai-tools-to-code-unreal-engine-6-fortnite-and-more/",
+        "source": "PC Gamer",
+        "game": "Fortnite",
+        "date": "2026-10-28T13:58:17+00:00",
+        "summary": "'We are more concerned about the risks of moving too slowly than we are about AI skepticism.'",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Update 2.209",
         "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706679358",
         "source": "Steam · Official announcements",
         "game": "Geometry Dash",
         "date": "2026-10-15T21:36:39+00:00",
         "summary": "[p]• Platformer Saving[/p][p]• Custom Keybinds[/p][p]• Death Tracking[/p][p]• Death Markers[/p][p]• Editor Sounds and Packs[/p][p]• Import/Export Editor Levels[/p][p]• Auto-Save and Auto-Backup levels[/p][p]• Custom Platformer Controls[/p][p]• Start Position…",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "Rocket League S24 Patch Notes v2.76",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1844751498216898",
+        "source": "Steam · Official announcements",
+        "game": "Rocket League",
+        "date": "2026-09-22T23:15:03+00:00",
+        "summary": "[p]Season 24 launches September 23, 2026![/p][p align=\"start\"]NEW THIS SEASON[/p] [p]Honor Duels: Starting with Season 24, during a match you can challenge another player to a…",
         "summaryType": "Publisher description"
       }
     ],
@@ -1116,15 +1000,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
-        "summaryType": "Editorial learning context",
+        "summary": "The debiasing benefit arrives earlier than erasure: accuracy on balanced out-of-distribution data plateaus by about 1000 examples while leakage is still 0.66 to…",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Inference efficiency",
-          "takeaway": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
-          "evidence": "The debiasing benefit arrives earlier than erasure: accuracy on balanced out-of-distribution data plateaus by about 1000 examples while leakage is still 0.66 to…",
-          "question": "Would you compare time to first token or sustained throughput?"
+          "evidence": "The debiasing benefit arrives earlier than erasure: accuracy on balanced out-of-distribution data plateaus by about 1000 examples while leakage is still 0.66 to…"
         }
       },
       {
@@ -1134,15 +1016,13 @@
         "date": "2026-12-18T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
-        "summaryType": "Editorial learning context",
+        "summary": "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$.",
+        "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Model evaluation",
-          "takeaway": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
-          "evidence": "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$.",
-          "question": "Which independent test would give you confidence in the reported result?"
+          "evidence": "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$."
         }
       },
       {
@@ -1474,7 +1354,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T18:00:58.593241+00:00",
+    "updated": "2026-12-18T18:02:35.621371+00:00",
     "stale": false
   },
   "careerFeed": {
