@@ -45,3 +45,29 @@
 @media(max-width:850px) { .dining-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .dining-grid { grid-template-columns:minmax(0,1fr); gap:8px; } .dining-summary { padding:11px 12px; } .dining-summary h3 { margin-top:6px; } .dining-expanded { padding:11px 12px; } }
 @media(prefers-reduced-motion:reduce) { .dining-chevron { transition:none; } }
+.dining-calendar { background:var(--surface,#1b2029); padding:11px 14px; margin:14px 0 20px; border:1px solid #b5c6a95e; border-radius:12px; }
+.dining-calendar summary { cursor:pointer; color:inherit; font-weight:600; font-size:.88rem; }
+.dining-calendar-content { padding:8px 0 0; }
+.dining-calendar-content p { font-size:.8rem; margin:7px 0 10px; }
+.dining-calendar-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:5px; margin:10px 0; max-height:190px; overflow:auto; }
+.dining-calendar-options label,.dining-confirm,.dining-booking-alert label { display:flex; align-items:flex-start; gap:7px; font-size:.8rem; }
+.dining-calendar-options input,.dining-confirm input,.dining-booking-alert input { flex:none; margin:4px 0 0; }
+.dining-helper { font-size:.75rem; line-height:1.45; opacity:.8; margin:7px 0; }
+.dining-reservation { padding:12px 0 4px; border-top:1px solid var(--dining-tint); margin-top:12px; }
+.dining-reservation h4 { margin:0 0 5px; color:var(--dining-accent); font-size:.88rem; }
+.dining-preview .dining-booking-badge { background:#dc995a2e; color:#f5c992; }
+.dining-preview .dining-booking-muted { background:#9ac0ac15; color:#c6d8c8; }
+.dining-booking-alert { background:#d1a14d17; border:1px solid #d1a14d66; border-radius:9px; padding:9px; font-size:.8rem; }
+.dining-booking-alert strong { color:#f5c992; }
+.dining-booking-alert p { margin:6px 0; font-size:.76rem; }
+.dining-booking-links { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.77rem; margin:8px 0; }
+.dining-reserve-link { display:inline-flex; padding:8px 10px; border:1px solid var(--dining-accent); border-radius:8px; background:var(--dining-tint); color:var(--dining-accent)!important; text-decoration:none; font-size:.8rem; font-weight:600; }
+.dining-reserve-link:hover { background:#ffffff16; }
+.dining-calendar-form { background:transparent; margin-top:10px; padding:9px; border:1px solid #c6bda52a; border-radius:9px; }
+.dining-calendar-form summary { font-size:.81rem; font-weight:600; color:inherit; cursor:pointer; }
+.dining-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.dining-form-grid label { display:grid; gap:3px; font-size:.74rem; min-width:0; }
+.dining-form-grid input,.dining-form-grid select { font:inherit; min-width:0; width:100%; padding:7px; border:1px solid #c6bda54a; border-radius:6px; background:var(--surface,#171719); color:inherit; color-scheme:dark; }
+.dining-confirm { margin:10px 0; }
+.dining-calendar-form button:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:380px){.dining-form-grid{grid-template-columns:minmax(0,1fr)}}
