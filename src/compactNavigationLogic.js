@@ -1,0 +1,33 @@
+// All newspaper sections have stable route IDs, independent of their short labels.
+export const TOPICS={
+ Overview:{label:'Feed',color:'#a9c9ee',icon:'feed'},
+ 'Current Events':{label:'Current Events',color:'#d8b78c',icon:'globe'},
+ 'Digital Signal Processing':{label:'Digital Signal Processing',short:'DSP',color:'#87adce',icon:'wave'},
+ 'Electrical Engineering':{label:'Electrical Engineering',color:'#83b58b',icon:'chip'},
+ 'Quantitative Finance':{label:'Quantitative Finance',color:'#e8bc69',icon:'chart'},
+ 'AI & Emerging Technology':{label:'AI & Emerging Technology',color:'#b8a8d8',icon:'chip'},
+ Chess:{label:'Chess',color:'#e8bc69',icon:'chess'},
+ Speedcubing:{label:'Speedcubing',color:'#e8bc69',icon:'cube'},
+ 'Daily Games':{label:'Daily Games',color:'#e8bc69',icon:'game'},
+ Whiteboard:{label:'Whiteboard',color:'#e8bc69',icon:'pencil'},
+ 'Competition Climbing':{label:'Climbing & Culture',color:'#a2c8a7',icon:'mountain'},
+ Gaming:{label:'Gaming',color:'#e8bc69',icon:'game'},
+ Learning:{label:'Learning',color:'#83b58b',icon:'book'},
+ 'Career Opportunities':{label:'Career',color:'#d59a72',icon:'briefcase'},
+ 'The Human Element':{label:'The Human Element',short:'Human Element',color:'#cf9290',icon:'heart'},
+ 'Restaurants of the Week':{label:'Restaurants of the Week',color:'#cf9290',icon:'restaurant'},
+ 'Flight Tracker':{label:'Flight Tracker',color:'#a9c9ee',icon:'plane'},
+ 'Technical Overview':{label:'Technical Overview',color:'#a9c9ee',icon:'chip'}
+};
+export const TOPIC_GROUPS=[
+ ['News, Tech & Finance',['Current Events','Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology']],
+ ['Games & Sport',['Chess','Speedcubing','Daily Games','Whiteboard','Competition Climbing','Gaming']],
+ ['Learning & Lifestyle',['Learning','Career Opportunities','The Human Element','Restaurants of the Week','Flight Tracker','Technical Overview']]
+];
+export function primaryTopics(width){
+ return width>=1200?['Overview','Digital Signal Processing','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
+ width>=880?['Overview','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
+ width>=600?['Overview','Career Opportunities','Learning','The Human Element']:
+ ['Overview','Career Opportunities','Learning'];
+}
+export function groupedRemaining(primary){return TOPIC_GROUPS.map(([label,routes])=>[label,routes.filter(route=>!primary.includes(route))]).filter(([,routes])=>routes.length)}

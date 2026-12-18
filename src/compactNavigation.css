@@ -1,0 +1,18 @@
+/* Compact, topic-based navigation; the masthead retains the independent desk and appearance controls. */
+.cam-topic-nav{position:relative;z-index:30;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow:visible;padding:13px 0;border-bottom:1px solid var(--line);min-width:0}
+.cam-nav-primary{display:flex;flex:1 1 auto;min-width:0;gap:6px;align-items:center}
+.cam-topic-nav button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;max-width:100%;padding:8px 10px;white-space:nowrap;font-size:12px;font-weight:500;line-height:1.25;color:var(--tab-accent);border:1px solid color-mix(in srgb,var(--tab-accent) 35%,transparent);border-radius:8px;background:color-mix(in srgb,var(--tab-accent) 7%,#101827);transition:box-shadow .18s,background .18s,transform .18s}
+.cam-topic-nav button svg{flex-shrink:0}
+.cam-topic-nav button:hover,.cam-topic-nav button:focus-visible{transform:translateY(-1px);box-shadow:0 0 12px color-mix(in srgb,var(--tab-accent) 35%,transparent)}
+.cam-topic-nav button:focus-visible{outline:2px solid var(--tab-accent);outline-offset:2px}
+.cam-topic-nav button.active{border-color:var(--tab-accent);background:color-mix(in srgb,var(--tab-accent) 20%,#101827);box-shadow:0 0 15px color-mix(in srgb,var(--tab-accent) 35%,transparent),inset 0 0 8px color-mix(in srgb,var(--tab-accent) 12%,transparent)}
+.cam-nav-more{position:relative;flex:0 1 auto;min-width:0;margin-left:auto}
+.cam-nav-trigger span{min-width:0;max-width:176px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cam-nav-popover{position:absolute;right:0;top:100%;z-index:32;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(770px,calc(100vw - 84px));max-height:70dvh;overflow:auto;overscroll-behavior:contain;padding:15px;background:#171b24fb;border:1px solid #e0ba7961;border-radius:12px;box-shadow:0 16px 36px #0009;box-sizing:border-box}
+.cam-nav-popover h3{color:#cfc4ae;font-size:11px;font-weight:600;margin:2px 0 8px}
+.cam-nav-group{display:grid;gap:6px}
+.cam-topic-nav .cam-nav-group button{justify-content:flex-start;text-align:left;white-space:normal;font-size:12px;line-height:1.3}
+@media(max-width:1199px){.cam-topic-nav button{padding:8px}.cam-nav-trigger span{max-width:150px}}
+@media(max-width:719px){.cam-topic-nav{gap:5px}.cam-nav-primary{gap:5px}.cam-topic-nav button{padding:7px;font-size:12px;min-height:40px}.cam-nav-primary svg{display:none}.cam-nav-trigger span{max-width:clamp(48px,20vw,145px)}.cam-nav-popover{width:min(420px,calc(100vw - 32px));grid-template-columns:1fr;gap:10px;max-height:65dvh;padding:12px}.cam-nav-group{grid-template-columns:1fr 1fr}.cam-nav-popover h3{margin:0 0 6px}}
+@media(max-width:359px){.cam-topic-nav button{padding:6px;font-size:11px}.cam-nav-primary{gap:4px}.cam-nav-trigger span{max-width:50px}}
+@media(prefers-reduced-motion:reduce){.cam-topic-nav button{transition:none}}
