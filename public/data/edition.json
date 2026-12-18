@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-18T00:17:39.044265+00:00",
+  "updated": "2026-12-18T00:33:55.929787+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -898,22 +898,6 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "SCC 2026 Fall Superior Grand Prix — DEC. Thursday Casual + Quick-Rated Quads",
-        "city": "Louisville, CO",
-        "start": "2026-12-03",
-        "end": "2026-12-17",
-        "recurring": true,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
-        "title": "Balanced Rook Blitz (USCF Rated)",
-        "city": "Colorado Springs",
-        "start": "2026-12-03",
-        "end": "2026-12-17",
-        "recurring": true,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
         "title": "Quick Quad Mondays at Urban Tandoor in December 2026",
         "city": "Colorado Springs",
         "start": "2026-12-07",
@@ -1058,18 +1042,18 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "2027 Colorado State Rising Talent and K-1 Championship (UNRATED)",
-        "city": "Littleton",
-        "start": "2027-03-06",
-        "end": "2027-03-06",
-        "recurring": false,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
         "title": "2027 Colorado State Senior Championship (SENIORS ONLY)",
         "city": "Littleton",
         "start": "2027-03-06",
         "end": "2027-03-07",
+        "recurring": false,
+        "url": "https://coloradochess.com/tournaments/view-upcoming/"
+      },
+      {
+        "title": "2027 Colorado State Rising Talent and K-1 Championship (UNRATED)",
+        "city": "Littleton",
+        "start": "2027-03-06",
+        "end": "2027-03-06",
         "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
@@ -1170,7 +1154,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-18T00:17:40.293042+00:00",
+    "updated": "2026-12-18T00:33:57.594640+00:00",
     "stale": false
   },
   "careerFeed": {
