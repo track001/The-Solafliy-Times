@@ -23,10 +23,10 @@ export default function GamingDigest({articles,saved,savedIdFor,toggle}){
   <section className="panel game-digest-header">
    <div className="game-updates-heading">
     <h2 style={{margin:0}}>Gaming</h2>
-    <GameVignette game="Rocket League"/>
    </div>
    <p className="muted" style={{margin:'8px 0'}}>Patch notes, news, and events from the six games below. {ordered.length} collected updates, newest first.</p>
    <div className="game-coverage"><strong>Following:</strong> {sources.map(([name,url],i)=><React.Fragment key={name}>{i>0&&<span aria-hidden="true"> · </span>}<a href={url} target="_blank" rel="noreferrer" title={name+' official updates'}>{name}</a></React.Fragment>)}</div>
+   <GameVignette game="Rocket League"/>
   </section>
   <div className="edition-news compact-news gaming-news">
    {ordered.slice(0,limit).map(a=>{

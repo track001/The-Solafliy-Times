@@ -128,27 +128,43 @@ def check_timmy_motion(page):
 
 
 def check_gaming(page, width):
-    pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
-    expect(pitch).to_be_visible()
     expect(page.locator(".mini-pitch output")).to_have_text("Level 1/20")
     expect(page.locator(".mini-pitch-pips i")).to_have_count(20)
-    # Real click bursts (the ordinary touchscreen interaction) clear level one.
-    drive = page.get_by_role("button", name="Drive right", exact=True)
-    for _ in range(9):
-        if page.locator(".mini-pitch output").inner_text() == "Goal! · 1/20":
-            break
-        drive.click()
-        page.wait_for_timeout(360)
-    expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 1/20", timeout=5000)
+    page.get_by_role("button", name="Play training course", exact=True).click()
+    pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
+    expect(pitch).to_be_visible()
+    check_width(page, f"{width}px expanded training course")
+    fire = page.get_by_role("button", name="Take shot", exact=True)
+    # Actual default shot clears the introductory straight shot.
+    fire.click()
+    expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 1/20")
     page.get_by_role("button", name="Next level", exact=True).click()
     expect(page.locator(".mini-pitch output")).to_have_text("Level 2/20")
     expect(page.locator(".mini-pitch-pips .cleared")).to_have_count(1)
+    # This level cannot be cleared by simply striking straight ahead.
+    fire.click()
+    expect(page.locator(".mini-pitch output")).to_have_text("Level 2/20")
+    page.get_by_role("button", name="Reset level", exact=True).click()
+    # Aim with real screen coordinates and use keyboard power/accuracy controls.
+    pitch.scroll_into_view_if_needed()
+    box = pitch.bounding_box()
+    pitch.click(position={"x": box["width"] * 0.98, "y": box["height"] * 75/236})
     pitch.focus()
-    page.keyboard.down("ArrowRight")
-    try:
-        expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 2/20", timeout=7000)
-    finally:
-        page.keyboard.up("ArrowRight")
+    page.keyboard.press("ArrowDown")
+    expect(page.get_by_role("button", name="Medium", exact=True)).to_have_attribute("aria-pressed", "true")
+    page.keyboard.press("ArrowUp")
+    page.keyboard.press("Enter")
+    expect(page.locator(".mini-pitch output")).to_have_text("Level 2/20")
+    pitch.click(position={"x": box["width"] * 0.998, "y": box["height"] * 75/236})
+    fire.click()
+    expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 2/20", timeout=5000)
+    page.get_by_role("button", name="Next level", exact=True).click()
+    expect(page.get_by_role("button", name="Dribble", exact=True)).to_be_visible()
+    page.get_by_role("button", name="Minimize", exact=True).click()
+    expect(pitch).not_to_be_visible()
+    page.get_by_role("button", name="Resume course", exact=True).click()
+    expect(page.locator(".mini-pitch output")).to_have_text("Level 3/20")
+    check_width(page, f"{width}px training progression")
     footer = page.locator(".gaming-footer-scene")
     button = footer.get_by_role("button", name="Cycle Counter-Strike 2 animation")
     for name in ("Smoke", "Flash", "Defuse", "Case reveal", "Round win", "Smoke"):

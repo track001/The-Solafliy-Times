@@ -54,3 +54,58 @@
   .game-vignette * { animation:none!important; }
   .cs-playing .cs-smoke-cloud { opacity:.9; }
 }
+
+/* The training course expands into its own responsive, original tactical field. */
+.rocket-course { width:100%;max-width:740px;margin:14px auto 0;padding:12px;background:#10202ae8;border-color:#7299a54d;box-shadow:0 5px 18px #0002; }
+.rocket-course .mini-pitch-top {font-size:14px;align-items:center}
+.rocket-course .mini-pitch-top strong{font-size:17px;color:#e5e5c9}
+.rocket-subtitle{font-size:12px;color:#95b4bd}
+.rocket-course .mini-pitch-pips{gap:4px;margin:10px 0}
+.rocket-course .mini-pitch-pips i{height:5px}
+.rocket-intro{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rocket-intro p{font-size:13px;color:#b8cbd1;margin:0}
+.rocket-course button{color:#e2edf0;border:1px solid #7da4ab64;background:#203b45;border-radius:7px;padding:7px 11px;font-size:13px;min-height:42px;cursor:pointer;touch-action:manipulation;white-space:normal}
+.rocket-course button:disabled{opacity:.42;cursor:default}
+.rocket-course button[aria-pressed=true]{border-color:#f0d18b;color:#ffe0a5;background:#474333}
+.rocket-course .rocket-primary{background:#bd965d;border-color:#ebc780;color:#14252b;font-weight:700}
+.rocket-course .rocket-quiet{font-size:12px;min-height:38px;align-self:start}
+.rocket-level-head{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.rocket-level-head h3{margin:5px 0;color:#ead6a7;font-size:17px}
+.rocket-level-head p{margin:3px 0 9px;color:#c1d0d4;font-size:13px;line-height:1.4}
+.rocket-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.rocket-status>div{padding:6px 8px;border:1px solid #8eb3b526;background:#142b34;border-radius:7px;display:grid;gap:2px}
+.rocket-status>div>span{font-size:10px;color:#9db8be}
+.rocket-status strong{font-size:13px;color:#e3ddbb;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+.rocket-meter{display:inline-block;width:35px;height:5px;border-radius:4px;background:#86918a40;overflow:hidden}
+.rocket-meter i{display:block;background:#efd078;height:100%}
+.rocket-objectives{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.rocket-objectives span{color:#e2d6b8;background:#282f33;border:1px solid #a3936842;border-radius:5px;font-size:11px;padding:4px 7px}
+.rocket-objectives span.done{border-color:#8acaa477;color:#c4e7cc;background:#27453d}
+.rocket-board{cursor:crosshair;position:relative;touch-action:pan-y;min-width:0;overflow:hidden;border:1px solid #87b1ad5c}
+.rocket-board .game-vignette{width:100%;height:auto;display:block}
+.rocket-board:focus-visible{outline:2px solid #f9d78d}
+.rocket-board-caption{font-size:10px;color:#acc1c6;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:5px 0 10px}
+.rocket-techniques{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:5px}
+.rocket-techniques button{display:grid;place-content:center;gap:2px;padding:6px 4px;line-height:1.2;min-height:45px}
+.rocket-techniques small{font-size:10px;color:#dbd1b0}
+.rocket-tech-tip{font-size:12px;color:#b8cbd0;margin:6px 0 10px;line-height:1.4;min-height:17px}
+.rocket-action-row{display:flex;gap:8px;align-items:stretch}
+.rocket-power{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:1}
+.rocket-action-row>.rocket-primary{min-width:110px}
+.rocket-feedback{min-height:26px;font-size:13px;color:#e8d7a7;margin:10px 0 5px}
+.rocket-footer{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:8px}
+.rocket-footer details{flex:1;min-width:130px;color:#b8ced0;font-size:12px}
+.rocket-footer summary{cursor:pointer;padding:11px 4px;text-align:right}
+.rocket-footer details p{line-height:1.5;margin:7px 0;text-align:left}
+@media(max-width:560px){
+ .rocket-course{width:100%;max-width:100%;padding:9px}
+ .rocket-techniques{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rocket-course button{min-height:44px;padding:7px 6px}
+ .rocket-action-row>.rocket-primary{min-width:85px}
+ .rocket-level-head h3{font-size:16px}
+ .rocket-board-caption{font-size:10px}
+}
+.rocket-aim-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin:5px 0}
+.rocket-aim-controls span{font-size:12px;color:#e1d7b8;min-width:75px;text-align:center;font-variant-numeric:tabular-nums}
+.rocket-aim-controls button{min-height:36px;min-width:64px}
+@media(max-width:560px){.rocket-aim-controls button{min-height:44px}}
