@@ -15,7 +15,7 @@ Object.assign(globalThis,{BroadcastChannel,sessionStorage:rootStore,localStorage
  location:{origin:'https://example.test',pathname:'/The-Solafliy-Times/',search:'',hash:'',assign:url=>{assigned=url}},
  history:{replaceState:()=>{}},document:{addEventListener:()=>{}},
  window:{addEventListener:()=>{},dispatchEvent:()=>{},open:()=>popupOpen?popup:null,close:()=>{closed=true}},
- fetch:async url=>new Response(url.endsWith('/user')?JSON.stringify({id:'test-user',email:'reader@example.test'}):url.includes('newspaper_desk')?'[]':'{}',{status:200}),
+ fetch:async(url,opts)=>{if(url.includes('grant_type=pkce')){assert.match(JSON.parse(opts.body).code_verifier,/^[A-Za-z0-9_-]{43}$/);return new Response(JSON.stringify({access_token:token,refresh_token:'test-refresh'}),{status:200})}return new Response(url.endsWith('/user')?JSON.stringify({id:'test-user',email:'reader@example.test'}):url.includes('newspaper_desk')?'[]':'{}',{status:200})},
 });
 const src=(await readFile(new URL('../src/accountStorage.js',import.meta.url),'utf8')).replaceAll('import.meta.env.BASE_URL',JSON.stringify('/The-Solafliy-Times/'));
 const load=tag=>import('data:text/javascript;base64,'+Buffer.from(src+'\n// '+tag).toString('base64'));
@@ -24,12 +24,13 @@ const pending='solafliy-orbit-pending-v2';
 rootStore.setItem(pending,JSON.stringify({score:300,apples:30,bossDefeated:false}));
 auth.rememberArcadeTab('Human Element');
 const promise=auth.signInForArcade();
+for(let i=0;i<50&&!assigned;i++)await new Promise(r=>setTimeout(r,5));
 const marker=JSON.parse(childStore.getItem('newspaper-session:solafliy:arcade-popup'));
 assert(marker.nonce);assert.match(assigned,/\/auth\/v1\/authorize\?/);
 assert(!rootStore.getItem('newspaper-session:solafliy:arcade-popup'),'popup marker is isolated');
 const channel=new BroadcastChannel('solafliy-arcade-auth:'+marker.nonce);
 const token='x.'+Buffer.from(JSON.stringify({exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.x';
-channel.postMessage({type:'oauth-result',session:{access_token:token,refresh_token:'test-refresh',provider_token:null}});
+channel.postMessage({type:'oauth-result',code:'fixture-popup-code'});
 assert.equal(await promise,'signed-in');channel.close();
 assert.equal(auth.getAccountSnapshot().state,'signed-in');assert.equal(auth.getAccountSnapshot().user.id,'test-user');
 assert(rootStore.getItem(pending),'unsaved run remains in the original tab');
@@ -40,7 +41,7 @@ await assert.rejects(cancelled,/cancelled/);assert(rootStore.getItem(pending));
 popupOpen=false;assert.equal(await auth.signInForArcade(),'redirect');
 const resume=JSON.parse(rootStore.getItem('newspaper-session:solafliy:arcade-resume'));
 assert.equal(resume.tab,'Human Element');assert(rootStore.getItem(pending));
-location.hash='#access_token='+token+'&refresh_token=test-refresh';
+location.search='?code=fixture-redirect-code';
 const fallback=await load('fallback');assert.equal(fallback.returningFromArcadeOAuth,true);assert.equal(fallback.returningArcadeTab,'Human Element');assert.equal(fallback.arcadePopupReturn,false);
 await fallback.initializeAccount();assert.equal(fallback.getAccountSnapshot().state,'signed-in');assert.equal(rootStore.getItem('newspaper-session:solafliy:arcade-resume'),null);
 await fallback.signOut();
