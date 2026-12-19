@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-19T04:04:38.172650+00:00",
+  "updated": "2026-12-19T04:07:30.978656+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -829,6 +829,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
+        "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
+        "source": "Climbing Business Journal",
+        "date": "Sat, 19 Dec 2026 04:05:01 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>LOS ANGELES (December 15, 2026) – The LA28 Olympic and Paralympic Games announced that EP CLIMBING (Entre-Prises) has been selected as a LA28 Preferred Supplier of the LA28 Olympic and Paralympic Games. EP CLIMBING will contribute its expertise in climbing wall design and manufacturing by providing all competition and warm-up climbing structures across all disciplines [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/\">LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "LOS ANGELES (December 15, 2026) – The LA28 Olympic and Paralympic Games announced that EP CLIMBING (Entre-Prises) has been selected as a LA28 Preferred Supplier…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "Artline Achieves Platinum Status",
@@ -1803,7 +1816,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-19T04:04:39.477650+00:00",
+    "updated": "2026-12-19T04:07:31.935717+00:00",
     "stale": false
   },
   "careerFeed": {
