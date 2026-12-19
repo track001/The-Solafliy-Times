@@ -146,16 +146,17 @@ def check_gaming(page, width):
     expect(page.locator(".mini-pitch output")).to_have_text("Level 2/20")
     page.get_by_role("button", name="Reset level", exact=True).click()
     # Aim with real screen coordinates and use keyboard power/accuracy controls.
-    pitch.scroll_into_view_if_needed()
+    pitch.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
     box = pitch.bounding_box()
-    pitch.click(position={"x": box["width"] * 0.98, "y": box["height"] * 75/236})
+    pitch.click(position={"x": box["width"] * 0.94, "y": box["height"] * 75/236})
     pitch.focus()
     page.keyboard.press("ArrowDown")
     expect(page.get_by_role("button", name="Medium", exact=True)).to_have_attribute("aria-pressed", "true")
     page.keyboard.press("ArrowUp")
     page.keyboard.press("Enter")
     expect(page.locator(".mini-pitch output")).to_have_text("Level 2/20")
-    pitch.click(position={"x": box["width"] * 0.998, "y": box["height"] * 75/236})
+    # The original heading remains selected, so the next touch continues
+    # the diagonal approach without a fragile tap on the extreme border.
     fire.click()
     expect(page.locator(".mini-pitch output")).to_have_text("Goal! · 2/20", timeout=5000)
     page.get_by_role("button", name="Next level", exact=True).click()

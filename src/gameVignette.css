@@ -81,8 +81,9 @@
 .rocket-objectives{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
 .rocket-objectives span{color:#e2d6b8;background:#282f33;border:1px solid #a3936842;border-radius:5px;font-size:11px;padding:4px 7px}
 .rocket-objectives span.done{border-color:#8acaa477;color:#c4e7cc;background:#27453d}
-.rocket-board{cursor:crosshair;position:relative;touch-action:pan-y;min-width:0;overflow:hidden;border:1px solid #87b1ad5c}
+.rocket-board{scroll-margin-block:90px;cursor:crosshair;position:relative;touch-action:pan-y;min-width:0;overflow:hidden;border:1px solid #87b1ad5c}
 .rocket-board .game-vignette{width:100%;height:auto;display:block}
+.rocket-board .game-vignette{pointer-events:none}
 .rocket-board:focus-visible{outline:2px solid #f9d78d}
 .rocket-board-caption{font-size:10px;color:#acc1c6;display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:5px 0 10px}
 .rocket-techniques{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:5px}
