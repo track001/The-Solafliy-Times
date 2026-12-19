@@ -134,6 +134,7 @@ def check_gaming(page, width):
     pitch = page.get_by_role("group", name=re.compile("Rocket League pitch"))
     expect(pitch).to_be_visible()
     check_width(page, f"{width}px expanded training course")
+    assert pitch.bounding_box()["width"] <= 680, "Oversized pitch separates controls from the field"
     fire = page.get_by_role("button", name="Take shot", exact=True)
     # Actual default shot clears the introductory straight shot.
     fire.click()

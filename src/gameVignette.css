@@ -110,3 +110,6 @@
 .rocket-aim-controls span{font-size:12px;color:#e1d7b8;min-width:75px;text-align:center;font-variant-numeric:tabular-nums}
 .rocket-aim-controls button{min-height:36px;min-width:64px}
 @media(max-width:560px){.rocket-aim-controls button{min-height:44px}}
+/* Match the specificity of the newspaper's generic section sizing. */
+.edition-app .rocket-course{width:min(100%,680px);max-width:680px;margin:14px auto 0}
+.edition-app .rocket-course .rocket-footer details{margin:0;padding:0;border:0;background:none;box-shadow:none}
