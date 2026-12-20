@@ -290,3 +290,11 @@ export async function lookupBookmarkTitle(url){
  const u=new globalThis.URL(url);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;u.search='';u.hash='';
  const data=await request('/functions/v1/newspaper-bookmark-title','POST',{url:u.href});return typeof data?.title==='string'?data.title:null;
 }
+
+// Public listening data contains only provider IDs and optional display labels.
+export async function loadListeningPicks(){
+ const rows=await raw('/rest/v1/newspaper_listening?newspaper=eq.'+SITE+'&select=newspaper,track_keys,track_labels,version,updated_at&limit=1');
+ if(!Array.isArray(rows)||!rows[0])throw Error('Listening picks unavailable');return rows[0];
+}
+export const canEditListeningPicks=()=>request('/rest/v1/rpc/newspaper_music_can_edit','POST',{p_newspaper:SITE});
+export const saveListeningPicks=(keys,labels,version)=>request('/rest/v1/rpc/newspaper_music_save','POST',{p_newspaper:SITE,p_keys:keys,p_labels:labels,p_expected_version:version});
