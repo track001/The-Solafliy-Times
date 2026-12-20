@@ -83,13 +83,13 @@ function CheckInCalendar({openDesk}){
  },[connected,auth.user?.id,day,refresh]);
  const eventDraft='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Recharge / solo time',dates:day.replaceAll('-','')+'/'+dayAfter(day).replaceAll('-','')});
  return <aside className="check-calendar"><h3>Google Calendar</h3><p className="check-muted">Make room for what you need. Check your dates or set aside recharge time.</p>
- <div className="check-calendar-actions"><a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open Calendar ↗</a><a href={eventDraft} target="_blank" rel="noopener noreferrer" className="check-accent">+ Plan recharge time</a></div>
+ <div className="check-calendar-actions"><a href={calendarUrl} target="_blank" rel="noopener noreferrer">Open Calendar</a><a href={eventDraft} target="_blank" rel="noopener noreferrer" className="check-accent">+ Plan recharge time</a></div>
  <label className="check-date">Starting from <input type="date" value={day} onChange={e=>e.target.value&&setDay(e.target.value)}/></label>
  <div className="check-week"><button type="button" onClick={()=>setDay(dayAfter(day,-7))}>‹ Previous</button><small>{prettyDay(day)} – {prettyDay(dayAfter(day,6))}</small><button type="button" onClick={()=>setDay(dayAfter(day,7))}>Next ›</button></div>
  {!connected?<div className="check-empty"><p>Connect Google Calendar in My Desk to see your agenda here. The Calendar links work without connecting.</p><button type="button" onClick={openDesk}>Open My Desk ›</button></div>:<div className="check-agenda">
  {state==='loading'?<p>Loading your week…</p>:state==='error'?<><p>Calendar unavailable. Open My Desk to reconnect Google services, or open Calendar directly.</p><button type="button" onClick={openDesk}>Open My Desk ›</button></>:<>
  {state==='partial'&&<p className="check-muted">Some calendars could not load.</p>}
- {!events.length?<p>No events returned for this week.</p>:events.map((e,i)=><div className="check-event" key={e.calendarId+':'+e.id+':'+i}>{(i===0||eventDay(events[i-1])!==eventDay(e))&&<strong>{prettyDay(eventDay(e))}</strong>}<div><small>{eventTime(e)}</small><span>{e.htmlLink?<a href={e.htmlLink} target="_blank" rel="noopener noreferrer">{e.summary||'Busy'} ↗</a>:e.summary||'Busy'}<small>{e.calendarName}</small></span></div></div>)}
+ {!events.length?<p>No events returned for this week.</p>:events.map((e,i)=><div className="check-event" key={e.calendarId+':'+e.id+':'+i}>{(i===0||eventDay(events[i-1])!==eventDay(e))&&<strong>{prettyDay(eventDay(e))}</strong>}<div><small>{eventTime(e)}</small><span>{e.htmlLink?<a href={e.htmlLink} target="_blank" rel="noopener noreferrer">{e.summary||'Busy'}</a>:e.summary||'Busy'}<small>{e.calendarName}</small></span></div></div>)}
  <button className="check-refresh" type="button" onClick={()=>R(v=>v+1)}>Refresh agenda</button></>}
  </div>}
  <p className="check-muted check-privacy">Recharge time opens an editable Calendar draft for the selected date. Nothing is booked automatically.</p></aside>;

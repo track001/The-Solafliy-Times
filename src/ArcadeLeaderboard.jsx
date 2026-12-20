@@ -40,7 +40,7 @@ export default function ArcadeLeaderboard({pending,onSaved,onBack}){
  }
  const own=rows.find(x=>x.is_you);
  return <section className="orbit-leaderboard" aria-label="Arcade leaderboard">
-   <div className="orbit-rank-heading"><h3>Leaderboard</h3><button type="button" onClick={onBack}>← Back</button></div>
+   <div className="orbit-rank-heading"><h3>Leaderboard</h3><button type="button" onClick={onBack}>Back</button></div>
    <p className="orbit-rank-note">Season 2 · Best run per player. Only signed-in readers can view the rankings. Your Google email stays private; choose a nickname.</p>
    {pending&&<div className="orbit-pending"><strong>Unsaved run: {pending.score.toLocaleString()} pts</strong><span>{pending.apples} apples{pending.bossDefeated?' · Flying fortress defeated':''}</span></div>}
    {auth.state!=='signed-in'?<div className="orbit-rank-signin"><p>{auth.state==='unavailable'?'Account connection unavailable.':'Sign in with Google to view rankings or save a run across devices.'}</p><button className="orbit-primary" type="button" onClick={connect} disabled={signing}>{signing?'Waiting for Google…':'Sign in with Google'}</button><small>{signing?'Complete sign-in in the Google window.':'Sign in without leaving the leaderboard.'} {pending?'Your unsaved score will still be here.':''}</small>{signing&&<div className="orbit-rank-tools"><button type="button" onClick={()=>signInAttempt.current?.abort()}>Cancel sign-in</button><button type="button" onClick={()=>{signInAttempt.current?.abort();signInForArcade({redirectOnly:true})}}>Use this tab instead</button></div>}</div>:<>

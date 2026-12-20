@@ -40,11 +40,11 @@ export default function ChristmasGift({open,setOpen}){
        <span>Wednesday, December 23, 2026 · 8:00 PM</span>
        <span>2 guests · Reserved under Tiana Schwarz</span>
        <span>1551 S Pearl St, Denver, CO 80210</span>
-       <div className="gift-directions"><a href="tel:+17205122753">(720) 512-2753</a><a href="https://www.google.com/maps/search/?api=1&query=1551+S+Pearl+St+Denver+CO" target="_blank" rel="noreferrer">Directions ↗</a></div>
+       <div className="gift-directions"><a href="tel:+17205122753">(720) 512-2753</a><a href="https://www.google.com/maps/search/?api=1&query=1551+S+Pearl+St+Denver+CO" target="_blank" rel="noreferrer">Directions</a></div>
       </div>
      </details>
     </div>
-    <details className="gift-chef"><summary>Meet Chef Toshi Kizaki <span>Why he matters</span></summary><p>Chef Kizaki helped establish Denver’s modern sushi scene when he opened Sushi Den in 1984. This namesake counter is the culmination of more than four decades of craftsmanship, honoring Edomae sushi through curing, aging, and carefully seasoned rice. <a href="https://www.kizakiden.com/" target="_blank" rel="noreferrer">Meet the chef ↗</a> · <a href="https://guide.michelin.com/us/en/colorado/denver_1261491/restaurant/kizaki" target="_blank" rel="noreferrer">Michelin Guide ↗</a></p></details>
+    <details className="gift-chef"><summary>Meet Chef Toshi Kizaki <span>Why he matters</span></summary><p>Chef Kizaki helped establish Denver’s modern sushi scene when he opened Sushi Den in 1984. This namesake counter is the culmination of more than four decades of craftsmanship, honoring Edomae sushi through curing, aging, and carefully seasoned rice. <a href="https://www.kizakiden.com/" target="_blank" rel="noreferrer">Meet the chef</a> · <a href="https://guide.michelin.com/us/en/colorado/denver_1261491/restaurant/kizaki" target="_blank" rel="noreferrer">Michelin Guide</a></p></details>
     <div className="gift-footer">
      <h3 className="christmas-greeting">merry christmas, stinky ♡</h3>
      <button type="button" className="gift-accept" onClick={()=>{if(!requireAccount())return;accountStorage.setItem('solafliy:christmas-rsvp-final','yes');setAccepted(true)}}>{accepted?'Accepted ♡':'Accept invitation ♡'}</button>

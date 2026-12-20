@@ -1,3 +1,4 @@
+import DirectionIcon from './DirectionIcon.jsx';
 import React, {useEffect,useRef,useState} from 'react';
 import {newSoccerRound,takeShot,levelConfig,defenderPosition,requirementMet,shotAngle,TECHNIQUES,REQUIREMENTS,W,H,R,TOTAL_LEVELS} from './carSoccer.js';
 import './gameVignette.css';
@@ -164,7 +165,7 @@ function RocketScene(){
       {scene.scored&&<g><rect x="140" y="96" width="160" height="43" rx="8" fill="#112e30" stroke="#a7e2a7"/><text x="220" y="124" fontSize="18" textAnchor="middle" fill="#c8efb4" fontWeight="bold">GOAL!</text></g>}
      </svg>
     </div>
-    <div className="rocket-aim-controls"><button type="button" disabled={!!motion||scene.scored||scene.failed} onClick={()=>setAngle(v=>v-Math.PI/90)} aria-label="Aim counterclockwise 2 degrees">↶ 2°</button><span>Aim {Math.round(((angle*180/Math.PI)%360+360)%360)}°</span><button type="button" disabled={!!motion||scene.scored||scene.failed} onClick={()=>setAngle(v=>v+Math.PI/90)} aria-label="Aim clockwise 2 degrees">2° ↷</button></div>
+    <div className="rocket-aim-controls"><button type="button" disabled={!!motion||scene.scored||scene.failed} onClick={()=>setAngle(v=>v-Math.PI/90)} aria-label="Aim counterclockwise 2 degrees"><DirectionIcon direction="counterclockwise" size={15}/> 2°</button><span>Aim {Math.round(((angle*180/Math.PI)%360+360)%360)}°</span><button type="button" disabled={!!motion||scene.scored||scene.failed} onClick={()=>setAngle(v=>v+Math.PI/90)} aria-label="Aim clockwise 2 degrees">2° <DirectionIcon direction="clockwise" size={15}/></button></div>
     <div className="rocket-board-caption"><span>Tap pitch to aim · {scene.level<=3?'full trajectory preview':scene.level<=8?'short trajectory preview':'aim guide only'}</span><span>Solid rings: current defense · dashed: next turn</span></div>
     <div className="rocket-techniques" aria-label="Shot technique">{config.tools.map(key=><button type="button" key={key} aria-pressed={tech===key} disabled={!!motion||scene.scored||scene.failed||scene.boost<TECHNIQUES[key].cost} onClick={()=>setTech(key)}><strong>{TECHNIQUES[key].name}</strong>{TECHNIQUES[key].cost>0&&<small>{TECHNIQUES[key].cost} boost</small>}</button>)}</div>
     <p className="rocket-tech-tip">{TECHNIQUES[tech].description}{tech==='dribble'&&' Only dribbles collect boost pads.'}</p>

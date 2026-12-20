@@ -1,3 +1,4 @@
+import DirectionIcon from './DirectionIcon.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {COLS,ROWS,DIRECTIONS,newGame,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,BOSS_ROW,BOSS_DRAW_SCALE,firePulse as launchPulse,armShield,findPulseTarget,interpolateWrapped,advanceAbilityTimers} from './snakeOrbit.js';
@@ -213,7 +214,7 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
 
 }
 function ArrowPad({turn}){
- return <div className="orbit-pad" aria-label="Directional controls"><button type="button" className="orbit-up" aria-label="Move up" onClick={()=>turn('up')}>↑</button><button type="button" aria-label="Move left" onClick={()=>turn('left')}>←</button><button type="button" aria-label="Move down" onClick={()=>turn('down')}>↓</button><button type="button" aria-label="Move right" onClick={()=>turn('right')}>→</button></div>
+ return <div className="orbit-pad" aria-label="Directional controls"><button type="button" className="orbit-up" aria-label="Move up" onClick={()=>turn('up')}><DirectionIcon direction="up"/></button><button type="button" aria-label="Move left" onClick={()=>turn('left')}><DirectionIcon direction="left"/></button><button type="button" aria-label="Move down" onClick={()=>turn('down')}><DirectionIcon direction="down"/></button><button type="button" aria-label="Move right" onClick={()=>turn('right')}><DirectionIcon direction="right"/></button></div>
 }
 export default function SecretArcade({onClose,initialLeaderboard=false}){
  const modal=useRef(null),board=useRef(null),canvas=useRef(null),touch=useRef(null),nextDir=useRef(null),queuedFire=useRef(false);
@@ -298,7 +299,7 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  <div className="orbit-under"><p>Arrows / WASD or swipe · Space / F: fire (5s recharge) · E: shield (10s) · P: pause.</p><div><button type="button" className="orbit-arm" data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} onClick={activateShield} disabled={!isPlaying||!game.shields||game.shieldActive} aria-label="Arm one-hit shield (E)">{game.shieldActive?'Shield · '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'Arm shield · E':'Shield · E'}</button><button type="button" className="orbit-pulse" data-locked={targetReady&&game.pulseCooldown===0} onClick={firePulse} disabled={!isPlaying||game.pulseCooldown>0} aria-label="Fire in the direction the head faces">{game.pulseCooldown>0?'Recharging · '+(Math.ceil(game.pulseCooldown/100)/10).toFixed(1)+'s':targetReady?'Fire · target lined up':'Fire · Space / F'}</button><button type="button" onClick={()=>{queuedFire.current=false;P(p=>!p)}} disabled={game.status!=='running'}>{paused?'Resume':'Pause'}</button><button type="button" onClick={restart}>Restart</button><button type="button" onClick={()=>U(music?null:shuffledJojiURL())} aria-pressed={music}>{music?'Music off':'Music on'}</button><button type="button" onClick={showLeaderboard}>Leaderboard</button></div></div>
  <ArrowPad turn={turn}/>
  </div>
- {music&&<aside className="orbit-music"><div className="orbit-record-art" aria-hidden="true"><span>♪</span></div><h3>Joji radio</h3><p><em>Piss In The Wind</em>, <em>BALLADS 1</em>, and <em>SMITHEREENS</em> · 42 tracks shuffled, starting with one from each album.</p><iframe title="Joji official music playlist" src={musicURL} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><small>YouTube may include ads. If playback is blocked, press Play.</small><a href="https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a></aside>}
+ {music&&<aside className="orbit-music"><div className="orbit-record-art" aria-hidden="true"><span>♪</span></div><h3>Joji radio</h3><p><em>Piss In The Wind</em>, <em>BALLADS 1</em>, and <em>SMITHEREENS</em> · 42 tracks shuffled, starting with one from each album.</p><iframe title="Joji official music playlist" src={musicURL} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><small>YouTube may include ads. If playback is blocked, press Play.</small><a href="https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq" target="_blank" rel="noopener noreferrer">Listen on Spotify</a></aside>}
  </div></>}
  </section></dialog>,document.body);
 }

@@ -40,8 +40,8 @@ export default function LearningDigest({topic,articles=[],saved={},toggle,savedI
           {studyCard&&brief.question?<details className="reading-details">
             <summary>Try the idea</summary>
             <div className="reading-extra"><strong>Think it through</strong><p>{brief.question}</p></div>
-            <a className="reading-open" href={a.url} target="_blank" rel="noreferrer">Open learning resource ↗</a>
-          </details>:<a className="reading-open" href={a.url} target="_blank" rel="noreferrer">{studyCard?'Open learning resource':'Read original source'} ↗</a>}
+            <a className="reading-open" href={a.url} target="_blank" rel="noreferrer">Open learning resource</a>
+          </details>:<a className="reading-open" href={a.url} target="_blank" rel="noreferrer">{studyCard?'Open learning resource':'Read original source'}</a>}
 
         </article>
       })}

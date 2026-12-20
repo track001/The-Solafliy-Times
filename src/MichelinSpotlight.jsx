@@ -17,7 +17,7 @@ export default function MichelinSpotlight(){
     <div className="dining-menu-title"><h4>What caught Michelin’s attention</h4><span>Past menu highlights</span></div>
     <div className="michelin-dishes">{p.highlights.map(([dish,description])=><div className="dining-dish" key={dish}><div><strong>{dish}</strong><p>{description}</p></div></div>)}</div>
     <p className="dining-helper">{p.note} Dishes are examples from previous Michelin commentary, not a guarantee of availability.</p>
-    <div className="dining-actions"><a href={p.guide} target="_blank" rel="noreferrer">Michelin Guide ({p.stars} {p.stars===1?'star':'stars'} in 2026) ↗</a><a href={p.website} target="_blank" rel="noreferrer">Restaurant website ↗</a><a href={maps} target="_blank" rel="noreferrer">Photos &amp; reviews ↗</a></div>
+    <div className="dining-actions"><a href={p.guide} target="_blank" rel="noreferrer">Michelin Guide ({p.stars} {p.stars===1?'star':'stars'} in 2026)</a><a href={p.website} target="_blank" rel="noreferrer">Restaurant website</a><a href={maps} target="_blank" rel="noreferrer">Photos &amp; reviews</a></div>
    </div>
   </details>
  </section>

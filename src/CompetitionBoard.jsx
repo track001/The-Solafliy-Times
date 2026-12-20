@@ -9,7 +9,7 @@ function Evidence({field}){
 }
 function FactGroup({title,fields,sources=[]}){
  if(!fields?.length)return null;
- return <section className="comp-fact-group"><h4>{title}</h4><dl>{fields.map((field,i)=><div key={field.label+'-'+i} className="comp-fact"><dt>{field.label}</dt><dd><div>{fieldValue(field)} <Evidence field={field}/></div>{field.note&&<small>{field.note}</small>}{field.sources?.length>0&&<small className="comp-fact-sources">{field.sources.map(id=>{const s=sources.find(x=>x.id===id);return s&&safeCompetitionLink(s.url)?<a key={id} href={safeCompetitionLink(s.url)} target="_blank" rel="noreferrer">{id==='registration'?'Booking':id==='organizer'?'Organizer':s.label} ↗</a>:null})}</small>}</dd></div>)}</dl></section>
+ return <section className="comp-fact-group"><h4>{title}</h4><dl>{fields.map((field,i)=><div key={field.label+'-'+i} className="comp-fact"><dt>{field.label}</dt><dd><div>{fieldValue(field)} <Evidence field={field}/></div>{field.note&&<small>{field.note}</small>}{field.sources?.length>0&&<small className="comp-fact-sources">{field.sources.map(id=>{const s=sources.find(x=>x.id===id);return s&&safeCompetitionLink(s.url)?<a key={id} href={safeCompetitionLink(s.url)} target="_blank" rel="noreferrer">{id==='registration'?'Booking':id==='organizer'?'Organizer':s.label}</a>:null})}</small>}</dd></div>)}</dl></section>
 }
 function CompetitionCard({event,saved,toggle}){
  const id='competition:'+event.id,bookmark=competitionBookmark(event),url=registrationLink(event),status=Object.hasOwn(EVENT_STATUS,event.status)?event.status:'reported';
@@ -24,7 +24,7 @@ function CompetitionCard({event,saved,toggle}){
    {(event.fees||[]).length>0?<div className="comp-quick-facts">{event.fees.map((fee,i)=><div key={fee.label+'-'+i}><small>{fee.label}</small><strong>{fieldValue(fee)}</strong>{fieldStatus(fee)!=='confirmed'&&<Evidence field={fee}/>}</div>)}</div>:<p className="muted">Ticket pricing not verified.</p>}
    {checkins.length>0&&<div className="comp-checkin">{checkins.map((f,i)=><span key={f.label+'-'+i}><b>{f.label}</b> {fieldValue(f)}{fieldStatus(f)!=='confirmed'&&<Evidence field={f}/>}</span>)}</div>}
   </div>
-  <div className="comp-links">{url&&status!=='cancelled'&&<a className="comp-register" href={url} target="_blank" rel="noreferrer">Registration & tickets ↗</a>}<small>{event.registration?.value||'Registration not verified'}{event.checked&&' · Checked '+event.checked}</small></div>
+  <div className="comp-links">{url&&status!=='cancelled'&&<a className="comp-register" href={url} target="_blank" rel="noreferrer">Registration & tickets</a>}<small>{event.registration?.value||'Registration not verified'}{event.checked&&' · Checked '+event.checked}</small></div>
   <details className="comp-details"><summary>Schedule, divisions &amp; event details</summary>
    {event.address&&<p className="comp-address">{event.address}</p>}
    <div className="comp-detail-grid">
@@ -33,7 +33,7 @@ function CompetitionCard({event,saved,toggle}){
    </div>
    <FactGroup title="Additional information" fields={event.details} sources={event.sources}/>
    {event.notes&&<p className="muted">{event.notes}</p>}{event.registration?.note&&<p className="muted">{event.registration.note}</p>}
-   <div className="comp-source-list"><h4>Sources</h4>{(event.sources||[]).map(source=>safeCompetitionLink(source.url)?<a key={source.id} href={safeCompetitionLink(source.url)} target="_blank" rel="noreferrer">{source.label} ↗</a>:null)}</div>
+   <div className="comp-source-list"><h4>Sources</h4>{(event.sources||[]).map(source=>safeCompetitionLink(source.url)?<a key={source.id} href={safeCompetitionLink(source.url)} target="_blank" rel="noreferrer">{source.label}</a>:null)}</div>
   </details>
  </article>
 }
@@ -46,7 +46,7 @@ function SubmitCompetition(){
   <p className="muted">Paste an event link or the details you found. For a screenshot, attach the flyer directly in the Digital Newspapers ChatGPT project. ChatGPT researches the event and publishes the reviewed listing; raw submissions are not published.</p>
   <label htmlFor="competition-lead">Link or event notes</label>
   <textarea id="competition-lead" rows={3} maxLength={6000} value={lead} onChange={e=>{setLead(e.target.value);setMessage('')}} placeholder="Instagram link, gym name, approximate date, or any details you have…"/>
-  <div className="comp-submit-actions"><button type="button" onClick={copy}>Copy research request</button><a href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT ↗</a><button type="button" onClick={()=>setShowPrompt(v=>!v)}>{showPrompt?'Hide request':'Preview request'}</button></div>
+  <div className="comp-submit-actions"><button type="button" onClick={copy}>Copy research request</button><a href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT</a><button type="button" onClick={()=>setShowPrompt(v=>!v)}>{showPrompt?'Hide request':'Preview request'}</button></div>
   {showPrompt&&<textarea aria-label="Competition research request" rows={5} readOnly value={request} onFocus={e=>e.target.select()}/>}
   {message&&<p className="muted" role="status">{message}</p>}
  </details>
