@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T04:27:21.742143+00:00",
+  "updated": "2026-12-20T05:59:20.085474+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1254,6 +1254,15 @@
     ],
     "Gaming": [
       {
+        "title": "Street Brawl Hotfix - 12-19-2026",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463743392",
+        "source": "Steam · Official announcements",
+        "game": "Deadlock",
+        "date": "2026-12-20T04:47:53+00:00",
+        "summary": "[p] Street Brawl Hotfix: [/p][p][/p][p]- Seraphim Wings: No longer grants damage reduction while in the air[/p][p]- Celestial Blessing: Cooldown increased from 30s to 40s[/p][p]- Celestial…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Leaks indicate Rocket League may jump straight from UE3 to UE6 in March 2027 - Notebookcheck",
         "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOTW5LZkYydXpzaWpfc3hIdWZMUExiUkE0VnNNYlU0TTFCeElWbE56bjQwb0lHSENEOURVTThfbFNYSkVhWVU5Smlzd0VnVF94bm5YaVpvek5nRmh5ZTFkV2JqWnMwTDNtLVh4UG1lbUxlRmhhblFGNmNRM0otaFVZYXl2RXdqWFdqZlItbmpNUUNGWVFMbUlmcjA4eXFaV3Z3bG4zTnV0d3NNdmlvTzc2b3doRk1wLVRIN3Y0QmNn?oc=5",
         "source": "Notebookcheck",
@@ -1488,15 +1497,6 @@
         "game": "Counter-Strike 2",
         "date": "2026-11-19T00:57:59+00:00",
         "summary": "[p]\\[ MAPS ][/p][p]Cobblestone[/p] [p]Fixed some walkable ledges in long A[/p] [p]Fixed map issue that was loading an empty skybox[/p] [p]Fixed an audio blocker issue by…",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Ranked - Beta Season 2",
-        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643342973",
-        "source": "Steam · Official announcements",
-        "game": "Deadlock",
-        "date": "2026-11-05T19:58:14+00:00",
-        "summary": "[p] Today marks the end of our first Ranked Beta Season. Players who participated in Beta Season 1 will receive their commemorative Hideout plaque of…",
         "summaryType": "Publisher description"
       },
       {
@@ -1875,7 +1875,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T04:27:23.284765+00:00",
+    "updated": "2026-12-20T05:59:21.028580+00:00",
     "stale": false
   },
   "careerFeed": {
