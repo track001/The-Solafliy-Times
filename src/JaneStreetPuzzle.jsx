@@ -36,7 +36,7 @@ export default function JaneStreetPuzzle() {
   return <section className="panel jane-street-puzzle" aria-labelledby="jane-street-title">
     <div className="jsp-top">
       <div>
-        <h3 id="jane-street-title" className="jsp-brand"><img src={logo} alt="" width="24" height="24" onError={e=>{e.currentTarget.hidden=true;}}/> Jane Street Puzzles</h3>
+        <h3 id="jane-street-title" className="jsp-brand"><img key={logo} src={logo} alt="" width="24" height="24" onLoad={e=>{e.currentTarget.hidden=false;}} onError={e=>{e.currentTarget.hidden=true;}}/> Jane Street Puzzles</h3>
         <p className="muted jsp-intro">Logic, mathematics, and creative problem solving from the quantitative trading firm.</p>
       </div>
       <span className={'jsp-status'+(newlyDetected && current?' jsp-new':'')}>{!current?'Last verified':newlyDetected?'New puzzle detected':'Current puzzle'}</span>
