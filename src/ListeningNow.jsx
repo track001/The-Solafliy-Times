@@ -1,8 +1,18 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import {Music2,Play,ChevronDown,ExternalLink,Pause,RefreshCw} from 'lucide-react';
+
 import {subscribeAccount,getAccountSnapshot,loadListeningPicks,canEditListeningPicks,saveListeningPicks} from './accountStorage.js';
 import {publicEntries,parseDrafts} from './listeningLogic.js';
 import './listeningNow.css';
+const paths={
+ Music2:<><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></>,
+ Play:<path d="m8 5 12 7-12 7z"/>,
+ Pause:<><path d="M9 5v14M15 5v14"/></>,
+ ChevronDown:<path d="m6 9 6 6 6-6"/>,
+ ExternalLink:<><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v6H5V5h6"/></>,
+ RefreshCw:<><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5 10a7 7 0 0 1 12-5l3 3M4 16l3 3a7 7 0 0 0 12-5"/></>
+};
+const icon=name=>({size=16,...props})=><svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
+const Music2=icon('Music2'),Play=icon('Play'),Pause=icon('Pause'),ChevronDown=icon('ChevronDown'),ExternalLink=icon('ExternalLink'),RefreshCw=icon('RefreshCw');
 
 export default function ListeningNow({person,accent}){
   const account=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
