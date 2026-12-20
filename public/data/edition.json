@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T01:18:27.215771+00:00",
+  "updated": "2026-12-20T03:13:06.371119+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -563,19 +563,19 @@
     ],
     "Digital Signal Processing": [
       {
-        "title": "Channel-State-Aware Decoder Routing Using Conformal Prediction",
-        "url": "https://arxiv.org/abs/2612.27253",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "Research",
+        "title": "Implementing FM De-modulators with DSP",
+        "url": "https://www.dsprelated.com/showarticle/1824.php",
+        "source": "DSPRelated",
+        "date": "2026-12-19T18:27:25+00:00",
+        "lane": "Applied DSP",
+        "summary": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
         "category": "Digital Signal Processing",
-        "summary": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
-          "kind": "preprint",
+          "kind": "article",
           "concept": "Signals and systems",
-          "evidence": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet."
+          "evidence": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…"
         }
       },
       {
@@ -592,6 +592,22 @@
           "kind": "preprint",
           "concept": "Frequency analysis",
           "evidence": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios."
+        }
+      },
+      {
+        "title": "Channel-State-Aware Decoder Routing Using Conformal Prediction",
+        "url": "https://arxiv.org/abs/2612.27253",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-18T00:00:00-05:00",
+        "lane": "Research",
+        "category": "Digital Signal Processing",
+        "summary": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet.",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Signals and systems",
+          "evidence": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet."
         }
       },
       {
@@ -637,21 +653,6 @@
           "concept": "Phase and latency",
           "takeaway": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
           "question": "How would you handle the same phase requirement in a live system?"
-        }
-      },
-      {
-        "title": "ADC resolution and the ideal SNR limit",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
-        "source": "Analog Devices",
-        "category": "Digital Signal Processing",
-        "lane": "Hardware & FPGA",
-        "summary": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Quantization",
-          "takeaway": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
-          "question": "How much ideal SNR does one additional bit provide?"
         }
       }
     ],
@@ -1874,7 +1875,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T01:18:28.302223+00:00",
+    "updated": "2026-12-20T03:13:07.213658+00:00",
     "stale": false
   },
   "careerFeed": {
