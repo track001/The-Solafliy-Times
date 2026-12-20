@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T18:06:55.438102+00:00",
+  "updated": "2026-12-20T20:34:09.705809+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Vaclav Finek gets the better of David Navara in Prague",
+        "url": "https://en.chessbase.com/post/match-navara-finek-2026-report",
+        "source": "ChessBase",
+        "date": "Sun, 20 Dec 2026 20:00:00 GMT",
+        "lane": "",
+        "description": "In 2003, an 18-year-old David Navara defeated Viktor Korchnoi in the first of a long series of matches organised by the Prague Chess Society. Twenty-three years later, it was Navara's turn to face a promising teenager. On Thursday, 16-year-old Vaclav Finek beat his experienced compatriot 3½-2½ in a six-game rapid match which brought a long-standing tradition in the Czech capital to a close. | Photo: Anežka Kružíková",
+        "summary": "In 2003, an 18-year-old David Navara defeated Viktor Korchnoi in the first of a long series of matches organised by the Prague Chess Society. Twenty-three…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Shant Sargsyan takes first place at Karen Asrian Memorial",
         "url": "https://en.chessbase.com/post/karen-asrian-memorial-2026-report",
@@ -2011,7 +2024,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T18:06:56.154188+00:00",
+    "updated": "2026-12-20T20:34:10.608633+00:00",
     "stale": false
   },
   "careerFeed": {
