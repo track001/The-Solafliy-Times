@@ -53,9 +53,9 @@ export default function JaneStreetPuzzle() {
       </div>
     </div>
     {!current && <p className="muted jsp-notice" role="status">The latest check may be delayed or unavailable. Open Jane Street to confirm the current puzzle.</p>}
-    {materials&&(materials.sheets.length||materials.photos.length||materials.pdf)?<JaneStreetWorkspace key={puzzle.month+puzzle.title} materials={materials}/>:
+    {materials&&(materials.sheets.length||materials.photos.length||materials.pdf)?<JaneStreetWorkspace key={'materials:'+puzzle.month+puzzle.title} materials={materials}/>:
       pdf?<div className="jsp-material-fallback"><a className="jsp-inline-button" href={pdf} target="_blank" rel="noopener noreferrer">Original Printable PDF</a>{materialsFailed||rawMaterials?<p className="muted">Sheet previews are unavailable; open the original to print or save.</p>:<p className="muted" role="status">Loading printable sheets…</p>}</div>:null}
-    <details className="jsp-guide" key={puzzle.month+puzzle.title}>
+    <details className="jsp-guide" key={'hints:'+puzzle.month+puzzle.title}>
       <summary>Need a Hint? <span className="muted">Optional, no answers</span></summary>
       <p className="muted">{specific?'Thought prompts for this puzzle, not a verified solution.':'General problem-solving prompts until puzzle-specific guidance is reviewed.'} Try the puzzle first, then reveal only what you need.</p>
       {prompts.map(([heading,content],i)=><details className="jsp-hint" key={heading}><summary>Hint {i+1}: {heading}</summary><p>{content}</p></details>)}
