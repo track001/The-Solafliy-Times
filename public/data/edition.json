@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-19T17:30:33.214905+00:00",
+  "updated": "2026-12-20T00:23:16.636471+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "So and Erigaisi join Wijk aan Zee field as Sindarov and Firouzja withdraw",
+        "url": "https://en.chessbase.com/post/tata-steel-chess-2027-lineup",
+        "source": "ChessBase",
+        "date": "Sat, 19 Dec 2026 20:45:00 GMT",
+        "lane": "",
+        "description": "The Masters lineup for the 89th Tata Steel Chess Tournament has been finalised following the withdrawal of newly crowned world champion Javokhir Sindarov and Alireza Firouzja. Wesley So, Arjun Erigaisi (pictured) and Parham Maghsoodloo have joined the field, filling the two vacated places and the spot left open in November. Defending champion Nodirbek Abdusattorov, Vincent Keymer, Anish Giri and Levon Aronian are among those set to compete in Wijk aan Zee in January. | Photo: Nils Rohde / ChessBase",
+        "summary": "The Masters lineup for the 89th Tata Steel Chess Tournament has been finalised following the withdrawal of newly crowned world champion Javokhir Sindarov and Alireza…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Speed Chess Championship: Carlsen knocks out Abdusattorov",
         "url": "https://en.chessbase.com/post/speed-chess-ch-2026-carlsen-abdusattorov",
@@ -488,21 +501,6 @@
         }
       },
       {
-        "title": "Measuring generalization instead of fit",
-        "url": "https://developers.google.com/machine-learning/crash-course",
-        "source": "Google ML Crash Course",
-        "category": "Quantitative Finance",
-        "lane": "",
-        "summary": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Generalization",
-          "takeaway": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
-          "question": "What could cause the training and test losses to diverge?"
-        }
-      },
-      {
         "title": "Backtesting without look-ahead bias",
         "url": "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I/",
         "source": "QuantStart",
@@ -546,6 +544,21 @@
           "takeaway": "A probability distribution describes possible outcomes, not just their average. Comparing empirical tails with model assumptions can identify risk that a normal approximation misses.",
           "question": "Which sample quantile would you examine for rare large losses?"
         }
+      },
+      {
+        "title": "Working with a normal distribution",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html",
+        "source": "SciPy",
+        "category": "Quantitative Finance",
+        "lane": "",
+        "summary": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Statistical modeling",
+          "takeaway": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
+          "question": "What does a histogram or quantile plot reveal that the mean cannot?"
+        }
       }
     ],
     "Digital Signal Processing": [
@@ -579,21 +592,6 @@
           "kind": "preprint",
           "concept": "Frequency analysis",
           "evidence": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios."
-        }
-      },
-      {
-        "title": "The Butterworth filter tradeoff",
-        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.butter.html",
-        "source": "SciPy",
-        "category": "Digital Signal Processing",
-        "lane": "Applied DSP",
-        "summary": "A Butterworth design has a maximally flat passband. Increasing order steepens its transition, but numerical stability and implementation cost also matter.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Filter design",
-          "takeaway": "A Butterworth design has a maximally flat passband. Increasing order steepens its transition, but numerical stability and implementation cost also matter.",
-          "question": "Compare the frequency response of a second-order and sixth-order low-pass filter."
         }
       },
       {
@@ -639,6 +637,21 @@
           "concept": "Phase and latency",
           "takeaway": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
           "question": "How would you handle the same phase requirement in a live system?"
+        }
+      },
+      {
+        "title": "ADC resolution and the ideal SNR limit",
+        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
+        "source": "Analog Devices",
+        "category": "Digital Signal Processing",
+        "lane": "Hardware & FPGA",
+        "summary": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Quantization",
+          "takeaway": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
+          "question": "How much ideal SNR does one additional bit provide?"
         }
       }
     ],
@@ -708,21 +721,6 @@
         }
       },
       {
-        "title": "The analog front end before digital processing",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
-        "source": "Analog Devices",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Data acquisition",
-          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
-        }
-      },
-      {
         "title": "Reading an FPGA timing path",
         "url": "https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Timing-Path-Details",
         "source": "AMD Vivado documentation",
@@ -736,10 +734,51 @@
           "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
           "question": "How could inserting a pipeline stage improve setup timing?"
         }
+      },
+      {
+        "title": "Clock domains and safe crossings",
+        "url": "https://docs.amd.com/api/khub/documents/du8QRxSeuzL5M3yxyVRWNA/content",
+        "source": "AMD Vivado documentation",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Clock-domain crossing",
+          "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
+          "question": "Why is synchronizing every bit independently not enough for a data bus?"
+        }
       }
     ],
     "The Human Element": [],
     "Competition Climbing": [
+      {
+        "title": "New Utah V15 Has One of the Hardest Moves in the World",
+        "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
+        "source": "Gripped",
+        "date": "Sat, 19 Dec 2026 20:14:10 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon</p>\n<p>The post <a href=\"https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/\">New Utah V15 Has One of the Hardest Moves in the World</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
+        "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
+        "source": "Gripped",
+        "date": "Thu, 17 Dec 2026 18:56:47 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world</p>\n<p>The post <a href=\"https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/\">Mountain Author Ed Douglas Talks Writing and Climbing</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Douglas touched base with David Smart this fall to talk writing, books, climbing and more, listen below.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "New 300-metre M6 Up Snowy North Face in Italy",
         "url": "https://gripped.com/news/new-300-metre-m6-up-snowy-north-face-in-italy/",
@@ -774,19 +813,6 @@
         "lane": "Culture & industry",
         "description": "<p>Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation</p>\n<p>The post <a href=\"https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/\">Climbing Fighting for a Place at 2032 Olympics</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Climbing has not yet been confirmed for the Brisbane 2032 Olympic Games, but it remains in the running.",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
-        "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
-        "source": "Gripped",
-        "date": "Thu, 17 Dec 2026 18:56:47 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world</p>\n<p>The post <a href=\"https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/\">Mountain Author Ed Douglas Talks Writing and Climbing</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Douglas touched base with David Smart this fall to talk writing, books, climbing and more, listen below.",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -856,18 +882,6 @@
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "New 700-metre M6+ Alpine Climb in Italy",
-        "url": "https://gripped.com/news/new-700-metre-m6-alpine-climb-in-italy/",
-        "source": "Gripped",
-        "date": "Tue, 15 Dec 2026 15:46:07 +0000",
-        "lane": "Culture & industry",
-        "summary": "A new alpine mixed line has been climbed on the south face of Grandes Murailles in Italy’s Aosta Valley.",
-        "bullets": [],
-        "summaryType": "Technical source excerpt",
-        "summaryStatus": "Source text retrieved",
-        "excerptVersion": 2
       },
       {
         "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
@@ -992,6 +1006,18 @@
         "date": "Thu, 10 Dec 2026 19:21:07 +0000",
         "lane": "Culture & industry",
         "summary": "Salt Lake City — December 10, 2026 — USA Climbing is introducing Try Climbing, a new campaign that connects first-time visitors with free or 50%…",
+        "bullets": [],
+        "summaryType": "Technical source excerpt",
+        "summaryStatus": "Source text retrieved",
+        "excerptVersion": 2
+      },
+      {
+        "title": "New 700-metre M6+ Alpine Climb in Italy",
+        "url": "https://gripped.com/news/new-700-metre-m6-alpine-climb-in-italy/",
+        "source": "Gripped",
+        "date": "Tue, 15 Dec 2026 15:46:07 +0000",
+        "lane": "Culture & industry",
+        "summary": "A new alpine mixed line has been climbed on the south face of Grandes Murailles in Italy’s Aosta Valley.",
         "bullets": [],
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
@@ -1204,25 +1230,25 @@
     ],
     "Speedcubing": [
       {
+        "title": "Ezra Hirschi Solves 62 of 64 Cubes Blindfolded, Moves to WR2",
+        "url": "https://www.speedcubersdigest.com/p/ezra-hirschi-solves-62-of-64-cubes",
+        "source": "Speedcuber's Digest",
+        "date": "2026-12-19T18:30:21+00:00",
+        "summary": "The Swiss cuber sets a new European record, passing Andrew Tao less than three weeks after he took second in the world."
+      },
+      {
+        "title": "Teodor Zajder Breaks 2×2 World Record with 0.83 Average",
+        "url": "https://www.speedcubersdigest.com/p/teodor-zajder-breaks-22-world-record",
+        "source": "Speedcuber's Digest",
+        "date": "2026-12-19T18:08:47+00:00",
+        "summary": "The Polish speedcuber takes sole possession of the record just two weeks before four-pad timing becomes mandatory."
+      },
+      {
         "title": "The Weekend Preview: December 18-20, 2026",
         "url": "https://www.speedcubersdigest.com/p/the-weekend-preview-december-18-20",
         "source": "Speedcuber's Digest",
         "date": "2026-12-18T01:00:28+00:00",
         "summary": "Wang and Geng are entered in both Hangzhou and Dongguan, Dullemond goes for a fifth straight Dutch title, and Pakistan holds its first national championship."
-      },
-      {
-        "title": "What Changes at Your First WCA Competition of 2027?",
-        "url": "https://www.speedcubersdigest.com/p/what-changes-at-your-first-wca-competition",
-        "source": "Speedcuber's Digest",
-        "date": "2026-12-16T19:03:36+00:00",
-        "summary": "The WCA tightened its scramble secrecy rules, clarified which single breaks a tie in Dual Rounds, and more."
-      },
-      {
-        "title": "The Weekend Wrap: December 11-13, 2026",
-        "url": "https://www.speedcubersdigest.com/p/the-weekend-wrap-december-11-13-2026",
-        "source": "Speedcuber's Digest",
-        "date": "2026-12-16T01:35:01+00:00",
-        "summary": "Eggins reclaims the 3BLD world record, Feng ends Zemdegs’ 17-year run in 5×5, and Rush breaks 6 seconds twice in Cape Town."
       }
     ],
     "Gaming": [
@@ -1566,21 +1592,6 @@
         }
       },
       {
-        "title": "How language models learn representations",
-        "url": "https://huggingface.co/learn/llm-course/chapter1/8",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Training",
-          "takeaway": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-          "question": "What would you compare when deciding whether to fine-tune a model?"
-        }
-      },
-      {
         "title": "Why transformers use attention",
         "url": "https://huggingface.co/learn/llm-course/en/chapter1/4",
         "source": "Hugging Face Course",
@@ -1593,6 +1604,21 @@
           "concept": "Architecture",
           "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
           "question": "How does the meaning of a token change with its surrounding words?"
+        }
+      },
+      {
+        "title": "From tokens to model outputs",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Inference",
+          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+          "question": "Where could tokenization introduce errors?"
         }
       }
     ]
@@ -1613,14 +1639,6 @@
         "start": "2026-12-07",
         "end": "2026-12-28",
         "recurring": true,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
-        "title": "Kings of Chess : Premier Dec 19 – Tallyn’s Reach Library",
-        "city": "Aurora",
-        "start": "2026-12-19",
-        "end": "2026-12-19",
-        "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
@@ -1856,7 +1874,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-19T17:30:34.152265+00:00",
+    "updated": "2026-12-20T00:23:17.328199+00:00",
     "stale": false
   },
   "careerFeed": {
