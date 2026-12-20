@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "The Solafliy Times",
+  "short_name": "Solafliy Times",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111c30",
+  "theme_color": "#111c30",
+  "icons": [
+    {
+      "src": "job-watch-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "job-watch-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
