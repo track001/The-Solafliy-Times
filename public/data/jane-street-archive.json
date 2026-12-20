@@ -1,67 +1,932 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-20",
-  "complete": false,
+  "complete": true,
+  "checkedAt": "2026-12-20T09:17:06+00:00",
+  "fullCheckedAt": "2026-12-20T09:17:06+00:00",
   "items": [
     {
-      "month": "2026-12",
       "title": "Shadowboxing",
       "puzzleUrl": "https://www.janestreet.com/puzzles/current-puzzle/",
-      "solutionUrl": null
+      "solutionUrl": null,
+      "month": "2026-12"
     },
     {
-      "month": "2026-11",
       "title": "Pressure Points",
       "puzzleUrl": "https://www.janestreet.com/puzzles/pressure-points-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/pressure-points-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/pressure-points-solution",
+      "month": "2026-11"
     },
     {
-      "month": "2026-10",
       "title": "It's a Metric, Too",
       "puzzleUrl": "https://www.janestreet.com/puzzles/it-s-a-metric-too-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/it-s-a-metric-too-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/it-s-a-metric-too-solution",
+      "month": "2026-10"
     },
     {
-      "month": "2026-09",
       "title": "Hint Singles",
       "puzzleUrl": "https://www.janestreet.com/puzzles/hint-singles-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/hint-singles-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/hint-singles-solution",
+      "month": "2026-09"
     },
     {
-      "month": "2026-08",
       "title": "Andy's Afternoon Amble",
       "puzzleUrl": "https://www.janestreet.com/puzzles/andys-afternoon-amble-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/andys-afternoon-amble-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/andys-afternoon-amble-solution",
+      "month": "2026-08"
     },
     {
-      "month": "2026-07",
       "title": "‘Pent-Up’ Frustration 3 / Knight Moves 7",
       "puzzleUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-3-knight-moves-7-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-3-knight-moves-7-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-3-knight-moves-7-solution",
+      "month": "2026-07"
     },
     {
-      "month": "2026-06",
       "title": "Regional Artwork",
       "puzzleUrl": "https://www.janestreet.com/puzzles/regional-artwork-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/regional-artwork-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/regional-artwork-solution",
+      "month": "2026-06"
     },
     {
-      "month": "2026-05",
       "title": "Arch Madness",
       "puzzleUrl": "https://www.janestreet.com/puzzles/arch-madness-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/arch-madness-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/arch-madness-solution",
+      "month": "2026-05"
     },
     {
-      "month": "2026-04",
       "title": "Can U Dig It?",
       "puzzleUrl": "https://www.janestreet.com/puzzles/can-u-dig-it-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/can-u-dig-it-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/can-u-dig-it-solution",
+      "month": "2026-04"
     },
     {
-      "month": "2026-03",
       "title": "Planetary Parade",
       "puzzleUrl": "https://www.janestreet.com/puzzles/planetary-parade-index/",
-      "solutionUrl": "https://www.janestreet.com/puzzles/planetary-parade-solution"
+      "solutionUrl": "https://www.janestreet.com/puzzles/planetary-parade-solution",
+      "month": "2026-03"
+    },
+    {
+      "title": "Subtiles 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/subtiles-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/subtiles-2-solution",
+      "month": "2026-02"
+    },
+    {
+      "title": "Timely Journey",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/timely-journey-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/timely-journey-solution",
+      "month": "2026-01"
+    },
+    {
+      "title": "Robot Javelin",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-javelin-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-javelin-solution",
+      "month": "2025-12"
+    },
+    {
+      "title": "Shut the Box",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/shut-the-box-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/shut-the-box-solution",
+      "month": "2025-11"
+    },
+    {
+      "title": "Robot Baseball",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-baseball-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-baseball-solution",
+      "month": "2025-10"
+    },
+    {
+      "title": "Hooks 11",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-11-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-11-solution",
+      "month": "2025-09"
+    },
+    {
+      "title": "Dogs Playing Poker",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/dogs-playing-poker-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/dogs-playing-poker-solution",
+      "month": "2025-08"
+    },
+    {
+      "title": "Robot Road Trip",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-road-trip-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-road-trip-solution",
+      "month": "2025-07"
+    },
+    {
+      "title": "Some Ones, Somewhere",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/some-ones-somewhere-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/some-ones-somewhere-solution",
+      "month": "2025-06"
+    },
+    {
+      "title": "Number Cross 5",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/number-cross-5-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/number-cross-5-solution",
+      "month": "2025-05"
+    },
+    {
+      "title": "Sum One, Somewhere",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/sum-one-somewhere-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/sum-one-somewhere-solution",
+      "month": "2025-04"
+    },
+    {
+      "title": "Hall of Mirrors 3",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hall-of-mirrors-3-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hall-of-mirrors-3-solution",
+      "month": "2025-03"
+    },
+    {
+      "title": "Top Score (Give or Take)",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/top-score-give-or-take-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/top-score-give-or-take-solution",
+      "month": "2025-02"
+    },
+    {
+      "title": "Somewhat Square Sudoku",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/somewhat-square-sudoku-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/somewhat-square-sudoku-solution",
+      "month": "2025-01"
+    },
+    {
+      "title": "Games Night!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/games-night-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/games-night-solution",
+      "month": "2024-12"
+    },
+    {
+      "title": "Beside the Point",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/beside-the-point-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/beside-the-point-solution",
+      "month": "2024-11"
+    },
+    {
+      "title": "Knight Moves 6",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/knight-moves-6-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/knight-moves-6-solution",
+      "month": "2024-10"
+    },
+    {
+      "title": "Fences 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/fences-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/fences-2-solution",
+      "month": "2024-09"
+    },
+    {
+      "title": "Tree-edge Triage",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tree-edge-triage-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tree-edge-triage-solution",
+      "month": "2024-08"
+    },
+    {
+      "title": "Many Happy Returns",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/many-happy-returns-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/many-happy-returns-solution",
+      "month": "2024-07"
+    },
+    {
+      "title": "Altered States 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/altered-states-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/altered-states-2-solution",
+      "month": "2024-06"
+    },
+    {
+      "title": "Number Cross 4",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/number-cross-4-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/number-cross-4-solution",
+      "month": "2024-05"
+    },
+    {
+      "title": "Robot Capture-the-Flag",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-capture-the-flag-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-capture-the-flag-solution",
+      "month": "2024-04"
+    },
+    {
+      "title": "Hooks 10",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-10-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-10-solution",
+      "month": "2024-03"
+    },
+    {
+      "title": "Some Off Square",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/some-off-square-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/some-off-square-solution",
+      "month": "2024-02"
+    },
+    {
+      "title": "Some F Squares",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/some-f-squares-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/some-f-squares-solution",
+      "month": "2024-01"
+    },
+    {
+      "title": "Hall of Mirrors 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hall-of-mirrors-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hall-of-mirrors-2-solution",
+      "month": "2023-12"
+    },
+    {
+      "title": "Knight Moves 5",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/knight-moves-5-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/knight-moves-5-solution",
+      "month": "2023-11"
+    },
+    {
+      "title": "A Weird Tour",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/a-weird-tour-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/a-weird-tour-solution",
+      "month": "2023-10"
+    },
+    {
+      "title": "Getting from a to b",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/getting-from-a-to-b-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/getting-from-a-to-b-solution",
+      "month": "2023-09"
+    },
+    {
+      "title": "Single-Cross 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/single-cross-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/single-cross-2-solution",
+      "month": "2023-08"
+    },
+    {
+      "title": "Choco Banana",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/choco-banana-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/choco-banana-solution",
+      "month": "2023-07"
+    },
+    {
+      "title": "Hooks 9",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-9-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-9-solution",
+      "month": "2023-06"
+    },
+    {
+      "title": "Game Night!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/game-night-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/game-night-solution",
+      "month": "2023-05"
+    },
+    {
+      "title": "Arc-edge Acreage",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/arc-edge-acreage-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/arc-edge-acreage-solution",
+      "month": "2023-04"
+    },
+    {
+      "title": "Robot Long Jump",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-long-jump-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-long-jump-solution",
+      "month": "2023-03"
+    },
+    {
+      "title": "Twenty Four Seven (Four-in-One)",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-four-in-one-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-four-in-one-solution",
+      "month": "2023-02"
+    },
+    {
+      "title": "Lesses More",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/lesses-more-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/lesses-more-solution",
+      "month": "2023-01"
+    },
+    {
+      "title": "Die Agony",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/die-agony-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/die-agony-solution",
+      "month": "2022-12"
+    },
+    {
+      "title": "'Pent-up' Frustration 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-2-solution",
+      "month": "2022-11"
+    },
+    {
+      "title": "The Marshy Mess",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/the-marshy-mess-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/the-marshy-mess-solution",
+      "month": "2022-10"
+    },
+    {
+      "title": "Pair Dance 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/pair-dance-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/pair-dance-2-solution",
+      "month": "2022-09"
+    },
+    {
+      "title": "New York Minute",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/new-york-minute-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/new-york-minute-solution",
+      "month": "2022-08"
+    },
+    {
+      "title": "Andy's Morning Stroll",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/andys-morning-stroll-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/andys-morning-stroll-solution",
+      "month": "2022-07"
+    },
+    {
+      "title": "Block Party 4",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/block-party-4-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/block-party-4-solution",
+      "month": "2022-06"
+    },
+    {
+      "title": "Robot Updated Swimming Trials",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-updated-swimming-trials-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-updated-swimming-trials-solution",
+      "month": "2022-05"
+    },
+    {
+      "title": "Almost Magic",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/almost-magic-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/almost-magic-solution",
+      "month": "2022-04"
+    },
+    {
+      "title": "The Hidden Warning",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/the-hidden-warning-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/the-hidden-warning-solution",
+      "month": "2022-03"
+    },
+    {
+      "title": "Eldrow",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/eldrow-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/eldrow-solution",
+      "month": "2022-02"
+    },
+    {
+      "title": "Hooks 8",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-8-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-8-solution",
+      "month": "2022-01"
+    },
+    {
+      "title": "Robot Archery",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-archery-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-archery-solution",
+      "month": "2021-12"
+    },
+    {
+      "title": "Split Division 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/split-division-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/split-division-2-solution",
+      "month": "2021-11"
+    },
+    {
+      "title": "Robot Swimming Trials",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-swimming-trials-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-swimming-trials-solution",
+      "month": "2021-10"
+    },
+    {
+      "title": "Knight Moves 4",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/knight-moves-4-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/knight-moves-4-solution",
+      "month": "2021-09"
+    },
+    {
+      "title": "Robot Tug-of-War",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-tug-of-war-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-tug-of-war-solution",
+      "month": "2021-08"
+    },
+    {
+      "title": "It's Symmetric 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/it-s-symmetric-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/it-s-symmetric-2-solution",
+      "month": "2021-07"
+    },
+    {
+      "title": "Robot Weightlifting",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/robot-weightlifting-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/robot-weightlifting-solution",
+      "month": "2021-06"
+    },
+    {
+      "title": "Past Tens",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/past-tens-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/past-tens-solution",
+      "month": "2021-05"
+    },
+    {
+      "title": "Bracketology 101",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/bracketology-101-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/bracketology-101-solution",
+      "month": "2021-04"
+    },
+    {
+      "title": "Tit for Tat",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tit-for-tat-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tit-for-tat-solution",
+      "month": "2021-03"
+    },
+    {
+      "title": "Hooks #7",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-7-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-7-solution",
+      "month": "2021-02"
+    },
+    {
+      "title": "Figurine Figuring",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/figurine-figuring-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/figurine-figuring-solution",
+      "month": "2021-01"
+    },
+    {
+      "title": "Twenty Four Seven 2-by-2 #2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-2-by-2-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-2-by-2-2-solution",
+      "month": "2020-12"
+    },
+    {
+      "title": "Candy Collectors",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/candy-collectors-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/candy-collectors-solution",
+      "month": "2020-10"
+    },
+    {
+      "title": "Tangled!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tangled-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tangled-solution",
+      "month": "2020-09"
+    },
+    {
+      "title": "Study and Ponder",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/study-and-ponder-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/study-and-ponder-solution",
+      "month": "2020-08"
+    },
+    {
+      "title": "What a Trit!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/what-a-trit-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/what-a-trit-solution",
+      "month": "2020-07"
+    },
+    {
+      "title": "Circle Time",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/circle-time-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/circle-time-solution",
+      "month": "2020-06"
+    },
+    {
+      "title": "Expelled",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/expelled-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/expelled-solution",
+      "month": "2020-05"
+    },
+    {
+      "title": "Triads",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/triads-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/triads-solution",
+      "month": "2020-04"
+    },
+    {
+      "title": "Single-Cross",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/single-cross-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/single-cross-solution",
+      "month": "2020-02"
+    },
+    {
+      "title": "Alter/Nate",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/alter-nate-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/alter-nate-solution",
+      "month": "2020-01"
+    },
+    {
+      "title": "Poetry in Motion",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/poetry-in-motion-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/poetry-in-motion-solution",
+      "month": "2019-12"
+    },
+    {
+      "title": "Hooks #6",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-6-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-6-solution",
+      "month": "2019-11"
+    },
+    {
+      "title": "Tri, Tri Again, Again",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tri-tri-again-again-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tri-tri-again-again-solution",
+      "month": "2019-10"
+    },
+    {
+      "title": "Block Party 3",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/block-party-3-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/block-party-3-solution",
+      "month": "2019-09"
+    },
+    {
+      "title": "Knight Moves 3",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/knight-moves-3-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/knight-moves-3-solution",
+      "month": "2019-08"
+    },
+    {
+      "title": "Scraggle",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/scraggle-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/scraggle-solution",
+      "month": "2019-07"
+    },
+    {
+      "title": "Hooks #5",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-5-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-5-solution",
+      "month": "2019-06"
+    },
+    {
+      "title": "Disassembled Rainbow Bagel",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/disassembled-rainbow-bagel-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/disassembled-rainbow-bagel-solution",
+      "month": "2019-05"
+    },
+    {
+      "title": "Remote Sudoku",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/remote-sudoku-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/remote-sudoku-solution",
+      "month": "2019-04"
+    },
+    {
+      "title": "Twenty Four Seven 2-by-2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-2-by-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-2-by-2-solution",
+      "month": "2019-03"
+    },
+    {
+      "title": "Tile and Trouble 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tile-and-trouble-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tile-and-trouble-2-solution",
+      "month": "2019-02"
+    },
+    {
+      "title": "Fences",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/fences-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/fences-solution",
+      "month": "2019-01"
+    },
+    {
+      "title": "Block Party 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/block-party-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/block-party-2-solution",
+      "month": "2018-12"
+    },
+    {
+      "title": "'Pent-up' Frustration",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-solution",
+      "month": "2018-11"
+    },
+    {
+      "title": "Subtiles",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/subtiles-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/subtiles-solution",
+      "month": "2018-10"
+    },
+    {
+      "title": "Spiral Region",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/spiral-region-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/spiral-region-solution",
+      "month": "2018-09"
+    },
+    {
+      "title": "Hooks #4",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-4-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-4-solution",
+      "month": "2018-08"
+    },
+    {
+      "title": "Triangle Math",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/triangle-math-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/triangle-math-solution",
+      "month": "2018-07"
+    },
+    {
+      "title": "Twenty Four Seven",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/twenty-four-seven-solution",
+      "month": "2018-06"
+    },
+    {
+      "title": "Swing Time 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/swing-time-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/swing-time-2-solution",
+      "month": "2018-05"
+    },
+    {
+      "title": "Where in the World?",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/where-in-the-world-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/where-in-the-world-solution",
+      "month": "2018-04"
+    },
+    {
+      "title": "It’s Symmetric!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/it-s-symmetric-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/it-s-symmetric-solution",
+      "month": "2018-03"
+    },
+    {
+      "title": "Hooks #3",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-3-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-3-solution",
+      "month": "2018-02"
+    },
+    {
+      "title": "Rather Square Sudoku",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/rather-square-sudoku-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/rather-square-sudoku-solution",
+      "month": "2018-01"
+    },
+    {
+      "title": "Crosswords",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/crosswords-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/crosswords-solution",
+      "month": "2017-12"
+    },
+    {
+      "title": "Block Party",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/block-party-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/block-party-solution",
+      "month": "2017-11"
+    },
+    {
+      "title": "Turn-based Strategy Game",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/turn-based-strategy-game-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/turn-based-strategy-game-solution",
+      "month": "2017-10"
+    },
+    {
+      "title": "Square Run",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/square-run-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/square-run-solution",
+      "month": "2017-09"
+    },
+    {
+      "title": "Middlylinks",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/middlylinks-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/middlylinks-solution",
+      "month": "2017-08"
+    },
+    {
+      "title": "Split Division",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/split-division-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/split-division-solution",
+      "month": "2017-07"
+    },
+    {
+      "title": "Well Well Well...",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/well-well-well-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/well-well-well-solution",
+      "month": "2017-06"
+    },
+    {
+      "title": "KenKen (Concatenated)",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/kenken-concatenated-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/kenken-concatenated-solution",
+      "month": "2017-05"
+    },
+    {
+      "title": "Knight Moves #2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/knight-moves-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/knight-moves-2-solution",
+      "month": "2017-04"
+    },
+    {
+      "title": "Birthday Bash",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/birthday-bash-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/birthday-bash-solution",
+      "month": "2017-03"
+    },
+    {
+      "title": "What About Bob?",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/what-about-bob-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/what-about-bob-solution",
+      "month": "2017-02"
+    },
+    {
+      "title": "Hex-agony #2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hex-agony-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hex-agony-2-solution",
+      "month": "2017-01"
+    },
+    {
+      "title": "Star Search",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/star-search-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/star-search-solution",
+      "month": "2016-12"
+    },
+    {
+      "title": "The Wright Stuff",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/the-wright-stuff-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/the-wright-stuff-solution",
+      "month": "2016-11"
+    },
+    {
+      "title": "Tri, Tri Again",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tri-tri-again-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tri-tri-again-solution",
+      "month": "2016-10"
+    },
+    {
+      "title": "Chess Dance",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/chess-dance-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/chess-dance-solution",
+      "month": "2016-09"
+    },
+    {
+      "title": "Swing Time",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/swing-time-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/swing-time-solution",
+      "month": "2016-08"
+    },
+    {
+      "title": "Number Cross #3",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/number-cross-3-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/number-cross-3-solution",
+      "month": "2016-07"
+    },
+    {
+      "title": "Get Out The Vote",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/get-out-the-vote-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/get-out-the-vote-solution",
+      "month": "2016-06"
+    },
+    {
+      "title": "Hooks #2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-2-solution",
+      "month": "2016-05"
+    },
+    {
+      "title": "Long. Journey",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/long-journey-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/long-journey-solution",
+      "month": "2016-04"
+    },
+    {
+      "title": "Knight Moves",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/knight-moves-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/knight-moves-solution",
+      "month": "2016-03"
+    },
+    {
+      "title": "Travel Agent",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/travel-agent-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/travel-agent-solution",
+      "month": "2016-02"
+    },
+    {
+      "title": "Professor Rando Redux",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/professor-rando-redux-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/professor-rando-redux-solution",
+      "month": "2016-01"
+    },
+    {
+      "title": "Professor Rando",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/professor-rando-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/professor-rando-solution",
+      "month": "2015-12"
+    },
+    {
+      "title": "Pair Dance",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/pair-dance-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/pair-dance-solution",
+      "month": "2015-11"
+    },
+    {
+      "title": "Hex-agony",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hex-agony-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hex-agony-solution",
+      "month": "2015-10"
+    },
+    {
+      "title": "Think Of The Children!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/think-of-the-children-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/think-of-the-children-solution",
+      "month": "2015-09"
+    },
+    {
+      "title": "Number Cross 2",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/number-cross-2-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/number-cross-2-solution",
+      "month": "2015-08"
+    },
+    {
+      "title": "Good Chemistry",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/good-chemistry-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/good-chemistry-solution",
+      "month": "2015-07"
+    },
+    {
+      "title": "Polymath",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/polymath-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/polymath-solution",
+      "month": "2015-06"
+    },
+    {
+      "title": "Tic Tac Oh...",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tic-tac-oh-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tic-tac-oh-solution",
+      "month": "2015-05"
+    },
+    {
+      "title": "Hall of Mirrors",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hall-of-mirrors-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hall-of-mirrors-solution",
+      "month": "2015-04"
+    },
+    {
+      "title": "Ticker Treat",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/ticker-treat-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/ticker-treat-solution",
+      "month": "2015-03"
+    },
+    {
+      "title": "Oh CHUTE!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/oh-chute-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/oh-chute-solution",
+      "month": "2015-02"
+    },
+    {
+      "title": "OH SHOOT!",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/oh-shoot-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/oh-shoot-solution",
+      "month": "2015-01"
+    },
+    {
+      "title": "Deck the Cards",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/deck-the-cards-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/deck-the-cards-solution",
+      "month": "2014-12"
+    },
+    {
+      "title": "Wrong Division",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/wrong-division-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/wrong-division-solution",
+      "month": "2014-11"
+    },
+    {
+      "title": "Minesweeping",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/minesweeping-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/minesweeping-solution",
+      "month": "2014-10"
+    },
+    {
+      "title": "Superflip",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/superflip-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/superflip-solution",
+      "month": "2014-09"
+    },
+    {
+      "title": "Number Cross",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/number-cross-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/number-cross-solution",
+      "month": "2014-08"
+    },
+    {
+      "title": "Chain Reaction",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/chain-reaction-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/chain-reaction-solution",
+      "month": "2014-07"
+    },
+    {
+      "title": "Question Mark",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/question-mark-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/question-mark-solution",
+      "month": "2014-06"
+    },
+    {
+      "title": "Tile and Trouble",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/tile-and-trouble-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/tile-and-trouble-solution",
+      "month": "2014-05"
+    },
+    {
+      "title": "Chess Pains – White To Move",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/chess-pains-white-to-move-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/chess-pains-white-to-move-solution",
+      "month": "2014-04"
+    },
+    {
+      "title": "Altered States",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/altered-states-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/altered-states-solution",
+      "month": "2014-03"
+    },
+    {
+      "title": "Hooks",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hooks-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hooks-solution",
+      "month": "2014-02"
+    },
+    {
+      "title": "Sum of Squares",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/sum-of-squares-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/sum-of-squares-solution",
+      "month": "2014-01"
     }
   ]
 }
