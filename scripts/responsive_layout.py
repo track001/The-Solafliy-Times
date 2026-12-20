@@ -868,6 +868,13 @@ def main():
                 except Exception as exc:
                     failures.append(f"Job application tracker: {exc}")
                     print(f"FAIL {failures[-1]}", flush=True)
+                try:
+                    from toolbelt_browser import check_toolbelt
+                    check_toolbelt(browser,url,check_width)
+                except Exception as exc:
+                    import traceback
+                    failures.append(f"Toolbelt: {exc}\n{traceback.format_exc()}")
+                    print(f"FAIL {failures[-1]}", flush=True)
                 browser.close()
                 if failures:
                     raise AssertionError("\n".join(failures))

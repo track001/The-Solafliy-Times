@@ -1,0 +1,181 @@
+"""Real browser file transforms, isolated account fixtures, and mocked external providers."""
+import base64
+import json
+import re
+import time
+import zipfile
+from urllib.parse import parse_qs
+from pathlib import Path
+from playwright.sync_api import expect
+
+def check_toolbelt(browser,url,check_width):
+    camera = "The-Solafliy-Times" in url
+    job_title = "Electrical Engineer" if camera else "Cyber Engineer"
+    overleaf_posts=[]
+    user={"id":"00000000-0000-4000-8000-000000000001","email":"toolbelt-fixture@example.test"}
+    claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
+    session={"access_token":"fixture."+claims+".fixture","user":user}
+    rows={}
+    uploaded={}
+    context=browser.new_context(viewport={"width":390,"height":900},reduced_motion="reduce",accept_downloads=True)
+    context.add_init_script("sessionStorage.setItem("+json.dumps("newspaper-session:solafliy" if camera else "newspaper-session:ti")+","+json.dumps(json.dumps(session))+")")
+    cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, DELETE, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer, x-upsert"}
+    def mock(route):
+        r=route.request
+        if r.method=="OPTIONS":
+            route.fulfill(status=204,headers=cors)
+        elif r.url=="https://www.overleaf.com/docs":
+            assert r.method=="POST", r.method
+            overleaf_posts.append(parse_qs(r.post_data)["snip"][0])
+            route.fulfill(status=200,body="<html>Overleaf import fixture</html>",content_type="text/html")
+        elif "api.datamuse.com/words" in r.url:
+            route.fulfill(json=[{"word":"nostalgia","defs":["n\tlonging for the past"]}],headers=cors)
+        elif "boards-api.greenhouse.io" in r.url:
+            route.fulfill(json={"jobs":[{"title":job_title,"location":{"name":"Colorado Springs"},"absolute_url":"https://example.test/fixture-job","updated_at":"2026-12-20"}]},headers=cors)
+        elif "www.ebi.ac.uk/europepmc" in r.url:
+            route.fulfill(json={"resultList":{"result":[{"title":"Fixture open article","isOpenAccess":"Y","pmcid":"PMC1234","authorString":"Researcher","pubYear":"2026"}]}},headers=cors)
+        elif "newspaper-toolbelt-recipe" in r.url:
+            route.fulfill(json={"recipe":{"name":"Fixture rice","ingredients":["1 cup rice"],"steps":["Cook rice"],"yield":"2","time":"PT15M"},"source":"https://www.recipetineats.com/rice/"},headers=cors)
+        elif "/storage/v1/object/list/" in r.url:
+            route.fulfill(json=[{"name":n,"id":"fixture","created_at":"2026-12-20"} for n in uploaded],headers=cors)
+        elif "/storage/v1/object/sign/" in r.url:
+            n=r.url.split("/")[-1]
+            assert n in uploaded
+            route.fulfill(json={"signedURL":"/object/sign/ti-toolbelt-pdfs/"+user["id"]+"/"+n+"?token=fixture-signature"},headers=cors)
+        elif "/storage/v1/object/ti-toolbelt-pdfs/" in r.url and r.method=="POST":
+            n=r.url.split("/")[-1]
+            assert r.post_data_buffer.startswith(b"%PDF-")
+            uploaded[n]=r.post_data_buffer
+            route.fulfill(json={"Key":n},headers=cors)
+        elif "/storage/v1/object/ti-toolbelt-pdfs" in r.url and r.method=="DELETE":
+            for n in r.post_data_json["prefixes"]: uploaded.pop(n.split("/")[-1])
+            route.fulfill(json=[],headers=cors)
+        elif "/rest/v1/rpc/newspaper_account_access" in r.url:
+            route.fulfill(json=True,headers=cors)
+        elif "/auth/v1/user" in r.url:
+            route.fulfill(json=user,headers=cors)
+        elif "/rest/v1/newspaper_desk" in r.url and r.method=="GET":
+            route.fulfill(json=[{"item_key":k,"payload":{"value":v}} for k,v in rows.items()],headers=cors)
+        elif "/rest/v1/newspaper_desk" in r.url and r.method=="POST":
+            for item in r.post_data_json: rows[item["item_key"]]=item["payload"]["value"]
+            route.fulfill(status=201,body="",headers=cors)
+        elif "dwamdstream102.akamaized.net" in r.url:
+            route.fulfill(status=200,body="#EXTM3U\n#EXT-X-VERSION:3\n",headers={**cors,"Content-Type":"application/vnd.apple.mpegurl"})
+        else: route.abort()
+    context.route("https://**/*",mock)
+    context.route("**/data/careers.json*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","jobs":[]}))
+    if camera:
+        context.route("**/data/edition.json?refresh=*",lambda r:r.fulfill(json={"updated":"2026-12-20T12:00:00Z","careerFeed":{"jobs":[]}}))
+    page=context.new_page();page.set_default_timeout(15000)
+    try:
+        page.goto(url,wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        page.get_by_role("button",name=re.compile("^My Desk")).first.click()
+        tb=page.get_by_role("region",name="Toolbelt")
+        tb.get_by_role("button",name="Open Toolbelt").click()
+        for width in (320,390,768,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            check_width(page,f"{width}px toolbelt menu")
+            layout=tb.locator(".tb-tool").evaluate_all("""cards=>cards.map(card=>{
+              const svg=card.querySelector('svg'),copy=card.querySelector('.tb-tool-copy'),
+               title=copy.querySelector('strong'),desc=copy.querySelector('small');
+              const b=card.getBoundingClientRect(),i=svg.getBoundingClientRect(),t=title.getBoundingClientRect(),d=desc.getBoundingClientRect();
+              return {iconInset:i.left-b.left,textInset:t.left-b.left,descriptionInset:d.left-b.left,
+               textTop:t.top-b.top,iconTop:i.top-b.top,description:desc.textContent.trim(),
+               fits:d.right<=b.right&&t.right<=b.right};
+            })""")
+            assert len(layout)==17, f"Missing tool cards at {width}px"
+            for prop in ("iconInset","textInset","descriptionInset","textTop","iconTop"):
+                values=[r[prop] for r in layout]
+                assert max(values)-min(values)<=1.1, f"Toolbelt alignment {prop} at {width}px: {values}"
+            assert all(r["fits"] and len(r["description"])>20 for r in layout),f"Description overflow or missing description at {width}px"
+        page.set_viewport_size({"width":390,"height":900})
+        search=tb.get_by_role("searchbox",name="Find a tool")
+        search.fill("pdf to docx")
+        expect(tb.get_by_role("button",name=re.compile("^File converter"))).to_be_visible()
+        expect(tb.get_by_role("button",name=re.compile("^Live television"))).to_have_count(0)
+        search.fill("overleaf")
+        expect(tb.get_by_role("button",name=re.compile("^LaTeX math editor"))).to_be_visible()
+        search.fill("first2apply")
+        expect(tb.locator(".tb-tool")).to_have_count(1)
+        expect(tb.get_by_role("button",name=re.compile("^Job watch"))).to_be_visible()
+        search.fill("no-match-test")
+        expect(tb.get_by_text("No tools match.",exact=False)).to_be_visible()
+        tb.get_by_role("button",name="Clear tool search").click()
+        expect(tb.locator(".tb-tool")).to_have_count(17)
+        first=tb.get_by_role("button",name=re.compile("^PDF editor"))
+        first.click()
+        expect(tb.get_by_role("heading",name="PDF editor",exact=True)).to_be_focused()
+        tb.get_by_role("button",name="All tools",exact=True).click()
+        expect(first).to_be_focused()
+        def choose(name):
+            back=tb.get_by_role("button",name="All tools",exact=True)
+            if back.count(): back.click()
+            tb.get_by_role("button",name=re.compile("^"+re.escape(name))).click()
+            expect(tb.get_by_role("heading",name=name,exact=True)).to_be_focused()
+        def get_download(label):
+            with page.expect_download(timeout=25000) as info:
+                tb.get_by_role("button",name=label,exact=True).click()
+            return Path(info.value.path()).read_bytes()
+        def upload(label,data,name,mime):
+            tb.get_by_label(label,exact=True).set_input_files({"name":name,"mimeType":mime,"buffer":data})
+        choose("Unit converter");expect(tb.get_by_role("status")).to_contain_text("3.280839895")
+        choose("Password generator");tb.get_by_role("button",name="Generate password").click();assert len(tb.get_by_label("Generated password").input_value())==24
+        choose("JSON formatter");tb.get_by_role("textbox",name="JSON",exact=True).fill('{"a":1}');tb.get_by_role("button",name="Validate and format").click();expect(tb.get_by_role("textbox",name="JSON",exact=True)).to_have_value('{\n  "a": 1\n}')
+        choose("Markdown editor");tb.get_by_label("Markdown source").fill("**Fixture bold**");expect(tb.locator(".tb-preview strong")).to_contain_text("Fixture bold")
+        choose("LaTeX math editor");expect(tb.locator(".katex")).to_be_visible()
+        tb.get_by_label("LaTeX expression").fill(r"V=IR")
+        source=get_download("Download main.tex").decode()
+        assert r"\documentclass" in source and "V=IR" in source and r"\end{document}" in source
+        assert not overleaf_posts, "Source must stay local until the user opens Overleaf"
+        with context.expect_page() as new_tab:
+            tb.get_by_role("button",name="Open in Overleaf",exact=True).click()
+        popup=new_tab.value
+        popup.wait_for_load_state("domcontentloaded")
+        assert len(overleaf_posts)==1 and overleaf_posts[0].replace("\r\n","\n")==source, overleaf_posts
+        popup.close()
+        tb.get_by_role("button",name="Full document",exact=True).click()
+        doc=tb.get_by_label("Document source")
+        expect(doc).to_have_value(source)
+        custom=source.replace("V=IR","E=mc^2")
+        doc.fill(custom)
+        assert get_download("Download main.tex").decode()==custom
+        with context.expect_page() as new_tab:
+            tb.get_by_role("button",name="Open in Overleaf",exact=True).click()
+        popup=new_tab.value
+        popup.wait_for_load_state("domcontentloaded")
+        assert overleaf_posts[-1].replace("\r\n","\n")==custom
+        popup.close()
+        choose("Word editor");tb.get_by_role("textbox",name="Document editor").fill("Fixture document created in Toolbelt");docx=get_download("Download DOCX")
+        import io
+        with zipfile.ZipFile(io.BytesIO(docx)) as z: assert b"Fixture document created in Toolbelt" in z.read("word/document.xml")
+        upload("Open DOCX or text",docx,"fixture.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+        expect(tb.get_by_role("textbox",name="Document editor")).to_contain_text("Fixture document created in Toolbelt")
+        pdf=get_download("Export text PDF");assert pdf.startswith(b"%PDF-")
+        choose("PDF editor");upload("Open PDF",pdf,"fixture.pdf","application/pdf");expect(tb.get_by_text("Page 1 of 1",exact=True)).to_be_visible()
+        expect(tb.locator(".tb-pdf-preview canvas")).to_be_visible();tb.get_by_label("Annotation text").fill("Fixture annotation");tb.get_by_role("button",name="Place annotation on PDF").click()
+        expect(tb.get_by_role("button",name="Download edited PDF")).to_be_enabled()
+        edited=get_download("Download edited PDF");assert edited.startswith(b"%PDF-")
+        extracted=get_download("Extract text").decode();assert "Fixture annotation" in extracted and "Fixture document" in extracted, extracted
+        choose("File converter");tb.get_by_label("Conversion").select_option("pdf-docx");upload("Select files",edited,"fixture.pdf","application/pdf")
+        converted=get_download("Convert and download")
+        with zipfile.ZipFile(io.BytesIO(converted)) as z: assert b"Fixture annotation" in z.read("word/document.xml")
+        choose("Document comparison");tb.get_by_label("Original text").fill("Alpha\nOld");tb.get_by_label("Revised text").fill("Alpha\nNew");tb.get_by_role("button",name="Compare documents").click();expect(tb.locator(".tb-added")).to_contain_text("New");expect(tb.locator(".tb-removed")).to_contain_text("Old")
+        # Generate a real raster fixture locally in the browser.
+        png=base64.b64decode(page.evaluate("""()=>{let c=document.createElement('canvas');c.width=800;c.height=220;let g=c.getContext('2d');g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.font='bold 55px Arial';g.fillStyle='black';g.fillText('TOOLBELT TEST',40,130);return c.toDataURL().split(',')[1]}"""))
+        choose("Image studio");upload("Open image",png,"fixture.png","image/png");expect(tb.get_by_role("button",name="Download image")).to_be_enabled();tb.get_by_role("button",name="Remove sampled color").click();expect(tb.get_by_text(re.compile("pixels made transparent"))).to_be_visible();assert get_download("Download image").startswith(b"\x89PNG")
+        choose("OCR & searchable PDFs");upload("Choose scan or photo",png,"scan.png","image/png");tb.get_by_role("button",name="Recognize text").click();expect(tb.get_by_role("textbox",name="Recognized text")).to_have_value(re.compile(r"TOOLBELT\s+TEST",re.I),timeout=85000)
+        tb.get_by_text("Generate a searchable PDF",exact=True).click();searchable=get_download("Recognize text");assert searchable.startswith(b"%PDF-")
+        choose("PDF editor");upload("Open PDF",searchable,"searchable.pdf","application/pdf");expect(tb.get_by_text("Page 1 of 1",exact=True)).to_be_visible();assert re.search(r"TOOLBELT\s+TEST",get_download("Extract text").decode(),re.I)
+        choose("PDF sharing & QR");tb.get_by_role("textbox",name="Link or text for QR code").fill("https://example.test/document");tb.get_by_role("button",name="Generate QR code").click();expect(tb.get_by_alt_text("Generated QR code")).to_be_visible();assert get_download("Download QR image").startswith(b"\x89PNG")
+        upload("Choose PDF to share",pdf,"fixture.pdf","application/pdf");tb.get_by_text("I intend to upload this file",exact=False).click();tb.get_by_role("button",name="Upload PDF and create link").click();expect(tb.get_by_role("textbox",name="Link or text for QR code")).to_have_value(re.compile("storage/v1/object/sign/"));assert len(uploaded)==1
+        page.once("dialog",lambda d:d.accept());tb.get_by_role("button",name="Delete and revoke").click();expect(tb.get_by_role("button",name="Delete and revoke")).to_have_count(0);assert not uploaded
+        choose("Word finder");tb.get_by_label("Word or description").fill("longing for the past");tb.get_by_role("button",name="Find words").click();expect(tb.get_by_text("nostalgia",exact=True)).to_be_visible()
+        choose("Recipe reader");tb.get_by_label("Recipe URL").fill("https://www.recipetineats.com/rice/");tb.get_by_role("button",name="Extract recipe",exact=True).click();expect(tb.get_by_text("1 cup rice",exact=True)).to_be_visible();expect(tb.get_by_text("Cook rice",exact=True)).to_be_visible()
+        choose("Job watch");expect(tb.get_by_text(job_title,exact=True).first).to_be_visible(timeout=30000);expect(tb.get_by_text(re.compile("Live boards reached: 13/13"))).to_be_visible()
+        choose("Open article finder");tb.get_by_label("Article title or DOI").fill("Fixture open article");tb.get_by_role("button",name="Find open articles").click();expect(tb.get_by_text("Fixture open article",exact=True)).to_be_visible()
+        choose("Live television");tb.get_by_role("button",name=re.compile("^DW English")).click();expect(tb.locator("video")).to_be_visible()
+        check_width(page,"390px TV tool")
+        print("PASS Toolbelt browser file transforms, OCR, QR sharing, and online providers",flush=True)
+    finally:
+        context.close()
