@@ -271,6 +271,28 @@ def check_hidden_features(page, width):
     assert "arcade-discovery-sky.webp" in metrics["art"], "Missing arcade title artwork"
     arcade.get_by_role("button", name="No, quiet please").click()
     expect(arcade.locator("canvas")).to_be_visible()
+    # Verify the embedded queue without contacting YouTube or starting actual audio.
+    from urllib.parse import urlsplit, parse_qs
+    iframe = arcade.locator(".orbit-music iframe")
+    expect(iframe).to_have_count(0)
+    arcade.get_by_role("button", name="Music on", exact=True).click()
+    expect(iframe).to_be_visible()
+    first_url = iframe.get_attribute("src")
+    parts = urlsplit(first_url)
+    ids = [parts.path.split("/")[-1]] + parse_qs(parts.query)["playlist"][0].split(",")
+    assert parts.netloc == "www.youtube-nocookie.com" and len(ids) == len(set(ids)) == 42, "Invalid Joji album queue"
+    arcade.get_by_role("button", name="Restart", exact=True).click()
+    expect(iframe).to_have_attribute("src", first_url)
+    arcade.get_by_role("button", name="Music off", exact=True).click()
+    expect(iframe).to_have_count(0)
+    arcade.get_by_role("button", name="Music on", exact=True).click()
+    expect(iframe).to_be_visible()
+    new_url = iframe.get_attribute("src")
+    new_parts = urlsplit(new_url)
+    new_ids = [new_parts.path.split("/")[-1]] + parse_qs(new_parts.query)["playlist"][0].split(",")
+    assert set(new_ids) == set(ids) and new_ids != ids, "Music did not reshuffle on opt-in"
+    metrics = arcade.evaluate("el => ({w:el.clientWidth,sw:el.scrollWidth})")
+    assert metrics["sw"] <= metrics["w"] + 1, f"{width}px arcade music layout overflow {metrics}"
     arcade.get_by_role("button", name="Close game").click()
     expect(arcade).not_to_be_visible()
 
