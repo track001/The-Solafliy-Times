@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-20",
+  "complete": false,
+  "items": [
+    {
+      "month": "2026-12",
+      "title": "Shadowboxing",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/current-puzzle/",
+      "solutionUrl": null
+    },
+    {
+      "month": "2026-11",
+      "title": "Pressure Points",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/pressure-points-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/pressure-points-solution"
+    },
+    {
+      "month": "2026-10",
+      "title": "It's a Metric, Too",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/it-s-a-metric-too-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/it-s-a-metric-too-solution"
+    },
+    {
+      "month": "2026-09",
+      "title": "Hint Singles",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/hint-singles-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/hint-singles-solution"
+    },
+    {
+      "month": "2026-08",
+      "title": "Andy's Afternoon Amble",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/andys-afternoon-amble-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/andys-afternoon-amble-solution"
+    },
+    {
+      "month": "2026-07",
+      "title": "‘Pent-Up’ Frustration 3 / Knight Moves 7",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-3-knight-moves-7-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/pent-up-frustration-3-knight-moves-7-solution"
+    },
+    {
+      "month": "2026-06",
+      "title": "Regional Artwork",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/regional-artwork-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/regional-artwork-solution"
+    },
+    {
+      "month": "2026-05",
+      "title": "Arch Madness",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/arch-madness-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/arch-madness-solution"
+    },
+    {
+      "month": "2026-04",
+      "title": "Can U Dig It?",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/can-u-dig-it-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/can-u-dig-it-solution"
+    },
+    {
+      "month": "2026-03",
+      "title": "Planetary Parade",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/planetary-parade-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/planetary-parade-solution"
+    }
+  ]
+}

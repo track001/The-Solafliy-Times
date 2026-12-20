@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {createPortal,flushSync} from 'react-dom';
 import {boundedLayer,defaultLayer,materialMode,scaledImage} from './janeStreetSheets.js';
 
+import {restoreWorkspace} from './janeStreetWork.js';
 const SIZE=1800;
 const local=path=>import.meta.env.BASE_URL+path;
 const fileName=(sheet,month)=>'jane-street-'+month+'-'+sheet.id+'.'+sheet.path.split('.').pop();
@@ -19,14 +20,16 @@ function CanvasRange({label,value,min,max,unit='',onChange}){
   return <label className="jsp-range"><span>{label} <output>{formatNumber(value,unit)}</output></span><input aria-label={label} type="range" min={min} max={max} step="1" value={value} onChange={event=>onChange(Number(event.target.value))}/></label>;
 }
 
-export default function JaneStreetWorkspace({materials}) {
+export default function JaneStreetWorkspace({materials,initialProgress,onProgressChange}) {
   const sheets=materials.sheets, photos=materials.photos;
   const mode=materialMode(sheets);
-  const [selected,setSelected]=useState(()=>sheets.map(s=>s.id));
-  const [view,setView]=useState('sheets');
-  const [active,setActive]=useState(sheets[0]?.id||'');
-  const [layers,setLayers]=useState(()=>Object.fromEntries(sheets.map(s=>[s.id,defaultLayer()])));
-  const [blend,setBlend]=useState('multiply');
+  const [initial]=useState(()=>restoreWorkspace(initialProgress,sheets));
+  const [selected,setSelected]=useState(initial.selected);
+  const [view,setView]=useState(initial.view);
+  const [active,setActive]=useState(initial.active);
+  const [layers,setLayers]=useState(initial.layers);
+  const [blend,setBlend]=useState(initial.blend);
+  useEffect(()=>{onProgressChange?.({selected,view,active,layers,blend});},[selected,view,active,layers,blend,onProgressChange]);
   const [images,setImages]=useState({});
   const [failed,setFailed]=useState([]);
   const [printOverlay,setPrintOverlay]=useState('');
