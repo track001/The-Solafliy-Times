@@ -589,6 +589,38 @@ def main():
                                 expect(puzzle.locator(".jsp-hint").nth(1).locator("p")).not_to_be_visible()
                                 check_width(page, f"{width}px expanded puzzle hints")
                                 hint.locator(":scope > summary").click()
+                                # The deployment build generates source-derived materials.
+                                # The isolated responsive build may omit online downloads.
+                                manifest = ROOT / "dist/data/jane-street-sheets.json"
+                                if manifest.exists():
+                                    import json
+                                    material = json.loads(manifest.read_text())
+                                    sheets = material.get("sheets", [])
+                                    if sheets:
+                                        workspace = puzzle.locator(".jsp-materials")
+                                        expect(workspace).to_be_visible()
+                                        expect(workspace.locator(".jsp-sheet")).to_have_count(len(sheets))
+                                        expect(workspace.locator(".jsp-sheet img").first).to_be_visible()
+                                        print_btn = workspace.get_by_role("button", name=re.compile("^Print Selected"))
+                                        expect(print_btn).to_be_enabled(timeout=15000)
+                                        first_sheet = workspace.get_by_role("checkbox", name=sheets[0]["label"], exact=True)
+                                        first_sheet.uncheck()
+                                        expect(first_sheet).not_to_be_checked()
+                                        expect(page.locator(".jsp-print-target [data-selection-print] .jsp-print-page")).to_have_count(len(sheets)-1)
+                                        first_sheet.check()
+                                        if len(sheets) > 1:
+                                            workspace.get_by_role("button", name="Layer Sheets").click()
+                                            layer = workspace.locator(".jsp-layer-workspace")
+                                            expect(layer.locator("canvas")).to_be_visible()
+                                            expect(layer.get_by_role("button", name="Save Layered PNG")).to_be_enabled()
+                                            opacity = layer.get_by_role("slider", name="Opacity", exact=True)
+                                            opacity.fill("42")
+                                            expect(opacity).to_have_value("42")
+                                            layer.get_by_role("button", name="Reset Layers").click()
+                                            expect(opacity).to_have_value("75")
+                                            check_width(page, f"{width}px layered puzzle canvas")
+                                            workspace.get_by_role("button", name="Back to Sheets").click()
+                                        check_width(page, f"{width}px puzzle materials")
                             if not TI and route == "Gaming":
                                 check_gaming(page, width)
                             if not TI and route == "Speedcubing":

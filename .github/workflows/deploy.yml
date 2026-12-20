@@ -98,6 +98,13 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Audit locked JavaScript dependencies
         run: npm audit --audit-level=high
+      - name: Render current puzzle preview sheets
+        run: |
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 -m scripts.jane_street_assets
       - run: npm run build
       - name: Check production entry points and local assets
         run: python3 scripts/check_release_assets.py

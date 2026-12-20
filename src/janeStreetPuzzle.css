@@ -19,3 +19,62 @@
 .jsp-hint a{display:inline-block;margin:0 0 12px;font-size:.85rem}
 .jsp-foot{font-size:.76rem;margin-top:12px}
 @media (max-width:480px){.jsp-top,.jsp-feature{gap:8px}.jsp-top>div,.jsp-title{flex-basis:100%}.jsp-links{width:100%}.jsp-links a{flex:1 1 132px;justify-content:center;text-align:center;padding:8px}.jsp-guide{padding:0 10px}.jsp-guide>summary span{display:block;margin-left:15px}.jsp-hint{padding:0 10px}}
+
+.jsp-brand{display:flex;align-items:center;gap:8px}
+.jsp-brand img{width:26px;height:26px;object-fit:contain;flex:none;border-radius:5px;background:#fff;padding:2px}
+.jsp-materials{margin:10px 0;border:1px solid var(--line);border-radius:9px;background:transparent;padding:0 13px;min-width:0}
+.jsp-materials>summary,.jsp-reference>summary{cursor:pointer;min-height:44px;padding:10px 0;line-height:1.5;font-size:.94rem}
+.jsp-materials>summary span{margin-left:7px;font-size:.78rem}
+.jsp-workspace{min-width:0;padding:0 0 12px}
+.jsp-material-actions,.jsp-selection-row,.jsp-layer-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.jsp-material-actions button,.jsp-selection-row button,.jsp-layer-title button,.jsp-inline-button{font:inherit;font-size:.82rem;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--accent);background:transparent}
+.jsp-inline-button{display:inline-flex;align-items:center}
+.jsp-material-actions button:hover,.jsp-inline-button:hover,.jsp-selection-row button:hover,.jsp-save-sheet:hover{border-color:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 18%,transparent)}
+.jsp-material-actions button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.jsp-workspace button:disabled{opacity:.45;cursor:not-allowed}
+.jsp-reference{border:0;background:transparent;padding:0;margin:8px 0}
+.jsp-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.jsp-photo-grid figure{margin:0;min-width:0}
+.jsp-photo-grid img{width:100%;max-height:340px;object-fit:contain;display:block;border-radius:5px;background:#fff}
+.jsp-photo-grid figcaption{font-size:.8rem;margin:4px 0 8px}
+.jsp-selection-row{justify-content:space-between;margin:12px 0 7px}
+.jsp-selection-row>div{display:flex;gap:6px;flex-wrap:wrap}
+.jsp-selection-row button{min-height:36px;padding:6px 9px}
+.jsp-sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px}
+.jsp-sheet{display:flex;min-width:0;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:0}
+.jsp-sheet-selected{border-color:color-mix(in srgb,var(--accent) 58%,var(--line));background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.jsp-sheet label{font-size:.83rem;display:flex;align-items:center;gap:7px;cursor:pointer;min-height:30px}
+.jsp-sheet label input{margin:0;accent-color:var(--accent);width:17px;height:17px;flex:0 0 17px}
+.jsp-sheet>a:not(.jsp-save-sheet){background:#fff;display:block;border-radius:4px;overflow:hidden}
+.jsp-sheet img{display:block;aspect-ratio:3/4;object-fit:contain;width:100%;max-height:220px}
+.jsp-compact-sheets img{max-height:95px}
+.jsp-save-sheet{display:flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);border-radius:5px;font-size:.78rem;min-height:35px;padding:4px;color:var(--accent)}
+.jsp-layer-workspace{margin:14px 0 0;min-width:0;border-top:1px solid var(--line);padding-top:13px}
+.jsp-layer-title{justify-content:space-between;margin-bottom:10px}
+.jsp-layer-title>div{flex:1 1 190px;min-width:0}
+.jsp-layer-title h4,.jsp-layer-title p{margin:0}
+.jsp-layer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);align-items:start;gap:12px;min-width:0}
+.jsp-canvas-frame{position:relative;min-width:0;border:1px solid var(--line);border-radius:7px;background:white;overflow:hidden}
+.jsp-canvas-frame canvas{display:block;width:100%;height:auto;aspect-ratio:1;touch-action:none;cursor:grab}
+.jsp-canvas-frame canvas:active{cursor:grabbing}
+.jsp-empty-canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#344054;text-align:center;margin:0;pointer-events:none}
+.jsp-layer-controls{min-width:0;display:grid;gap:10px}
+.jsp-layer-controls label{display:grid;gap:4px;min-width:0;font-size:.8rem}
+.jsp-layer-controls select{width:100%;min-width:0;font-size:.81rem;padding:8px}
+.jsp-range>span{display:flex;justify-content:space-between;gap:5px}
+.jsp-range input[type=range]{width:100%;min-width:0;padding:0;accent-color:var(--accent)}
+.jsp-range output{font-variant-numeric:tabular-nums;color:var(--accent)}
+.jsp-material-fallback{margin:10px 0}
+.jsp-print-target{display:none}
+@media (max-width:620px){.jsp-layer-layout{grid-template-columns:1fr}.jsp-layer-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.jsp-layer-controls>.jsp-material-actions{grid-column:1/-1}.jsp-layer-controls label:first-child{grid-column:1/-1}.jsp-material-actions button,.jsp-inline-button{flex:1 1 125px;text-align:center;justify-content:center}.jsp-sheet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jsp-sheet img{max-height:160px}.jsp-compact-sheets img{max-height:76px}}
+@media (max-width:370px){.jsp-materials{padding:0 8px}.jsp-layer-controls{grid-template-columns:1fr}.jsp-sheet{padding:6px}}
+@media print{
+ body.jsp-print-mode{background:#fff!important;margin:0!important;color:#000!important}
+ body.jsp-print-mode>:not(.jsp-print-target){display:none!important}
+ body.jsp-print-mode>.jsp-print-target{display:block!important;background:#fff!important;color:#000!important}
+ body.jsp-print-mode[data-jsp-print="selection"] [data-layer-print],body.jsp-print-mode[data-jsp-print="layer"] [data-selection-print]{display:none!important}
+ .jsp-print-page{display:flex;flex-direction:column;align-items:center;justify-content:center;break-after:page;page-break-after:always;min-height:0;margin:0;padding:0}
+ .jsp-print-page:last-child{break-after:auto;page-break-after:auto}
+ .jsp-print-page img{display:block;max-width:100%;width:auto;max-height:9in;height:auto;object-fit:contain}
+ .jsp-print-page p{font-size:9pt;color:#333!important;margin:4pt 0 0}
+}

@@ -4,5 +4,11 @@
   "month": "2026-12",
   "checkedAt": "2026-12-20T08:35:35+00:00",
   "status": "verified",
-  "detectedAt": null
+  "detectedAt": null,
+  "assets": {
+    "pdf": "https://www.janestreet.com/static/pdfs/puzzles/dec-2026.pdf",
+    "images": [
+      "https://www.janestreet.com/puzzles/shadowboxing.jpg"
+    ]
+  }
 }

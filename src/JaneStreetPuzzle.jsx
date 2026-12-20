@@ -1,6 +1,8 @@
 import React, {useEffect, useState} from 'react';
 import bundledPuzzle from '../public/data/jane-street-puzzle.json';
 import {CURRENT_PUZZLE, PUZZLE_ARCHIVE, hintsFor, puzzleStatus, validPuzzle} from './janeStreetHints.js';
+import JaneStreetWorkspace from './JaneStreetWorkspace.jsx';
+import {normalizeMaterial,safePdf,officialLogo} from './janeStreetSheets.js';
 import './janeStreetPuzzle.css';
 
 const monthLabel = month => new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z'));
@@ -11,21 +13,30 @@ const dateLabel = value => /^\d{4}-\d{2}-\d{2}$/.test(value)
 export default function JaneStreetPuzzle() {
   const [puzzle, setPuzzle] = useState(bundledPuzzle);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [rawMaterials,setRawMaterials]=useState(null);
+  const [materialsFailed,setMaterialsFailed]=useState(false);
   useEffect(() => {
     let active = true;
     fetch(import.meta.env.BASE_URL+'data/jane-street-puzzle.json', {cache:'no-cache'})
       .then(response => {if (!response.ok) throw Error('Puzzle feed unavailable'); return response.json();})
       .then(data => {if (!validPuzzle(data)) throw Error('Invalid puzzle feed'); if(active) setPuzzle(data);})
       .catch(() => {if(active) setLoadFailed(true);});
+    fetch(import.meta.env.BASE_URL+'data/jane-street-sheets.json', {cache:'no-cache'})
+      .then(response=>{if(!response.ok)throw Error('Puzzle images unavailable');return response.json();})
+      .then(data=>{if(active)setRawMaterials(data);})
+      .catch(()=>{if(active)setMaterialsFailed(true);});
     return () => {active = false;};
   }, []);
   const {fresh,newlyDetected} = puzzleStatus(puzzle);
   const {specific,prompts} = hintsFor(puzzle);
   const current = fresh && !loadFailed;
+  const materials=normalizeMaterial(rawMaterials,puzzle);
+  const pdf=materials?.pdf||safePdf(puzzle.assets?.pdf);
+  const logo=materials?.logo?import.meta.env.BASE_URL+materials.logo:officialLogo;
   return <section className="panel jane-street-puzzle" aria-labelledby="jane-street-title">
     <div className="jsp-top">
       <div>
-        <h3 id="jane-street-title">Jane Street Puzzles</h3>
+        <h3 id="jane-street-title" className="jsp-brand"><img src={logo} alt="" width="24" height="24" onError={e=>{e.currentTarget.hidden=true;}}/> Jane Street Puzzles</h3>
         <p className="muted jsp-intro">Logic, mathematics, and creative problem solving from the quantitative trading firm.</p>
       </div>
       <span className={'jsp-status'+(newlyDetected && current?' jsp-new':'')}>{!current?'Last verified':newlyDetected?'New puzzle detected':'Current puzzle'}</span>
@@ -42,6 +53,8 @@ export default function JaneStreetPuzzle() {
       </div>
     </div>
     {!current && <p className="muted jsp-notice" role="status">The latest check may be delayed or unavailable. Open Jane Street to confirm the current puzzle.</p>}
+    {materials&&(materials.sheets.length||materials.photos.length||materials.pdf)?<JaneStreetWorkspace key={puzzle.month+puzzle.title} materials={materials}/>:
+      pdf?<div className="jsp-material-fallback"><a className="jsp-inline-button" href={pdf} target="_blank" rel="noopener noreferrer">Original Printable PDF</a>{materialsFailed||rawMaterials?<p className="muted">Sheet previews are unavailable; open the original to print or save.</p>:<p className="muted" role="status">Loading printable sheets…</p>}</div>:null}
     <details className="jsp-guide" key={puzzle.month+puzzle.title}>
       <summary>Need a Hint? <span className="muted">Optional, no answers</span></summary>
       <p className="muted">{specific?'Thought prompts for this puzzle, not a verified solution.':'General problem-solving prompts until puzzle-specific guidance is reviewed.'} Try the puzzle first, then reveal only what you need.</p>

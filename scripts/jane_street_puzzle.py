@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import unicodedata
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 CURRENT = "https://www.janestreet.com/puzzles/current-puzzle/"
 ARCHIVE = "https://www.janestreet.com/puzzles/archive/"
@@ -18,7 +18,7 @@ ROW = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(20\d{2})\s*:\s*(.{1,180}?)\s
 class Page(HTMLParser):
     def __init__(self, html):
         super().__init__(convert_charrefs=True)
-        self.parts, self.headings = [], []
+        self.parts, self.headings, self.links = [], [], []
         self.skip = 0
         self.heading = None
         self.feed(html)
@@ -26,6 +26,10 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style", "noscript"):
             self.skip += 1
+        if not self.skip and tag in ("a", "img"):
+            href = dict(attrs).get("href" if tag == "a" else "src")
+            if href:
+                self.links.append(href)
         if not self.skip and tag in ("h1", "h2", "h3", "h4"):
             self.heading = []
 
@@ -68,6 +72,28 @@ def identify(current_html, archive_html):
         raise ValueError("Current heading and latest archive entry do not agree")
     return next(iter(candidates))
 
+def official_asset(value, kind):
+    """Accept only publisher-hosted puzzle assets, not solution or arbitrary URLs."""
+    if not isinstance(value, str):
+        return None
+    url = urljoin(CURRENT, value)
+    parts = urlparse(url)
+    if parts.scheme != "https" or parts.netloc != "www.janestreet.com" or parts.query or parts.fragment:
+        return None
+    path = parts.path
+    if "solution" in path.casefold():
+        return None
+    pattern = (r"/static/pdfs/puzzles/[A-Za-z0-9_-]+\.pdf" if kind == "pdf" else
+               r"/(?:puzzles|static/img/puzzles)/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp)")
+    return url if re.fullmatch(pattern, path, flags=re.I) else None
+
+def puzzle_assets(html):
+    links = Page(html).links
+    pdfs = list(dict.fromkeys(asset for link in links if (asset := official_asset(link, "pdf"))))
+    images = list(dict.fromkeys(asset for link in links if (asset := official_asset(link, "image"))))[:12]
+    # Multiple unrelated PDFs are ambiguous; offer the originals on Jane Street instead.
+    return {"pdf": pdfs[0] if len(pdfs) == 1 else None, "images": images}
+
 def read_page(url):
     request = Request(url, headers={"User-Agent": "Solafliy Times puzzle index (+https://track001.github.io/The-Solafliy-Times/)", "Accept": "text/html"})
     with urlopen(request, timeout=15) as response:
@@ -81,12 +107,14 @@ def read_page(url):
 def refresh(previous, fetch=read_page, now=None):
     now = now or datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
-        month, title = identify(fetch(CURRENT), fetch(ARCHIVE))
+        current_html = fetch(CURRENT)
+        month, title = identify(current_html, fetch(ARCHIVE))
         if previous.get("month") and month < previous["month"]:
             raise ValueError("Archive moved backwards")
         changed = bool(previous.get("title")) and (month, normalize(title)) != (previous.get("month"), normalize(previous["title"]))
         return {"schema": 1, "title": title, "month": month, "checkedAt": now,
-                "status": "verified", "detectedAt": now if changed else previous.get("detectedAt")}
+                "status": "verified", "detectedAt": now if changed else previous.get("detectedAt"),
+                "assets": puzzle_assets(current_html)}
     except (OSError, ValueError, HTTPException) as error:
         # Keep verified dates and titles, but mark this attempt as unavailable.
         print(f"Jane Street check unavailable: {type(error).__name__}")
