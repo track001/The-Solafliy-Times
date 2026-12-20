@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T17:16:01.856570+00:00",
+  "updated": "2026-12-20T17:40:02.646127+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -833,6 +833,19 @@
     "The Human Element": [],
     "Competition Climbing": [
       {
+        "title": "Holiday Gift Ideas for Climbers Who Already Have It All",
+        "url": "https://gripped.com/profiles/holiday-gift-ideas-for-climbers-who-already-have-it-all/",
+        "source": "Gripped",
+        "date": "Sun, 20 Dec 2026 17:33:18 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>It can be hard to buy a present for a climber who seemingly already has everything – here are a few ideas</p>\n<p>The post <a href=\"https://gripped.com/profiles/holiday-gift-ideas-for-climbers-who-already-have-it-all/\">Holiday Gift Ideas for Climbers Who Already Have It All</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "It can be hard to buy a present for a climber who seemingly already has everything – here are a few ideas The post Holiday…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Jérôme St-Michel Climbs Cobra Crack in Squamish",
         "url": "https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/",
         "source": "Gripped",
@@ -944,19 +957,6 @@
         "lane": "Culture & industry",
         "description": "<p>Climber lucky to be alive after suffering an injury and experiencing a shiver bivy</p>\n<p>The post <a href=\"https://gripped.com/news/mountaineer-survives-night-out-after-150-foot-fall/\">Mountaineer Survives Night Out After 150-Foot Fall</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "7, a 36-year-old Basque mountaineer named as Iban set out to climb Pic du Ronglet, a 2,180-metre peak in France’s Pyrenees.",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Michaela Kiersch Climbs V15 in a Session",
-        "url": "https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/",
-        "source": "Gripped",
-        "date": "Wed, 16 Dec 2026 08:21:32 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>The American climber had a sendy 32nd birthday in Spain</p>\n<p>The post <a href=\"https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/\">Michaela Kiersch Climbs V15 in a Session</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "In June, she climbed Diego Cameroni’s Power of Zero in Ticino.",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -1089,6 +1089,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "Michaela Kiersch Climbs V15 in a Session",
+        "url": "https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/",
+        "source": "Gripped",
+        "date": "Wed, 16 Dec 2026 08:21:32 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>The American climber had a sendy 32nd birthday in Spain</p>\n<p>The post <a href=\"https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/\">Michaela Kiersch Climbs V15 in a Session</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "In June, she climbed Diego Cameroni’s Power of Zero in Ticino.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
@@ -1998,7 +2011,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T17:16:02.768527+00:00",
+    "updated": "2026-12-20T17:40:03.856045+00:00",
     "stale": false
   },
   "careerFeed": {
