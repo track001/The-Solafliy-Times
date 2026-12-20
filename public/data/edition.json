@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T10:01:59.768251+00:00",
+  "updated": "2026-12-20T16:36:15.310245+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,32 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Shant Sargsyan takes first place at Karen Asrian Memorial",
+        "url": "https://en.chessbase.com/post/karen-asrian-memorial-2026-report",
+        "source": "ChessBase",
+        "date": "Sun, 20 Dec 2026 16:00:00 GMT",
+        "lane": "",
+        "description": "Shant Sargsyan won the 16th edition of the Karen Asrian Memorial, a ten-player rapid tournament held on 17–18 December in Yerevan. Sargsyan scored an undefeated 7/9 to finish a full point ahead of Zaven Andriasian, with Aram Hakobyan completing the podium. The tournament honours the memory of three-time Armenian champion Karen Asrian, a member of the gold medal-winning team at the 2006 Chess Olympiad in Turin. | Photo: Armenian Chess Federation",
+        "summary": "Shant Sargsyan won the 16th edition of the Karen Asrian Memorial, a ten-player rapid tournament held on 17–18 December in Yerevan. Sargsyan scored an undefeated…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Review: New releases in November!",
+        "url": "https://en.chessbase.com/post/review-new-releases-in-november",
+        "source": "ChessBase",
+        "date": "Sun, 20 Dec 2026 12:00:00 GMT",
+        "lane": "",
+        "description": "The end of the year brings a range of interesting new releases to the ChessBase Shop. ChessBase ’27, ChessBase for Mac and the new databases offer powerful tools for analysis, opening preparation and game searches. New training courses range from Ivan Sokolov’s middlegame series to Karsten Müller’s Endgame Academy. Mihail Marin explores the Paulsen Sicilian, while Loek van Wely shares practical advice on how to succeed in tournament chess. | All photos: ChessBase",
+        "summary": "The end of the year brings a range of interesting new releases to the ChessBase Shop. ChessBase ’27, ChessBase for Mac and the new databases…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Gashimov Memorial: Niemann and Tabatabaei a point ahead",
         "url": "https://en.chessbase.com/post/gashimov-memorial-2026-1",
@@ -807,6 +833,19 @@
     "The Human Element": [],
     "Competition Climbing": [
       {
+        "title": "Jérôme St-Michel Climbs Cobra Crack in Squamish",
+        "url": "https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/",
+        "source": "Gripped",
+        "date": "Sun, 20 Dec 2026 14:56:49 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>La Sportiva has dropped a new video featuring Jérôme St-Michel's ascent of Cobra Crack 5.14 trad earlier this year</p>\n<p>The post <a href=\"https://gripped.com/news/jerome-st-michel-climbs-cobra-crack-in-squamish/\">Jérôme St-Michel Climbs Cobra Crack in Squamish</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "La Sportiva has dropped a new video featuring Jérôme St-Michel's ascent of Cobra Crack 5.14 trad earlier this year The post Jérôme St-Michel Climbs Cobra…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "New Utah V15 Has One of the Hardest Moves in the World",
         "url": "https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/",
         "source": "Gripped",
@@ -918,19 +957,6 @@
         "lane": "Culture & industry",
         "description": "<p>The American climber had a sendy 32nd birthday in Spain</p>\n<p>The post <a href=\"https://gripped.com/news/michaela-kiersch-climbs-v15-in-a-session/\">Michaela Kiersch Climbs V15 in a Session</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "In June, she climbed Diego Cameroni’s Power of Zero in Ticino.",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
-        "url": "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/",
-        "source": "Gripped",
-        "date": "Wed, 16 Dec 2026 01:59:40 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Follow Gripped, The Climbing Podcast for weekly news updates from around the world</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/\">5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "In today’s episode of Climbing News Radio, we look back at the biggest stories in climbing this week, from a new 5.14c trad route and…",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -1063,6 +1089,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio",
+        "url": "https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/",
+        "source": "Gripped",
+        "date": "Wed, 16 Dec 2026 01:59:40 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Follow Gripped, The Climbing Podcast for weekly news updates from around the world</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/5-14c-trad-a-new-v18-and-ondras-leaf-blower-climbing-news-radio/\">5.14c Trad, a New V18 and Ondra’s Leaf Blower | Climbing News Radio</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "In today’s episode of Climbing News Radio, we look back at the biggest stories in climbing this week, from a new 5.14c trad route and…",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "New 700-metre M6+ Alpine Climb in Italy",
@@ -1959,7 +1998,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T10:02:00.823033+00:00",
+    "updated": "2026-12-20T16:36:16.339390+00:00",
     "stale": false
   },
   "careerFeed": {
