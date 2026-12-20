@@ -1,3 +1,4 @@
+import {JobApplicationBadge} from './JobApplicationEditor.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import React,{useState} from 'react';
 import {REGIONS,REGION_NOTES,TRACKS,STAGES,specialty,stageOf,fitOf,rankJobs,careerGroups,locationLabel,savedJobId,studentTiming,jobPay} from './careerRanking.js';
@@ -22,7 +23,7 @@ export function JobCard({job,rank,saved,toggle,region='All'}){
  {!!job.preferredExperience?.length&&<p><strong>Preferred:</strong> {job.preferredExperience.join(' · ')}</p>}
  <p><strong>Skills mentioned:</strong> {(job.skills||[]).join(', ')||'Review employer posting'}</p>
  <p><strong>Source:</strong> {job.source||'Employer listing'} {job.posted?' · Posted '+job.posted:''}{job.referenceUrl&&job.referenceUrl!==job.url&&<> · <a href={job.referenceUrl} target="_blank" rel="noreferrer">Listing details <Icon name="external" size={11}/></a></>}</p></details>
- <div className="career-actions"><a href={job.url} target="_blank" rel="noreferrer">{job.leadType==='indexed'?'Verify & apply':'Review & apply'} <Icon name="external" size={12}/></a><small>{job.verified?'Lead '+job.verified:job.checked?(job.leadType==='indexed'?'Indexed ':'Checked ')+job.checked:'Confirm availability'}</small></div></article>
+ <div className="career-actions"><a href={job.url} target="_blank" rel="noreferrer">{job.leadType==='indexed'?'Verify & apply':'Review & apply'} <Icon name="external" size={12}/></a><small>{job.verified?'Lead '+job.verified:job.checked?(job.leadType==='indexed'?'Indexed ':'Checked ')+job.checked:'Confirm availability'}</small></div>{active&&<JobApplicationBadge job={saved[id]}/>}</article>
 }
 function ResourcePanel({title,description,links}){
  return <details className="panel career-resource-panel"><summary>{title}</summary><p className="muted">{description}</p><div className="career-resource-links">{links.map(([label,url])=><a key={url} href={url} target="_blank" rel="noreferrer">{label}<Icon name="external" size={12}/></a>)}</div></details>
