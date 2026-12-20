@@ -1,0 +1,5 @@
+.edition-run-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;padding:9px 0;margin:4px 0 8px;border-top:1px solid currentColor;border-top-color:color-mix(in srgb,currentColor 16%,transparent);min-width:0}
+.edition-run-status>div{min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+.edition-run-status small{opacity:.72;font-size:.76rem;white-space:nowrap}
+.edition-run-status time,.edition-run-status span{font-size:.85rem;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:430px){.edition-run-status>div{display:grid;gap:3px}.edition-run-status time,.edition-run-status span{font-size:.78rem}}

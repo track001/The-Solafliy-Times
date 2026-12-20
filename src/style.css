@@ -64,7 +64,7 @@
 
 /* Overview and technical editions */
 .overview-metrics,.overview-priorities{padding:clamp(16px,3vw,26px);border-radius:16px;background:linear-gradient(140deg,#192a40,#101827 70%);border:1px solid #87adce44;margin:18px 0}
-.overview-metrics .edition-dashboard{margin:16px 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.overview-metrics .edition-dashboard{margin:16px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .overview-metrics .metric-tile{--metric:#a9c9ee;background:#0c1524;border:1px solid color-mix(in srgb,var(--metric) 40%,transparent);padding:16px;min-width:0;min-height:108px;border-radius:10px}
 .metric-tile[data-metric="1"]{--metric:#83b58b}.metric-tile[data-metric="2"]{--metric:#cf9290}.metric-tile[data-metric="3"]{--metric:#e8bc69}
 .overview-metrics .metric-tile strong{color:var(--metric);font-size:clamp(22px,3vw,36px);font-variant-numeric:tabular-nums;line-height:1.15;overflow-wrap:anywhere}.overview-metrics .metric-tile[data-metric="0"] strong{font-size:15px;line-height:1.5}.metric-tile small{font-size:12px;font-weight:700}
