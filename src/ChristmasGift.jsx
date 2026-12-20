@@ -12,7 +12,7 @@ export default function ChristmasGift({open,setOpen}){
   closeRef.current?.focus({preventScroll:true});
   const dismiss=e=>{if(e.key==='Escape'){e.stopPropagation();setOpen(false)}};
   document.addEventListener('keydown',dismiss);
-  return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',dismiss);requestAnimationFrame(()=>document.querySelector('.christmas-circuit-spark')?.focus({preventScroll:true}))};
+  return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',dismiss);requestAnimationFrame(()=>{if(document.activeElement===document.body||!document.activeElement)document.querySelector('.christmas-circuit-spark')?.focus({preventScroll:true})})};
  },[open,setOpen]);
  if(!open)return null;
  return <div role="dialog" aria-modal="true" aria-label="Christmas dinner invitation" className="christmas-overlay" onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}>

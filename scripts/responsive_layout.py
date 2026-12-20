@@ -261,6 +261,9 @@ def check_hidden_features(page, width):
         page.get_by_role("button", name="Appearance", exact=True).click()
         page.get_by_role("checkbox", name="Fireflies", exact=True).check()
         page.get_by_role("button", name="Close appearance", exact=True).click()
+    expect(singer).to_be_visible()
+    assert singer.evaluate("el => getComputedStyle(el).position") == "fixed"
+    assert singer.evaluate("el => {const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}"), "Firefly target outside viewport"
     singer.press("Enter")
     arcade = page.get_by_role("dialog", name="Eat Your Playlist - Sky Force Edition")
     expect(arcade).to_be_visible()
@@ -293,6 +296,11 @@ def check_hidden_features(page, width):
     assert set(new_ids) == set(ids) and new_ids != ids, "Music did not reshuffle on opt-in"
     metrics = arcade.evaluate("el => ({w:el.clientWidth,sw:el.scrollWidth})")
     assert metrics["sw"] <= metrics["w"] + 1, f"{width}px arcade music layout overflow {metrics}"
+    arcade.get_by_role("button", name="Close game").click()
+    expect(arcade).not_to_be_visible()
+    # Confirm the visible red firefly also opens the game via pointer/touch target.
+    singer.click()
+    expect(arcade).to_be_visible()
     arcade.get_by_role("button", name="Close game").click()
     expect(arcade).not_to_be_visible()
 
