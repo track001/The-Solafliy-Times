@@ -54,13 +54,20 @@ export const JOJI_TRACKS=Object.freeze(Object.values(JOJI_ALBUMS).flat());
 
 // Shuffle the complete queue once on explicit music opt-in. Re-renders and
 // game restarts keep the same URL, so gameplay never interrupts the player.
-export function shuffleJojiTracks(random=Math.random){
- const queue=[...JOJI_TRACKS];
+function shuffle(queue,random){
  for(let i=queue.length-1;i>0;i--){
   const j=Math.floor(random()*(i+1));
   [queue[i],queue[j]]=[queue[j],queue[i]];
  }
  return queue;
+}
+
+export function shuffleJojiTracks(random=Math.random){
+ // Guarantee a little of each album at the start, then shuffle all remaining
+ // songs together. No repeats, dropped tracks, or predictable album order.
+ const albums=shuffle(Object.values(JOJI_ALBUMS).map(ids=>shuffle([...ids],random)),random);
+ const opening=albums.map(ids=>ids.shift());
+ return [...opening,...shuffle(albums.flat(),random)];
 }
 
 export function shuffledJojiURL(random=Math.random){

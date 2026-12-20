@@ -274,6 +274,18 @@ def check_hidden_features(page, width):
     assert "arcade-discovery-sky.webp" in metrics["art"], "Missing arcade title artwork"
     arcade.get_by_role("button", name="No, quiet please").click()
     expect(arcade.locator("canvas")).to_be_visible()
+    coach = arcade.locator(".arcade-coach")
+    expect(coach).to_be_visible()
+    expect(coach).to_have_attribute("data-cue", "ready")
+    assert coach.evaluate("el => el.getBoundingClientRect().bottom <= el.parentElement.querySelector('.orbit-board').getBoundingClientRect().top"), "Robot overlaps game board"
+    assert coach.locator(".arcade-coach-bot").evaluate("el => getComputedStyle(el).animationName") == "none", "Robot moves with reduced motion enabled"
+    arcade.get_by_role("button", name="Start game").click()
+    expect(coach).to_have_attribute("data-playing", "true")
+    expect(coach).to_have_attribute("data-cue", "start")
+    arcade.get_by_role("button", name="Pause", exact=True).click()
+    expect(coach).to_have_attribute("data-playing", "false")
+    arcade.get_by_role("button", name="Restart", exact=True).click()
+    expect(coach).to_have_attribute("data-cue", "ready")
     # Verify the embedded queue without contacting YouTube or starting actual audio.
     from urllib.parse import urlsplit, parse_qs
     iframe = arcade.locator(".orbit-music iframe")
@@ -602,6 +614,22 @@ def main():
                     try:
                         page.goto(url, wait_until="domcontentloaded")
                         page.locator("main[data-topic]").wait_for()
+                        expect(page.locator(".dash-strip")).to_be_visible()
+                        expect(page.locator(".dash-cube")).to_have_count(1)
+                        expect(page.locator(".gt-car")).to_have_count(0)
+                        singer = page.get_by_role("button", name="Singing firefly")
+                        singer.press("Enter")
+                        arcade = page.get_by_role("dialog", name="Eat Your Playlist - Sky Force Edition")
+                        arcade.get_by_role("button", name="No, quiet please").click()
+                        arcade.get_by_role("button", name="Start game").click()
+                        bot = arcade.locator(".arcade-coach-bot")
+                        expect(arcade.locator(".arcade-coach")).to_have_attribute("data-playing", "true")
+                        assert bot.evaluate("el => getComputedStyle(el).animationName") == "coach-step"
+                        arcade.get_by_role("button", name="Pause", exact=True).click()
+                        expect(arcade.locator(".arcade-coach")).to_have_attribute("data-playing", "false")
+                        assert bot.evaluate("el => getComputedStyle(el).animationName") == "none"
+                        arcade.get_by_role("button", name="Close game").click()
+                        print("PASS default Geometry Dash and actual arcade robot movement policy", flush=True)
                         check_timmy_motion(page)
                         print("PASS Timmy actual walking, pause, and tab cleanup", flush=True)
                     except Exception as exc:

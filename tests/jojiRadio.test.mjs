@@ -36,3 +36,14 @@ test('arcade only generates the queue on music opt-in, not game restarts or rend
  assert.match(source,/src=\{musicURL\}/);
  assert.doesNotMatch(source.match(/function restart\(\)\{[^\n]+/)[0],/shuffledJojiURL|U\(/);
 });
+
+test('opening three tracks always represent three different albums',()=>{
+ const albumOf=id=>Object.keys(JOJI_ALBUMS).find(album=>JOJI_ALBUMS[album].includes(id));
+ for(const random of [()=>0,()=>.9999,()=>.5,Math.random]){
+  for(let i=0;i<25;i++){
+   const queue=shuffleJojiTracks(random);
+   assert.equal(new Set(queue.slice(0,3).map(albumOf)).size,3);
+   assert.equal(new Set(queue).size,42);
+  }
+ }
+});
