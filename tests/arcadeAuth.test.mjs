@@ -15,7 +15,7 @@ Object.assign(globalThis,{BroadcastChannel,sessionStorage:rootStore,localStorage
  location:{origin:'https://example.test',pathname:'/The-Solafliy-Times/',search:'',hash:'',assign:url=>{assigned=url}},
  history:{replaceState:()=>{}},document:{addEventListener:()=>{}},
  window:{addEventListener:()=>{},dispatchEvent:()=>{},open:()=>popupOpen?popup:null,close:()=>{closed=true}},
- fetch:async(url,opts)=>{if(url.includes('grant_type=pkce')){assert.match(JSON.parse(opts.body).code_verifier,/^[A-Za-z0-9_-]{43}$/);return new Response(JSON.stringify({access_token:token,refresh_token:'test-refresh'}),{status:200})}return new Response(url.endsWith('/user')?JSON.stringify({id:'test-user',email:'reader@example.test'}):url.includes('newspaper_desk')?'[]':'{}',{status:200})},
+ fetch:async(url,opts)=>{if(url.includes('grant_type=pkce')){assert.match(JSON.parse(opts.body).code_verifier,/^[A-Za-z0-9_-]{43}$/);return new Response(JSON.stringify({access_token:token,refresh_token:'test-refresh'}),{status:200})}return new Response(url.includes('/rpc/newspaper_account_access')?'true':url.endsWith('/user')?JSON.stringify({id:'test-user',email:'reader@example.test'}):url.includes('newspaper_desk')?'[]':'{}',{status:200})},
 });
 const src=(await readFile(new URL('../src/accountStorage.js',import.meta.url),'utf8')).replaceAll('import.meta.env.BASE_URL',JSON.stringify('/The-Solafliy-Times/'));
 const load=tag=>import('data:text/javascript;base64,'+Buffer.from(src+'\n// '+tag).toString('base64'));

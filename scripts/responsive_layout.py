@@ -330,6 +330,8 @@ def check_private_travel(browser, url, width):
                    "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
         if request.method == "OPTIONS":
             route.fulfill(status=204, headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in request.url:
+            route.fulfill(json=True, headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
         elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
@@ -446,6 +448,8 @@ def check_auth_navigation(browser, url):
             assert actual == flow["challenge"]
             flow["exchanged"] = True
             route.fulfill(json={"access_token": auth_token, "refresh_token": "fictional-refresh"}, headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in request.url:
+            route.fulfill(json=True, headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
         elif "/rest/v1/newspaper_desk" in request.url:
