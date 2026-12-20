@@ -574,6 +574,21 @@ def main():
                                 check_engineering_flow(page, width)
                             if route == "Restaurants of the Week":
                                 check_dining(page, width)
+                            if not TI and route == "Quantitative Finance":
+                                puzzle = page.locator(".jane-street-puzzle")
+                                expect(puzzle).to_be_visible()
+                                expect(puzzle.get_by_role("link", name="Open Current Puzzle")).to_have_attribute("href", "https://www.janestreet.com/puzzles/current-puzzle/")
+                                hint = puzzle.locator(".jsp-guide")
+                                expect(hint).not_to_have_attribute("open", "")
+                                expect(puzzle.locator(".jsp-hint p").first).not_to_be_visible()
+                                hint.locator(":scope > summary").click()
+                                first = puzzle.locator(".jsp-hint").first
+                                expect(first.locator("p")).not_to_be_visible()
+                                first.locator("summary").click()
+                                expect(first.locator("p")).to_be_visible()
+                                expect(puzzle.locator(".jsp-hint").nth(1).locator("p")).not_to_be_visible()
+                                check_width(page, f"{width}px expanded puzzle hints")
+                                hint.locator(":scope > summary").click()
                             if not TI and route == "Gaming":
                                 check_gaming(page, width)
                             if not TI and route == "Speedcubing":
