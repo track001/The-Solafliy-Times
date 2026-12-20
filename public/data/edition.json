@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T09:36:40.424472+00:00",
+  "updated": "2026-12-20T10:01:59.768251+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Gashimov Memorial: Niemann and Tabatabaei a point ahead",
+        "url": "https://en.chessbase.com/post/gashimov-memorial-2026-1",
+        "source": "ChessBase",
+        "date": "Sun, 20 Dec 2026 10:50:00 GMT",
+        "lane": "",
+        "description": "Hans Niemann and Amin Tabatabaei emerged as the early co-leaders at the Vugar Gashimov Memorial in Shusha, Azerbaijan. Both grandmasters scored two wins and three draws in Saturday's five rapid rounds, leaving them a full point ahead of Raunak Sadhwani, Aydin Suleymanli and Yagiz Kaan Erdogmus. Five more rounds of rapid chess will be played on Sunday, followed by ten rounds of blitz on Monday. | Photo: Devansh Singh / ChessBase India",
+        "summary": "Hans Niemann and Amin Tabatabaei emerged as the early co-leaders at the Vugar Gashimov Memorial in Shusha, Azerbaijan. Both grandmasters scored two wins and three…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Aram Hakobyan: Marshall Repertoire - Vol.1+2: Main Lines & Sidelines",
         "url": "https://en.chessbase.com/post/aram-hakobyan-marshall-repertoire-vol-1-2-main-lines-sidelines",
@@ -1946,7 +1959,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T09:36:41.342448+00:00",
+    "updated": "2026-12-20T10:02:00.823033+00:00",
     "stale": false
   },
   "careerFeed": {
