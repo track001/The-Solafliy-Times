@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-21T22:49:26.568068+00:00",
+  "updated": "2026-12-21T22:55:09.102200+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -17,7 +17,7 @@
       "title": "US Congress passes AI chip export restrictions in wake of Nvidia scandal",
       "summary": "Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.",
       "source": "BBC",
-      "published": "2026-12-21T22:31:20+00:00",
+      "published": "2026-12-21T22:52:24+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss"
     },
     {
@@ -30,5 +30,5 @@
       "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss"
     }
   ],
-  "attemptedAt": "2026-12-21T22:49:26.568068+00:00"
+  "attemptedAt": "2026-12-21T22:55:09.102200+00:00"
 }
