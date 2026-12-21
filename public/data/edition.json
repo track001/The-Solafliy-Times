@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-21T07:03:02.432062+00:00",
+  "updated": "2026-12-21T16:41:01.493072+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Speed Chess Championship live: Nakamura vs Nihal",
+        "url": "https://en.chessbase.com/post/speed-chess-championship-live-nakamura-vs-nihal",
+        "source": "ChessBase",
+        "date": "Mon, 21 Dec 2026 15:45:00 GMT",
+        "lane": "",
+        "description": "Hikaru Nakamura has already won the Speed Chess Championship five times and, as one of the world's best online blitz players, is the favourite in his quarterfinal match against Nihal Sarin. However, Nihal is himself a renowned blitz specialist and an excellent bullet player - perhaps he can spring a surprise. The winner will qualify for the semifinals, which will take place in London on 5 February 2027. |  Follow the match live with commentary from 16:00 CET (15:00 UTC, 10:00 ET, 20:30 IST).",
+        "summary": "Hikaru Nakamura has already won the Speed Chess Championship five times and, as one of the world's best online blitz players, is the favourite in…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Kasparov Chess University Cup",
         "url": "https://en.chessbase.com/post/kasparov-chess-foundation-university",
@@ -850,6 +863,19 @@
     "The Human Element": [],
     "Competition Climbing": [
       {
+        "title": "Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast",
+        "url": "https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/",
+        "source": "Gripped",
+        "date": "Mon, 21 Dec 2026 13:45:18 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/\">Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award The post Legendary Alpinist Jim Elzinga…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
         "url": "https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/",
         "source": "Gripped",
@@ -948,19 +974,6 @@
         "lane": "Culture & industry",
         "description": "<p>Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation</p>\n<p>The post <a href=\"https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/\">Climbing Fighting for a Place at 2032 Olympics</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Climbing has not yet been confirmed for the Brisbane 2032 Olympic Games, but it remains in the running.",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Will Bosi Says V19 or V20 Could be Possible",
-        "url": "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/",
-        "source": "Gripped",
-        "date": "Thu, 17 Dec 2026 15:36:03 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to come but I think this will come from longer boulders like Exodia rather than from single moves like Burden.\" - Will Bosi</p>\n<p>The post <a href=\"https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/\">Will Bosi Says V19 or V20 Could be Possible</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Is it simply greater strength, or a much more sophisticated combination of power, coordination, body tension, movement efficiency and physical control?",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -1093,6 +1106,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "Will Bosi Says V19 or V20 Could be Possible",
+        "url": "https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/",
+        "source": "Gripped",
+        "date": "Thu, 17 Dec 2026 15:36:03 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to come but I think this will come from longer boulders like Exodia rather than from single moves like Burden.\" - Will Bosi</p>\n<p>The post <a href=\"https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/\">Will Bosi Says V19 or V20 Could be Possible</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Is it simply greater strength, or a much more sophisticated combination of power, coordination, body tension, movement efficiency and physical control?",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
@@ -1365,6 +1391,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "Xuanyi Geng Calls on WCA to “Wake Up” Over Yiheng Wang’s Timer Stop",
+        "url": "https://www.speedcubersdigest.com/p/xuanyi-geng-calls-on-wca-to-wake",
+        "source": "Speedcuber's Digest",
+        "date": "2026-12-21T08:10:49+00:00",
+        "summary": "Wang’s 3.67 average matched Geng’s personal best. A penalty would drop it to 3.83, leaving Wang in first."
+      },
+      {
         "title": "Ezra Hirschi Solves 62 of 64 Cubes Blindfolded, Moves to WR2",
         "url": "https://www.speedcubersdigest.com/p/ezra-hirschi-solves-62-of-64-cubes",
         "source": "Speedcuber's Digest",
@@ -1377,16 +1410,23 @@
         "source": "Speedcuber's Digest",
         "date": "2026-12-19T18:08:47+00:00",
         "summary": "The Polish speedcuber takes sole possession of the record just two weeks before four-pad timing becomes mandatory."
-      },
-      {
-        "title": "The Weekend Preview: December 18-20, 2026",
-        "url": "https://www.speedcubersdigest.com/p/the-weekend-preview-december-18-20",
-        "source": "Speedcuber's Digest",
-        "date": "2026-12-18T01:00:28+00:00",
-        "summary": "Wang and Geng are entered in both Hangzhou and Dongguan, Dullemond goes for a fifth straight Dutch title, and Pakistan holds its first national championship."
       }
     ],
     "Gaming": [
+      {
+        "title": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist - Polygon.com",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xcnRONEpROUwzZ1RpeFZKRTk4MmdjX29JSGRuNW9heVBaZ0pkWnFuRmJRUm10Y0pZUGFSYmRKa2kwSFowcloyRGsyWVdmWkF2d1V1U3U2clBfTjFwbEdhdXd3czlrb0dMNkRnc2FGUGR3Mko4cE9CUVg5TQ?oc=5",
+        "source": "Polygon.com",
+        "game": "Rocket League",
+        "date": "2026-12-20T21:03:51+00:00"
+      },
+      {
+        "title": "The ultimate list of all Rocket League crossovers (2026, updated) - Esports.gg",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkTjN1ellwYlJOSnNHZ0s3cUdKdWQtZk4wLTctdUhLNlphWW9MbmN5S1pwS3JQYlRTTk9UVlJaMTNkazBiRWhCYUhHM0EweC1rX213bjBmVWdnRUpVNHJiLXNHOU9RX01ybURvYkVIaEhSZFFuUE5STzhWc1NFZw?oc=5",
+        "source": "Esports.gg",
+        "game": "Rocket League",
+        "date": "2026-12-20T17:42:13+00:00"
+      },
       {
         "title": "Street Brawl Hotfix - 12-19-2026",
         "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463743392",
@@ -1402,20 +1442,6 @@
         "source": "Notebookcheck",
         "game": "Rocket League",
         "date": "2026-12-18T18:34:00+00:00"
-      },
-      {
-        "title": "All 20 Rocket League teams in the RLCS 2027 Club Championship: Rosters, format - Esports.gg",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSXl0YjNVR1F2WXg2TnhRSnRjeDhZVnI3NmI3ZEgxQ0NLN1pXaVNFcmN2c0NpNFo5dTl0TzJqTENtT0Nna3BSdlJjTkdBclhpNUd5U0g4ZldDYkp5azJ5R25Ib3otaTRQUWRSWG0yZlJzQjN3SWRhYzVZdjdtSXA5UWlpZE1jWkQw?oc=5",
-        "source": "Esports.gg",
-        "game": "Rocket League",
-        "date": "2026-12-17T14:00:25+00:00"
-      },
-      {
-        "title": "Rocket League could move to Unreal Engine 6 in Season 26, dataminer claims - TweakTown",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNbGgzbGk1clU3UXBSV05UbnE3WkZmV185SE1ZTzRTUnlSRlN2LXZxd2oyUTVhUXJxV3VZRzA0VnIxMlVJRHpUM0Jac25qN2hFZDNPLWNxb2dvQkZXel95ZlUxdTUzOTBONXE3MFVGdDhlLXc5TjYwejVzTHJYaVliZlR3ZEluSGVyQ2xDSkh1SmJQWEVZQXViVDNiZU9WTWZ3UUlKRTFIajAwSW5HRkxwVk4tXzhJQk40bDhVdFJfaw?oc=5",
-        "source": "TweakTown",
-        "game": "Rocket League",
-        "date": "2026-12-17T04:09:02+00:00"
       },
       {
         "title": "[Beta] Game Server APIs for Team Test and Team Create",
@@ -2041,7 +2067,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-21T07:03:03.326335+00:00",
+    "updated": "2026-12-21T16:41:02.697164+00:00",
     "stale": false
   },
   "careerFeed": {
