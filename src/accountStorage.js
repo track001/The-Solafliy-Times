@@ -184,6 +184,12 @@ export async function getPrivateInvitation(){
  if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');
  return Array.isArray(rows)&&rows.length===1?rows[0].payload:null;
 }
+// Fetch only the recipient-specific reminder field; never retrieve the surprise invitation from My Desk.
+export async function getDeskReminder(){
+ if(!accountReady())return null;
+ const rows=await request('/rest/v1/solafliy_private_invitation?select=reminder:payload->desk_reminder');
+ return Array.isArray(rows)&&rows.length===1?rows[0].reminder:null;
+}
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
 export function requireAccount(reason){
  if(accountReady())return true;
