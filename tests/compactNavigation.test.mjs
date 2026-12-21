@@ -9,8 +9,10 @@ test('all newspaper topics are reachable once at every navigation size',()=>{
   assert.equal(primary[0],'Overview');assert.ok(menu.includes('Whiteboard'));
  }
 });
-test('groups use stable, distinct route IDs and preserve direct DSP and chess links on wide layouts',()=>{
- assert.ok(primaryTopics(1440).includes('Digital Signal Processing'));
+test('groups use stable, distinct route IDs and prioritize speedcubing and chess on wide layouts',()=>{
+ assert.ok(primaryTopics(1440).includes('Speedcubing'));
+ assert.ok(!primaryTopics(1440).includes('Digital Signal Processing'));
+ assert.ok(primaryTopics(1600).includes('Quantitative Finance'));
  assert.ok(primaryTopics(1440).includes('Chess'));
  const ids=TOPIC_GROUPS.flatMap(([,routes])=>routes);
  assert.equal(ids.length,new Set(ids).size);assert.ok(ids.includes('Competition Climbing'));

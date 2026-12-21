@@ -166,7 +166,7 @@ def build_learning_digest(topic, items, old, read_source, now=None):
         if not evidence and a.get('excerptVersion')==2: evidence=source_detail(a.get('summary'),a['title'])
         if not evidence: evidence=source_detail(read_source(a),a['title'])
         if not evidence: return None
-        return {**{k:v for k,v in a.items() if k!='description'},'title':clean(a['title']),'category':topic,'date':date.isoformat(),'summary':evidence,'summaryType':'Source excerpt','bullets':[],'learningBrief':{'kind':'preprint' if 'arxiv' in a['url'].lower() or 'arxiv' in str(a.get('source')).lower() else 'article','concept':concept,'evidence':evidence}}
+        return {**{k:v for k,v in a.items() if k!='description'},'title':clean(a['title']),'category':topic,'date':date.isoformat(),'summary':evidence,'summaryType':'Source excerpt','bullets':[],'learningBrief':{'kind':'preprint' if 'arxiv' in a['url'].lower() or 'arxiv' in str(a.get('source')).lower() else 'article','concept':concept,'evidence':evidence,'context':takeaway,'question':question}}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         enriched=list(pool.map(enrich,ranking[:12]))
         if sum(a is not None for a in enriched)<4:

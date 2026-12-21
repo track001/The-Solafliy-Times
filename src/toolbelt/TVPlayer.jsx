@@ -16,7 +16,7 @@ function StreamPlayer({channel,source,sourceIndex,sourceCount,onRetry,onAlternat
  const [phase,setPhase]=useState('loading'),[muted,setMuted]=useState(true),[detail,setDetail]=useState('');
  useEffect(()=>{
   const el=video.current;if(!el)return;
-  let disposed=false,engine=null,timer=null,started=false,transport='',transitioning=false,triedHls=false,failed=false;
+  let disposed=false,engine=null,timer=null,started=false,transport='',transitioning=false,triedHls=false,failed=false,networkRetries=0,mediaRetries=0;
   const update=(state,description='')=>{if(!disposed){setPhase(state);setDetail(description)}};
   const stopTimer=()=>{if(timer){clearTimeout(timer);timer=null}};
   const fail=(description)=>{
@@ -48,6 +48,8 @@ function StreamPlayer({channel,source,sourceIndex,sourceCount,onRetry,onAlternat
     engine.on(Hls.Events.ERROR,(_,event)=>{
      if(disposed||failed||!event.fatal)return;
      const code=event.response?.code;
+     if(code!==403&&code!==451&&event.type===Hls.ErrorTypes.NETWORK_ERROR&&networkRetries++<1){update('loading','Reconnecting to the broadcaster…');engine.startLoad();return}
+     if(event.type===Hls.ErrorTypes.MEDIA_ERROR&&mediaRetries++<1){update('loading','Recovering the video decoder…');engine.recoverMediaError();return}
      fail(code===403||code===451?'The broadcaster denied access to this stream. It may be region-restricted.':'The broadcaster connection or video format failed. Try reconnecting or an alternate feed.');
     });
     watchdog();engine.attachMedia(el);
@@ -60,7 +62,7 @@ function StreamPlayer({channel,source,sourceIndex,sourceCount,onRetry,onAlternat
   }
   const onCanPlay=()=>{if(!disposed&&!failed&&!started&&el.paused){stopTimer();update('ready')}};
   const onPlaying=()=>{if(disposed||failed)return;started=true;stopTimer();update('playing')};
-  const onTime=()=>{if(!disposed&&!failed&&!started&&!el.paused&&el.readyState>=2&&el.videoWidth>0){started=true;stopTimer();update('playing')}};
+  const onTime=()=>{if(!disposed&&!failed&&!el.paused&&el.readyState>=2&&el.videoWidth>0){if(!started||timer){started=true;stopTimer();update('playing')}}};
   const onWaiting=()=>{if(disposed||failed||transitioning||el.paused)return;update(started?'buffering':'loading');watchdog()};
   const onPause=()=>{if(disposed||failed||transitioning)return;if(started){stopTimer();update('paused')}};
   const onVolume=()=>{if(!disposed)setMuted(el.muted)};
@@ -102,6 +104,7 @@ export default function TVPlayer(){
   {channel&&<StreamPlayer key={channel.name+':'+sourceIndex+':'+attempt} channel={channel} source={sources[sourceIndex]} sourceIndex={sourceIndex} sourceCount={sources.length} onRetry={()=>setAttempt(n=>n+1)} onAlternate={()=>{setSourceIndex(n=>(n+1)%sources.length);setAttempt(n=>n+1)}} onClose={()=>setChannel(null)}/>}
   <Field label="Find a channel"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Name, country, or language"/></Field>
   <div className="tb-channel-grid">{visible.map(c=><button type="button" key={c.name} aria-pressed={channel?.name===c.name} onClick={()=>select(c)}><strong>{c.name}</strong><small>{c.country} · {c.language}</small></button>)}</div>
+  <details className="panel" style={{marginTop:12}}><summary>Watch directly on broadcaster websites</summary><ul>{visible.map(c=><li key={c.name}><a href={c.source} target="_blank" rel="noopener noreferrer">{c.name}</a></li>)}</ul></details>
   {!visible.length&&<p className="tb-muted">No channels match your search.</p>}
  </>
 }

@@ -1,3 +1,4 @@
+import ReadingContext from './ReadingContext.jsx';
 import React from 'react';
 import GameVignette from './GameVignette.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
@@ -38,7 +39,7 @@ export default function GamingDigest({articles,saved,savedIdFor,toggle}){
       <div className="story-meta"><strong style={{color:'#e8bc69'}}>{a.game}</strong> · {a.source||'Publisher'} · {new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date(a)))}</div>
       <h3>{displayTitle(a.title)}</h3>
      </a>
-     {summary&&<p className="gaming-summary">{summary}</p>}
+     <ReadingContext item={a} topic="Gaming"/>
     </article>;
    })}
   </div>

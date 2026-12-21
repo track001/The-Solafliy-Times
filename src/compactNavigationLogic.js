@@ -28,7 +28,8 @@ export const TOPIC_GROUPS=[
  ['Life & planning',['The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker']]
 ];
 export function primaryTopics(width){
- return width>=1200?['Overview','Digital Signal Processing','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
+ return width>=1600?['Overview','Speedcubing','Quantitative Finance','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
+ width>=1200?['Overview','Speedcubing','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
  width>=880?['Overview','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
  width>=600?['Overview','Career Opportunities','Learning','The Human Element']:
  ['Overview','Career Opportunities','Learning'];

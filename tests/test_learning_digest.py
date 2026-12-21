@@ -30,7 +30,7 @@ class DigestTest(unittest.TestCase):
         self.assertEqual(len(rows),6)
         self.assertTrue(all(len(a['learningBrief']['evidence'].split())<=23 for a in current))
         self.assertTrue(all(a['learningBrief']['kind']=='preprint' for a in current))
-        self.assertTrue(all(a['summary']==a['learningBrief']['evidence'] and 'question' not in a['learningBrief'] for a in current))
+        self.assertTrue(all(a['summary']==a['learningBrief']['evidence'] and a['learningBrief'].get('context') and a['learningBrief'].get('question') for a in current))
     def test_quant_noise(self):
         rows=build_learning_digest(QUANT,[paper('In-Person Networking at Quantitative Finance Events','1','We evaluate trading market data using a quantitative model with several different financial risk measures.')],{},lambda a:'',NOW)
         self.assertTrue(all(a['learningBrief']['kind']=='study' for a in rows))

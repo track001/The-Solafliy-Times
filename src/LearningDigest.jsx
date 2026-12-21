@@ -1,3 +1,4 @@
+import ReadingContext from './ReadingContext.jsx';
 import React from 'react';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import './learningDigest.css';
@@ -36,7 +37,7 @@ export default function LearningDigest({topic,articles=[],saved={},toggle,savedI
           <button type="button" className="reading-star" aria-label={starred?'Unstar article':'Star article'} aria-pressed={starred} title={starred?'Remove from My Desk':'Save to My Desk'} onClick={()=>toggle(id,item)}>{starred?'★':'☆'}</button>
           <h4><a href={a.url} target="_blank" rel="noreferrer">{displayTitle(title)}</a></h4>
           <small className="reading-source">{[a.source,brief.kind==='study'?'':readingDate(a)].filter(Boolean).join(' · ')}</small>
-          {brief.evidence?<p className="reading-takeaway"><span className="reading-evidence-label">{brief.kind==='preprint'?'Authors report:':'Source insight:'}</span> “{brief.evidence}”</p>:context&&<p className="reading-takeaway">{context}</p>}
+          <ReadingContext item={a} topic={topic}/>
           {studyCard&&brief.question?<details className="reading-details">
             <summary>Try the idea</summary>
             <div className="reading-extra"><strong>Think it through</strong><p>{brief.question}</p></div>
