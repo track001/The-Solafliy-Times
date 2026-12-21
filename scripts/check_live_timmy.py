@@ -115,9 +115,14 @@ def test_live(browser, width, height, mobile):
         page.get_by_role("button",name="Unmute Soup Timmy speech").click()
         slept=actor.evaluate("""el=>new Promise(resolve=>{let prior=el.getBoundingClientRect(),start=performance.now();function tick(now){let r=el.getBoundingClientRect();if(el.dataset.action==='sleep'){resolve({dx:Math.abs(r.x-prior.x),dy:Math.abs(r.y-prior.y),quilt:!!el.querySelector('svg.timmy-blanket')});return}if(now-start>20000){resolve(null);return}prior=r;requestAnimationFrame(tick)}requestAnimationFrame(tick)})""")
         assert slept and slept["dx"]<12 and slept["dy"]<12 and slept["quilt"], slept
+        expect(actor.locator(".timmy-sleep-zs i")).to_have_count(3)
         if mobile: page.touchscreen.tap(5,height-15)
         else: page.mouse.move(width-5,height-15)
         expect(actor).to_have_attribute("data-action","wake",timeout=3000)
+        expect(bubble).to_have_text("*yawn*")
+        expect(actor.locator(".timmy-stretch-arms")).to_be_visible()
+        rigid=actor.locator(".timmy-facing").evaluate("""el=>{const m=new DOMMatrix(getComputedStyle(el).transform);return [Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)]}""")
+        assert all(abs(v-1)<.025 for v in rigid), rigid
         widths=actor.locator(".timmy-quilt-silhouette").evaluate("""async e=>{const a=[];for(let i=0;i<8;i++){a.push(e.getBBox().width);await new Promise(r=>setTimeout(r,90));}return a}""")
         assert max(widths)-min(widths)>8, f"Quilt contour did not deform: {widths}"
         expect(actor).not_to_have_attribute("data-action","wake",timeout=6000)
