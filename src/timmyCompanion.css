@@ -108,3 +108,5 @@
 .timmy-roamer .timmy-speech::after,.timmy-roamer[data-speech-placement="below"] .timmy-speech::after{left:-7px;right:auto;top:22px;bottom:auto;transform:rotate(135deg);width:10px;height:10px}
 .timmy-roamer[data-speech-side="left"] .timmy-speech::after{left:auto;right:-6px;transform:rotate(-45deg)}
 @media(max-width:600px){.timmy-roamer .timmy-speech{font-size:11px;top:12%}.timmy-roamer .timmy-speech::after{top:17px}}
+
+.timmy-roamer .timmy-speech{max-width:min(152px,var(--timmy-bubble-space,152px),45vw)}
