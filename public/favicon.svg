@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ffdd6a" stop-opacity=".80"/>
+      <stop offset="1" stop-color="#ffcd4d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fffac5"/>
+      <stop offset=".57" stop-color="#ffdc69"/>
+      <stop offset="1" stop-color="#e9ad30"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="35" r="30" fill="url(#halo)"/>
+  <!-- Two little organic wings, designed to read clearly at 16 pixels. -->
+  <path d="M26 29C11 31 5 23 9 14c3-6 14 0 21 12Z" fill="#f9e9b2" stroke="#5d5136" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M38 29C53 31 59 23 55 14c-3-6-14 0-21 12Z" fill="#f9e9b2" stroke="#5d5136" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M27 12l-5-7m15 7 5-7" stroke="#f5cb6b" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="32" cy="16" rx="9" ry="8" fill="#967339" stroke="#463b2b" stroke-width="2.7"/>
+  <ellipse cx="32" cy="39" rx="13" ry="18" fill="url(#light)" stroke="#59442a" stroke-width="2.5"/>
+  <path d="M23 28q9-6 18 0" fill="none" stroke="#8b7135" stroke-width="2.7" stroke-linecap="round"/>
+  <ellipse cx="29" cy="35" rx="4.4" ry="7" fill="#fffbd4" opacity=".9"/>
+</svg>
