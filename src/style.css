@@ -426,3 +426,18 @@ body.arcade-open .secret-singer { visibility: hidden; pointer-events: none; }
 .masthead-companion-row .briefing-companion{margin:0;width:100%}
 @media(max-width:719px){.gift-masthead .masthead-left{width:100%;gap:3px!important}.edition-app .masthead-primary-nav button{padding:9px 10px;min-height:48px;font-size:14px}.gift-masthead>div:last-child{width:100%}.masthead-appearance-button{min-height:44px}.masthead-appearance-popover .palette-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.masthead-appearance-popover .palette-presets button{min-height:44px}.masthead-appearance-popover .appearance-option-grid label{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.edition-app .masthead-primary-nav button{transition:none}.circuit-sparks i:first-child{opacity:.75;transform:translate(5px,-5px) rotate(45deg)}}
+
+/* Accessible editorial reading hierarchy */
+.ti-reading-card h3,.ti-reading-card h3 a,.brief-headline,.reading-brief h4,.reading-brief h4 a,.edition-story h3,.brief-title,.current-story-title,.ti-game-story h3{color:#f4c2a0!important;font-weight:750!important}
+.ti-insight-preview strong,.reading-label{color:#c2b5f2!important;font-weight:750!important}
+.article-why strong,.current-events-context>strong{color:#9fe2c3!important;font-weight:750!important}
+.article-question strong{color:#f3d38b!important;font-weight:750!important}
+.article-why,.article-question,.article-terms{line-height:1.57;margin:9px 0!important;overflow-wrap:anywhere}
+.article-why{padding:10px 12px;border-radius:9px;background:#80c9ad12;border:1px solid #80c9ad33}
+.article-question{padding:9px 12px;border-radius:9px;background:#e9c8860e;border:1px solid #e9c88630}
+.article-terms{padding:8px 11px;border-radius:9px;background:#ac9cde10;border:1px solid #ac9cde30;font-size:.85rem}
+.article-terms summary{cursor:pointer;font-weight:700;color:#cbbcf4}
+.article-terms dl{margin:8px 0 0}.article-terms dt{font-weight:700;color:#ddd1ff}.article-terms dd{margin:2px 0 9px;line-height:1.5}
+.article-reading-context p{font-size:.92rem;line-height:1.58}
+
+.saved-reading-card h3 a{color:#f4c2a0!important;font-weight:750}

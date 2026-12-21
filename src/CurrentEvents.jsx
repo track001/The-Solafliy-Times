@@ -1,3 +1,5 @@
+import PlainTerms from './PlainTerms.jsx';
+import {currentQuestion} from './plainLanguage.js';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import React, {useEffect, useState} from 'react';
 
@@ -65,10 +67,10 @@ export default function CurrentEvents() {
             <strong style={{color:tone.color}}>{tone.label}</strong>
             <span className="muted">{story.region}</span>
           </div>
-          <h3 style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
+          <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
           {story.summary && !/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security) (?:development|concern|is being reported)/i.test(story.summary) && <p style={{margin:'0 0 12px',lineHeight:1.55}}><strong>Article breakdown:</strong> {displayProse(story.summary)}</p>}
           <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}><strong style={{color:tone.color,fontSize:13}}>Why it matters</strong><p style={{margin:'5px 0 0',lineHeight:1.55,fontSize:14}}>{displayProse(storyContext(story))}</p></div>
-          <div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
+          <div className="article-question"><strong>Think it through:</strong> {currentQuestion(story.kind)}</div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div>
