@@ -275,7 +275,7 @@ def check_toolbelt(browser,url,check_width):
         memory.get_by_role("button",name="December",exact=True).click()
         expect(memory.get_by_role("status")).to_contain_text("Not quite")
         memory.get_by_role("button",name="Reveal memory cue").click()
-        expect(memory.get_by_text("Picture bun.",exact=False)).to_be_visible()
+        expect(memory.get_by_text("OA at the front porch: Orion Astronaut launching a rocket.",exact=False)).to_be_visible()
         for month in ["January","February","March","April","May","June","July","August","September","October","November","December"]:
             memory.get_by_role("button",name=month,exact=True).click()
         expect(memory.get_by_text("All twelve months recalled.",exact=True)).to_be_visible()
