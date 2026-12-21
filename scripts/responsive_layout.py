@@ -15,13 +15,13 @@ SITE = ROOT.name if ROOT.name in ("The-Ti-Times", "The-Solafliy-Times") else os.
 TI = SITE == "The-Ti-Times"
 TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & Emerging Technology",
              "DoD · Space & Cyber", "Space & Aviation", "Climbing", "Learning", "ADHD", "Finance",
-             "Restaurants of the Week", "Entertainment", "Streaming", "Whiteboard", "Art Gallery", "Career",
+             "Restaurants of the Week", "Entertainment", "Streaming", "Weather", "Whiteboard", "Art Gallery", "Career",
              "Systems Engineering", "Technical Overview"]
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
               "Daily Games", "Whiteboard", "Competition Climbing", "Gaming", "Learning",
               "Career Opportunities", "The Human Element", "Restaurants of the Week",
-              "Streaming", "Flight Tracker", "Technical Overview"]
+              "Streaming", "Weather", "Flight Tracker", "Technical Overview"]
 LABELS = {"Overview": ["Feed"], "Digital Signal Processing": ["DSP", "Digital Signal Processing"],
           "Electrical Engineering": ["EE", "Electrical Engineering"],
           "Quantitative Finance": ["Quant Finance", "Quantitative Finance"],
@@ -55,6 +55,33 @@ def navigate(page, route):
             raise AssertionError(f"Missing navigation route {route}")
     expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", route)
     page.wait_for_timeout(120)
+
+
+def check_streaming(page, width):
+    region = page.get_by_role("region", name="Streaming", exact=True)
+    search = region.get_by_role("textbox", name="Search streaming")
+    search.fill("Gravity Falls")
+    expect(region.get_by_role("heading", name=re.compile("Gravity Falls"))).to_be_visible()
+    expect(region.get_by_role("heading", name="The Family Holiday")).to_have_count(0)
+    search.fill("")
+    region.get_by_role("combobox", name="Platform", exact=True).select_option("YouTube")
+    region.get_by_role("combobox", name="Type", exact=True).select_option("Movies")
+    expect(region.get_by_role("heading", name="The Family Holiday")).to_be_visible()
+    expect(region.get_by_role("heading", name=re.compile("Gravity Falls"))).to_have_count(0)
+    region.get_by_role("combobox", name="Platform", exact=True).select_option("All")
+    region.get_by_role("combobox", name="Type", exact=True).select_option("Climbing")
+    expect(region.get_by_role("heading", name="Competition broadcast calendar")).to_be_visible()
+    check_width(page, f"{width}px streaming filters")
+
+
+def check_weather(page, width):
+    nav = page.get_by_role("navigation", name="Weather sections")
+    expect(page.get_by_role("heading", name="Weather & world clocks")).to_be_visible()
+    expect(nav.get_by_role("button", name="Traffic cameras")).to_have_count(0)
+    nav.get_by_role("button", name="Climbing", exact=True).click()
+    expect(page.get_by_role("heading", name="Climbing conditions")).to_be_visible()
+    expect(page.get_by_role("group", name="State")).to_be_visible()
+    check_width(page, f"{width}px climbing weather")
 
 
 def check_width(page, label):
@@ -910,6 +937,10 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            if route == "Streaming":
+                                check_streaming(page, width)
+                            if route == "Weather":
+                                check_weather(page, width)
                             if route == "Technical Overview":
                                 check_engineering_flow(page, width)
                             if route == "Restaurants of the Week":
