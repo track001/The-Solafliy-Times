@@ -255,33 +255,12 @@ def check_hidden_features(page, width):
     spotlight.locator("summary").click()
 
     page.get_by_role("button", name="D flip-flop").click()
-    invitation = page.get_by_role("dialog", name="Christmas dinner invitation")
-    expect(invitation).to_be_visible()
-    expect(invitation.locator(".gift-date")).to_contain_text("December 23, 2026")
-    reservation = invitation.locator(".gift-reservation")
-    expect(reservation.locator("summary")).to_have_text("✓ Reservation confirmed · OpenTable")
-    expect(invitation.locator(".gift-message p").nth(0)).to_have_text("For our love of omakase, I wanted to make this one extra special (: We’re going to Kizaki, the only sushi omakase on Colorado’s 2026 Michelin-starred list.")
-    expect(invitation.locator(".gift-message p").nth(1)).to_have_text("About 20 courses of Edomae sushi, prepared with traditional Tokyo techniques. Dinner is taken care of.")
-    expect(reservation.locator(".gift-reservation-details")).not_to_be_visible()
-    assert invitation.get_by_role("button", name="Close invitation").evaluate("el => getComputedStyle(el).position") == "absolute"
-    card = invitation.locator(".christmas-card")
-    metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight,w:el.clientWidth,sw:el.scrollWidth})")
-    assert metrics["sw"] <= metrics["w"] + 1, f"{width}px gift horizontal overflow {metrics}"
-    if width >= 1000:
-        assert metrics["sh"] <= metrics["h"] + 1, f"{width}px gift requires desktop scrolling {metrics}"
-    reservation.locator("summary").click()
-    expect(reservation.locator(".gift-reservation-details")).to_be_visible()
-    expect(reservation).to_contain_text("2 guests")
-    expect(reservation).to_contain_text("December 23, 2026 · 8:00 PM")
-    invitation.locator(".gift-chef summary").click()
-    expect(invitation.locator(".gift-chef p")).to_be_visible()
-    if width >= 1000:
-        metrics = card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight})")
-        assert metrics["sh"] <= metrics["h"] + 1, f"{width}px expanded gift requires desktop scrolling {metrics}"
-    reservation.locator("summary").click()
-    expect(reservation.locator(".gift-reservation-details")).not_to_be_visible()
-    invitation.get_by_role("button", name="Close invitation").click()
-    expect(invitation).not_to_be_visible()
+    prompt = page.get_by_role("dialog", name="Private feature")
+    expect(prompt).to_be_visible()
+    expect(prompt.get_by_text("Sign in with an approved Google account", exact=False)).to_be_visible()
+    expect(page.locator(".gift-reservation")).to_have_count(0)
+    prompt.get_by_role("button", name="Not now").click()
+    expect(prompt).not_to_be_visible()
 
     # Reduced-motion mode intentionally starts with fireflies disabled. Opt in
     # through Appearance, just as a reader can, without changing OS preferences.
@@ -344,6 +323,91 @@ def check_hidden_features(page, width):
     expect(arcade).to_be_visible()
     arcade.get_by_role("button", name="Close game").click()
     expect(arcade).not_to_be_visible()
+
+
+def check_private_invitation(browser, url, width, height):
+    """Exercise a fictional approved account without contacting Supabase."""
+    import base64, json, time
+    user = {"id": "00000000-0000-4000-8000-000000000021", "email": "invitation-fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
+    session = {"access_token": "fixture." + claims + ".fixture", "user": user}
+    payload = {"date":"Friday, January 8, 2027 · 7:00 PM","from":"A fictional invitation","title":"Fixture dining",
+               "label":"Dinner for two","message":["A fictional first paragraph.","A fictional second paragraph."],
+               "reservationTitle":"Fixture reservation","reservationName":"2 guests · Fixture guest",
+               "address":"123 Example Street","phone":"555-0100","chefTitle":"Meet the fixture chef",
+               "chefText":"A fictional description for layout testing.","greeting":"Enjoy your dinner"}
+    context = browser.new_context(viewport={"width":width,"height":height}, reduced_motion="reduce", device_scale_factor=1)
+    context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:solafliy") + "," + json.dumps(json.dumps(session)) + ")")
+    reads = []
+    def mock(route):
+        req = route.request
+        if ".supabase.co/" not in req.url:
+            route.abort()
+            return
+        headers = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS",
+                   "Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
+        if req.method == "OPTIONS":
+            route.fulfill(status=204,headers=headers)
+        elif "/auth/v1/user" in req.url:
+            route.fulfill(json=user,headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in req.url:
+            route.fulfill(json=True,headers=headers)
+        elif "/rest/v1/solafliy_private_invitation" in req.url:
+            reads.append(req.url)
+            assert req.headers.get("authorization","").startswith("Bearer ")
+            route.fulfill(json=[{"payload":payload}],headers=headers)
+        elif "/rest/v1/newspaper_desk" in req.url and req.method == "GET":
+            route.fulfill(json=[],headers=headers)
+        else:
+            route.abort()
+    context.route("https://**/*",mock)
+    page=context.new_page()
+    page.set_default_timeout(8000)
+    try:
+        page.goto(url,wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        expect(page.locator(".masthead-account")).to_contain_text(user["email"])
+        assert not reads, "Private invitation fetched before discovery"
+        page.get_by_role("button",name="D flip-flop").click()
+        invitation=page.get_by_role("dialog",name="Private invitation")
+        expect(invitation.locator(".gift-date")).to_have_text(payload["date"])
+        assert len(reads)==1
+        expect(invitation.locator(".gift-message p").first).to_have_text(payload["message"][0])
+        reservation=invitation.locator(".gift-reservation")
+        expect(reservation.locator(".gift-reservation-details")).not_to_be_visible()
+        card=invitation.locator(".christmas-card")
+        metrics=card.evaluate("el => ({h:el.clientHeight,sh:el.scrollHeight,w:el.clientWidth,sw:el.scrollWidth})")
+        assert metrics["sw"]<=metrics["w"]+1, f"{width}px private gift overflow {metrics}"
+        if width>=1000:
+            assert metrics["sh"]<=metrics["h"]+1, f"{width}px private gift requires scrolling {metrics}"
+        reservation.locator("summary").click()
+        expect(reservation).to_contain_text("Fixture guest")
+        invitation.locator(".gift-chef summary").click()
+        expect(invitation.locator(".gift-chef p")).to_be_visible()
+        invitation.get_by_role("button",name="Close invitation").click()
+        expect(invitation).not_to_be_visible()
+        expect(page.locator(".gift-reservation")).to_have_count(0)
+    finally:
+        context.close()
+
+
+def check_uat_navigation(page, width):
+    nav=page.locator(".masthead-primary-nav")
+    expect(nav).to_be_visible()
+    before=nav.bounding_box()
+    page.get_by_role("button",name="Appearance",exact=True).click()
+    page.get_by_role("radio",name="None",exact=True).check()
+    assert nav.bounding_box()==before, f"{width}px companion moved navigation"
+    page.get_by_role("radio",name="Scrungle Dog",exact=True).check()
+    assert nav.bounding_box()==before, f"{width}px companion moved navigation"
+    colors=set()
+    for name in ("Midnight","Forest","Graphite","Plum","Deep ocean","Espresso"):
+        page.get_by_role("button",name=name,exact=True).click()
+        colors.add(page.locator("html").evaluate("el => getComputedStyle(el).backgroundColor"))
+        check_width(page,f"{width}px {name} palette")
+    assert len(colors)==6, "Reading palettes do not produce distinct backgrounds"
+    page.get_by_role("button",name="Restore default appearance",exact=True).click()
+    page.get_by_role("button",name="Close appearance",exact=True).click()
 
 
 def check_private_travel(browser, url, width):
@@ -736,6 +800,8 @@ def main():
                     try:
                         navigate(page, "Feed" if TI else "Overview")
                         check_nav_disclosure(page)
+                        if not TI:
+                            check_uat_navigation(page,width)
                         print(f"PASS {width}px intuitive navigation disclosure", flush=True)
                     except Exception as exc:
                         failures.append(f"{width}px navigation disclosure: {exc}")
@@ -856,6 +922,13 @@ def main():
                         expect(page.locator(".dash-cube")).to_have_count(1)
                         expect(page.locator(".gt-car")).to_have_count(0)
                         singer = page.get_by_role("button", name="Singing firefly")
+                        assert page.locator(".circuit-sparks i").first.evaluate("el=>getComputedStyle(el).animationDuration")=="10s"
+                        page.get_by_role("button",name="Appearance",exact=True).click()
+                        page.get_by_role("checkbox",name="Fireflies",exact=True).uncheck()
+                        page.get_by_role("button",name="Close appearance",exact=True).click()
+                        expect(page.locator(".firefly-field")).to_have_count(0)
+                        position=singer.evaluate("el=>el.style.transform")
+                        page.wait_for_function("(before)=>document.querySelector('.secret-singer').style.transform!==before",arg=position)
                         singer.press("Enter")
                         arcade = page.get_by_role("dialog", name="Eat Your Playlist - Sky Force Edition")
                         arcade.get_by_role("button", name="No, quiet please").click()
@@ -875,6 +948,14 @@ def main():
                         print(f"FAIL {failures[-1]}", flush=True)
                     finally:
                         motion.close()
+                if not TI:
+                    for width,height in ((320,740),(390,844),(1440,900),(1280,720)):
+                        try:
+                            check_private_invitation(browser,url,width,height)
+                            print(f"PASS {width}x{height} authenticated fictional invitation",flush=True)
+                        except Exception as exc:
+                            failures.append(f"{width}px private invitation: {exc}")
+                            print(f"FAIL {failures[-1]}",flush=True)
                 for width in (390, 1440):
                     try:
                         check_private_travel(browser, url, width)
