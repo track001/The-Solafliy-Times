@@ -11,6 +11,11 @@ export const SECTION_GUIDES={
   'Choose Engineering pathways, Months of the year, Airport train lines, or Saved activities. Study the Dominic number code and memory palace, or practice Chicago, Singapore, Seattle, and Catania routes in either direction. Edit a mnemonic, star difficult stops, or save route and station notes with an approved account.',
   'Practice is available on demand. Saved mnemonics and notes are account-scoped; reference routes and learning links are curated, not live schedules. Check the linked transit operator before a trip.'
  ],
+ 'Weather':[
+  'Compare local weather and world clocks for home, Washington, and travel destinations.',
+  'Select a preset or search for a city, ZIP/postal code, or known airport. Compare local time to Colorado and view current conditions and seven-day forecasts.',
+  'Forecasts are retrieved from Open-Meteo on demand and refresh every 15 minutes while open. Clocks use current IANA daylight-saving rules.'
+ ],
  'Streaming':[
   'Keep familiar streaming services and public live television in one place for an easy evening of watching.',
   'Open a provider in its own site for subscriptions and account access, or use the public live player and alternate feed where available.',

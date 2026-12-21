@@ -17,6 +17,7 @@ export const TOPICS={
  'Career Opportunities':{label:'Career',color:'#d59a72',icon:'briefcase'},
  'The Human Element':{label:'The Human Element',short:'Human Element',color:'#cf9290',icon:'heart'},
  'Restaurants of the Week':{label:'Restaurants of the Week',short:'Restaurants',color:'#cf9290',icon:'restaurant'},
+ Weather:{label:'Weather',color:'#a9c9ee',icon:'weather'},
  'Flight Tracker':{label:'Flight Tracker',color:'#a9c9ee',icon:'plane'},
  'Technical Overview':{label:'Technical Overview',short:'Tech Overview',color:'#a9c9ee',icon:'chip'}
 };
@@ -24,7 +25,7 @@ export const TOPIC_GROUPS=[
  ['News & research',['Current Events','Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology']],
  ['Games & sport',['Chess','Speedcubing','Daily Games','Gaming','Competition Climbing']],
  ['Learning & work',['Learning','Career Opportunities','Whiteboard','Technical Overview']],
- ['Life & planning',['The Human Element','Restaurants of the Week','Streaming','Flight Tracker']]
+ ['Life & planning',['The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker']]
 ];
 export function primaryTopics(width){
  return width>=1200?['Overview','Digital Signal Processing','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:
