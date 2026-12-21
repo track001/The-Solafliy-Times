@@ -1,7 +1,16 @@
 {
   "status": "collected",
-  "updated": "2026-12-21T20:04:54.575978+00:00",
+  "updated": "2026-12-21T20:09:31.689699+00:00",
   "stories": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
+      "summary": "Israel's military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.",
+      "source": "BBC",
+      "published": "2026-12-21T19:58:49+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss"
+    },
     {
       "region": "United States",
       "kind": "policy",
@@ -19,16 +28,7 @@
       "source": "BBC",
       "published": "2026-12-21T09:41:29+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "region": "Africa",
-      "kind": "humanitarian",
-      "title": "US says thousands of Somali refugees could be deported",
-      "summary": "The State Department claims Somali refugees present a \"persistent terrorist threat\" to the US.",
-      "source": "BBC",
-      "published": "2026-12-19T07:27:23+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/c60qjqldx1kxo?at_medium=RSS&at_campaign=rss"
     }
   ],
-  "attemptedAt": "2026-12-21T20:04:54.575978+00:00"
+  "attemptedAt": "2026-12-21T20:09:31.689699+00:00"
 }
