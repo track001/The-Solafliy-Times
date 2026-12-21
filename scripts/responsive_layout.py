@@ -76,6 +76,10 @@ def check_width(page, label):
 
 def check_month_memory(page, width):
     """Learning uses the Dominic code and PAO scenes, with no account required."""
+    nav = page.get_by_role("navigation", name="Learning categories")
+    expect(nav.get_by_role("button", name="Engineering pathways")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".month-memory")).to_have_count(0)
+    nav.get_by_role("button", name="Months of the year", exact=True).click()
     lesson = page.locator(".month-memory")
     expect(lesson.get_by_role("heading", name="Months of the year")).to_be_visible()
     expect(lesson.locator(".month-digit-code strong")).to_have_text(list("OABCDESGHN"))
@@ -101,6 +105,48 @@ def check_month_memory(page, width):
     expect(lesson.get_by_text("All twelve months recalled.", exact=True)).to_be_visible()
     lesson.get_by_role("button", name="Review the story", exact=True).click()
     expect(lesson.locator(".month-story li")).to_have_count(12)
+
+
+def check_rail_memory(page, width):
+    nav = page.get_by_role("navigation", name="Learning categories")
+    nav.get_by_role("button", name="Airport train lines", exact=True).click()
+    expect(page.locator(".month-memory")).to_have_count(0)
+    rail = page.get_by_role("region", name="Airport train lines")
+    expect(rail.locator(".rail-stop")).to_have_count(33)
+    expect(rail.get_by_role("link", name="Official CTA route")).to_have_attribute("href", "https://www.transitchicago.com/blueline/")
+    expect(rail.get_by_role("button", name="Memory cue for Harlem (O’Hare branch)", exact=True)).to_be_visible()
+    rail.get_by_role("button", name="Memory cue for Harlem (Forest Park branch)", exact=True).click()
+    expect(rail.locator(".rail-inline-cue")).to_contain_text("oak tree")
+    expect(rail.get_by_role("button", name="Sign in to save progress")).to_be_visible()
+    expect(rail.locator("#rail-note")).to_have_count(0)
+    check_width(page, f"{width}px Blue Line route schematic")
+    rail.get_by_role("button", name="Forward recall", exact=True).click()
+    expect(rail.locator(".rail-diagram")).to_have_count(0)
+    rail.locator("#rail-guess").fill("Rosemont")
+    rail.get_by_role("button", name="Check", exact=True).click()
+    expect(rail.locator(".rail-feedback")).to_contain_text("Not quite")
+    rail.get_by_role("button", name="Reveal hint").click()
+    expect(rail.locator(".rail-hint")).to_contain_text("airplane")
+    rail.locator("#rail-guess").fill("O'Hare")
+    rail.get_by_role("button", name="Check", exact=True).click()
+    expect(rail.locator(".rail-feedback")).to_contain_text("Correct!")
+    rail.get_by_role("button", name="Next stop").click()
+    expect(rail.get_by_role("heading", name=re.compile("Which stop follows O.Hare"))).to_be_visible()
+    check_width(page, f"{width}px forward rail quiz")
+    rail.get_by_role("button", name="Reverse recall", exact=True).click()
+    rail.locator("#rail-guess").fill("Forest Park")
+    rail.get_by_role("button", name="Check", exact=True).click()
+    expect(rail.locator(".rail-feedback")).to_contain_text("Correct!")
+    rail.get_by_role("button", name="Next stop").click()
+    expect(rail.get_by_role("heading", name="Which stop follows Forest Park?")).to_be_visible()
+    rail.get_by_role("button", name="Reveal answer").click()
+    expect(rail.locator(".rail-feedback")).to_contain_text("Harlem (Forest Park branch)")
+    check_width(page, f"{width}px reverse rail quiz")
+    nav.get_by_role("button", name="Engineering pathways").click()
+    expect(rail).to_have_count(0)
+    expect(page.get_by_role("heading", name="From degree to industry")).to_be_visible()
+    nav.get_by_role("button", name="Saved activities").click()
+    expect(page.locator(".learning-activities")).to_be_visible()
 
 
 def check_timmy(page, width):
@@ -913,6 +959,8 @@ def main():
                             if not TI and route == "Learning":
                                 check_month_memory(page, width)
                                 print(f"PASS {width}px Dominic month memory", flush=True)
+                                check_rail_memory(page, width)
+                                print(f"PASS {width}px airport train memory", flush=True)
                             if not TI and route == "Gaming":
                                 check_gaming(page, width)
                             if not TI and route == "Speedcubing":
