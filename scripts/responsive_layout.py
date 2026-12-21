@@ -1050,6 +1050,22 @@ def main():
                                         check_width(page, "1440px imported puzzle layer")
                                         workspace.get_by_role("button", name="Remove extra layer").last.click()
 
+                            if not TI and route == "Chess":
+                                lab=page.locator(".chess-lab")
+                                expect(lab).to_be_visible(timeout=12000)
+                                expect(lab.locator(".chess-board button")).to_have_count(64)
+                                check_width(page,f"{width}px chess lab")
+                                if width in (390,1440):
+                                    lab.get_by_role("button",name="Openings",exact=True).click()
+                                    lab.get_by_label("Choose a lesson").select_option("italian")
+                                    expect(lab.get_by_text("Italian Game",exact=True).first).to_be_visible()
+                                    lab.get_by_role("button",name="Start",exact=True).click()
+                                    lab.get_by_label("Enter one move").fill("pawn from e2 to e4")
+                                    lab.get_by_role("button",name="Play move").click()
+                                    expect(lab.get_by_role("button",name="e4 white pawn",exact=True)).to_be_visible()
+                                    lab.get_by_role("button",name="Analyze position",exact=True).click()
+                                    expect(lab.get_by_text(re.compile("Engine preference")).first).to_be_visible(timeout=25000)
+                                    print(f"PASS {width}px chess board, English move and local Stockfish analysis",flush=True)
                             if not TI and route == "Learning":
                                 check_month_memory(page, width)
                                 print(f"PASS {width}px Dominic month memory", flush=True)
