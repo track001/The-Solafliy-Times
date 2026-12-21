@@ -412,7 +412,7 @@ body .secret-singer:focus-visible { outline: 1px solid #ff9b99; outline-offset: 
 body.arcade-open .secret-singer { visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .secret-singer-core { animation: none; } .secret-singer-mic { transition: none; } }
 
-/* The singer remains independent of the ambient firefly canvas. */
+/* Red singer and ambient canvas share the Fireflies preference. */
 
 /* Stable navigation, with a separate fixed-height companion lane. */
 .gift-masthead{align-items:flex-start}

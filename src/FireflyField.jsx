@@ -1,4 +1,4 @@
-import React,{useEffect,useRef} from 'react';
+import React,{useLayoutEffect,useRef} from 'react';
 import {createPortal} from 'react-dom';
 
 import {FireflyWorld} from './fireflyPhysics.js';
@@ -40,9 +40,14 @@ function draw(ctx,world,width,height){
   }
 }
 export default function FireflyField({ambient=true}){
+  // Mount the entire effect (including the red arcade entrance) only when enabled.
+  // Remounting resets pointer/focus state and restores a visible starting position.
+  return ambient?<ActiveFireflyField/>:null;
+}
+function ActiveFireflyField(){
   const ref=useRef(null),singer=useRef(null),hover=useRef(false);
   const singerPos=useRef(null);
-  useEffect(()=>{
+  useLayoutEffect(()=>{
     const canvas=ref.current,ctx=canvas?.getContext('2d');
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
@@ -62,7 +67,7 @@ export default function FireflyField({ambient=true}){
       if(document.body.classList.contains('arcade-open')){last=now;return;}
       if(last&&now-last<30)return;
       const dt=last?Math.min(.065,(now-last)/1000):.033;last=now;
-      if(ambient&&ctx){world.step(dt,hitboxes(width,height));draw(ctx,world,width,height);}
+      if(ctx){world.step(dt,hitboxes(width,height));draw(ctx,world,width,height);}
       moveSinger(dt);
     }
     function refresh(){
@@ -74,6 +79,6 @@ export default function FireflyField({ambient=true}){
     document.addEventListener('visibilitychange',refresh);
     motion.addEventListener('change',refresh);
     return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
-  },[ambient]);
-  return <>{ambient&&<canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>}{createPortal(<button ref={singer} type="button" className="secret-singer" data-ambient={String(ambient)} aria-label="Singing firefly" title="A little singer…" onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
+  },[]);
+  return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>{createPortal(<button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
 }

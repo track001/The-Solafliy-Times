@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const source=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const main=source('src/main.jsx'),css=source('src/style.css'),firefly=source('src/FireflyField.jsx'),gift=source('src/ChristmasGift.jsx'),account=source('src/accountStorage.js');
-test('singer moves independently of the optional ambient canvas',()=>{
+test('red singer follows Fireflies and restarts visibly when enabled',()=>{
+ assert.match(main,/<FireflyField ambient=\{active.includes\('Fireflies'\)\}/);
+ assert.match(firefly,/return ambient\?<ActiveFireflyField\/>:null/);
+ assert.match(firefly,/useLayoutEffect\(\(\)=>\{/);
+ assert.match(firefly,/resize\(\);refresh\(\);/);
  assert.match(firefly,/if\(motion.matches\|\|document.hidden\)return/);
- assert.match(firefly,/if\(ambient&&ctx\)\{world.step[^\n]+\}\s*moveSinger\(dt\)/);
+ assert.match(firefly,/if\(ctx\)\{world.step[^\n]+\}\s*moveSinger\(dt\)/);
  assert.match(firefly,/if\(!motion.matches&&!document.hidden\)raf=requestAnimationFrame\(frame\)/);
- assert.doesNotMatch(css,/secret-singer\[data-ambient="false"\].*animation:none/);
+ assert.match(firefly,/cancelAnimationFrame\(raf\);window.removeEventListener/);
 });
 test('invitation clue cycles every ten seconds and respects reduced motion',()=>{
  assert.match(css,/animation:circuit-fault-spark 10s linear infinite/);
