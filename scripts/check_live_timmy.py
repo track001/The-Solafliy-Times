@@ -89,13 +89,15 @@ def test_live(browser, width, height, mobile):
         trainer.get_by_role("button",name=re.compile("^Sexy move")).click()
         # Jumping straight to the last move must not count as learning.
         move=trainer.locator(".cube-moves button").last
-        move.click()
+        if mobile: move.tap()
+        else: move.click()
         expect(actor).to_have_attribute("data-focus-kind","move",timeout=3000)
         assert_looking(move)
         assert actor.get_attribute("data-action")!="cheer"
         trainer.get_by_role("button",name="Reset",exact=True).click()
         next_move=trainer.get_by_role("button",name="Next",exact=True)
-        next_move.click()
+        if mobile: next_move.tap()
+        else: next_move.click()
         expect(actor).to_have_attribute("data-focus-kind","move",timeout=3000)
         assert_looking(next_move)
         for _ in range(3):next_move.click()
@@ -116,6 +118,8 @@ def test_live(browser, width, height, mobile):
         if mobile: page.touchscreen.tap(5,height-15)
         else: page.mouse.move(width-5,height-15)
         expect(actor).to_have_attribute("data-action","wake",timeout=3000)
+        widths=actor.locator(".timmy-quilt-silhouette").evaluate("""async e=>{const a=[];for(let i=0;i<6;i++){a.push(e.getBBox().width);await new Promise(r=>setTimeout(r,130));}return a}""")
+        assert max(widths)-min(widths)>8, "Quilt contour did not deform"
         expect(actor).not_to_have_attribute("data-action","wake",timeout=6000)
         # Actual touch/small-viewport behavior and portal pause/cleanup.
         page.get_by_role("button",name="Pause Soup Timmy").click()
@@ -123,8 +127,32 @@ def test_live(browser, width, height, mobile):
         expect(page.locator(".timmy-companion .timmy-bead-eye")).to_have_count(2)
         page.get_by_role("button",name="Resume Soup Timmy").click()
         expect(actor).to_be_visible()
-        navigate(page,"Quantitative Finance")
+        navigate(page,"Feed")
         expect(actor).to_have_count(0)
+        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, reading focus, visible greeting and wave, actual move-control gaze, new algorithm cheer, replay dedupe, bounds, pause, tab cleanup.",flush=True)
+    finally:
+        context.close()
+
+def sample_pdf():
+    streams=[b"0 0 0 rg 10 10 40 40 re f\n",b"0 0 0 rg 25 20 20 60 re f\n"]
+    objs=[b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>"]
+    for i,stream in enumerate(streams):
+        objs.extend([f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Contents {4+i*2} 0 R >>".encode(),f"<< /Length {len(stream)} >>\nstream\n".encode()+stream+b"endstream"])
+    data=bytearray(b"%PDF-1.4\n"); offsets=[0]
+    for i,obj in enumerate(objs,1):
+        offsets.append(len(data)); data.extend(f"{i} 0 obj\n".encode()+obj+b"\nendobj\n")
+    xref=len(data);data.extend(f"xref\n0 {len(offsets)}\n0000000000 65535 f \n".encode())
+    for offset in offsets[1:]:data.extend(f"{offset:010d} 00000 n \n".encode())
+    data.extend(f"trailer\n<< /Size {len(offsets)} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode())
+    return bytes(data)
+
+def test_lab(browser,width,height,mobile):
+    context=browser.new_context(viewport={"width":width,"height":height},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
+    page=context.new_page()
+    try:
+        page.goto(URL,wait_until="domcontentloaded",timeout=45000)
+        page.locator("main[data-topic]").wait_for(timeout=45000)
+        navigate(page,"Quantitative Finance")
         workspace=page.locator(".jsp-materials")
         expect(workspace).to_be_visible(timeout=15000)
         workspace.locator('input[type="file"]').set_input_files({"name":"local-sheet.png","mimeType":"image/png","buffer":base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAIElEQVR4nGP8//8/AzbAhFUUIcHIyIhdAtNAQkZRQwIAti4GDXEEWegAAAAASUVORK5CYII=")})
@@ -143,10 +171,21 @@ def test_live(browser, width, height, mobile):
             workspace.get_by_role("button",name="Save Layered PNG").click()
         assert os.path.getsize(download.value.path())>0
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
-        print(f"PASS live {width}x{height}: Jane Street PNG import, layer color, opacity, rotation, flip, download and responsive bounds; Timmy cooldown, speech toggle and in-place sleep/wake.",flush=True)
-        navigate(page,"Feed")
-        expect(actor).to_have_count(0)
-        print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, reading focus, visible greeting and wave, actual move-control gaze, new algorithm cheer, replay dedupe, bounds, pause, tab cleanup.",flush=True)
+        workspace.locator('input[type="file"]').set_input_files({"name":"sample-material.pdf","mimeType":"application/pdf","buffer":sample_pdf()})
+        for number in (1,2):
+            sheet=workspace.locator(".jsp-sheet").filter(has_text=f"sample-material.pdf · page {number}")
+            expect(sheet).to_be_visible(timeout=20000)
+            image=sheet.locator("img")
+            expect(image).to_be_visible()
+            image.evaluate("e=>e.decode()")
+            assert image.evaluate("""e=>{const c=document.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const x=c.getContext('2d');x.drawImage(e,0,0);const d=x.getImageData(0,0,c.width,c.height).data;return d.some((v,i)=>i%4===0&&v<100)}"""), "PDF page rendered blank"
+        expect(workspace.get_by_role("button",name="Save Layered PNG")).to_be_enabled(timeout=15000)
+        with page.expect_download() as download:
+            workspace.get_by_role("button",name="Save Layered PNG").click()
+        assert os.path.getsize(download.value.path())>0
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        print(f"PASS live {width}x{height}: Jane Street PNG and two-page PDF import, nonblank rendered pages, layer color, opacity, rotation, flip, export and responsive bounds.",flush=True)
+
     finally:
         context.close()
 
@@ -154,7 +193,14 @@ with sync_playwright() as p:
     chrome=shutil.which("google-chrome") or shutil.which("google-chrome-stable") or shutil.which("chromium")
     browser=p.chromium.launch(headless=True,executable_path=chrome)
     try:
-        test_live(browser,1440,900,False)
-        test_live(browser,390,844,True)
+        failures=[]
+        for width,height,mobile in [(1440,900,False),(390,844,True)]:
+            for check in (test_lab,test_live):
+                try: check(browser,width,height,mobile)
+                except Exception as exc:
+                    import traceback
+                    traceback.print_exc()
+                    failures.append(f"{check.__name__} {width}: {exc}")
+        if failures: raise AssertionError("\\n".join(failures))
     finally:
         browser.close()

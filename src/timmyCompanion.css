@@ -119,3 +119,6 @@
 @keyframes timmy-quilt-tuck{0%{transform:translate(13px,5px) rotate(13deg) scale(.26,.55);opacity:0}30%{opacity:1}65%{transform:translate(-4px,-3px) rotate(-5deg) scale(1.02,.91)}100%{transform:translate(0,0) rotate(0) scale(1)}}
 @keyframes timmy-quilt-fold{0%,20%{transform:translate(0,0) rotate(0) scale(1);opacity:1}55%{transform:translate(10px,3px) rotate(12deg) scale(.68,.78);opacity:1}85%,100%{transform:translate(19px,7px) rotate(24deg) scale(.28,.45);opacity:0}}
 .timmy-stage[data-action="sleep"] .timmy-bowl,.timmy-stage[data-action="wake"] .timmy-bowl{opacity:0}
+
+/* Moving textile contour, not a scaled rectangular object. */
+.timmy-blanket{width:91%;left:17%;bottom:4px;transform:none;animation:none;filter:drop-shadow(0 2px 1px #18332e66)}.timmy-stage[data-action="wake"] .timmy-blanket{animation:timmy-quilt-fade 1.5s linear both;transform:none}@keyframes timmy-quilt-fade{0%,80%{opacity:1}100%{opacity:0}}
