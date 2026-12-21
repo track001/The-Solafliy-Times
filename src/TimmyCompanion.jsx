@@ -7,7 +7,6 @@ import './timmyCompanion.css';
 // torso, and the two feet are planted and lifted by the distance-based gait.
 function TimmyQuilt({waking}){
  const svgRef=React.useRef(null);
- React.useLayoutEffect(()=>{const svg=svgRef.current;if(!svg)return;svg.setCurrentTime?.(0);for(const a of svg.querySelectorAll('animate[data-timmy-start]'))a.beginElement?.()},[waking]);
  const folded="M82 21 C85 19 89 20 91 24 C94 26 95 31 94 34 C94 39 89 42 85 41 C82 42 78 40 78 38 C76 34 78 30 79 27 C79 24 80 22 82 21 Z";
  const drape="M4 12 C15 4 28 3 40 9 C51 15 65 2 79 10 C90 16 94 27 91 36 C84 43 73 39 63 43 C48 37 41 46 29 40 C18 43 5 36 3 28 C1 22 2 17 4 12 Z";
  const toss="M24 9 C40 0 47 12 56 15 C69 25 71 4 83 13 C93 19 98 26 94 34 C90 42 81 42 73 38 C65 45 53 37 45 37 C34 33 22 35 22 26 C20 20 22 13 24 9 Z";
@@ -15,12 +14,24 @@ function TimmyQuilt({waking}){
  const hemFull="M5 13 C17 5 29 5 40 10 C54 15 66 4 79 11 C85 14 88 19 90 24";
  const hemFold="M82 22 C85 20 88 22 90 24 C92 26 93 28 93 30 C94 31 94 32 94 33";
  const hemToss="M25 11 C39 3 46 13 56 17 C67 24 73 7 83 14 C89 18 94 22 95 28";
- const motion=waking?[drape,toss,folded]:[folded,toss,drape];
- return <svg ref={svgRef} key={waking?'wake':'sleep'} className="timmy-blanket" viewBox="0 0 98 48" aria-hidden="true">
- <defs><linearGradient id="timmy-cloth-tone" x1="0" x2=".2" y1="0" y2="1"><stop stopColor="#c9e0cd"/><stop offset=".43" stopColor="#92b6a2"/><stop offset="1" stopColor="#527f77"/></linearGradient><clipPath id="timmy-cloth-clip"><path d={drape}><animate data-timmy-start="" begin="indefinite" attributeName="d" values={motion.join(';')} keyTimes="0;.46;1" dur={waking?'1.3s':'.9s'} fill="freeze"/>{!waking&&<animate attributeName="d" values={[drape,breath,drape].join(';')} begin=".9s" dur="3.4s" repeatCount="indefinite"/>}</path></clipPath></defs>
- <path className="timmy-quilt-silhouette" d={drape} fill="url(#timmy-cloth-tone)" stroke="#365c56" strokeWidth="1.2" strokeLinejoin="round"><animate data-timmy-start="" begin="indefinite" attributeName="d" values={motion.join(';')} keyTimes="0;.46;1" dur={waking?'1.3s':'.9s'} fill="freeze"/>{!waking&&<animate attributeName="d" values={[drape,breath,drape].join(';')} begin=".9s" dur="3.4s" repeatCount="indefinite"/>}</path>
+ const blend=(a,b,t)=>{const nums=b.match(/-?\d+(?:\.\d+)?/g).map(Number);let i=0;return a.replace(/-?\d+(?:\.\d+)?/g,n=>String(Math.round((Number(n)+(nums[i++]-Number(n))*t)*100)/100))};
+ React.useLayoutEffect(()=>{
+  const svg=svgRef.current;if(!svg)return;
+  const silhouette=svg.querySelector('.timmy-quilt-silhouette'),clip=svg.querySelector('.timmy-quilt-clip-path'),hem=svg.querySelector('.timmy-quilt-hem');
+  const start=performance.now(),duration=waking?1300:900,shape=waking?[drape,toss,folded]:[folded,toss,drape],edge=waking?[hemFull,hemToss,hemFold]:[hemFold,hemToss,hemFull];let frame;
+  const draw=(now)=>{let x=Math.max(0,(now-start)/duration),path,line;
+   if(x<1){const a=x<.46?0:1,t=a===0?x/.46:(x-.46)/.54;const ease=t*t*(3-2*t);path=blend(shape[a],shape[a+1],ease);line=blend(edge[a],edge[a+1],ease)}
+   else if(waking){path=folded;line=hemFold}
+   else{const wave=(1-Math.cos((now-start-duration)*Math.PI*2/3400))/2;path=blend(drape,breath,wave);line=hemFull}
+   silhouette.setAttribute('d',path);clip.setAttribute('d',path);hem.setAttribute('d',line);
+   if(!waking||x<1)frame=requestAnimationFrame(draw)
+  };draw(start);return()=>cancelAnimationFrame(frame)
+ },[waking]);
+ return <svg ref={svgRef} className="timmy-blanket" viewBox="0 0 98 48" aria-hidden="true">
+ <defs><linearGradient id="timmy-cloth-tone" x1="0" x2=".2" y1="0" y2="1"><stop stopColor="#c9e0cd"/><stop offset=".43" stopColor="#92b6a2"/><stop offset="1" stopColor="#527f77"/></linearGradient><clipPath id="timmy-cloth-clip"><path className="timmy-quilt-clip-path" d={waking?drape:folded}/></clipPath></defs>
+ <path className="timmy-quilt-silhouette" d={waking?drape:folded} fill="url(#timmy-cloth-tone)" stroke="#365c56" strokeWidth="1.2" strokeLinejoin="round"/>
  <g clipPath="url(#timmy-cloth-clip)"><path d="M17 7 Q32 18 20 40 M40 9 Q51 23 37 43 M62 7 Q70 21 56 43 M82 10 Q88 26 76 43" fill="none" stroke="#456e65" strokeWidth="6" opacity=".43"/><path d="M20 8 Q34 19 23 38 M43 10 Q54 23 40 42 M65 8 Q73 20 59 42 M84 11 Q91 25 79 41" fill="none" stroke="#e0eed6" strokeWidth="2" opacity=".72"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#e5efd9" strokeWidth=".9" strokeDasharray="2 3" opacity=".65"/></g>
- <path d={hemFull} fill="none" stroke="#dcead4" strokeWidth="3.5" strokeLinecap="round"><animate data-timmy-start="" begin="indefinite" attributeName="d" values={(waking?[hemFull,hemToss,hemFold]:[hemFold,hemToss,hemFull]).join(';')} keyTimes="0;.46;1" dur={waking?'1.3s':'.9s'} fill="freeze"/></path>
+ <path className="timmy-quilt-hem" d={waking?hemFull:hemFold} fill="none" stroke="#dcead4" strokeWidth="3.5" strokeLinecap="round"/>
  </svg>
 }
 
