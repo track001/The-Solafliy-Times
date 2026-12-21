@@ -7,7 +7,7 @@ import './timmyCompanion.css';
 // torso, and the two feet are planted and lifted by the distance-based gait.
 function TimmyQuilt({waking}){
  const svgRef=React.useRef(null);
- const folded="M82 21 C85 19 89 20 91 24 C94 26 95 31 94 34 C94 39 89 42 85 41 C82 42 78 40 78 38 C76 34 78 30 79 27 C79 24 80 22 82 21 Z";
+ const folded="M82 21 C85 19 89 20 91 24 C94 26 95 31 94 34 C94 39 89 42 85 41 C82 42 78 40 78 38 C76 34 78 30 79 27 C79 24 80 22 82 21 C82 21 82 21 82 21 Z";
  const drape="M4 12 C15 4 28 3 40 9 C51 15 65 2 79 10 C90 16 94 27 91 36 C84 43 73 39 63 43 C48 37 41 46 29 40 C18 43 5 36 3 28 C1 22 2 17 4 12 Z";
  const toss="M24 9 C40 0 47 12 56 15 C69 25 71 4 83 13 C93 19 98 26 94 34 C90 42 81 42 73 38 C65 45 53 37 45 37 C34 33 22 35 22 26 C20 20 22 13 24 9 Z";
  const breath="M4 12 C15 2 28 1 40 7 C51 12 65 0 79 9 C90 15 94 27 91 36 C84 43 73 39 63 43 C48 37 41 46 29 40 C18 43 5 36 3 28 C1 22 2 17 4 12 Z";
