@@ -20,5 +20,5 @@ test('Each household streaming shortcut uses its public HTTPS service and a loca
   const asset=read('public/streaming/'+logo+'.svg');
   assert.match(asset,/<svg\b/);assert.match(asset,/<path\b/);assert.doesNotMatch(asset,/<script\b|\bonload\s*=|\bhref\s*=/i);
  }
- assert.match(s,/rel="noopener noreferrer"/);
+ assert.match(s,/rel:\s*['"]noopener noreferrer['"]/);
 });
