@@ -84,7 +84,7 @@ export default function TimmyCompanion({celebration}){
  React.useEffect(()=>{
   if(!active){publish({...actor.current,action:'idle',duration:0});return}
   let timer,scrollTimer,hoverTimer,idleTimer,wakeTimer,frame=0,stopped=false,pendingRead=false,sleeping=false,waking=false,dragging=false,dragOffset=null;
-  let activeControl=null,controlAt=0,hoverPoint=null,readCount=0,watchCount=0;
+  let activeControl=null,wakeControl=null,controlAt=0,hoverPoint=null,readCount=0,watchCount=0;
   const started=performance.now();
   const cancel=()=>{window.clearTimeout(timer);window.cancelAnimationFrame(frame)};
   const schedule=delay=>{timer=window.setTimeout(run,delay)};
@@ -95,7 +95,7 @@ export default function TimmyCompanion({celebration}){
   const visibleControl=()=>{
    if(!activeControl?.isConnected)return null;
    const r=activeControl.getBoundingClientRect(),m=metrics();
-   return r.width&&r.height&&r.top>65&&r.bottom<m.height&&r.left>=0&&r.right<=m.width?center(r):null;
+   const p=center(r);return r.width&&r.height&&p.y>65&&p.y<m.height&&p.x>=0&&p.x<=m.width?p:null;
   };
   const lookPaint=(el,p)=>{
    if(!el)return;
@@ -256,12 +256,13 @@ export default function TimmyCompanion({celebration}){
    },550);
   };
   const onClick=event=>{
-   if(sleeping||waking)return;
    if(!(event.target instanceof Element)||!event.target.closest('.speedcubing-lab'))return;
    const button=event.target.closest('button');
    if(button&&(button.closest('.cube-moves,.cube-results,.cube-notation')||(button.closest('.cube-trainer')&&/^(Next|Previous|Play|Pause|Reset|Next algorithm|Previous algorithm|Load into simulator)$/.test(button.textContent.trim())))){
+    if(sleeping||waking){wakeControl=button;activity();return}
     watchControl(button);return;
    }
+   if(sleeping||waking)return;
    if(!button&&event.target.closest('p,h2,h3,h4,.cube-notation-text')&&event.clientY>90&&actor.current.action!=='cheer')readAlong({x:event.clientX,y:event.clientY});
   };
   const onPointer=event=>{
@@ -274,7 +275,7 @@ export default function TimmyCompanion({celebration}){
   };
   function sleep(){
    if(stopped||sleeping||waking||dragging)return;
-   cancel();clearTimeout(scrollTimer);clearTimeout(hoverTimer);pendingRead=false;activeControl=null;sleeping=true;
+   cancel();clearTimeout(scrollTimer);clearTimeout(hoverTimer);pendingRead=false;activeControl=null;wakeControl=null;sleeping=true;
    const m=metrics(),point=clampTimmy(actor.current,m.width,m.height,m.size);
    const next={...actor.current,...point,action:'sleep',focusKind:undefined,duration:0,face:1,message:'Taking a little nap.'};paint(next);publish(next);
   }
@@ -285,7 +286,7 @@ export default function TimmyCompanion({celebration}){
    if(!sleeping||waking)return;
    sleeping=false;waking=true;
    const next={...actor.current,action:'wake',duration:1500,message:'Big stretch! Ready to learn again.'};paint(next);publish(next);
-   wakeTimer=window.setTimeout(()=>{waking=false;if(!stopped)readAlong()},1500);
+   wakeTimer=window.setTimeout(()=>{waking=false;if(stopped)return;const target=wakeControl;wakeControl=null;if(target?.isConnected){activeControl=target;if(visibleControl()){watchControl(target);return}}readAlong()},1500);
   }
   const activityEvents=['pointermove','pointerdown','keydown','touchstart','scroll'];
   for(const name of activityEvents)window.addEventListener(name,activity,{capture:true,passive:true});
