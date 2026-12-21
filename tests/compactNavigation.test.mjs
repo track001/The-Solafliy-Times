@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TOPICS,TOPIC_GROUPS,primaryTopics,groupedRemaining} from '../src/compactNavigationLogic.js';
-test('all 18 newspaper topics are reachable once at every navigation size',()=>{
+test('all newspaper topics are reachable once at every navigation size',()=>{
  for(const width of [320,390,599,600,879,880,1199,1200,1440]){
   const primary=primaryTopics(width),menu=groupedRemaining(primary).flatMap(([,routes])=>routes),all=[...primary,...menu];
   assert.equal(all.length,Object.keys(TOPICS).length);
