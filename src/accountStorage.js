@@ -110,7 +110,7 @@ async function raw(path,method='GET',body,token){
 const terminal=e=>[400,401,403,422].includes(e?.status);
 async function verifyAccountMember(token){
  if(await raw('/rest/v1/rpc/newspaper_account_access','POST',{},token)!==true){
-  const error=Error('This Google account is not approved for the private newspaper desk.');error.status=403;error.accountDenied=true;throw error;
+  const error=Error('This Google account is not approved for My Desk. You can keep reading the public newspaper, or sign in with your approved Google account.');error.status=403;error.accountDenied=true;throw error;
  }
 }
 async function hydrate(s,generation,importLegacy=false){
@@ -181,12 +181,20 @@ async function request(path,method='GET',body){
  try{return await raw(path,method,body,next.access_token)}catch(err){if(err.status===401&&generation===epoch)clearAccount('Your session is no longer valid. Sign in again.');throw err}
  }
 }
+// Private invitation data is retrieved only by a verified recipient, never bundled.
+export async function getPrivateInvitation(){
+ if(!accountReady())throw Error('Sign in with an approved Google account.');
+ const owner=snapshot.user?.id,generation=epoch;
+ const rows=await request('/rest/v1/solafliy_private_invitation?select=payload');
+ if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');
+ return Array.isArray(rows)&&rows.length===1?rows[0].payload:null;
+}
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
-export function requireAccount(){
+export function requireAccount(reason){
  if(accountReady())return true;
  if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
  if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
- window.dispatchEvent(new Event('solafliy-account-request'));return false;
+ window.dispatchEvent(new CustomEvent('solafliy-account-request',{detail:reason==='private-content'?'private-content':null}));return false;
 }
 export const accountStorage={
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},

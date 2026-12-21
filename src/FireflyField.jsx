@@ -57,16 +57,17 @@ export default function FireflyField({ambient=true}){
       position();
     };
     function frame(now){
-      if(!ambient||!ctx||motion.matches||document.hidden)return;
+      if(motion.matches||document.hidden)return;
       raf=requestAnimationFrame(frame);
       if(document.body.classList.contains('arcade-open')){last=now;return;}
       if(last&&now-last<30)return;
       const dt=last?Math.min(.065,(now-last)/1000):.033;last=now;
-      world.step(dt,hitboxes(width,height));draw(ctx,world,width,height);moveSinger(dt);
+      if(ambient&&ctx){world.step(dt,hitboxes(width,height));draw(ctx,world,width,height);}
+      moveSinger(dt);
     }
     function refresh(){
       cancelAnimationFrame(raf);last=0;ctx?.clearRect(0,0,width,height);
-      if(ambient&&ctx&&!motion.matches&&!document.hidden)raf=requestAnimationFrame(frame);
+      if(!motion.matches&&!document.hidden)raf=requestAnimationFrame(frame);
     }
     resize();refresh();
     window.addEventListener('resize',resize);window.addEventListener('pointermove',proximity,{passive:true});

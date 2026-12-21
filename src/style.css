@@ -172,8 +172,8 @@ details.section-guide details{background:transparent!important;box-shadow:none!i
 .custom-palette{display:flex;align-items:center;gap:12px;margin:12px 0}
 .custom-palette input{width:54px;height:34px;padding:3px}
 .palette-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-:root[data-custom-palette]{--base:color-mix(in srgb,var(--chosen-color) 28%,#080b12);--surface:color-mix(in srgb,var(--chosen-color) 23%,#151922);--accent:color-mix(in srgb,var(--chosen-color) 25%,#e0e9f8);--line:color-mix(in srgb,var(--chosen-color) 40%,#657080);background:var(--base);color:#edf0f5}
-:root[data-custom-palette] body{background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--chosen-color) 18%,transparent),transparent 60%),var(--base)}
+:root[data-custom-palette]{--base:#182331;--base:color-mix(in srgb,var(--chosen-color) 78%,#192531);--surface:#26303b;--surface:color-mix(in srgb,var(--chosen-color) 67%,#26303b);--accent:#e0e9f8;--line:#657080;--panel:var(--surface);background:var(--base);color:#edf0f5}
+:root[data-custom-palette] body{background:var(--base);background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--chosen-color) 58%,#435064),transparent 72%),var(--base);min-height:100vh}
 :root[data-custom-palette] .edition-app :is(.panel,.edition-story,.edition-tile,.brief-panel,.brief-job,.project-strip,.atmosphere-options,.tech-banner,details:not(.atmosphere-picker)){background-color:var(--surface);border-color:var(--line)}
 :root[data-custom-palette] .edition-app :is(input,textarea,select,button){background-color:var(--surface);border-color:var(--line)}
 :root[data-custom-palette] .edition-app :is(.dedication,.muted,.story-meta,.edition-status){color:#cbd3e0}
@@ -366,12 +366,12 @@ body:has(.briefing-companion.companion-lit) .companion-lantern{
 /* An occasional tiny electrical fault is the only visual clue. */
 .engineering-footer button.christmas-circuit-spark{position:relative;overflow:visible}
 .circuit-sparks{position:absolute;inset:0;pointer-events:none}
-.circuit-sparks i{position:absolute;top:47%;left:65%;width:2px;height:7px;border-radius:2px;background:#fff0b2;box-shadow:0 0 5px #fbd57e;opacity:0;transform-origin:center;animation:circuit-fault-spark 8.8s linear infinite}
+.circuit-sparks i{position:absolute;top:47%;left:65%;width:2px;height:7px;border-radius:2px;background:#fff0b2;box-shadow:0 0 5px #fbd57e;opacity:0;transform-origin:center;animation:circuit-fault-spark 10s linear infinite}
 .circuit-sparks i:nth-child(1){--spark-x:13px;--spark-y:-13px;--spark-r:45deg}
 .circuit-sparks i:nth-child(2){--spark-x:7px;--spark-y:-20px;--spark-r:14deg;animation-delay:.05s}
 .circuit-sparks i:nth-child(3){--spark-x:18px;--spark-y:5px;--spark-r:95deg;animation-delay:.11s;background:#b6e8ff}
 .circuit-sparks i:nth-child(4){--spark-x:-6px;--spark-y:-12px;--spark-r:-35deg;animation-delay:.14s}
-@keyframes circuit-fault-spark{0%,83%,87%,100%{opacity:0;transform:translate(0,0) scale(.3)}84%{opacity:1;transform:translate(1px,-1px) rotate(var(--spark-r)) scale(.9)}86%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.35)}}
+@keyframes circuit-fault-spark{0%,89%,100%{opacity:0;transform:translate(0,0) scale(.3)}91%,94%{opacity:1;transform:translate(1px,-1px) rotate(var(--spark-r)) scale(.9)}97%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.35)}}
 @media(prefers-reduced-motion:reduce){.circuit-sparks i{animation:none}}
 
 /* Article pairs share row height; leave text and expanded details unconstrained. */
@@ -412,4 +412,17 @@ body .secret-singer:focus-visible { outline: 1px solid #ff9b99; outline-offset: 
 body.arcade-open .secret-singer { visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .secret-singer-core { animation: none; } .secret-singer-mic { transition: none; } }
 
-.secret-singer[data-ambient="false"] .secret-singer-core { animation:none; }
+/* The singer remains independent of the ambient firefly canvas. */
+
+/* Stable navigation, with a separate fixed-height companion lane. */
+.gift-masthead{align-items:flex-start}
+.masthead-left{display:grid;grid-template-rows:auto 66px;gap:4px;min-width:0;max-width:100%}
+.masthead-primary-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.edition-app .masthead-primary-nav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 15px;min-height:48px;min-width:0;border:1px solid #c7ad7b88;border-radius:13px;color:#f3dcaa;background:#20252de8;font-size:15px;font-weight:700;white-space:normal;line-height:1.25;transition:box-shadow .18s,border-color .18s}
+.edition-app .masthead-primary-nav button svg{flex:none}
+.edition-app .masthead-primary-nav button[aria-pressed=true]{background:#d9b66b29;border-color:#e1bd77;box-shadow:0 0 12px #e2bc6955}
+.edition-app .masthead-primary-nav button:hover,.edition-app .masthead-primary-nav button:focus-visible{border-color:#ffdc99;box-shadow:0 0 10px #e2bc6955}
+.masthead-companion-row{height:66px;min-width:0;overflow:visible;pointer-events:none}
+.masthead-companion-row .briefing-companion{margin:0;width:100%}
+@media(max-width:719px){.gift-masthead .masthead-left{width:100%;gap:3px!important}.edition-app .masthead-primary-nav button{padding:9px 10px;min-height:48px;font-size:14px}.gift-masthead>div:last-child{width:100%}.masthead-appearance-button{min-height:44px}.masthead-appearance-popover .palette-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.masthead-appearance-popover .palette-presets button{min-height:44px}.masthead-appearance-popover .appearance-option-grid label{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.edition-app .masthead-primary-nav button{transition:none}.circuit-sparks i:first-child{opacity:.75;transform:translate(5px,-5px) rotate(45deg)}}
