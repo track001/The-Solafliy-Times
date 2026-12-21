@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-21T16:55:30.772682+00:00",
+  "updated": "2026-12-21T17:03:49.028837+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1875,6 +1875,14 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
+        "title": "DCC Tribute to MLK 2027",
+        "city": "Denver, CO",
+        "start": "2027-01-16",
+        "end": "2027-01-17",
+        "recurring": false,
+        "url": "https://coloradochess.com/tournaments/view-upcoming/"
+      },
+      {
         "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
         "city": "Colorado Springs",
         "start": "2027-01-23",
@@ -1963,18 +1971,18 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "2027 Colorado State Rising Talent and K-1 Championship (UNRATED)",
-        "city": "Littleton",
-        "start": "2027-03-06",
-        "end": "2027-03-06",
-        "recurring": false,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
         "title": "2027 Colorado State Senior Championship (SENIORS ONLY)",
         "city": "Littleton",
         "start": "2027-03-06",
         "end": "2027-03-07",
+        "recurring": false,
+        "url": "https://coloradochess.com/tournaments/view-upcoming/"
+      },
+      {
+        "title": "2027 Colorado State Rising Talent and K-1 Championship (UNRATED)",
+        "city": "Littleton",
+        "start": "2027-03-06",
+        "end": "2027-03-06",
         "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
@@ -2067,7 +2075,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-21T16:55:31.831358+00:00",
+    "updated": "2026-12-21T17:03:50.650037+00:00",
     "stale": false
   },
   "careerFeed": {
