@@ -1,5 +1,6 @@
 """Guest-only check of the actual deployed GitHub Pages companion."""
 import os
+import base64
 import math
 import re
 import shutil
@@ -13,7 +14,7 @@ def navigate(page, route):
     if not button.count() or not button.first.is_visible():
         nav.get_by_role("button", name=re.compile(r"^More$|more topics", re.I)).click()
     button.first.click()
-    expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Speedcubing" if route == "Speedcubing" else "Overview")
+    expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Overview" if route == "Feed" else route)
 
 def test_live(browser, width, height, mobile):
     context = browser.new_context(viewport={"width":width,"height":height}, is_mobile=mobile,
@@ -29,6 +30,7 @@ def test_live(browser, width, height, mobile):
         bubble=actor.locator(".timmy-speech")
         expect(bubble).to_have_text("Hi Cameron!")
         assert float(bubble.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"))>=12
+        actor.evaluate("""el=>{window.__timmySpeechTimes=[performance.now()];let prior=el.querySelector('.timmy-speech')?.textContent||'';new MutationObserver(()=>{let next=el.querySelector('.timmy-speech')?.textContent||'';if(next&&next!==prior)window.__timmySpeechTimes.push(performance.now());prior=next;}).observe(el,{subtree:true,childList:true,characterData:true});}""")
         bb=bubble.bounding_box()
         assert bb["x"]>=0 and bb["y"]>=0 and bb["x"]+bb["width"]<=width+1 and bb["y"]+bb["height"]<=height+1, bb
         assert actor.locator(".timmy-wave-hand").evaluate("e=>getComputedStyle(e).animationName")=="timmy-wave"
@@ -68,7 +70,6 @@ def test_live(browser, width, height, mobile):
         assert 90 < focus["y"] < height and 0 < focus["x"] < width, focus
         assert abs(focus["y"]-focus["actorY"])<170, focus
         assert focus["face"] == (1 if focus["x"]>=focus["actorX"]+focus["w"]/2 else -1),focus
-        expect(actor.locator(".timmy-speech")).to_be_visible()
         def assert_looking(target=None):
             gaze=actor.evaluate("""e=>{
               const r=e.getBoundingClientRect(),b=e.querySelector('.timmy-body').getBoundingClientRect(),eyes=e.querySelector('.timmy-pupils').getBoundingClientRect();
@@ -90,7 +91,6 @@ def test_live(browser, width, height, mobile):
         move=trainer.locator(".cube-moves button").last
         move.click()
         expect(actor).to_have_attribute("data-focus-kind","move",timeout=3000)
-        expect(actor.locator(".timmy-speech")).to_be_visible()
         assert_looking(move)
         assert actor.get_attribute("data-action")!="cheer"
         trainer.get_by_role("button",name="Reset",exact=True).click()
@@ -100,18 +100,50 @@ def test_live(browser, width, height, mobile):
         assert_looking(next_move)
         for _ in range(3):next_move.click()
         expect(actor).to_have_attribute("data-action","cheer",timeout=3000)
-        expect(actor.locator(".timmy-speech")).to_have_text("You did it, Cameron!")
         assert actor.locator(".timmy-puppet").evaluate("e=>getComputedStyle(e).animationName")=="timmy-jump"
         expect(actor).not_to_have_attribute("data-action","cheer",timeout=6000)
         trainer.get_by_role("button",name="Reset",exact=True).click()
         for _ in range(4):trainer.get_by_role("button",name="Next",exact=True).click()
         assert actor.get_attribute("data-action")!="cheer", "Same algorithm celebrated twice"
+        times=page.evaluate("window.__timmySpeechTimes")
+        assert all(b-a>=22000 for a,b in zip(times,times[1:])), times
+        page.get_by_role("button",name="Mute Soup Timmy speech").click()
+        expect(bubble).to_have_count(0)
+        expect(page.get_by_role("button",name="Unmute Soup Timmy speech")).to_have_attribute("aria-pressed","true")
+        page.get_by_role("button",name="Unmute Soup Timmy speech").click()
+        slept=actor.evaluate("""el=>new Promise(resolve=>{let prior=el.getBoundingClientRect(),start=performance.now();function tick(now){let r=el.getBoundingClientRect();if(el.dataset.action==='sleep'){resolve({dx:Math.abs(r.x-prior.x),dy:Math.abs(r.y-prior.y),quilt:!!el.querySelector('svg.timmy-blanket')});return}if(now-start>20000){resolve(null);return}prior=r;requestAnimationFrame(tick)}requestAnimationFrame(tick)})""")
+        assert slept and slept["dx"]<12 and slept["dy"]<12 and slept["quilt"], slept
+        if mobile: page.touchscreen.tap(5,height-15)
+        else: page.mouse.move(width-5,height-15)
+        expect(actor).to_have_attribute("data-action","wake",timeout=3000)
+        expect(actor).not_to_have_attribute("data-action","wake",timeout=6000)
         # Actual touch/small-viewport behavior and portal pause/cleanup.
         page.get_by_role("button",name="Pause Soup Timmy").click()
         expect(actor).to_have_count(0)
         expect(page.locator(".timmy-companion .timmy-bead-eye")).to_have_count(2)
         page.get_by_role("button",name="Resume Soup Timmy").click()
         expect(actor).to_be_visible()
+        navigate(page,"Quantitative Finance")
+        expect(actor).to_have_count(0)
+        workspace=page.locator(".jsp-materials")
+        expect(workspace).to_be_visible(timeout=15000)
+        workspace.locator('input[type="file"]').set_input_files({"name":"local-sheet.png","mimeType":"image/png","buffer":base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAIElEQVR4nGP8//8/AzbAhFUUIcHIyIhdAtNAQkZRQwIAti4GDXEEWegAAAAASUVORK5CYII=")})
+        expect(workspace.get_by_text("local-sheet",exact=False).first).to_be_visible(timeout=15000)
+        canvas=workspace.locator("canvas")
+        expect(canvas).to_be_visible()
+        workspace.get_by_role("button",name="Ink blue").click()
+        expect(workspace.get_by_role("button",name="Ink blue")).to_have_attribute("aria-pressed","true")
+        workspace.get_by_role("slider",name="Opacity").fill("42")
+        expect(workspace.get_by_role("slider",name="Opacity")).to_have_value("42")
+        workspace.get_by_role("button",name="Flip horizontal").click()
+        workspace.get_by_role("slider",name="Rotation").fill("30")
+        expect(workspace.get_by_role("slider",name="Rotation")).to_have_value("30")
+        expect(workspace.get_by_role("button",name="Save Layered PNG")).to_be_enabled(timeout=15000)
+        with page.expect_download() as download:
+            workspace.get_by_role("button",name="Save Layered PNG").click()
+        assert os.path.getsize(download.value.path())>0
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+        print(f"PASS live {width}x{height}: Jane Street PNG import, layer color, opacity, rotation, flip, download and responsive bounds; Timmy cooldown, speech toggle and in-place sleep/wake.",flush=True)
         navigate(page,"Feed")
         expect(actor).to_have_count(0)
         print(f"PASS live {width}x{height} ({'touch/mobile' if mobile else 'desktop'}): traveled {distance:.1f}px from ({first['x']:.1f}, {first['y']:.1f}) to ({second['x']:.1f}, {second['y']:.1f}); beady eyes, planted and lifted feet, no leg rotation, reading focus, visible greeting and wave, actual move-control gaze, new algorithm cheer, replay dedupe, bounds, pause, tab cleanup.",flush=True)
