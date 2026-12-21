@@ -52,6 +52,7 @@ function TimmyFigure(){
 export default function TimmyCompanion({celebration}){
  const anchor=React.useRef(null),stage=React.useRef(null),controller=React.useRef(null);
  const [paused,setPaused]=React.useState(false);
+ const [speech,setSpeech]=React.useState(true);
  const [reduced,setReduced]=React.useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [visible,setVisible]=React.useState(()=>!document.hidden);
  const [pose,setPose]=React.useState({action:'idle',x:8,y:0,duration:0,face:1,gazeX:0,gazeY:0,message:'I love to learn with Cameron!'});
@@ -70,7 +71,7 @@ export default function TimmyCompanion({celebration}){
  const active=!paused&&!reduced&&visible;
  React.useEffect(()=>{
   if(!active){publish({...actor.current,action:'idle',duration:0});return}
-  let timer,scrollTimer,hoverTimer,frame=0,stopped=false,pendingRead=false;
+  let timer,scrollTimer,hoverTimer,idleTimer,wakeTimer,frame=0,stopped=false,pendingRead=false,sleeping=false,waking=false;
   let activeControl=null,controlAt=0,hoverPoint=null,readCount=0,watchCount=0;
   const started=performance.now();
   const cancel=()=>{window.clearTimeout(timer);window.cancelAnimationFrame(frame)};
@@ -110,11 +111,12 @@ export default function TimmyCompanion({celebration}){
    paint(next);publish(next);
   };
   function finish(rest){
-   if(stopped)return;
+   if(stopped||sleeping||waking)return;
    settle();
    if(pendingRead){pendingRead=false;timer=window.setTimeout(readAlong,400)}else schedule(rest);
   }
   function perform(beat,extra={}){
+   if(sleeping||waking)return;
    cancel();
    const next={...actor.current,focusKind:undefined,...aim(actor.current,visibleControl()||ambientFocus()),...(beat.action==='wave'?{gazeX:-.4,gazeY:0}:{}),...extra,...beat,duration:beat.duration||0};
    paint(next);publish(next);timer=window.setTimeout(()=>finish(beat.rest),next.duration);
@@ -131,7 +133,7 @@ export default function TimmyCompanion({celebration}){
    publish(next);
    const start=performance.now();
    const tick=now=>{
-    if(stopped)return;
+    if(stopped||sleeping||waking)return;
     const progress=Math.min(1,(now-start)/Math.max(1,duration)),m=metrics();
     const point=clampTimmy({x:current.x+dx*progress,y:current.y+dy*progress},m.width,m.height,m.size);
     const liveFocus=beat.focusKind==='move'?visibleControl():focus;
@@ -168,9 +170,9 @@ export default function TimmyCompanion({celebration}){
    const rect=direct||timmyReadFocus(rects,m.width,m.height,navBottom);
    return rect?timmyReadingSpot(rect,m.width,m.height,m.size,navBottom):null;
   }
-  const readLines=['I love learning with you!','Look at us learning!','You’ve got this, Cameron.','One alg at a time.','I love watching you learn.'];
+  const readLines=['I love learning with you!','Look at us learning!','You’ve got this, Cameron.','One alg at a time.','I love watching you learn.','Try recognizing the pattern before turning.','Slow and smooth is still progress.','Notice the grip before the first move.','Break the algorithm into little chunks.','Look for familiar triggers in the sequence.','Practice the inverse when it helps you remember.','I’m proud of you even on slow days.','You don’t have to be fast to be wonderful.','Take your time, my favorite cuber.','Every repetition is a tiny victory.'];
   function readAlong(preferred){
-   if(stopped)return;
+   if(stopped||sleeping||waking)return;
    pendingRead=false;activeControl=null;
    const spot=readingSpot(preferred);
    const beat={action:'read',duration:6500,rest:700,message:readLines[readCount++%readLines.length],focusKind:'read'};
@@ -183,9 +185,9 @@ export default function TimmyCompanion({celebration}){
    };
    walkTo(spot,beat,arrive,65);
   }
-  const watchLines=['I’m watching!','Nice move, Cameron!','We’re getting there!','You’ve got this!'];
+  const watchLines=['I’m watching!','Nice move, Cameron!','We’re getting there!','You’ve got this!','Try keeping your grip relaxed.','A pause for recognition is okay.','Think about your next finger trick.','A clean execution beats rushing.','Can you spot a familiar trigger?','Celebrate the little improvements.','I love seeing you try.','I’m cheering for you, not the timer.'];
   function watchControl(button){
-   if(stopped)return;
+   if(stopped||sleeping||waking)return;
    const now=performance.now(),newBurst=now-controlAt>6500;
    activeControl=button;controlAt=now;
    const focus=visibleControl();
@@ -213,7 +215,7 @@ export default function TimmyCompanion({celebration}){
    else perform(beat,aim(actor.current,focus));
   }
   function run(){
-   if(stopped)return;
+   if(stopped||sleeping||waking)return;
    // Keep watching a practice burst rather than wander away mid-sequence.
    if(visibleControl()&&performance.now()-controlAt<6500){watchControl(activeControl);return}
    activeControl=null;
@@ -232,7 +234,7 @@ export default function TimmyCompanion({celebration}){
    perform(beat);
   }
   const onScroll=()=>{
-   if(performance.now()-started<1600)return;
+   if(sleeping||waking||performance.now()-started<1600)return;
    window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);
    scrollTimer=window.setTimeout(()=>{
     if(['cheer','sneeze','fart','trip','sip'].includes(actor.current.action)){pendingRead=true;return}
@@ -241,6 +243,7 @@ export default function TimmyCompanion({celebration}){
    },550);
   };
   const onClick=event=>{
+   if(sleeping||waking)return;
    if(!(event.target instanceof Element)||!event.target.closest('.speedcubing-lab'))return;
    const button=event.target.closest('button');
    if(button&&(button.closest('.cube-moves,.cube-results,.cube-notation')||(button.closest('.cube-trainer')&&/^(Next|Previous|Play|Pause|Reset|Next algorithm|Previous algorithm|Load into simulator)$/.test(button.textContent.trim())))){
@@ -249,12 +252,30 @@ export default function TimmyCompanion({celebration}){
    if(!button&&event.target.closest('p,h2,h3,h4,.cube-notation-text')&&event.clientY>90&&actor.current.action!=='cheer')readAlong({x:event.clientX,y:event.clientY});
   };
   const onPointer=event=>{
+   if(sleeping||waking)return;
    if(event.pointerType!=='mouse'||performance.now()-controlAt<2500||!(event.target instanceof Element)||!event.target.closest('.speedcubing-lab p,.speedcubing-lab h2,.speedcubing-lab h3,.speedcubing-lab h4')||event.target.closest('.timmy-companion'))return;
    const point={x:event.clientX,y:event.clientY};
    if(hoverPoint&&Math.hypot(hoverPoint.x-point.x,hoverPoint.y-point.y)<14)return;
    hoverPoint=point;window.clearTimeout(hoverTimer);
    hoverTimer=window.setTimeout(()=>{if(!['cheer','sneeze','fart','trip','sip','wave'].includes(actor.current.action))readAlong(point)},650);
   };
+  function sleep(){
+   if(stopped||sleeping||waking)return;
+   cancel();clearTimeout(scrollTimer);clearTimeout(hoverTimer);pendingRead=false;activeControl=null;sleeping=true;
+   const m=metrics(),point=clampTimmy({x:Math.max(8,m.width-m.size-34),y:m.height-m.size-24},m.width,m.height,m.size);
+   const next={...actor.current,...point,action:'sleep',focusKind:undefined,duration:0,face:1,message:'Taking a little nap.'};paint(next);publish(next);
+  }
+  function activity(){
+   clearTimeout(idleTimer);
+   idleTimer=window.setTimeout(sleep,15000);
+   if(!sleeping||waking)return;
+   sleeping=false;waking=true;
+   const next={...actor.current,action:'wake',duration:1500,message:'Big stretch! Ready to learn again.'};paint(next);publish(next);
+   wakeTimer=window.setTimeout(()=>{waking=false;if(!stopped)readAlong()},1500);
+  }
+  const activityEvents=['pointermove','pointerdown','keydown','touchstart','scroll'];
+  for(const name of activityEvents)window.addEventListener(name,activity,{capture:true,passive:true});
+  activity();
   const lab=anchor.current?.closest('.speedcubing-lab');
   window.addEventListener('scroll',onScroll,{passive:true,capture:true});
   lab?.addEventListener('click',onClick,true);
@@ -264,7 +285,7 @@ export default function TimmyCompanion({celebration}){
    perform({...TIMMY_CELEBRATION,focusKind:'move'});
   }};
   timer=window.setTimeout(()=>perform(TIMMY_GREETING,{...aim(actor.current,interior()),gazeX:-.4,gazeY:0}),300);
-  return()=>{stopped=true;cancel();window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);controller.current=null;window.removeEventListener('scroll',onScroll,true);lab?.removeEventListener('click',onClick,true);lab?.removeEventListener('pointermove',onPointer)};
+  return()=>{stopped=true;clearTimeout(idleTimer);clearTimeout(wakeTimer);for(const name of activityEvents)window.removeEventListener(name,activity,true);cancel();window.clearTimeout(scrollTimer);window.clearTimeout(hoverTimer);controller.current=null;window.removeEventListener('scroll',onScroll,true);lab?.removeEventListener('click',onClick,true);lab?.removeEventListener('pointermove',onPointer)};
  },[active]);
  React.useEffect(()=>{
   if(!celebration)return;
@@ -272,9 +293,9 @@ export default function TimmyCompanion({celebration}){
   else publish({...actor.current,message:TIMMY_CELEBRATION.message,action:'idle',duration:0});
  },[celebration]);
  return <div className="timmy-companion" ref={anchor} aria-label="Soup Timmy, Speedcubing companion">
-  <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':pose.message}</small></div>
-  {!reduced&&<button type="button" className="timmy-pause" aria-pressed={paused} aria-label={paused?'Resume Soup Timmy':'Pause Soup Timmy'} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}</div>
+  <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':speech?pose.message:'Speech muted'}</small></div>
+  <button type="button" className="timmy-pause timmy-speech-toggle" aria-pressed={!speech} aria-label={speech?'Mute Soup Timmy speech':'Unmute Soup Timmy speech'} onClick={()=>setSpeech(s=>!s)}>{speech?'Voice':'Muted'}</button>{!reduced&&<button type="button" className="timmy-pause" aria-pressed={paused} aria-label={paused?'Resume Soup Timmy':'Pause Soup Timmy'} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}</div>
   {(paused||reduced)&&<div className="timmy-stage" data-action="idle"><TimmyFigure/></div>}
-  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} style={{'--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}><div className="timmy-facing"><TimmyFigure/></div>{(['read','watch','wave','cheer','sneeze','fart'].includes(pose.action)||(pose.action==='walk'&&pose.focusKind))&&<span className="timmy-speech">{pose.message}</span>}</div></div>,document.body)}
+  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} style={{'--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}>{['sleep','wake'].includes(pose.action)&&<div className="timmy-bed"><i/><b/></div>}<div className="timmy-facing"><TimmyFigure/></div>{['sleep','wake'].includes(pose.action)&&<div className="timmy-blanket"/>}{speech&&(['read','watch','wave','cheer','sneeze','fart','wake'].includes(pose.action)||(pose.action==='walk'&&pose.focusKind))&&<span className="timmy-speech">{pose.message}</span>}</div></div>,document.body)}
  </div>;
 }
