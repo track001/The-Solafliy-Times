@@ -394,12 +394,15 @@ def check_private_invitation(browser, url, width, height):
 def check_uat_navigation(page, width):
     nav=page.locator(".masthead-primary-nav")
     expect(nav).to_be_visible()
-    before=nav.bounding_box()
     page.get_by_role("button",name="Appearance",exact=True).click()
-    page.get_by_role("radio",name="None",exact=True).check()
-    assert nav.bounding_box()==before, f"{width}px companion moved navigation"
-    page.get_by_role("radio",name="Scrungle Dog",exact=True).check()
-    assert nav.bounding_box()==before, f"{width}px companion moved navigation"
+    # Mobile controls may scroll into view; compare document-relative positions,
+    # not viewport bounding boxes that move when the page scrolls.
+    geometry = "el=>{const r=el.getBoundingClientRect();return [r.left+scrollX,r.top+scrollY,r.width,r.height]}"
+    before=nav.evaluate(geometry)
+    for name in ("None","Scrungle Dog"):
+        page.get_by_role("radio",name=name,exact=True).check()
+        after=nav.evaluate(geometry)
+        assert all(abs(a-b)<=1 for a,b in zip(before,after)), f"{width}px companion moved navigation: {before} -> {after}"
     colors=set()
     for name in ("Midnight","Forest","Graphite","Plum","Deep ocean","Espresso"):
         page.get_by_role("button",name=name,exact=True).click()
