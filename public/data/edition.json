@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-17T05:47:30.304663+00:00",
-  "updated": "2026-12-20T22:23:48.288022+00:00",
+  "updated": "2026-12-21T06:53:36.523619+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Kasparov Chess University Cup",
+        "url": "https://en.chessbase.com/post/kasparov-chess-foundation-university",
+        "source": "ChessBase",
+        "date": "Mon, 21 Dec 2026 06:23:15 GMT",
+        "lane": "",
+        "description": "College chess teams can start preparing for an international competition without leaving campus. The sixth annual Kasparov Chess Foundation University Cup takes place online February 6 – 7, 2027, and registration is now open. With no entry fee, the tournament offers students an opportunity to represent their institutions, compete against other collegiate teams, and play for a memorable prize – an online training session with Garry Kasparov.",
+        "summary": "College chess teams can start preparing for an international competition without leaving campus. The sixth annual Kasparov Chess Foundation University Cup takes place online February…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Vaclav Finek gets the better of David Navara in Prague",
         "url": "https://en.chessbase.com/post/match-navara-finek-2026-report",
@@ -560,6 +573,22 @@
     ],
     "Quantitative Finance": [
       {
+        "title": "The Verified Limit Order Book: Formal Proofs, New-Zero Extraction Tax, and Asynchronous Shells for Market Simulation",
+        "url": "https://arxiv.org/abs/2612.29770",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-21T00:00:00-05:00",
+        "lane": "",
+        "category": "Quantitative Finance",
+        "summary": "On a full-depth AAPL trace of 5.58 million messages, the extracted tree engine produced bit-for-bit identical books and used 0.98 times the CPU…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Market microstructure",
+          "evidence": "On a full-depth AAPL trace of 5.58 million messages, the extracted tree engine produced bit-for-bit identical books and used 0.98 times the CPU…"
+        }
+      },
+      {
         "title": "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
         "url": "https://arxiv.org/abs/2605.28359",
         "source": "arXiv · Preprint",
@@ -573,37 +602,6 @@
           "kind": "preprint",
           "concept": "Research design",
           "evidence": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…"
-        }
-      },
-      {
-        "title": "Combinatorial Arbitrage in Prediction Markets",
-        "url": "https://arxiv.org/abs/2610.23517",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-17T00:00:00-05:00",
-        "lane": "",
-        "category": "Quantitative Finance",
-        "summary": "Using venue metadata and semantic analysis of resolution criteria, we recover 1.9 million logical relations and compile them into constraint systems covering more…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Research design",
-          "evidence": "Using venue metadata and semantic analysis of resolution criteria, we recover 1.9 million logical relations and compile them into constraint systems covering more…"
-        }
-      },
-      {
-        "title": "Backtesting without look-ahead bias",
-        "url": "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I/",
-        "source": "QuantStart",
-        "category": "Quantitative Finance",
-        "lane": "",
-        "summary": "A backtest is unreliable when a decision uses information that would not yet have existed. Optimization bias can also make a weak strategy appear convincing.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Research design",
-          "takeaway": "A backtest is unreliable when a decision uses information that would not yet have existed. Optimization bias can also make a weak strategy appear convincing.",
-          "question": "How would you build a chronological train, validation, and test split?"
         }
       },
       {
@@ -650,9 +648,56 @@
           "takeaway": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
           "question": "What does a histogram or quantile plot reveal that the mean cannot?"
         }
+      },
+      {
+        "title": "Measuring generalization instead of fit",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "source": "Google ML Crash Course",
+        "category": "Quantitative Finance",
+        "lane": "",
+        "summary": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Generalization",
+          "takeaway": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
+          "question": "What could cause the training and test losses to diverge?"
+        }
       }
     ],
     "Digital Signal Processing": [
+      {
+        "title": "On early warning for epileptic seizures via patient-specific parsimonious implicit piece-wise polynomial normality characterization of single EEG channels",
+        "url": "https://arxiv.org/abs/2612.29488",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-21T00:00:00-05:00",
+        "lane": "Research",
+        "category": "Digital Signal Processing",
+        "summary": "An appealing feature of the proposed solution lies in the fact that personalized initial setting of the algorithm can be computed based only…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Signals and systems",
+          "evidence": "An appealing feature of the proposed solution lies in the fact that personalized initial setting of the algorithm can be computed based only…"
+        }
+      },
+      {
+        "title": "Queueing-Physics Aided Wavelet Denoising of Wireless Network Traffic Under Class-A Interference",
+        "url": "https://arxiv.org/abs/2612.29839",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-21T00:00:00-05:00",
+        "lane": "Research",
+        "category": "Digital Signal Processing",
+        "summary": "In this letter, we derive a tractable expression for this MAD under Class-A interference for 1) sparse interference, where it lies up to…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Filter design",
+          "evidence": "In this letter, we derive a tractable expression for this MAD under Class-A interference for 1) sparse interference, where it lies up to…"
+        }
+      },
       {
         "title": "Implementing FM De-modulators with DSP",
         "url": "https://www.dsprelated.com/showarticle/1824.php",
@@ -667,53 +712,6 @@
           "kind": "article",
           "concept": "Signals and systems",
           "evidence": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…"
-        }
-      },
-      {
-        "title": "Repeater Jamming Discrimination in the Instantaneous Correlation Domain via Relative Doppler Spectrum",
-        "url": "https://arxiv.org/abs/2612.27826",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "Research",
-        "category": "Digital Signal Processing",
-        "summary": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios.",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Frequency analysis",
-          "evidence": "Simulation results demonstrate that the proposed algorithm enables accurate jamming discrimination and outperforms the comparison methods in both single-source and mixed-source scenarios."
-        }
-      },
-      {
-        "title": "Channel-State-Aware Decoder Routing Using Conformal Prediction",
-        "url": "https://arxiv.org/abs/2612.27253",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "Research",
-        "category": "Digital Signal Processing",
-        "summary": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet.",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Signals and systems",
-          "evidence": "The high data rate demands and stringent reliability requirements of 6G make this tradeoff hard to meet."
-        }
-      },
-      {
-        "title": "What an FFT window actually does",
-        "url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html",
-        "source": "SciPy",
-        "category": "Digital Signal Processing",
-        "lane": "Applied DSP",
-        "summary": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Frequency resolution",
-          "takeaway": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
-          "question": "Why might two close tones disappear into the same spectral peak?"
         }
       },
       {
@@ -745,55 +743,54 @@
           "takeaway": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
           "question": "How would you handle the same phase requirement in a live system?"
         }
+      },
+      {
+        "title": "ADC resolution and the ideal SNR limit",
+        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
+        "source": "Analog Devices",
+        "category": "Digital Signal Processing",
+        "lane": "Hardware & FPGA",
+        "summary": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Quantization",
+          "takeaway": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
+          "question": "How much ideal SNR does one additional bit provide?"
+        }
       }
     ],
     "Electrical Engineering": [
       {
-        "title": "A Transaction-Identity Framework for Deterministic Timeout Root-Cause Isolation in Subsystem and SoC Verification",
-        "url": "https://arxiv.org/abs/2612.27919",
+        "title": "Energy--reliability tradeoffs at the limits of CMOS voltage scaling",
+        "url": "https://arxiv.org/abs/2612.29625",
         "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
+        "date": "2026-12-21T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct…",
+        "summary": "Our analysis shows that a CMOS multiply-accumulate circuit could operate efficiently at voltages as low as $\\sim 120$\\, mV, using $\\sim 40\\times$ less…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Embedded systems",
-          "evidence": "We validate the framework across three AMBA protocol DUTs (AHB-Lite DMA, AXI-Lite DMA, AHB2APB bridge) covering nine injected fault scenarios in three distinct…"
-        }
-      },
-      {
-        "title": "RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation",
-        "url": "https://arxiv.org/abs/2612.28436",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Digital design",
-          "evidence": "Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of…"
-        }
-      },
-      {
-        "title": "How Memory Protection Units Work and Where They Fall Short",
-        "url": "https://www.embedded.com/how-memory-protection-units-work-and-where-they-fall-short/",
-        "source": "Embedded",
-        "date": "2026-12-16T19:30:18+00:00",
-        "lane": "",
-        "summary": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
-        "category": "Electrical Engineering",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
           "concept": "Hardware tradeoffs",
-          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators."
+          "evidence": "Our analysis shows that a CMOS multiply-accumulate circuit could operate efficiently at voltages as low as $\\sim 120$\\, mV, using $\\sim 40\\times$ less…"
+        }
+      },
+      {
+        "title": "DAxSyn: Dependable Approximate Circuit Synthesis by Circuits and Input Co-Evolution",
+        "url": "https://arxiv.org/abs/2612.29771",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-21T00:00:00-05:00",
+        "lane": "",
+        "category": "Electrical Engineering",
+        "summary": "We further release a WCE-bound approximate computing library of 3076 approximate circuits across 16 different types of functional units.",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Analog and mixed signal",
+          "evidence": "We further release a WCE-bound approximate computing library of 3076 approximate circuits across 16 different types of functional units."
         }
       },
       {
@@ -813,18 +810,19 @@
         }
       },
       {
-        "title": "Reading an FPGA timing path",
-        "url": "https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Timing-Path-Details",
-        "source": "AMD Vivado documentation",
-        "category": "Electrical Engineering",
+        "title": "How Memory Protection Units Work and Where They Fall Short",
+        "url": "https://www.embedded.com/how-memory-protection-units-work-and-where-they-fall-short/",
+        "source": "Embedded",
+        "date": "2026-12-16T19:30:18+00:00",
         "lane": "",
-        "summary": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
-        "summaryType": "Editorial study note",
+        "summary": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
+        "category": "Electrical Engineering",
+        "summaryType": "Source excerpt",
+        "bullets": [],
         "learningBrief": {
-          "kind": "study",
-          "concept": "Timing closure",
-          "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
-          "question": "How could inserting a pipeline stage improve setup timing?"
+          "kind": "article",
+          "concept": "Hardware tradeoffs",
+          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators."
         }
       },
       {
@@ -840,6 +838,21 @@
           "concept": "Clock-domain crossing",
           "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
           "question": "Why is synchronizing every bit independently not enough for a data bus?"
+        }
+      },
+      {
+        "title": "How shift registers move data",
+        "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/",
+        "source": "All About Circuits",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Sequential logic",
+          "takeaway": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
+          "question": "How many clock edges does an eight-stage serial register need to fill?"
         }
       }
     ],
@@ -957,19 +970,6 @@
         "lane": "Culture & industry",
         "description": "<p>\"I think we still have the potential to push the hardest grade quite a bit maybe to V19 or even V20 in the years to come but I think this will come from longer boulders like Exodia rather than from single moves like Burden.\" - Will Bosi</p>\n<p>The post <a href=\"https://gripped.com/news/will-bosi-says-v19-or-v20-could-be-possible/\">Will Bosi Says V19 or V20 Could be Possible</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Is it simply greater strength, or a much more sophisticated combination of power, coordination, body tension, movement efficiency and physical control?",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
-        "url": "https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/",
-        "source": "Gripped",
-        "date": "Wed, 16 Dec 2026 20:15:10 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>A new 4K video of Schubert's 5.15d ascent has been released with his added full commentary</p>\n<p>The post <a href=\"https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/\">Jakob Schubert Talks About His Send of DNA 5.15d</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "On October 10, Jakob Schubert made the second ascent of Seb Bouin’s DNA 5.15d (9c).",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -1102,6 +1102,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "Jakob Schubert Talks About His Send of DNA 5.15d",
+        "url": "https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/",
+        "source": "Gripped",
+        "date": "Wed, 16 Dec 2026 20:15:10 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>A new 4K video of Schubert's 5.15d ascent has been released with his added full commentary</p>\n<p>The post <a href=\"https://gripped.com/news/jakob-schubert-talks-about-his-send-of-dna-5-15d/\">Jakob Schubert Talks About His Send of DNA 5.15d</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "On October 10, Jakob Schubert made the second ascent of Seb Bouin’s DNA 5.15d (9c).",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "Mountaineer Survives Night Out After 150-Foot Fall",
@@ -1659,6 +1672,38 @@
     ],
     "AI & Emerging Technology": [
       {
+        "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
+        "url": "https://arxiv.org/abs/2612.29452",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-21T00:00:00-05:00",
+        "lane": "Breakthroughs",
+        "category": "AI & Emerging Technology",
+        "summary": "Across five benchmarks spanning mathematics, law, and medicine, a probe on Qwen3.5-9B's attention heads achieves a mean AUROC of 0.824 for detecting incorrect…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Model evaluation",
+          "evidence": "Across five benchmarks spanning mathematics, law, and medicine, a probe on Qwen3.5-9B's attention heads achieves a mean AUROC of 0.824 for detecting incorrect…"
+        }
+      },
+      {
+        "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+        "url": "https://arxiv.org/abs/2612.29491",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-21T00:00:00-05:00",
+        "lane": "Breakthroughs",
+        "category": "AI & Emerging Technology",
+        "summary": "Mid-training Olmo-3-7B and Olmo-3-32B on Web2LongTraj yields consistent gains over equal-budget baselines on tool calling, multi-step interaction, long-horizon memory, and coding benchmarks under…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Reliability and safety",
+          "evidence": "Mid-training Olmo-3-7B and Olmo-3-32B on Web2LongTraj yields consistent gains over equal-budget baselines on tool calling, multi-step interaction, long-horizon memory, and coding benchmarks under…"
+        }
+      },
+      {
         "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
         "url": "https://openai.com/index/human-oversight-of-ai-research",
         "source": "OpenAI",
@@ -1675,69 +1720,6 @@
         }
       },
       {
-        "title": "Concept Erasure Is a Finite-Sample Problem: The In-Sample Illusion, and Sparse Autoencoders as a Label-Efficient Prior",
-        "url": "https://arxiv.org/abs/2612.27328",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "Breakthroughs",
-        "category": "AI & Emerging Technology",
-        "summary": "The debiasing benefit arrives earlier than erasure: accuracy on balanced out-of-distribution data plateaus by about 1000 examples while leakage is still 0.66 to…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Inference efficiency",
-          "evidence": "The debiasing benefit arrives earlier than erasure: accuracy on balanced out-of-distribution data plateaus by about 1000 examples while leakage is still 0.66 to…"
-        }
-      },
-      {
-        "title": "Score Accuracy and the Query Complexity of Diffusion Sampling",
-        "url": "https://arxiv.org/abs/2612.27482",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "Breakthroughs",
-        "category": "AI & Emerging Technology",
-        "summary": "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$.",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Model evaluation",
-          "evidence": "For forward KL divergence at most $\\delta^2$, the minimax number of evaluations is $\\widetilde\\Theta(\\sqrt d+d(E/\\delta)^2)$."
-        }
-      },
-      {
-        "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-        "source": "Hugging Face",
-        "date": "2026-12-17T19:24:18+00:00",
-        "lane": "",
-        "summary": "📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin A few weeks ago we released Molmo 3, an update to…",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Model architecture",
-          "evidence": "📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin A few weeks ago we released Molmo 3, an update to…"
-        }
-      },
-      {
-        "title": "Why transformers use attention",
-        "url": "https://huggingface.co/learn/llm-course/en/chapter1/4",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Architecture",
-          "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
-          "question": "How does the meaning of a token change with its surrounding words?"
-        }
-      },
-      {
         "title": "From tokens to model outputs",
         "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
         "source": "Hugging Face Course",
@@ -1750,6 +1732,36 @@
           "concept": "Inference",
           "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
           "question": "Where could tokenization introduce errors?"
+        }
+      },
+      {
+        "title": "What a benchmark cannot tell you",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "source": "Google ML Crash Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Evaluation",
+          "takeaway": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
+          "question": "When would recall be more informative than overall accuracy?"
+        }
+      },
+      {
+        "title": "Understanding the limits of language models",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter1/10",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Reliability",
+          "takeaway": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
+          "question": "How could you evaluate whether an answer is grounded in its source?"
         }
       }
     ]
@@ -2037,7 +2049,7 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-20T22:23:49.107913+00:00",
+    "updated": "2026-12-21T06:53:38.042192+00:00",
     "stale": false
   },
   "careerFeed": {
