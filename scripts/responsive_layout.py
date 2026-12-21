@@ -74,6 +74,35 @@ def check_width(page, label):
     assert not metrics["navOverflow"], f"{label}: navigation extends beyond its container"
 
 
+def check_month_memory(page, width):
+    """Learning uses the Dominic code and PAO scenes, with no account required."""
+    lesson = page.locator(".month-memory")
+    expect(lesson.get_by_role("heading", name="Months of the year")).to_be_visible()
+    expect(lesson.locator(".month-digit-code strong")).to_have_text(list("OABCDESGHN"))
+    codes = ["OA", "OB", "OC", "OD", "OE", "OS", "OG", "OH", "ON", "AO", "AA", "AB"]
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    expect(lesson.locator(".month-story .month-code")).to_have_text(codes)
+    expect(lesson.locator(".month-story li").first).to_contain_text("Orion Astronaut")
+    expect(lesson.locator(".month-story li").first).to_contain_text("a rocket")
+    expect(lesson.get_by_role("link", name="Read Jonne’s original method at The Unlazy Way")).to_have_attribute(
+        "href", "https://unlazyway.com/blog/i-memorized-1000-digits-of-pi-in-1-day-with-zero-practice-heres-how/")
+    check_width(page, f"{width}px Dominic memory story")
+    lesson.get_by_role("button", name="Code to month", exact=True).click()
+    question = lesson.locator(".month-question").inner_text()
+    code = re.search(r"matches ([A-Z]{2})", question).group(1)
+    lesson.get_by_role("button", name="Reveal memory cue", exact=True).click()
+    expect(lesson.locator(".month-hint")).to_contain_text(code)
+    lesson.get_by_role("button", name=months[codes.index(code)], exact=True).click()
+    expect(lesson.locator(".month-feedback")).to_contain_text("Correct!")
+    check_width(page, f"{width}px code recall")
+    lesson.get_by_role("button", name="Months in order", exact=True).click()
+    for month in months:
+        lesson.get_by_role("button", name=month, exact=True).click()
+    expect(lesson.get_by_text("All twelve months recalled.", exact=True)).to_be_visible()
+    lesson.get_by_role("button", name="Review the story", exact=True).click()
+    expect(lesson.locator(".month-story li")).to_have_count(12)
+
+
 def check_timmy(page, width):
     # Every breakpoint exercises the actual asset and reduced-motion behavior.
     companion = page.locator(".timmy-companion")
@@ -780,6 +809,9 @@ def main():
                                             check_width(page, f"{width}px layered puzzle canvas")
                                             workspace.get_by_role("button", name="Back to Sheets").click()
                                         check_width(page, f"{width}px puzzle materials")
+                            if not TI and route == "Learning":
+                                check_month_memory(page, width)
+                                print(f"PASS {width}px Dominic month memory", flush=True)
                             if not TI and route == "Gaming":
                                 check_gaming(page, width)
                             if not TI and route == "Speedcubing":
