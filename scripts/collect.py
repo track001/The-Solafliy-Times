@@ -13,6 +13,7 @@ from career_feed import VERSION as CAREER_VERSION, collect_careers
 career_due=old.get('careerFeed',{}).get('version')!=CAREER_VERSION or period(old.get('careerFeed',{}).get('updated'))!=today
 dining_due=period(old.get('diningUpdated'),True)!=tuple(today.isocalendar()[:2])
 queries={'Chess':'chess tournament grandmaster chess.com','Quantitative Finance':'Jane Street quantitative finance probability research','Speedcubing':'WCA speedcubing Rubiks cube records algorithms','Digital Signal Processing':'digital signal processing research filters FPGA','Electrical Engineering':'electrical engineering embedded hardware IEEE','Career Opportunities':'entry level electrical engineer signal processing Colorado Seattle jobs','The Human Element':'psychology emotional intelligence communication Greater Good Psyche Substack','Competition Climbing':'competition climbing USA Climbing Colorado events','Restaurant of the Week':'omakase Japanese restaurant Denver Colorado Springs'}
+chess_news_refresh = {}
 def collect(pair):
     name,q=pair
     url='https://news.google.com/rss/search?'+urllib.parse.urlencode({'q':q+' when:30d','hl':'en-US','gl':'US','ceid':'US:en'})
@@ -25,6 +26,8 @@ def collect(pair):
             link=item.findtext('link','')
             if not link.startswith('https://'): continue
             items.append({'title':title,'url':link,'source':item.findtext('source','Google News'),'date':item.findtext('pubDate',''),'description':item.findtext('description',''),'summary':''})
+        if name == 'Chess' and items:
+            chess_news_refresh['updated'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
         return name,items or old.get('sections',{}).get(name,[])
     except Exception as e:
         print(name, str(e))
@@ -302,4 +305,4 @@ if career_due:
 dining_updated=old.get('diningUpdated')
 if dining_due and any(dining):
     dining_updated=datetime.datetime.now(datetime.timezone.utc).isoformat()
-p.write_text(json.dumps({'diningUpdated':dining_updated,'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'careerFeed':career},indent=2,ensure_ascii=False))
+p.write_text(json.dumps({'diningUpdated':dining_updated,'updated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sections':sections,'chessCalendar':chess_calendar(),'chessNewsUpdated':chess_news_refresh.get('updated') or old.get('chessNewsUpdated'),'careerFeed':career},indent=2,ensure_ascii=False))

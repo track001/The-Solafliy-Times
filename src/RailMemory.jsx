@@ -12,6 +12,10 @@ export default function RailMemory(){
  const route=ROUTES.find(r=>r.id===routeId)||ROUTES[0];
  return <RailLab key={route.id+':'+(auth.user?.id||'guest')} route={route} auth={auth} routeId={routeId} setRouteId={setRouteId}/>;
 }
+function RailRain(){
+ const [paused,setPaused]=useState(false);
+ return <div className="rail-ambience"><div className={'rail-rain-scene'+(paused?' rail-paused':'')} aria-hidden="true"><div className="rail-rain-city"/><div className="rail-rain-track"/><div className="rail-rain-train"><i/><i/><i/><i/></div>{Array.from({length:18},(_,i)=><span className="rail-raindrop" key={i} style={{left:((i*41+5)%100)+'%',animationDelay:-(i*.37)+'s',animationDuration:(1.35+(i%5)*.17)+'s'}}/>)}</div><button type="button" className="rail-rain-toggle" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?'Resume rain':'Pause rain'}</button></div>;
+}
 function RailLab({route,auth,routeId,setRouteId}){
  const signedIn=auth.state==='signed-in'&&!!auth.user?.id;
  const readRecord=()=>parseRailRecord(accountStorage.getItem(RAIL_STORAGE_KEY),route);
@@ -71,6 +75,7 @@ function RailLab({route,auth,routeId,setRouteId}){
  return <section className="panel rail-memory" data-signed-in={signedIn} aria-labelledby="rail-memory-title" style={{'--rail-color':route.color}}>
   <header className="rail-header"><div><h3 id="rail-memory-title">Airport train lines</h3><p className="muted">Build a mental route through the stops, then recall the journey in either direction.</p></div><label className="rail-route-label">Choose a line<select aria-label="Choose a line" value={routeId} disabled={busy} onChange={e=>setRouteId(e.target.value)}>{ROUTES.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label></header>
   <div className="rail-route-heading"><span className="rail-dot" aria-hidden="true"/><div><h4>{route.name}</h4><span className="muted">{route.description} · {route.stops.length} {route.countLabel||'stops'}</span></div><a href={route.source} target="_blank" rel="noopener noreferrer">{route.sourceLabel}</a>{route.transferSource&&<a href={route.transferSource} target="_blank" rel="noopener noreferrer">{route.transferLabel}</a>}</div>
+  <RailRain/>
   <div className="rail-modes" aria-label="Train practice mode">{[['study','Study route'],['forward','Forward recall'],['reverse','Reverse recall']].map(([id,label])=><button type="button" key={id} aria-pressed={id==='study'?mode==='study':mode==='quiz'&&direction===id} onClick={()=>id==='study'?viewStudy():start(id)}>{label}</button>)}</div>
   <div className="rail-settings"><label>Practice section<select aria-label="Practice section" value={scope} onChange={e=>{const s=e.target.value;if(mode==='quiz')start(direction,s);else setScope(s)}}><option value="all">Entire {route.countLabel?'connection':'line'}</option>{route.sections.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}<option value="starred" disabled={!sortedStars.length}>Starred stops ({sortedStars.length})</option></select></label>{mode==='study'?<><button type="button" onClick={()=>start('forward')}>Start forward</button><button type="button" onClick={()=>start('reverse')}>Start reverse</button></>:<button type="button" onClick={()=>start()}>Restart round</button>}</div>
   {mode==='study'?<>
@@ -96,5 +101,6 @@ function RailLab({route,auth,routeId,setRouteId}){
    </>}
    <p className="rail-save-status" role="status">{status}</p>
   </section>
+  <footer className="rail-sources muted"><strong>Route sources</strong><p><a href={route.source} target="_blank" rel="noopener noreferrer">{route.sourceLabel}</a>{route.transferSource&&<> · <a href={route.transferSource} target="_blank" rel="noopener noreferrer">{route.transferLabel}</a></>}</p><p>Station list last updated December 21, 2026. Curated route order, not live schedules or service alerts. Check the operator before traveling.</p><p>{route.note}</p></footer>
  </section>;
 }
