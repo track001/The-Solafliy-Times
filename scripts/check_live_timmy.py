@@ -118,8 +118,8 @@ def test_live(browser, width, height, mobile):
         if mobile: page.touchscreen.tap(5,height-15)
         else: page.mouse.move(width-5,height-15)
         expect(actor).to_have_attribute("data-action","wake",timeout=3000)
-        widths=actor.locator(".timmy-quilt-silhouette").evaluate("""async e=>{const a=[];for(let i=0;i<6;i++){a.push(e.getBBox().width);await new Promise(r=>setTimeout(r,130));}return a}""")
-        assert max(widths)-min(widths)>8, "Quilt contour did not deform"
+        widths=actor.locator(".timmy-quilt-silhouette").evaluate("""async e=>{const a=[];for(let i=0;i<8;i++){a.push(e.getBBox().width);await new Promise(r=>setTimeout(r,90));}return a}""")
+        assert max(widths)-min(widths)>8, f"Quilt contour did not deform: {widths}"
         expect(actor).not_to_have_attribute("data-action","wake",timeout=6000)
         # Actual touch/small-viewport behavior and portal pause/cleanup.
         page.get_by_role("button",name="Pause Soup Timmy").click()

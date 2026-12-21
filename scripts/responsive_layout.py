@@ -1058,7 +1058,7 @@ def main():
                                 if width in (390,1440):
                                     lab.get_by_role("button",name="Openings",exact=True).click()
                                     lab.get_by_label("Choose a lesson").select_option("italian")
-                                    expect(lab.get_by_text("Italian Game",exact=True).first).to_be_visible()
+                                    expect(lab.locator(".chess-lesson strong").get_by_text("Italian Game",exact=True)).to_be_visible()
                                     lab.get_by_role("button",name="Start",exact=True).click()
                                     lab.get_by_label("Enter one move").fill("pawn from e2 to e4")
                                     lab.get_by_role("button",name="Play move").click()
