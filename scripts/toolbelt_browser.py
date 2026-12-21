@@ -290,7 +290,7 @@ def check_toolbelt(browser,url,check_width):
         rail.get_by_role("button",name="Star Rosemont",exact=True).click()
         expect(rail.locator(".rail-save-status")).to_have_text("Saved to your account.")
         rail.get_by_role("button",name="Star Harlem (Forest Park branch)",exact=True).click()
-        expect(rail.get_by_text("Starred stops (2)",exact=True)).to_be_visible()
+        expect(rail.locator(".rail-star-list").get_by_text("Starred stops (2)",exact=True)).to_be_visible()
         rail.locator("#rail-note").fill("Practice the airport section in reverse.")
         rail.get_by_role("button",name="Save note").click()
         expect(rail.locator(".rail-save-status")).to_have_text("Saved to your account.")
@@ -303,7 +303,7 @@ def check_toolbelt(browser,url,check_width):
         assert saved_rail["note"]=="Practice the airport section in reverse."
         assert saved_rail["stationNotes"]["rosemont"]=="Picture the rose-covered mountain."
         page.reload(wait_until="domcontentloaded")
-        expect(rail.get_by_text("Starred stops (2)",exact=True)).to_be_visible()
+        expect(rail.locator(".rail-star-list").get_by_text("Starred stops (2)",exact=True)).to_be_visible()
         expect(rail.locator("#rail-note")).to_have_value("Practice the airport section in reverse.")
         rail.get_by_label("Note for",exact=True).select_option("rosemont")
         expect(rail.locator("#rail-note")).to_have_value("Picture the rose-covered mountain.")
