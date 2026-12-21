@@ -14,6 +14,8 @@ export function boundedLayer(layer,changes) {
   for(const [key,min,max] of [['x',-100,100],['y',-100,100],['scale',20,200],['rotation',-180,180],['opacity',0,100]]) {
     if(Object.hasOwn(changes,key)&&Number.isFinite(Number(changes[key])))result[key]=clamp(Number(changes[key]),min,max);
   }
+  if(['original','rose','blue','green','violet','amber'].includes(changes.tint))result.tint=changes.tint;
+  for(const key of ['flipX','flipY'])if(typeof changes[key]==='boolean')result[key]=changes[key];
   return result;
 }
 export function scaledImage(width,height,maxWidth,maxHeight,stage=1800,scale=100){

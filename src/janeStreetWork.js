@@ -23,8 +23,8 @@ export function readWork(storage,month){
 }
 export function restoreWorkspace(saved,sheets){
   const ids=sheets.map(s=>s.id);
-  const selected=Array.isArray(saved?.selected)?ids.filter(id=>saved.selected.includes(id)):ids;
+  const selected=Array.isArray(saved?.selected)?[...new Set(saved.selected.filter(id=>ids.includes(id)))]:ids;
   const active=selected.includes(saved?.active)?saved.active:selected[0]||'';
   const layers=Object.fromEntries(ids.map(id=>[id,boundedLayer(defaultLayer(),saved?.layers?.[id]&&typeof saved.layers[id]==='object'?saved.layers[id]:{})]));
-  return {selected,active,layers,view:ids.length>1&&saved?.view==='layers'?'layers':'sheets',blend:saved?.blend==='source-over'?'source-over':'multiply'};
+  return {selected,active,layers,view:ids.length>0&&saved?.view!=='sheets'?'layers':'sheets',blend:['source-over','difference','screen','multiply'].includes(saved?.blend)?saved.blend:'multiply'};
 }

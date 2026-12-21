@@ -53,13 +53,25 @@ export default function TimmyCompanion({celebration}){
  const anchor=React.useRef(null),stage=React.useRef(null),controller=React.useRef(null);
  const [paused,setPaused]=React.useState(false);
  const [speech,setSpeech]=React.useState(true);
+ const [utterance,setUtterance]=React.useState('');
+ const speechAt=React.useRef(-Infinity),speechTimer=React.useRef(null),lastSpoken=React.useRef('');
+ React.useEffect(()=>()=>clearTimeout(speechTimer.current),[]);
  const [reduced,setReduced]=React.useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [visible,setVisible]=React.useState(()=>!document.hidden);
  const [pose,setPose]=React.useState({action:'idle',x:8,y:0,duration:0,face:1,gazeX:0,gazeY:0,message:'I love to learn with Cameron!'});
  const actor=React.useRef(pose);
  const routine=React.useRef(0),destination=React.useRef(0);
  const metrics=()=>{const width=document.documentElement.clientWidth,height=window.innerHeight,size=width<=600?62:82;return {width,height,size,main:anchor.current?.closest('main.edition-app')?.getBoundingClientRect()}};
- const publish=next=>{actor.current=next;setPose(next)};
+ const publish=next=>{
+  actor.current=next;setPose(next);
+  if(next.action==='sleep'){clearTimeout(speechTimer.current);setUtterance('');return}
+  const eligible=['read','watch','wave','cheer','sneeze','drop'].includes(next.action);
+  const now=performance.now();
+  if(eligible&&next.message&&next.message!==lastSpoken.current&&now-speechAt.current>=23000){
+   speechAt.current=now;lastSpoken.current=next.message;setUtterance(next.message);
+   clearTimeout(speechTimer.current);speechTimer.current=setTimeout(()=>setUtterance(''),3800);
+  }
+ };
  React.useEffect(()=>{
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const onMotion=()=>setReduced(motion.matches),onVisibility=()=>setVisible(!document.hidden);
@@ -263,7 +275,7 @@ export default function TimmyCompanion({celebration}){
   function sleep(){
    if(stopped||sleeping||waking||dragging)return;
    cancel();clearTimeout(scrollTimer);clearTimeout(hoverTimer);pendingRead=false;activeControl=null;sleeping=true;
-   const m=metrics(),point=clampTimmy({x:Math.max(8,m.width-m.size-34),y:m.height-m.size-24},m.width,m.height,m.size);
+   const m=metrics(),point=clampTimmy(actor.current,m.width,m.height,m.size);
    const next={...actor.current,...point,action:'sleep',focusKind:undefined,duration:0,face:1,message:'Taking a little nap.'};paint(next);publish(next);
   }
   function activity(){
@@ -298,9 +310,9 @@ export default function TimmyCompanion({celebration}){
   else publish({...actor.current,message:TIMMY_CELEBRATION.message,action:'idle',duration:0});
  },[celebration]);
  return <div className="timmy-companion" ref={anchor} aria-label="Soup Timmy, Speedcubing companion">
-  <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':speech?pose.message:'Speech muted'}</small></div>
-  <button type="button" className="timmy-pause timmy-speech-toggle" aria-pressed={!speech} aria-label={speech?'Mute Soup Timmy speech':'Unmute Soup Timmy speech'} onClick={()=>setSpeech(s=>!s)}>{speech?'Voice':'Muted'}</button>{!reduced&&<button type="button" className="timmy-pause" aria-pressed={paused} aria-label={paused?'Resume Soup Timmy':'Pause Soup Timmy'} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}</div>
+  <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':speech?(utterance||'Keeping you company.'):'Speech muted'}</small></div>
+  <button type="button" className="timmy-pause timmy-speech-toggle" aria-pressed={!speech} aria-label={speech?'Mute Soup Timmy speech':'Unmute Soup Timmy speech'} onClick={()=>{setSpeech(v=>!v);setUtterance('');clearTimeout(speechTimer.current)}}>{speech?'Voice':'Muted'}</button>{!reduced&&<button type="button" className="timmy-pause" aria-pressed={paused} aria-label={paused?'Resume Soup Timmy':'Pause Soup Timmy'} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}</div>
   {(paused||reduced)&&<div className="timmy-stage" data-action="idle"><TimmyFigure/></div>}
-  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} data-speech-vertical={pose.y>metrics().height-135?'up':'level'} data-speech-side={pose.x+metrics().size+152<metrics().width?'right':'left'} style={{'--timmy-bubble-space':Math.max(70,pose.x+metrics().size+152<metrics().width?metrics().width-pose.x-metrics().size*.73-8:pose.x+metrics().size*.26-8)+'px','--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}>{['sleep','wake'].includes(pose.action)&&<div className="timmy-bed"><i/><b/></div>}<div className="timmy-facing" onPointerDown={e=>{if(e.button!==0||!controller.current)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);controller.current.startDrag(e)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))controller.current?.drag(e)}} onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)){e.currentTarget.releasePointerCapture(e.pointerId);controller.current?.endDrag()}}} onPointerCancel={()=>controller.current?.endDrag()} onLostPointerCapture={()=>controller.current?.endDrag()}><TimmyFigure/></div>{['sleep','wake'].includes(pose.action)&&<div className="timmy-blanket"/>}{speech&&(['read','watch','wave','cheer','sneeze','fart','wake','drag','drop'].includes(pose.action)||(pose.action==='walk'&&pose.focusKind))&&<span className="timmy-speech">{pose.message}</span>}</div></div>,document.body)}
+  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} data-speech-vertical={pose.y>metrics().height-135?'up':'level'} data-speech-side={pose.x+metrics().size+152<metrics().width?'right':'left'} style={{'--timmy-bubble-space':Math.max(70,pose.x+metrics().size+152<metrics().width?metrics().width-pose.x-metrics().size*.73-8:pose.x+metrics().size*.26-8)+'px','--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}>{['sleep','wake'].includes(pose.action)&&<div className="timmy-bed"><i/><b/></div>}<div className="timmy-facing" onPointerDown={e=>{if(e.button!==0||!controller.current)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);controller.current.startDrag(e)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))controller.current?.drag(e)}} onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)){e.currentTarget.releasePointerCapture(e.pointerId);controller.current?.endDrag()}}} onPointerCancel={()=>controller.current?.endDrag()} onLostPointerCapture={()=>controller.current?.endDrag()}><TimmyFigure/></div>{['sleep','wake'].includes(pose.action)&&<svg className="timmy-blanket" viewBox="0 0 88 43" aria-hidden="true"><path d="M2 16 Q11 2 30 5 Q45 0 67 7 Q82 12 85 28 Q87 39 76 39 Q62 34 49 39 Q31 43 17 37 Q7 39 3 29Z" fill="#86aca0" stroke="#426a64" strokeWidth="1.7"/><path d="M4 17 Q18 9 31 12 Q49 7 67 13 Q78 15 83 26" fill="none" stroke="#c2ded0" strokeWidth="5" strokeLinecap="round"/><path d="M20 17 Q18 25 24 36 M39 15 Q45 26 41 37 M61 17 Q55 28 65 36" fill="none" stroke="#537f78" strokeWidth="2.3" opacity=".72"/><path d="M8 28 Q27 32 46 28 T80 30" fill="none" stroke="#d5e6d7" strokeWidth="1" strokeDasharray="3 3"/></svg>}{speech&&utterance&&pose.action!=='sleep'&&<span className="timmy-speech">{utterance}</span>}</div></div>,document.body)}
  </div>;
 }

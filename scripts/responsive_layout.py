@@ -256,6 +256,19 @@ def check_timmy_motion(page):
     bounds = stage.bounding_box()
     assert bounds["x"] >= 0 and bounds["x"] + bounds["width"] <= 1921
     assert bounds["y"] >= 0 and bounds["y"] + bounds["height"] <= 901
+    # Idle sleep must occur wherever Timmy is, without a viewport jump.
+    slept = stage.evaluate("""el => new Promise(resolve=>{
+      let old=el.getBoundingClientRect(),started=performance.now();
+      function tick(now){
+        const rect=el.getBoundingClientRect();
+        if(el.dataset.action==='sleep'){resolve({dx:Math.abs(rect.x-old.x),dy:Math.abs(rect.y-old.y),quilt:!!el.querySelector('svg.timmy-blanket')});return}
+        if(now-started>18000){resolve(null);return}
+        old=rect;requestAnimationFrame(tick);
+      }requestAnimationFrame(tick);
+    })""")
+    assert slept and slept["dx"]+slept["dy"] < 12 and slept["quilt"], "Timmy changed location on falling asleep"
+    page.mouse.move(1900,890)
+    expect(stage).to_have_attribute("data-action","wake",timeout=3000)
     navigate(page, "Overview")
     expect(page.locator(".timmy-companion")).to_have_count(0)
     expect(stage).to_have_count(0)
@@ -1007,7 +1020,8 @@ def main():
                                         expect(page.locator(".jsp-print-target [data-selection-print] .jsp-print-page")).to_have_count(len(sheets)-1)
                                         first_sheet.check()
                                         if len(sheets) > 1:
-                                            workspace.get_by_role("button", name="Layer Sheets").click()
+                                            if workspace.get_by_role("button", name="Layer Sheets").count():
+                                                workspace.get_by_role("button", name="Layer Sheets").click()
                                             layer = workspace.locator(".jsp-layer-workspace")
                                             expect(layer.locator("canvas")).to_be_visible()
                                             expect(layer.get_by_role("button", name="Save Layered PNG")).to_be_enabled()
@@ -1019,6 +1033,23 @@ def main():
                                             check_width(page, f"{width}px layered puzzle canvas")
                                             workspace.get_by_role("button", name="Back to Sheets").click()
                                         check_width(page, f"{width}px puzzle materials")
+                                if width == 1440:
+                                    import base64
+                                    workspace = puzzle.locator(".jsp-materials")
+                                    expect(workspace.get_by_role("button", name="Import PDF / images")).to_be_visible()
+                                    if workspace.locator(".jsp-sheet").count() < 12:
+                                        png = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAIElEQVR4nGP8//8/AzbAhFUUIcHIyIhdAtNAQkZRQwIAti4GDXEEWegAAAAASUVORK5CYII=")
+                                        workspace.locator('input[type="file"]').set_input_files({"name":"local-sheet.png","mimeType":"image/png","buffer":png})
+                                        layer = workspace.locator(".jsp-layer-workspace")
+                                        expect(layer.locator("canvas")).to_be_visible()
+                                        expect(layer.get_by_role("button", name="Ink blue")).to_be_visible()
+                                        layer.get_by_role("button", name="Ink blue").click()
+                                        expect(layer.get_by_role("button", name="Ink blue")).to_have_attribute("aria-pressed", "true")
+                                        expect(layer.get_by_role("button", name="Save Layered PNG")).to_be_enabled(timeout=15000)
+                                        layer.get_by_role("button", name="Flip horizontal").click()
+                                        check_width(page, "1440px imported puzzle layer")
+                                        workspace.get_by_role("button", name="Remove extra layer").last.click()
+
                             if not TI and route == "Learning":
                                 check_month_memory(page, width)
                                 print(f"PASS {width}px Dominic month memory", flush=True)

@@ -68,8 +68,7 @@ function PuzzleSession({owner,puzzle,archive,loadFailed,rawMaterials,materialsFa
       </div>
     </div>
     {!current && <p className="muted jsp-notice" role="status">The latest check may be delayed or unavailable. Open Jane Street to confirm the current puzzle.</p>}
-    {materials&&(materials.sheets.length||materials.photos.length||materials.pdf)?<JaneStreetWorkspace key={'materials:'+puzzle.month+puzzle.title} materials={materials} initialProgress={saved?.title===puzzle.title?saved.workspace:null} onProgressChange={onProgressChange}/>:
-      pdf?<div className="jsp-material-fallback"><a className="jsp-inline-button" href={pdf} target="_blank" rel="noopener noreferrer">Original Printable PDF</a>{materialsFailed||rawMaterials?<p className="muted">Sheet previews are unavailable; open the original to print or save.</p>:<p className="muted" role="status">Loading printable sheets…</p>}</div>:null}
+    {(materials||rawMaterials||materialsFailed)?<JaneStreetWorkspace key={'materials:'+puzzle.month+puzzle.title} materials={materials||{month:puzzle.month,title:puzzle.title,pdf,sheets:[],photos:[]}} initialProgress={saved?.title===puzzle.title?saved.workspace:null} onProgressChange={onProgressChange}/>:<p className="muted" role="status">Loading puzzle lab…</p>}
     <JaneStreetNotebook puzzle={puzzle} items={items} owner={owner} progressRef={progressRef}/>
     <JaneStreetArchive items={items} puzzle={puzzle} complete={archive.complete===true}/>
     <details className="jsp-guide jsp-hints" key={'hints:'+puzzle.month+puzzle.title}>

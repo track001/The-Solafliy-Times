@@ -11,3 +11,10 @@ test('month data is isolated and layer values are bounded',()=>{
  const restored=restoreWorkspace({selected:['page-2','invalid'],active:'invalid',view:'layers',layers:{'page-2':{scale:1000,x:-999}}},[{id:'page-1'},{id:'page-2'}]);
  assert.deepEqual(restored.selected,['page-2']);assert.equal(restored.active,'page-2');assert.equal(restored.layers['page-2'].scale,200);assert.equal(restored.layers['page-2'].x,-100);
 });
+
+test('workbench restores ordering and manual layer tools without retaining another month',()=>{
+ const original=[{id:'page-1'},{id:'page-2'}];
+ const restored=restoreWorkspace({selected:['page-2','page-1','page-2','import-local'],active:'page-2',layers:{'page-2':{tint:'rose',flipX:true,flipY:true,rotation:450}},blend:'difference'},original);
+ assert.deepEqual(restored.selected,['page-2','page-1']);assert.equal(restored.layers['page-2'].tint,'rose');assert.equal(restored.layers['page-2'].flipX,true);assert.equal(restored.layers['page-2'].rotation,180);assert.equal(restored.blend,'difference');
+ assert.equal(restoreWorkspace(null,[{id:'one'}]).view,'layers');assert.equal(restoreWorkspace(null,[]).view,'sheets');assert.equal(restoreWorkspace({view:'sheets'},original).view,'sheets');
+});

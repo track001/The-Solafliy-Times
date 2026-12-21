@@ -112,3 +112,10 @@
 .timmy-roamer .timmy-speech{max-width:min(152px,var(--timmy-bubble-space,152px),45vw)}
 
 .timmy-roamer[data-speech-vertical="up"] .timmy-speech{top:auto;bottom:22%}.timmy-roamer[data-speech-vertical="up"] .timmy-speech::after{top:auto;bottom:12px}
+
+/* Soft quilt with folds. The bed stays at the current roaming position. */
+.timmy-blanket{width:82%;height:auto;left:26%;right:auto;bottom:6px;overflow:visible;background:none;border:0;border-radius:0;filter:drop-shadow(0 2px 2px #172c2b60);transform-origin:95% 88%;animation:timmy-quilt-tuck .8s cubic-bezier(.22,.8,.25,1) both}
+.timmy-stage[data-action="wake"] .timmy-blanket{animation:timmy-quilt-fold 1.5s ease-in-out both}
+@keyframes timmy-quilt-tuck{0%{transform:translate(13px,5px) rotate(13deg) scale(.26,.55);opacity:0}30%{opacity:1}65%{transform:translate(-4px,-3px) rotate(-5deg) scale(1.02,.91)}100%{transform:translate(0,0) rotate(0) scale(1)}}
+@keyframes timmy-quilt-fold{0%,20%{transform:translate(0,0) rotate(0) scale(1);opacity:1}55%{transform:translate(10px,3px) rotate(12deg) scale(.68,.78);opacity:1}85%,100%{transform:translate(19px,7px) rotate(24deg) scale(.28,.45);opacity:0}}
+.timmy-stage[data-action="sleep"] .timmy-bowl,.timmy-stage[data-action="wake"] .timmy-bowl{opacity:0}
