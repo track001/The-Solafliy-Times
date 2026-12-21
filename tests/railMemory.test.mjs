@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ROUTES,displayStop,makeRailRound,matchesStop,parseRailRecord,serializeRailRecord} from '../src/railMemory.js';
+import {ROUTES,displayStop,makeRailRound,matchesStop,parseRailRecord,serializeRailRecord,railCue} from '../src/railMemory.js';
 const route=ROUTES[0];
 test('CTA Blue Line order has all 33 individually identified stops',()=>{
  assert.equal(route.stops.length,33);
@@ -26,8 +26,39 @@ test('typed names accept case, punctuation, and known aliases, not incorrect bra
 });
 test('private payload validates station IDs and preserves both note types and stars',()=>{
  const raw=JSON.stringify({'chicago-blue':{stars:['rosemont','rosemont','fake'],note:'next practice',stationNotes:{rosemont:'my note',fake:'hidden'}}});
- assert.deepEqual(parseRailRecord(raw,route),{stars:['rosemont'],note:'next practice',stationNotes:{rosemont:'my note'}});
+ assert.deepEqual(parseRailRecord(raw,route),{stars:['rosemont'],note:'next practice',stationNotes:{rosemont:'my note'},mnemonics:{}});
  const next=serializeRailRecord(raw,route,{note:'revised'});
- assert.deepEqual(parseRailRecord(next,route),{stars:['rosemont'],note:'revised',stationNotes:{rosemont:'my note'}});
- assert.deepEqual(parseRailRecord('invalid',route),{stars:[],note:'',stationNotes:{}});
+ assert.deepEqual(parseRailRecord(next,route),{stars:['rosemont'],note:'revised',stationNotes:{rosemont:'my note'},mnemonics:{}});
+ assert.deepEqual(parseRailRecord('invalid',route),{stars:[],note:'',stationNotes:{},mnemonics:{}});
+});
+
+test('airport routes are ordered, sectional, and reversible including transfers',()=>{
+ const [chicago,singapore,seattle,catania]=ROUTES;
+ assert.deepEqual(ROUTES.map(r=>r.stops.length),[33,32,27,3]);
+ assert.deepEqual(singapore.stops.slice(0,3).map(s=>s.id),['changi','expo','tanah-merah']);
+ assert.equal(singapore.stops.at(-1).name,'Tuas Link');
+ assert.match(singapore.note,/Change trains at Tanah Merah/);
+ assert.equal(seattle.stops[22].id,'seatac');
+ assert.equal(seattle.stops[4].name,'Pinehurst');
+ assert.deepEqual(catania.stops.map(s=>s.id),['terminal','fontanarossa','centrale']);
+ assert.match(catania.note,/not a metro line or a complete list/);
+ for(const r of ROUTES){
+  assert.equal(new Set(r.stops.map(s=>s.id)).size,r.stops.length);
+  assert.deepEqual(r.sections.flatMap(s=>r.stops.slice(s.start,s.end).map(stop=>stop.id)),r.stops.map(s=>s.id));
+  assert.deepEqual(makeRailRound(r,{direction:'reverse'}).map(q=>q.stop.id),r.stops.map(s=>s.id).reverse());
+  assert.deepEqual(makeRailRound(r,{scope:'starred',stars:[r.stops[0].id]}).map(q=>q.stop.id),[r.stops[0].id]);
+ }
+});
+test('editable mnemonics are bounded, isolated by route, and resettable without losing prior notes',()=>{
+ const chicago=ROUTES[0],singapore=ROUTES[1];
+ let raw=serializeRailRecord(null,chicago,{stars:['ohare'],note:'keep',stationNotes:{ohare:'note'},mnemonics:{ohare:' My rabbit flies ',fake:'ignored'}});
+ assert.equal(railCue(chicago.stops[0],parseRailRecord(raw,chicago)),'My rabbit flies');
+ raw=serializeRailRecord(raw,singapore,{mnemonics:{changi:'Z'.repeat(400)}});
+ assert.equal(parseRailRecord(raw,singapore).mnemonics.changi.length,300);
+ assert.equal(parseRailRecord(raw,chicago).note,'keep');
+ assert.equal(parseRailRecord(raw,chicago).stationNotes.ohare,'note');
+ raw=serializeRailRecord(raw,chicago,{mnemonics:{}});
+ assert.equal(railCue(chicago.stops[0],parseRailRecord(raw,chicago)),chicago.stops[0].hint);
+ assert.deepEqual(parseRailRecord(raw,chicago).stars,['ohare']);
+ assert.ok(parseRailRecord(raw,singapore).mnemonics.changi);
 });

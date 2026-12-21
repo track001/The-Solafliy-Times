@@ -35,3 +35,18 @@ export function makeRound(mode,random=Math.random){
 }
 export function answerIsCorrect(target,choice){return Boolean(target&&choice&&target.number===choice.number)}
 export const memoryHint=month=>month?month.code+' at the '+month.locus.toLowerCase()+': '+month.person+' '+month.action+' '+month.object+'. '+month.scene.replace(new RegExp(month.name,'gi'),'_____'):'';
+
+// Only the 12 approved month IDs and plain-text, bounded custom scenes are stored.
+export const MONTH_CUE_KEY='solafliy:month-mnemonics:v1';
+export function parseMonthCues(raw){
+ let data;try{data=typeof raw==='string'?JSON.parse(raw):raw}catch{return {}}
+ return Object.fromEntries(MONTHS.flatMap(m=>typeof data?.[m.number]==='string'&&data[m.number].trim()?[[String(m.number),data[m.number].trim().slice(0,300)]]:[]));
+}
+export function serializeMonthCue(raw,number,value){
+ if(!MONTHS.some(m=>m.number===number)||typeof value!=='string')throw Error('Invalid month mnemonic');
+ const cues=parseMonthCues(raw);
+ if(value.trim())cues[number]=value.trim().slice(0,300);else delete cues[number];
+ return JSON.stringify(cues);
+}
+export const monthCue=(month,cues)=>cues?.[month.number]||month.scene;
+export const monthPracticeHint=(month,cues)=>!cues?.[month.number]?memoryHint(month):month.code+': '+cues[month.number].replace(new RegExp(month.name,'gi'),'_____');

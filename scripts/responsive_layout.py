@@ -142,6 +142,26 @@ def check_rail_memory(page, width):
     rail.get_by_role("button", name="Reveal answer").click()
     expect(rail.locator(".rail-feedback")).to_contain_text("Harlem (Forest Park branch)")
     check_width(page, f"{width}px reverse rail quiz")
+    for route_id, count, first, last, clue in [
+        ("singapore-changi", 32, "Changi Airport", "Tuas Link", "Tanah Merah"),
+        ("seattle-link1", 27, "Lynnwood City Center", "Federal Way Downtown", "SeaTac/Airport"),
+        ("catania-airport", 3, "Catania Airport Terminal", "Catania Centrale", "shuttle"),
+    ]:
+        rail.get_by_label("Choose a line", exact=True).select_option(route_id)
+        expect(rail.locator(".rail-stop")).to_have_count(count)
+        expect(rail.locator(".rail-source-note")).to_contain_text(clue)
+        expect(rail.locator(".rail-inline-cue").get_by_role("button", name="Edit mnemonic")).to_be_visible()
+        expect(rail.locator(".personal-cue-input")).to_have_count(0)
+        check_width(page, f"{width}px {route_id} route schematic")
+        rail.get_by_role("button", name="Forward recall", exact=True).click()
+        rail.locator("#rail-guess").fill(first)
+        rail.get_by_role("button", name="Check", exact=True).click()
+        expect(rail.locator(".rail-feedback")).to_contain_text("Correct!")
+        rail.get_by_role("button", name="Reverse recall", exact=True).click()
+        rail.locator("#rail-guess").fill(last)
+        rail.get_by_role("button", name="Check", exact=True).click()
+        expect(rail.locator(".rail-feedback")).to_contain_text("Correct!")
+        check_width(page, f"{width}px {route_id} reverse recall")
     nav.get_by_role("button", name="Engineering pathways").click()
     expect(rail).to_have_count(0)
     expect(page.get_by_role("heading", name="From degree to industry")).to_be_visible()

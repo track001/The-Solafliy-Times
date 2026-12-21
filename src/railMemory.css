@@ -46,3 +46,9 @@
 .rail-private select{width:100%}.rail-private>button{justify-self:start}.rail-private p{font-size:13px}
 @media(max-width:850px){.rail-diagram{grid-template-columns:repeat(2,minmax(0,1fr))}.rail-branch:first-child{grid-row:span 2}}
 @media(max-width:540px){.learning-subnav button{flex:1 1 43%;padding:9px 8px;font-size:13px}.rail-diagram{grid-template-columns:minmax(0,1fr)}.rail-branch:first-child{grid-row:auto}.rail-branch{padding:10px}.rail-stop-pick{font-size:13px!important}.rail-stop{min-height:42px}.rail-stop .rail-star{min-width:38px;min-height:38px}.rail-cue{grid-template-columns:minmax(0,1fr)}.rail-cue button{justify-self:start}.rail-header label,.rail-settings label{flex:1 1 100%;width:100%}.rail-settings button,.rail-modes button{flex:1 1 auto;font-size:12px}.rail-private,.rail-quiz,.rail-cue{padding:11px}}
+.rail-diagram[data-sections="1"]{grid-template-columns:minmax(0,1fr)}
+.rail-diagram[data-sections="1"] .rail-branch:first-child{grid-row:auto}
+.rail-route-heading>div{overflow-wrap:anywhere}
+.rail-route-heading>a{max-width:100%;overflow-wrap:anywhere}
+.rail-inline-cue .personal-cue-actions button{min-height:36px;font-size:12px;justify-self:auto}
+@media(max-width:540px){.rail-inline-cue .personal-cue-actions button{min-height:44px}}

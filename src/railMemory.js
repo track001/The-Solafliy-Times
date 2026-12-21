@@ -35,13 +35,98 @@ const blueLineStops=[
  ['harlem-west','Harlem','A jazz trumpet plays beneath a huge oak tree.','Forest Park branch'],
  ['forest-park','Forest Park','A whole forest sprouts around a park bench.'],
 ];
-export const ROUTES=[{
- id:'chicago-blue',name:'Chicago Blue Line',city:'Chicago',airport:'O’Hare (ORD)',color:'#4f9fe4',
- source:'https://www.transitchicago.com/blueline/',
- sections:[{id:'northwest',label:'Airport and Northwest Side',start:0,end:16},{id:'downtown',label:'Downtown',start:16,end:22},{id:'west',label:'West Side to Forest Park',start:22,end:33}],
- stops:blueLineStops.map(([id,name,hint,branch='',aliases=[]],i)=>({id,name,hint,branch,aliases,number:i+1}))
-}];
-export const displayStop=stop=>stop.branch&&stop.branch!=='airport'?stop.name+' ('+stop.branch+')':stop.name;
+const singaporeStops=[
+ ['changi','Changi Airport','A golden airport waterfall splashes onto a suitcase.','CG2',['changi','sin','cg2']],
+ ['expo','Expo','A giant exhibition tent unfolds from a train.','CG1',['cg1']],
+ ['tanah-merah','Tanah Merah','A red clay mountain wears a conductor hat.','EW4 · Transfer',['ew4']],
+ ['bedok','Bedok','A bed rides a skateboard off a dock.','EW5',['ew5']],
+ ['kembangan','Kembangan','A kettle blooms into a huge flower.','EW6',['ew6']],
+ ['eunos','Eunos','A unicorn balances a glowing number one.','EW7',['ew7']],
+ ['paya-lebar','Paya Lebar','A papaya lifts an enormous barbell.','EW8',['ew8']],
+ ['aljunied','Aljunied','A giant jar of jelly marches past a lion.','EW9',['ew9']],
+ ['kallang','Kallang','A cow rings a colossal bell.','EW10',['ew10']],
+ ['lavender','Lavender','A train erupts in purple lavender flowers.','EW11',['ew11']],
+ ['bugis','Bugis','A beetle juggles shopping bags.','EW12',['ew12']],
+ ['city-hall','City Hall','A miniature city rests inside a grand hall.','EW13',['ew13']],
+ ['raffles-place','Raffles Place','A raffle ticket grows into a skyscraper.','EW14',['ew14']],
+ ['tanjong-pagar','Tanjong Pagar','A tangy orange paints a garden fence.','EW15',['ew15']],
+ ['outram-park','Outram Park','A ram wearing an outdoor jacket leaps over a park bench.','EW16',['ew16']],
+ ['tiong-bahru','Tiong Bahru','A singing tiger balances a fresh bun.','EW17',['ew17']],
+ ['redhill','Redhill','A bright red hill rolls like a ball.','EW18',['ew18']],
+ ['queenstown','Queenstown','A queen builds a tiny town from crowns.','EW19',['ew19']],
+ ['commonwealth','Commonwealth','A crowd shares one giant treasure chest.','EW20',['ew20']],
+ ['buona-vista','Buona Vista','An enormous telescope reveals a beautiful vista.','EW21',['ew21']],
+ ['dover','Dover','A dove sails over a waterfall.','EW22',['ew22']],
+ ['clementi','Clementi','A clementine orange wears a tiny crown.','EW23',['ew23']],
+ ['jurong-east','Jurong East','A jumping dragon points east with a compass.','EW24',['ew24']],
+ ['chinese-garden','Chinese Garden','Paper lanterns bloom like flowers in a garden.','EW25',['ew25']],
+ ['lakeside','Lakeside','A giant teacup floats beside a lake.','EW26',['ew26']],
+ ['boon-lay','Boon Lay','A balloon lays a giant golden egg.','EW27',['ew27']],
+ ['pioneer','Pioneer','A pioneer plants a flag on a mountain of books.','EW28',['ew28']],
+ ['joo-koon','Joo Koon','A juice carton wears a raccoon mask.','EW29',['ew29']],
+ ['gul-circle','Gul Circle','A gull flies in a perfect glowing circle.','EW30',['ew30']],
+ ['tuas-crescent','Tuas Crescent','Two giant hands hold a crescent moon.','EW31',['ew31']],
+ ['tuas-west-road','Tuas West Road','Twin towers roll west along a road.','EW32',['ew32']],
+ ['tuas-link','Tuas Link','Two enormous chain links snap together.','EW33',['ew33']],
+];
+const seattleStops=[
+ ['lynnwood','Lynnwood City Center','A lynx builds a wooden city.','',['lynnwood']],
+ ['mountlake-terrace','Mountlake Terrace','A mountain floats on a lake beside a terrace.'],
+ ['shoreline-north','Shoreline North/185th','A north-pointing compass lands on the shore beside 185 flags.','',['shoreline north','185th']],
+ ['shoreline-south','Shoreline South/148th','A south-pointing compass lands on the shore beside 148 shells.','',['shoreline south','148th']],
+ ['pinehurst','Pinehurst','A pine tree bursts through a little house.'],
+ ['northgate','Northgate','A massive gate opens toward the North Star.'],
+ ['roosevelt','Roosevelt','A teddy bear carries a rose-covered velvet cape.'],
+ ['u-district','U District','A giant letter U sits in a college lecture hall.','',['university district']],
+ ['uw','University of Washington','A husky reads a giant university textbook.','',['uw','univ of washington','university washington']],
+ ['capitol-hill','Capitol Hill','A capitol dome rolls up a steep hill.'],
+ ['westlake','Westlake','A sunset sinks into a western lake.'],
+ ['symphony','Symphony','A conductor conducts a train orchestra.'],
+ ['pioneer-square','Pioneer Square','A pioneer stands inside a glowing square.'],
+ ['international-district','International District/Chinatown','A globe wears a red lantern necklace.','',['international district','chinatown','int l dist chinatown','intl district chinatown']],
+ ['stadium','Stadium','A football stadium rolls on train wheels.'],
+ ['sodo','SODO','A giant soda can dances with a train.','',['so do']],
+ ['beacon-hill','Beacon Hill','A lighthouse shines from the top of a hill.'],
+ ['mount-baker','Mount Baker','A baker frosts a mountain like a cake.'],
+ ['columbia-city','Columbia City','A space shuttle lands in a miniature city.'],
+ ['othello','Othello','A chess-like disc board flips into a stage play.'],
+ ['rainier-beach','Rainier Beach','Snowy Mount Rainier rests on a sunny beach.'],
+ ['tukwila','Tukwila International Boulevard','A toucan drives down a boulevard lined with flags.','',['tukwila','tukwila intl blvd','tukwila int l blvd']],
+ ['seatac','SeaTac/Airport','An enormous sea otter taxis a plane across the runway.','airport',['seatac','sea tac','airport','sea']],
+ ['angle-lake','Angle Lake','A protractor draws an angle on a lake.'],
+ ['kent-des-moines','Kent Des Moines','A kentish knight rings a bell beside a river.','',['kent','des moines']],
+ ['star-lake','Star Lake','A fallen star lights up an entire lake.'],
+ ['federal-way','Federal Way Downtown','A giant federal stamp paves a downtown road.','',['federal way']],
+];
+const cataniaStops=[
+ ['terminal','Catania Airport Terminal','A cat in pilot goggles drives a miniature shuttle bus.','Airport terminal · shuttle',['terminal','catania aeroporto terminal','cta']],
+ ['fontanarossa','Catania Aeroporto Fontanarossa','A cat leaps over a red fountain onto a train.','Rail station · transfer',['fontanarossa','catania airport railway station']],
+ ['centrale','Catania Centrale','A cat conducts an orchestra in a grand central station.','City rail station',['centrale','catania central']],
+];
+const makeStops=rows=>rows.map(([id,name,hint,branch='',aliases=[]],i)=>({id,name,hint,branch,aliases,number:i+1}));
+export const ROUTES=[
+ {id:'chicago-blue',name:'Chicago Blue Line',city:'Chicago',airport:'O’Hare (ORD)',color:'#4f9fe4',
+ source:'https://www.transitchicago.com/blueline/',sourceLabel:'Official CTA route',forward:'Forest Park',reverse:'O’Hare',
+ description:'O’Hare (ORD) to Forest Park',note:'Schematic station order, not to scale. Both Harlem and both Western stops are labeled by branch. Check the official CTA route for alerts and transfers.',
+ sections:[{id:'northwest',label:'Airport and Northwest Side',start:0,end:16},{id:'downtown',label:'Downtown',start:16,end:22},{id:'west',label:'West Side to Forest Park',start:22,end:33}],stops:makeStops(blueLineStops)},
+ {id:'singapore-changi',name:'Singapore · Changi MRT to Tuas Link',city:'Singapore',airport:'Changi (SIN)',color:'#34b885',
+ source:'https://www.lta.gov.sg/map/mrt/EWL/station_list.html',sourceLabel:'Official LTA stations',
+ transferSource:'https://www.changiairport.com/en/at-changi/transport-and-directions/leaving-the-airport.html',transferLabel:'Official airport transfer guide',
+ forward:'Tuas Link',reverse:'Changi Airport',description:'Changi (SIN) to Tuas Link, via Tanah Merah',
+ note:'Study the airport-to-westbound journey, not the entire branched East-West Line. Change trains at Tanah Merah (EW4) for Tuas Link. Expo is also a transfer to the Downtown Line. Reverse the transfer to reach the airport. Check the official journey planner before traveling.',
+ sections:[{id:'airport',label:'Airport branch and eastern Singapore',start:0,end:10},{id:'city',label:'City center to Commonwealth',start:10,end:19},{id:'west',label:'Western Singapore to Tuas Link',start:19,end:32}],stops:makeStops(singaporeStops)},
+ {id:'seattle-link1',name:'Seattle · Link 1 Line',city:'Seattle',airport:'SeaTac (SEA)',color:'#52ba77',
+ source:'https://www.soundtransit.org/ride-with-us/routes-schedules/1-line',sourceLabel:'Official Sound Transit 1 Line',forward:'Federal Way Downtown',reverse:'Lynnwood City Center',
+ description:'Lynnwood City Center to Federal Way Downtown, via SeaTac/Airport',
+ note:'The full 1 Line includes SeaTac/Airport and downtown Seattle. The schematic shows station order, not live service; check Sound Transit for alerts and direction before travel.',
+ sections:[{id:'north',label:'North Seattle and Lynnwood',start:0,end:10},{id:'city',label:'Downtown and south Seattle',start:10,end:19},{id:'airport',label:'Rainier Beach, airport, and Federal Way',start:19,end:27}],stops:makeStops(seattleStops)},
+ {id:'catania-airport',name:'Sicily · Catania airport connection',city:'Catania',airport:'Fontanarossa (CTA)',color:'#c8a16a',
+ source:'https://www.trenitalia.com/en/connections/catania-fontanarossa-airport.html',sourceLabel:'Official Trenitalia airport connection',forward:'Catania Centrale',reverse:'Airport terminal',
+ description:'Catania Fontanarossa terminal to Catania Centrale (shuttle + regional rail)',
+ note:'This is a connection practice diagram, not a metro line or a complete list of intermediate rail stops. Take the AMTS shuttle between the terminal and Catania Aeroporto Fontanarossa rail station, then a regional train to Catania Centrale. Actual calling patterns and schedules vary.',
+ countLabel:'connection points',sections:[{id:'connection',label:'Airport shuttle and regional rail',start:0,end:3}],stops:makeStops(cataniaStops)}
+];
+export const displayStop=stop=>stop.branch&&/branch$/.test(stop.branch)?stop.name+' ('+stop.branch+')':stop.name;
 export const normalizeGuess=value=>String(value??'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
 export function matchesStop(stop,guess){
  if(!stop||!normalizeGuess(guess))return false;
@@ -54,14 +139,17 @@ export function makeRailRound(route,{direction='forward',scope='all',stars=[]}={
  return selected.map(stop=>({stop,previous:full[full.indexOf(stop)-1]||null}));
 }
 export const RAIL_STORAGE_KEY='solafliy:rail-memory:v1';
+const validTextMap=(map,valid,max,trim=false)=>Object.fromEntries(Object.entries(map&&typeof map==='object'&&!Array.isArray(map)?map:{}).filter(([k,v])=>valid.has(k)&&typeof v==='string'&&(!trim||v.trim())).map(([k,v])=>[k,(trim?v.trim():v).slice(0,max)]));
+export const railCue=(stop,record)=>record?.mnemonics?.[stop.id]||stop.hint;
 export function parseRailRecord(value,route){
- let raw;try{raw=typeof value==='string'?JSON.parse(value):value}catch{return {stars:[],note:'',stationNotes:{}}}
+ let raw;try{raw=typeof value==='string'?JSON.parse(value):value}catch{return {stars:[],note:'',stationNotes:{},mnemonics:{}}}
  const data=raw?.[route.id];
  const valid=new Set(route.stops.map(s=>s.id));
- return {stars:Array.isArray(data?.stars)?[...new Set(data.stars.filter(x=>valid.has(x)))]:[],note:typeof data?.note==='string'?data.note.slice(0,2000):'',stationNotes:Object.fromEntries(Object.entries(data?.stationNotes&&typeof data.stationNotes==='object'?data.stationNotes:{}).filter(([k,v])=>valid.has(k)&&typeof v==='string').map(([k,v])=>[k,v.slice(0,1000)]))};
+ return {stars:Array.isArray(data?.stars)?[...new Set(data.stars.filter(x=>valid.has(x)))]:[],note:typeof data?.note==='string'?data.note.slice(0,2000):'',stationNotes:validTextMap(data?.stationNotes,valid,1000),mnemonics:validTextMap(data?.mnemonics,valid,300,true)};
 }
 export function serializeRailRecord(value,route,patch){
  const known=Object.fromEntries(ROUTES.map(r=>[r.id,parseRailRecord(value,r)]));
  known[route.id]={...known[route.id],...patch};
+ known[route.id]=parseRailRecord(known,route);
  return JSON.stringify(known);
 }
