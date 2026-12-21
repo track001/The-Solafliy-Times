@@ -198,6 +198,7 @@ export function requireAccount(reason){
  window.dispatchEvent(new CustomEvent('solafliy-account-request',{detail:reason==='private-content'?'private-content':null}));return false;
 }
 export const accountStorage={
+ keys(prefix){return accountReady()&&valid(prefix)?[...cache.keys()].filter(k=>k.startsWith(prefix)):[]},
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
  setItem(k,v){
  if(!valid(k)||!accountReady())return Promise.resolve(false);v=String(v);if(!validPayload(k,v))return Promise.resolve(false);

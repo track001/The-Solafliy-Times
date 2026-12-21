@@ -52,6 +52,10 @@ jobs:
           python scripts/jane_street_puzzle.py
           python -m unittest discover -s tests -p 'test_jane_street_archive.py'
           python scripts/jane_street_archive.py
+      - name: Collect climbing channel uploads
+        env:
+          YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
+        run: python scripts/climbing_video_feed.py
       - name: Scan public-bound source
         run: |
           python -m unittest discover -s tests -p "test_security_scan.py"
@@ -60,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/edition.json public/data/current-events.json public/data/jane-street-puzzle.json public/data/jane-street-archive.json
+          git add public/data/edition.json public/data/current-events.json public/data/jane-street-puzzle.json public/data/jane-street-archive.json public/data/climbing-video-feed.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh daily edition [skip ci]"
             for attempt in 1 2 3; do
