@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T15:37:33.825892+00:00",
+  "updated": "2026-12-22T15:41:56.064607+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -38,16 +38,8 @@
       "source": "BBC",
       "published": "2026-12-22T15:18:27+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Russia hits bridge in Ukraine's Zaporizhzhia, cargo ships, defence ministry says",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNVFXOEp5RWUzT3N1Y2hnb0xYclI4SThIaTVyVzBjdHJ5SEhyLTZ4NjhFNmJ4UGxrdm9hZG94ejl0Umg1SUM4dzdTRzZfNWE3S29ScGRQaWR3bkhHNWpHY0FWX2JpM2VTcVUtZFFDYVlkT3VTdXBldnpBSTFWS0h3U1l2UDh3MW10eU9tNVdHZk5LUGJMemJVQnlwdy1ZN0RtY05tazhoWlBIY2hla2YtYkFRZEZjc3M?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-22T05:24:26+00:00"
-        }
-      ]
+      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T15:37:33.825892+00:00"
+  "attemptedAt": "2026-12-22T15:41:56.064607+00:00"
 }
