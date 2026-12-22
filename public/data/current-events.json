@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T09:40:23.062270+00:00",
+  "updated": "2026-12-22T10:01:23.300774+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -31,15 +31,15 @@
       "responses": []
     },
     {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
-      "summary": "Zaporizhzhia is closer to the front line than any other major Ukrainian city, and has recently seen a sharp increase in deadly attacks.",
+      "region": "Americas",
+      "kind": "disaster",
+      "title": "Top Democrat says a US invasion of Cuba would be an 'invitation to disaster'",
+      "summary": "Military action, which some believe may happen soon, could lead to a costly occupation, the incoming chairman of the Senate Armed Services Committee tells the…",
       "source": "BBC",
-      "published": "2026-12-21T18:35:49+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+      "published": "2026-12-22T01:42:32+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckddd7d41nljo?at_medium=RSS&at_campaign=rss",
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T09:40:23.062270+00:00"
+  "attemptedAt": "2026-12-22T10:01:23.300774+00:00"
 }
