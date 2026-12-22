@@ -10,7 +10,7 @@ const listeners=new Set();
 export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 export const getAccountSnapshot=()=>snapshot;
 function publish(state,message=''){
- snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,googleConnected:state==='signed-in'&&session?.google_services===true&&!!session?.provider_token,message};
+ snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
@@ -108,7 +108,9 @@ async function raw(path,method='GET',body,token){
  const t=await r.text();return t?JSON.parse(t):null;
 }
 const terminal=e=>[400,401,403,422].includes(e?.status);
+let diningOnly=false;
 async function verifyAccountMember(token){
+ diningOnly=false;
  if(await raw('/rest/v1/rpc/newspaper_account_access','POST',{},token)!==true){
   const error=Error('This Google account is not approved for My Desk. You can keep reading the public newspaper, or sign in with your approved Google account.');error.status=403;error.accountDenied=true;throw error;
  }
@@ -118,6 +120,7 @@ async function hydrate(s,generation){
  if(generation!==epoch)throw Error('Session changed');
  // The server records only newly created verified sessions and deduplicates by session ID.
  void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},s.access_token).catch(()=>{});
+ if(diningOnly){cache.clear();return;}
  const rows=await raw('/rest/v1/newspaper_desk?newspaper=eq.'+SITE+'&user_id=eq.'+encodeURIComponent(s.user.id)+'&select=item_key,payload','GET',undefined,s.access_token);
  if(generation!==epoch)throw Error('Session changed');
  cache.clear();
@@ -167,7 +170,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access'))throw Error('This account has dining-list access only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -194,7 +197,7 @@ export async function getDeskReminder(){
 }
 export const accountReady=()=>snapshot.state==='signed-in'&&!!session&&expiry(session.access_token)>Date.now();
 export function requireAccount(reason){
- if(accountReady())return true;
+ if(accountReady()){if(diningOnly){alert('This account has dining-list access only.');return false;}return true;}
  if(snapshot.state==='unavailable'){alert('Account connection unavailable. Please retry or sign in again.');return false}
  if(session){ensureSession().catch(()=>{});alert('Renewing your session. Please try again shortly.');return false}
  window.dispatchEvent(new CustomEvent('solafliy-account-request',{detail:reason==='private-content'?'private-content':null}));return false;
@@ -203,7 +206,7 @@ export const accountStorage={
  keys(prefix){return accountReady()&&valid(prefix)?[...cache.keys()].filter(k=>k.startsWith(prefix)):[]},
  getItem(k){return accountReady()&&valid(k)?cache.get(k)??null:null},
  setItem(k,v){
- if(!valid(k)||!accountReady())return Promise.resolve(false);v=String(v);if(!validPayload(k,v))return Promise.resolve(false);
+ if(!valid(k)||!accountReady()||diningOnly)return Promise.resolve(false);v=String(v);if(!validPayload(k,v))return Promise.resolve(false);
  const generation=epoch;
  if(cache.get(k)===v)return queue.then(()=>generation===epoch&&cache.get(k)===v);
  const previous=cache.get(k);cache.set(k,v);status('Saving to account…');
@@ -358,3 +361,8 @@ export const createOmakase=body=>request('/rest/v1/newspaper_omakase_visits','PO
 export async function updateOmakase(id,version,body){const rows=await request('/rest/v1/newspaper_omakase_visits?id=eq.'+encodeURIComponent(id)+'&version=eq.'+version,'PATCH',{...body,version:version+1});if(!Array.isArray(rows)||rows.length!==1)throw Error('This visit changed. Refresh and reopen before editing.');}
 export async function saveOmakaseRating(id,rating,notes=''){const uid=getAccountSnapshot().user?.id;if(!uid)throw Error('Sign in first.');const rows=await request('/rest/v1/newspaper_omakase_ratings?visit_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid),'PATCH',{rating,notes});if(!rows?.length)await request('/rest/v1/newspaper_omakase_ratings','POST',{visit_id:id,rating,notes});}
 export const readEthicsResources=()=>request('/rest/v1/rpc/newspaper_ethics_resources','POST',{});
+
+export const loadSavedDiningLists=()=>request('/rest/v1/newspaper_saved_dining_lists?select=list_key,title,map_url,places&order=list_key.asc');
+export const updateSavedDiningList=(key,places)=>request('/rest/v1/newspaper_saved_dining_lists?list_key=eq.'+encodeURIComponent(key),'PATCH',{places});
+
+export const canReadAuditLog=()=>request('/rest/v1/rpc/newspaper_can_read_audit_log','POST',{});
