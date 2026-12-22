@@ -1,3 +1,5 @@
+import {releaseLazy,ReleaseRecovery} from './releaseRecovery.jsx';
+import {isReleaseAssetError} from './releaseRecovery.js';
 import {ROUTES as MEMORY_ROUTES,parseRailRecord,RAIL_STORAGE_KEY,displayStop as memoryStopName} from './railMemory.js';
 import CompetitionReviewNotice from './CompetitionReviewNotice.jsx';
 import TravelLinkReminder from './TravelLinkReminder.jsx';
@@ -17,11 +19,11 @@ import DiningPicks,{SavedDining} from './DiningPicks.jsx';
 import {useSharedDining} from './useSharedDining.js';
 import {speedcubingUpdates} from "./speedcubingNews.js";
 import TimmyCompanion from './TimmyCompanion.jsx';
-const ChessLab=React.lazy(()=>import('./ChessLab.jsx'));
+const ChessLab=releaseLazy(()=>import('./ChessLab.jsx'));
 import {timmyPracticeStep} from './timmyCompanion.js';
 import SecurityOverview from './SecurityOverview.jsx';
 import EngineeringFlow from './EngineeringFlow.jsx';
-const FlightTracker=React.lazy(()=>import('./FlightTracker.jsx'));
+const FlightTracker=releaseLazy(()=>import('./FlightTracker.jsx'));
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,returningFromWhiteboardOAuth,returningFromArcadeOAuth,returningArcadeTab,rememberArcadeTab,arcadePopupReturn,completeArcadePopup,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
@@ -31,19 +33,19 @@ import BookmarkTitleEditor from './BookmarkTitleEditor.jsx';
 import {sameDeskURL,findExistingLink,savedReadingTopic,renameDeskRecord,canRenameDeskRecord,canRefreshDeskTitle,upgradeDeskTitle} from './deskLinks.js';
 import QuickLinkIcon from './QuickLinkIcon.jsx';
 import FireflyField from './FireflyField.jsx';
-const SecretArcade=React.lazy(()=>import('./SecretArcade.jsx'));
+const SecretArcade=releaseLazy(()=>import('./SecretArcade.jsx'));
 import CareerBoard,{JobCard} from './CareerBoard.jsx';
 import {priorityJobs,savedJobId} from './careerRanking.js';
-const Toolbelt=React.lazy(()=>import('./Toolbelt.jsx'));
+const Toolbelt=releaseLazy(()=>import('./Toolbelt.jsx'));
 import Streaming,{StreamingBrief} from './Streaming.jsx';
-const Weather=React.lazy(()=>import('./Weather.jsx'));
+const Weather=releaseLazy(()=>import('./Weather.jsx'));
 import {planDashJumps,dashPose} from './dashPhysics.js';
 import {planRace,RACE_CAR_START,RACE_CAR_WIDTH} from './raceAnimation.js';
 import GamingDigest from './GamingDigest.jsx';
 import QuickCheckIn from './QuickCheckIn.jsx';
 import CurrentEvents from './CurrentEvents.jsx';
 import CompetitionBoard from './CompetitionBoard.jsx';
-const Whiteboard=React.lazy(()=>import('./Whiteboard.jsx'));
+const Whiteboard=releaseLazy(()=>import('./Whiteboard.jsx'));
 import CompactNavigation,{NavigationPreferences} from './CompactNavigation.jsx';
 import {TOPICS} from './compactNavigationLogic.js';
 import bundledEdition from '../public/data/edition.json';
@@ -434,7 +436,7 @@ function AccountPrompt(){
  const close=()=>ref.current?.close();
  return <dialog ref={ref} className="gift-signin-dialog" aria-labelledby="gift-signin-title" onClick={e=>{if(e.target===ref.current)close()}} onClose={()=>previous.current?.focus?.()}><div className="gift-signin-inner"><div className="gift-signin-heading"><h2 id="gift-signin-title">{privateContent?'Private feature':'Save to My Desk'}</h2><button type="button" aria-label="Close sign-in window" onClick={close}>×</button></div><p>{privateContent?'Sign in with an approved Google account to open this feature. Return here to select it again after signing in.':'Sign in to keep your saved items private. You’ll return to this section to select the save button again.'}</p><GoogleButton onClick={()=>signIn(false,{returnToTab:true})}/><p className="desk-login-note">You can keep reading without signing in.</p><button type="button" className="gift-not-now" onClick={close}>Not now</button></div></dialog>;
 }
-class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(){return {failed:true}}render(){return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
+class StartupBoundary extends React.Component{constructor(p){super(p);this.state={failed:false}}static getDerivedStateFromError(error){return {failed:true,releaseError:isReleaseAssetError(error)}}render(){if(this.state.releaseError)return <ReleaseRecovery/>;return this.state.failed?<main style={{padding:24}}><h2>Unable to display this page</h2><p>Your account data has not been deleted. Return to the briefing and try My Desk again.</p><a href={location.pathname}>Return to briefing</a></main>:this.props.children}}
 function ArcadeHost(){
  const [open,O]=React.useState(returningFromArcadeOAuth),[resume,R]=React.useState(returningFromArcadeOAuth);
  React.useEffect(()=>{const launch=()=>{R(false);O(true)};window.addEventListener('solafliy-open-arcade',launch);return()=>window.removeEventListener('solafliy-open-arcade',launch)},[]);
