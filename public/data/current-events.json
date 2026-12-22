@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T14:57:22.938428+00:00",
+  "updated": "2026-12-22T15:02:08.067917+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -10,15 +10,7 @@
       "source": "BBC",
       "published": "2026-12-21T22:44:35+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Israeli shells hit UN warehouse in Gaza killing three, Gaza civil defence says",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQeGhqTHZucTU5V2RLX0dxSU1IXzdHZWwtVGJsX1ptbDFKMWVrOG1UZXg2b2ZEdUNjQmE5Vk42LTZ3QllHZmQ1dzg4bkUxU3VwSjJUWUZlM0JkaXQ2VFpWeWdNcGwwbm0tRDNOeWRCREtYai1iMDJzenBZaW1aUG52UlZCSzFMZzBUaWQ1bXFXX0JuMXE1Wl93d0UtUnlrWHBuZTVKOVRRR1RkdTBIa2Uxei1TSGdMVTJwUm9WQjV0NkV4cnBDd0JF?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-21T16:39:59+00:00"
-        }
-      ]
+      "responses": []
     },
     {
       "region": "United States",
@@ -41,5 +33,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T14:57:22.938428+00:00"
+  "attemptedAt": "2026-12-22T15:02:08.067917+00:00"
 }
