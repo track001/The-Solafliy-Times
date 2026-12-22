@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T10:27:27.423180+00:00",
+  "updated": "2026-12-22T10:33:50.281469+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -900,6 +900,42 @@
         }
       },
       {
+        "title": "How Memory Protection Units Work and Where They Fall Short",
+        "url": "https://www.embedded.com/how-memory-protection-units-work-and-where-they-fall-short/",
+        "source": "Embedded",
+        "date": "2026-12-16T19:30:18+00:00",
+        "lane": "",
+        "summary": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
+        "category": "Electrical Engineering",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Hardware tradeoffs",
+          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
+          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
+          "question": "What measurement would distinguish a design limit from a layout problem?"
+        }
+      },
+      {
+        "title": "Mikroe Adds Integrated Firmware Trace Tool to NECTO Studio",
+        "url": "https://www.embedded.com/mikroe-adds-integrated-firmware-trace-tool-to-necto-studio/",
+        "source": "Embedded",
+        "date": "2026-12-15T14:00:00+00:00",
+        "lane": "",
+        "summary": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
+        "category": "Electrical Engineering",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Embedded systems",
+          "evidence": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
+          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
+          "question": "Which interrupt or interface could become the bottleneck?"
+        }
+      },
+      {
         "title": "How shift registers move data",
         "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/",
         "source": "All About Circuits",
@@ -927,36 +963,6 @@
           "concept": "Mixed signal",
           "takeaway": "The smallest ideal quantization step depends on input range and bit depth. Higher resolution cannot compensate for excess analog noise or an overdriven input.",
           "question": "What voltage is one LSB for a 12-bit converter with a 4.096 V range?"
-        }
-      },
-      {
-        "title": "The analog front end before digital processing",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
-        "source": "Analog Devices",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Data acquisition",
-          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
-        }
-      },
-      {
-        "title": "Reading an FPGA timing path",
-        "url": "https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Timing-Path-Details",
-        "source": "AMD Vivado documentation",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Timing closure",
-          "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
-          "question": "How could inserting a pipeline stage improve setup timing?"
         }
       }
     ],
@@ -2194,10 +2200,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T10:27:28.197401+00:00",
+    "updated": "2026-12-22T10:33:50.978168+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T10:27:00.805233+00:00",
+  "chessNewsUpdated": "2026-12-22T10:33:20.838518+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
