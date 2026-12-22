@@ -5,7 +5,7 @@ import json
 import re
 import time
 import zipfile
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs,urlparse
 from pathlib import Path
 from playwright.sync_api import expect
 
@@ -86,7 +86,6 @@ def check_toolbelt(browser,url,check_width):
         elif "/auth/v1/user" in r.url:
             route.fulfill(json=user,headers=cors)
         elif "/rest/v1/paper_course_parts" in r.url:
-            from urllib.parse import urlparse,parse_qs
             query=parse_qs(urlparse(r.url).query)
             start=int(query.get('offset',['0'])[0])
             if query['select']==['part']:

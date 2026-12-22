@@ -132,7 +132,7 @@ def check_month_memory(page, width):
     check_width(page, f"{width}px Dominic memory story")
     lesson.get_by_role("button", name="Code to month", exact=True).click()
     question = lesson.locator(".month-question").inner_text()
-    code = re.search(r"matches ([A-Z]{2})", question).group(1)
+    code = re.search(r"[Mm]atches ([A-Z]{2})", question).group(1)
     lesson.get_by_role("button", name="Reveal memory cue", exact=True).click()
     expect(lesson.locator(".month-hint")).to_contain_text(code)
     lesson.get_by_role("button", name=months[codes.index(code)], exact=True).click()
