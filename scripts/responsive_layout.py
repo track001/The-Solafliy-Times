@@ -775,6 +775,13 @@ def check_auth_navigation(browser, url):
         assert page.evaluate("() => !Object.keys(sessionStorage).some(k => k.endsWith(':pkce'))"), "PKCE proof was not removed"
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Flight Tracker")
         expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
+        if not TI:
+            tour=page.get_by_role("dialog",name="Newspaper tour")
+            expect(tour).to_be_visible()
+            tour.get_by_role("button",name="Next",exact=True).click()
+            expect(tour).to_contain_text("2 of 5")
+            tour.get_by_role("button",name="Skip tour").click()
+            expect(tour).to_have_count(0)
         check_width(page, "390px after simulated secure sign-in")
         if not TI:
             navigate(page,"Overview")
