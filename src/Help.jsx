@@ -18,6 +18,7 @@ export function Inbox(){
  <input type="search" placeholder="Search reports, pages, or email" value={q} onChange={e=>Q(e.target.value)}/> <button onClick={load}>Refresh</button> <label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open only</label><span role="status">{err}</span>
  <div style={{maxHeight:'45vh',overflow:'auto'}}>{rows.filter(x=>(!paper||paper===x.paper)&&(!author||mine(x)===(author==='me'))&&(!hide||!x.done)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase())).map(x=><p key={x.id}><label><input type="checkbox" checked={x.done} onChange={()=>change(x.id,{done:!x.done})}/> <b>{x.category} · {titles[x.paper]} · {mine(x)?'Me':'Other'} · {x.section}</b> {x.message}</label><br/><small>{new Date(x.created_at).toLocaleString()} {x.contact}</small></p>)}</div></details>
 }
+function readerKey(who){return who?.id||(who?'help-only':null)}
 function useReplies(reader){
  const [items,set]=useState([]),[error,E]=useState(''),seq=useRef(0)
  async function refresh(item){
@@ -25,7 +26,7 @@ function useReplies(reader){
   const run=++seq.current
   try{
    const rows=await helpReplies(item?'read':'inbox',item)
-   if(run===seq.current && reader===helpUser()?.id){set(Array.isArray(rows)?rows:[]);E('')}
+   if(run===seq.current && reader===readerKey(helpUser())){set(Array.isArray(rows)?rows:[]);E('')}
   }catch{if(run===seq.current)E('Could not check replies. Try again or sign back in.')}
  }
  useEffect(()=>{
@@ -52,7 +53,7 @@ export default function Help({tab}){
  const [replay,setReplay]=useState(false)
  const ref=useRef(),[msg,M]=useState(''),[busy,B]=useState(false),[sent,S]=useState(''),[error,E]=useState(''),[kind,K]=useState('Bug')
  const who=helpUser()
- const {unread,inbox,refresh}=useReplies(who?.id)
+ const {unread,inbox,refresh}=useReplies(readerKey(who))
  useEffect(()=>{if(sessionStorage.getItem('feedback-open')){sessionStorage.removeItem('feedback-open');ref.current.showModal()}},[])
  async function send(e){e.preventDefault();B(true);E('');try{
  await feedbackCall('','POST',{category:kind,section:tab.slice(0,90)+(innerWidth<720?' · mobile':' · desktop'),message:msg.trim()})
