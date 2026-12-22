@@ -353,8 +353,8 @@ export const getSharedRecipes=()=>request('/rest/v1/newspaper_shared_recipes?sel
 export const addSharedRecipe=recipe=>request('/rest/v1/newspaper_shared_recipes','POST',recipe);
 export const getNewspaperSignins=()=>request('/rest/v1/newspaper_signin_events?select=account_email,newspaper,signed_in_at&order=signed_in_at.desc&limit=100');
 
-export const loadOmakase=()=>request('/rest/v1/newspaper_omakase_visits?select=*,newspaper_omakase_ratings(user_id,rating)&order=visit_date.desc.nullslast,created_at.desc&limit=200');
+export const loadOmakase=()=>request('/rest/v1/newspaper_omakase_visits?select=*,newspaper_omakase_ratings(user_id,rating,notes)&order=visit_date.desc.nullslast,created_at.desc&limit=200');
 export const createOmakase=body=>request('/rest/v1/newspaper_omakase_visits','POST',body);
 export async function updateOmakase(id,version,body){const rows=await request('/rest/v1/newspaper_omakase_visits?id=eq.'+encodeURIComponent(id)+'&version=eq.'+version,'PATCH',{...body,version:version+1});if(!Array.isArray(rows)||rows.length!==1)throw Error('This visit changed. Refresh and reopen before editing.');}
-export async function saveOmakaseRating(id,rating){const uid=getAccountSnapshot().user?.id;if(!uid)throw Error('Sign in first.');const rows=await request('/rest/v1/newspaper_omakase_ratings?visit_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid),'PATCH',{rating});if(!rows?.length)await request('/rest/v1/newspaper_omakase_ratings','POST',{visit_id:id,rating});}
+export async function saveOmakaseRating(id,rating,notes=''){const uid=getAccountSnapshot().user?.id;if(!uid)throw Error('Sign in first.');const rows=await request('/rest/v1/newspaper_omakase_ratings?visit_id=eq.'+encodeURIComponent(id)+'&user_id=eq.'+encodeURIComponent(uid),'PATCH',{rating,notes});if(!rows?.length)await request('/rest/v1/newspaper_omakase_ratings','POST',{visit_id:id,rating,notes});}
 export const readEthicsResources=()=>request('/rest/v1/rpc/newspaper_ethics_resources','POST',{});
