@@ -418,7 +418,7 @@ def check_toolbelt(browser,url,check_width):
         expect(saved_stop).to_contain_text("Chicago")
         saved_stop.get_by_role("button",name="Review stop").click()
         expect(rail).to_be_visible()
-        expect(rail.locator(".rail-inline-cue")).to_contain_text("Rosemont")
+        expect(rail.get_by_role("button",name="Memory cue for Rosemont",exact=True)).to_have_attribute("aria-expanded","true")
         print("PASS starred train stops appear in Saved activities and reopen the stop",flush=True)
 
         page.goto(url+"?jobwatch=1",wait_until="domcontentloaded")
