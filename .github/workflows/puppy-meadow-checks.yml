@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'src/meadow/**'
+      - 'scripts/responsive_layout.py'
       - 'src/CompactNavigation.jsx'
       - '.github/workflows/puppy-meadow-checks.yml'
   workflow_dispatch:
