@@ -150,22 +150,35 @@ export default function ListeningStar({expanded,stopPick}){
  }
  function close(){showLetter(false);setPaused(false);enable(false);setCard(null);dock();setBlocked(false)}
  function detach(){
-   const child=window.open('','_blank','popup,width=316,height=392')
+   if(windowRef.current&&!windowRef.current.closed){windowRef.current.focus();return}
+   const url=new URL(import.meta.env.BASE_URL+'listening-player.html',location.href)
+   const child=window.open(url.href,'_blank','popup,width=332,height=565')
    setBlocked(!child)
    if(!child)return
    windowRef.current=child
-   const doc=child.document
-   doc.title='青葉市子 · Ichiko Aoba'
-   const meta=doc.createElement('meta');meta.name='viewport';meta.content='width=device-width, initial-scale=1';doc.head.append(meta)
-   doc.body.className='aoba-window'
-   document.querySelectorAll('link[rel=stylesheet],style').forEach(n=>doc.head.append(n.cloneNode(true)))
-   child.addEventListener('pagehide',()=>{
-     if(windowRef.current===child){windowRef.current=null;enable(false);setPop(null)}
-   },{once:true})
-   setPop(doc.body)
+   // Only mount private content in the loaded same-origin shell, never about:blank.
+   const started=Date.now()
+   const ready=window.setInterval(()=>{
+     if(windowRef.current!==child){clearInterval(ready);return}
+     try{
+       if(child.closed||Date.now()-started>12000)throw Error()
+       const doc=child.document
+       if(doc.URL!==url.href||doc.readyState==='loading'||!doc.body?.hasAttribute('data-listening-shell'))return
+       clearInterval(ready)
+       document.querySelectorAll('link[rel=stylesheet],style').forEach(n=>doc.head.append(n.cloneNode(true)))
+       child.addEventListener('pagehide',()=>{
+         if(windowRef.current===child){windowRef.current=null;enable(false);setPop(null)}
+       },{once:true})
+       setPop(doc.body)
+     }catch{
+       clearInterval(ready)
+       windowRef.current=null
+       if(!child.closed){child.close();setBlocked(true)}
+     }
+   },50)
  }
  useEffect(()=>{
-   const quit=()=>windowRef.current?.close()
+   const quit=()=>{windowRef.current?.close();windowRef.current=null}
    window.addEventListener('pagehide',quit)
    return()=>{window.removeEventListener('pagehide',quit);quit()}
  },[])
@@ -194,14 +207,14 @@ export default function ListeningStar({expanded,stopPick}){
  {card&&createPortal(<aside className="aoba-card" aria-label="Ichiko Aoba listening card">
  <header><strong>青葉市子 <span>Ichiko Aoba</span></strong><button type="button" className="aoba-pop" aria-label={pop?"Return to Paper":"Pop Out Player"} onClick={pop?dock:detach}>{pop?"Dock":"Pop out"}</button><button type="button" aria-label="Close Listening Card" onClick={close}>×</button></header>
 
- {blocked&&<small>Allow pop-ups for this newspaper to open the player.</small>}
+ {blocked&&<small>The player stayed docked. Check pop-up permissions or try again.</small>}
  <button type="button" className="whale-scene" onClick={()=>setPaused(v=>!v)} aria-label={paused?"Resume tail motion":"Pause tail motion"} title={paused?"Resume tail motion":"Pause tail motion"}><ShirtPrint src={card.print_webp} paused={paused}/></button>
  {card.pairNote&&<p className="aoba-note">{card.pairNote}</p>}
  {card.note&&<div className="whale-letter"><button type="button" aria-expanded={letter} onClick={()=>showLetter(v=>!v)}>{letter?"Fold letter":"A little letter"}</button>{letter&&<p className="aoba-note">{card.note}</p>}</div>}
  <div className="aoba-row"><span aria-live="polite">{title}</span><button type="button" onClick={()=>pick(n=>(n+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length)}>Shuffle</button></div>
  <div className="aoba-row"><label><input type="checkbox" aria-label="Enable Sound" checked={sound} onChange={e=>{if(e.target.checked)stopPick();enable(e.target.checked)}}/> Sound</label>
  <a href="https://open.spotify.com/artist/6ignRjbPmLvKdtMLj9a5Xs" target="_blank" rel="noopener noreferrer">Spotify</a></div>
- {sound&&<><iframe key={id} title={'Ichiko Aoba · '+title} referrerPolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src={'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&autoplay=1&rel=0&origin='+encodeURIComponent(location.origin)}/>
+ {sound&&<><iframe key={id} title={'Ichiko Aoba · '+title} referrerPolicy="strict-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" src={'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&autoplay=1&rel=0&origin='+encodeURIComponent(location.origin)}/>
  <small>If playback is blocked, press Play or <a target="_blank" rel="noopener noreferrer" href={'https://www.youtube.com/watch?v='+id}>open YouTube</a>.</small></>}
  </aside>,pop||document.body)}
  </>
