@@ -52,8 +52,8 @@ function ActiveFireflyField(){
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
     const red=singerPos.current||{x:width*.82,y:height*.37,phase:Math.random()*6.28};singerPos.current=red;
-    function position(){red.x=Math.max(26,Math.min(width-26,red.x));red.y=Math.max(26,Math.min(height-26,red.y));if(singer.current)singer.current.style.transform='translate3d('+(red.x-22)+'px,'+(red.y-22)+'px,0)';}
-    function moveSinger(dt){if(!hover.current){red.phase+=dt*.35;red.x+=Math.cos(red.phase)*15*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;if(red.x<26||red.x>width-26)red.phase=Math.PI-red.phase;if(red.y<26||red.y>height-26)red.phase=-red.phase;}position();}
+    function position(){red.x=Math.max(26,Math.min(width-26,red.x));red.y=Math.max(26,Math.min(height-26,red.y));if(singer.current){const el=singer.current;el.style.transform='translate3d('+(red.x-22)+'px,'+(red.y-22)+'px,0)';const interactive='button,a[href],input,textarea,select,summary,label,[role=button],[role=link],[contenteditable=true]';const blocked=[[-20,-20],[20,-20],[-20,20],[20,20],[0,0],[0,-20],[0,20],[-20,0],[20,0]].some(([dx,dy])=>document.elementsFromPoint(Math.max(0,Math.min(width-1,red.x+dx)),Math.max(0,Math.min(height-1,red.y+dy))).some(node=>node!==el&&!el.contains(node)&&node.closest(interactive)));el.style.pointerEvents=blocked?'none':'auto';el.style.opacity=blocked?'0':'1';if(blocked)hover.current=false;}}
+    function moveSinger(dt){if(!hover.current){red.phase+=dt*.35;red.x+=(Math.cos(red.phase)*15+(width-28-red.x)*.2)*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;if(red.x<26||red.x>width-26)red.phase=Math.PI-red.phase;if(red.y<26||red.y>height-26)red.phase=-red.phase;}position();}
     function proximity(e){if(!singer.current)return;const near=Math.hypot(e.clientX-red.x,e.clientY-red.y)<52;singer.current.dataset.near=String(near);}
     const resize=()=>{
       width=window.innerWidth;height=window.innerHeight;
@@ -75,10 +75,10 @@ function ActiveFireflyField(){
       if(!motion.matches&&!document.hidden)raf=requestAnimationFrame(frame);
     }
     resize();refresh();
-    window.addEventListener('resize',resize);window.addEventListener('pointermove',proximity,{passive:true});
+    window.addEventListener('resize',resize);window.addEventListener('scroll',position,{passive:true,capture:true});window.addEventListener('pointermove',proximity,{passive:true});
     document.addEventListener('visibilitychange',refresh);
     motion.addEventListener('change',refresh);
-    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
+    return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('scroll',position,true);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
   },[]);
   return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>{createPortal(<button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
 }
