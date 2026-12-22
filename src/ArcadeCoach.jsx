@@ -31,6 +31,6 @@ export default function ArcadeCoach({game,playing}){
     <div className="coach-leg coach-leg-left"><i/></div><div className="coach-leg coach-leg-right"><i/></div>
    </div>
   </div>
-  <div className="arcade-coach-copy"><span className="arcade-coach-name">Optimus</span><span className="arcade-coach-message" role="status" aria-live="polite" aria-atomic="true">{message.text}</span></div>
+  <div className="arcade-coach-copy"><span className="arcade-coach-name">Tesla Bot</span><span className="arcade-coach-message" role="status" aria-live="polite" aria-atomic="true">{message.text}</span></div>
  </div>;
 }

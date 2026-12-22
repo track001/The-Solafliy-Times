@@ -126,3 +126,13 @@ export function tickGame(game,direction=game.dir,rng=Math.random,elapsedMs=tickM
 }
 
 
+
+// Start in the central firing lane without awarding the normal unlock points.
+export function newBossPractice(rng=Math.random){
+ const x=Math.floor(COLS/2);
+ const snake=[5,4,3].map(offset=>({x,y:ROWS-offset}));
+ const boss={hp:BOSS_HP,x,age:0};
+ return armShield({...newGame(rng),practice:true,status:'running',snake,dir:DIRECTIONS.up,
+   boss,food:pickFood(snake,bossHullCells(boss),rng),shields:MAX_SHIELDS});
+}
+export const scoreEligible=game=>!game.practice&&game.score>0;

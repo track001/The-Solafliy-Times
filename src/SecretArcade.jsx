@@ -1,13 +1,14 @@
 import DirectionIcon from './DirectionIcon.jsx';
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
-import {COLS,ROWS,DIRECTIONS,newGame,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,BOSS_ROW,BOSS_DRAW_SCALE,firePulse as launchPulse,armShield,findPulseTarget,interpolateWrapped,advanceAbilityTimers} from './snakeOrbit.js';
+import {COLS,ROWS,DIRECTIONS,newGame,newBossPractice,scoreEligible,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,BOSS_ROW,BOSS_DRAW_SCALE,firePulse as launchPulse,armShield,findPulseTarget,interpolateWrapped,advanceAbilityTimers} from './snakeOrbit.js';
+import {subscribeAccount,getAccountSnapshot} from './accountStorage.js';
 import ArcadeLeaderboard from './ArcadeLeaderboard.jsx';
 import ArcadeCoach from './ArcadeCoach.jsx';
 import {shuffledJojiURL} from './jojiRadio.js';
 import './secretArcade.css';
 
-const PENDING_KEY='solafliy-orbit-pending-v2',BEST_KEY='solafliy-orbit-best-v2';
+const PENDING_KEY='solafliy-orbit-pending-v2';
 function readPending(){try{const v=JSON.parse(sessionStorage.getItem(PENDING_KEY));return Number.isInteger(v?.score)&&v.score>0&&Number.isInteger(v.apples)&&typeof v.bossDefeated==='boolean'?v:null}catch{return null}}
 const controls={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 const CELL=28,W=COLS*CELL,H=ROWS*CELL;
@@ -213,12 +214,25 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
  }
 
 }
+function AccountBest({userId,score}){
+ const key='solafliy-orbit-best-v3:'+userId;
+ const [best,setBest]=useState(()=>{try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch{return 0}});
+ useEffect(()=>{
+   if(score<=best)return;
+   setBest(score);
+   try{localStorage.setItem(key,String(score))}catch{}
+ },[score,best,key]);
+ return <span>Best <strong>{best}</strong></span>;
+}
+
 function ArrowPad({turn}){
  return <div className="orbit-pad" aria-label="Directional controls"><button type="button" className="orbit-up" aria-label="Move up" onClick={()=>turn('up')}><DirectionIcon direction="up"/></button><button type="button" aria-label="Move left" onClick={()=>turn('left')}><DirectionIcon direction="left"/></button><button type="button" aria-label="Move down" onClick={()=>turn('down')}><DirectionIcon direction="down"/></button><button type="button" aria-label="Move right" onClick={()=>turn('right')}><DirectionIcon direction="right"/></button></div>
 }
 export default function SecretArcade({onClose,initialLeaderboard=false}){
  const modal=useRef(null),board=useRef(null),canvas=useRef(null),touch=useRef(null),nextDir=useRef(null),queuedFire=useRef(false);
- const [mode,M]=useState(null),[musicURL,U]=useState(null),[game,G]=useState(()=>newGame()),[paused,P]=useState(false),[leaderboard,LB]=useState(initialLeaderboard),[pending,PN]=useState(readPending),[best,B]=useState(()=>{try{return Math.max(0,Number(localStorage.getItem(BEST_KEY))||0)}catch{return 0}});
+ const [mode,M]=useState(null),[musicURL,U]=useState(null),[game,G]=useState(()=>newGame()),[paused,P]=useState(false),[leaderboard,LB]=useState(initialLeaderboard),[pending,PN]=useState(readPending);
+ const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ const userId=auth.state==='signed-in'?auth.user?.id:null;
  const music=Boolean(musicURL);
  const gameRef=useRef(game);
  const commitGame=next=>{gameRef.current=next;G(next)};
@@ -228,8 +242,7 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  const closeLeaderboard=()=>{LB(false);requestAnimationFrame(()=>board.current?.focus())};
  const clearPending=()=>{PN(null);try{sessionStorage.removeItem(PENDING_KEY)}catch{}};
  useEffect(()=>{const dialog=modal.current;dialog.showModal();const prev=document.body.style.overflow;document.body.style.overflow='hidden';document.body.classList.add('arcade-open');return()=>{document.body.style.overflow=prev;document.body.classList.remove('arcade-open');dialog.close()}},[]);
- useEffect(()=>{if(game.score>best){B(game.score);try{localStorage.setItem(BEST_KEY,String(game.score))}catch{}}},[game.score,best]);
- useEffect(()=>{if((game.status==='over'||game.status==='won')&&game.score>0){const run={score:game.score,apples:game.notes,bossDefeated:game.bossDefeated};PN(old=>{const next=!old||run.score>old.score?run:old;try{sessionStorage.setItem(PENDING_KEY,JSON.stringify(next))}catch{}return next;})}},[game.status,game.score,game.notes,game.bossDefeated]);
+ useEffect(()=>{if((game.status==='over'||game.status==='won')&&scoreEligible(game)){const run={score:game.score,apples:game.notes,bossDefeated:game.bossDefeated};PN(old=>{const next=!old||run.score>old.score?run:old;try{sessionStorage.setItem(PENDING_KEY,JSON.stringify(next))}catch{}return next;})}},[game.practice,game.status,game.score,game.notes,game.bossDefeated]);
  useEffect(()=>{
    if(mode===null||leaderboard)return;
    if(!isPlaying){draw(canvas.current,gameRef.current);return;}
@@ -259,7 +272,7 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  },[isPlaying,mode,game.status,leaderboard]);
  useEffect(()=>{const hide=()=>{if(document.hidden){queuedFire.current=false;P(true);U(null)}};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  function choose(withMusic){M(withMusic?'music':'silent');U(withMusic?shuffledJojiURL():null);P(false);requestAnimationFrame(()=>board.current?.focus());}
- function restart(){nextDir.current=null;queuedFire.current=false;commitGame(newGame());P(false);requestAnimationFrame(()=>board.current?.focus())}
+ function restart(practice){nextDir.current=null;queuedFire.current=false;commitGame(practice?newBossPractice():newGame());P(false);requestAnimationFrame(()=>board.current?.focus())}
  function start(){if(gameRef.current.status==='ready')commitGame({...gameRef.current,status:'running'});P(false);board.current?.focus()}
  function turn(name){
    const g=gameRef.current;if(g.status==='over'||g.status==='won')return;
@@ -285,18 +298,28 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  }
  const over=game.status==='over'||game.status==='won';
  return createPortal(<dialog className="orbit-dialog" data-music={music} data-discovery={!leaderboard&&mode===null} style={{'--orbit-title-art':'url("'+import.meta.env.BASE_URL+'arcade-discovery-sky.webp")'}} ref={modal} aria-label="Eat Your Playlist - Sky Force Edition" onCancel={e=>{e.preventDefault();onClose()}} onClick={e=>{if(e.target===modal.current)onClose()}} onKeyDown={key}><section className="orbit-shell">
- <header className="orbit-heading"><div className="orbit-title-block"><div className="orbit-kicker">Solafliy’s little arcade</div><h2>Eat Your Playlist<span>.</span></h2><div className="orbit-edition">Sky Force Edition</div></div>{!leaderboard&&mode===null&&<div className="orbit-tesla-tribute" aria-label="Tesla Arcade tribute"><svg viewBox="0 0 24 26" width="18" height="20" aria-hidden="true"><path fill="currentColor" d="M12 7.1 8.9 9.9l1.9 12.8L12 26l1.2-3.3 1.9-12.8L12 7.1ZM2 4.3l1.7 3.2c5.3-2.4 11.3-2.4 16.6 0L22 4.3A26 26 0 0 0 12 2.2 26 26 0 0 0 2 4.3ZM1 2.2l.7 1.4a27 27 0 0 1 20.6 0l.7-1.4A28 28 0 0 0 12 0 28 28 0 0 0 1 2.2Z"/></svg><span>TESLA<small>Arcade tribute</small></span></div>}<button type="button" className="orbit-close" aria-label="Close game" title="Close (Esc)" onClick={onClose}>×</button></header>
- {leaderboard?<ArcadeLeaderboard pending={pending} onSaved={clearPending} onBack={closeLeaderboard}/>:mode===null?<div className="orbit-gate"><h3>Congratulations, you found a hidden feature!</h3><p>A little caterpillar, a sky full of aircraft, and music for the journey. Collect apples, dodge incoming fire, and put on a record if you like.</p><div className="orbit-choice"><button type="button" autoFocus onClick={()=>choose(false)}>No, quiet please</button><button type="button" className="orbit-primary" onClick={()=>choose(true)}>Yes, play Joji</button><button type="button" onClick={showLeaderboard}>Leaderboard{pending?' · unsaved score':''}</button></div><small>Music is optional. Tracks from all three albums shuffle each time you enable music. YouTube may play ads. Prefer your own player? <a href="https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq" target="_blank" rel="noopener noreferrer">Open Joji on Spotify</a> and choose silent play. Esc or click outside to leave.</small></div>:<>
+ <header className="orbit-heading"><div className="orbit-title-block"><div className="orbit-kicker">Solafliy’s little arcade</div><h2>Eat Your Playlist<span>.</span></h2><div className="orbit-edition">Sky Force Edition</div></div>{!leaderboard&&mode===null&&<div className="orbit-tesla-tribute" aria-label="Tesla Arcade Tribute"><svg viewBox="0 0 24 26" width="18" height="20" aria-hidden="true"><path fill="currentColor" d="M12 7.1 8.9 9.9l1.9 12.8L12 26l1.2-3.3 1.9-12.8L12 7.1ZM2 4.3l1.7 3.2c5.3-2.4 11.3-2.4 16.6 0L22 4.3A26 26 0 0 0 12 2.2 26 26 0 0 0 2 4.3ZM1 2.2l.7 1.4a27 27 0 0 1 20.6 0l.7-1.4A28 28 0 0 0 12 0 28 28 0 0 0 1 2.2Z"/></svg><span>TESLA<small>Arcade Tribute</small></span></div>}<button type="button" className="orbit-close" aria-label="Close game" title="Close (Esc)" onClick={onClose}>×</button></header>
+ {leaderboard?<ArcadeLeaderboard pending={game.practice?null:pending} onSaved={clearPending} onBack={closeLeaderboard}/>:mode===null?<><div className="orbit-gate"><h3>Congratulations, you found a hidden feature!</h3><p>A little caterpillar, a sky full of aircraft, and music for the journey. Collect apples, dodge incoming fire, and put on a record if you like.</p><div className="orbit-choice"><button type="button" autoFocus onClick={()=>choose(false)}>No, quiet please</button><button type="button" className="orbit-primary" onClick={()=>choose(true)}>Yes, play Joji</button><button type="button" onClick={showLeaderboard}>Leaderboard{pending?' · unsaved score':''}</button></div><small>Music is optional. Tracks from all three albums shuffle each time you enable music. YouTube may play ads. Prefer your own player? <a href="https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq" target="_blank" rel="noopener noreferrer">Open Joji on Spotify</a> and choose silent play. Esc or click outside to leave.</small></div>
+ <div className="orbit-secret">
+   <button type="button" aria-label="To unleash ultimate power. Boss practice, scores off" aria-describedby="orbit-quote"
+     onClick={()=>{commitGame(newBossPractice());choose(false)}}>
+     <span aria-hidden="true">To unleash<br/>ultimate power<br/>← ← PP → ← ↓<br/>KK ↗ P(×3) K</span>
+   </button>
+   <div id="orbit-quote" role="tooltip"><strong>To unleash ultimate power</strong>
+     “Back, back, hold, forward, back, forward, down, hold, quarter, circle forward, triple punch!”
+     <small>Dipper, <i>Fight Fighters</i> · Boss practice · Scores off</small>
+   </div>
+ </div></>:<>
  <div className={'orbit-layout'+(music?' orbit-with-music':'')}>
  <div className="orbit-play">
  <ArcadeCoach game={game} playing={isPlaying}/>
- <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span><span>Best <strong>{best}</strong></span><span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} aria-label={game.shieldActive?'Shield active for '+Math.ceil(game.shieldRemainingMs/1000)+' more seconds or one impact':game.shields?'Shield ready; press E to arm':(game.shieldExpired?'Shield expired. ':game.shieldFlash?'Shield spent. ':'')+game.shieldApples+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shieldActive?'◆ '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'◇ Ready · E':<i>{(game.shieldExpired?'Expired · ':game.shieldFlash?'Spent · ':'◇ ')+game.shieldApples+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
+ <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span>{game.practice?<span>Boss practice · Scores off</span>:userId&&<AccountBest key={userId} userId={userId} score={game.score}/>}<span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} aria-label={game.shieldActive?'Shield active for '+Math.ceil(game.shieldRemainingMs/1000)+' more seconds or one impact':game.shields?'Shield ready; press E to arm':(game.shieldExpired?'Shield expired. ':game.shieldFlash?'Shield spent. ':'')+game.shieldApples+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shieldActive?'◆ '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'◇ Ready · E':<i>{(game.shieldExpired?'Expired · ':game.shieldFlash?'Spent · ':'◇ ')+game.shieldApples+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
  {game.boss&&<div className="orbit-boss-state" role="status" data-arriving={game.boss.age<18}><strong>{game.boss.hp===0?'Fortress defeated':game.boss.age<18?'Flying fortress approaching':'Flying fortress'}</strong><span className="orbit-boss-health" aria-label={game.boss.hp+' of '+BOSS_HP+' boss health'}><span className="orbit-boss-pips" aria-hidden="true">{Array.from({length:BOSS_HP},(_,i)=><i key={i} data-filled={i<game.boss.hp}/>)}</span><span>{game.boss.hp}/{BOSS_HP}</span></span></div>}
  <div className="orbit-board" ref={board} tabIndex={0} aria-label="Caterpillar game board. Arrow keys or WASD to steer. Space or F to fire straight ahead. E to arm a shield. P to pause." onPointerDown={e=>{if(e.pointerType!=='mouse'){touch.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)}}} onPointerUp={e=>{if(!touch.current)return;const dx=e.clientX-touch.current.x,dy=e.clientY-touch.current.y;touch.current=null;if(Math.max(Math.abs(dx),Math.abs(dy))>14)turn(Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up')}} onPointerCancel={()=>{touch.current=null}}>
  <canvas ref={canvas} width={W} height={H} aria-hidden="true"/>
- {(game.status==='ready'||over||paused)&&<div className="orbit-overlay"><div><h3>{over?(game.status==='won'?'Flight complete':'Flight ended'):paused?'Paused':'Ready for takeoff?'}</h3><p>{over?game.reason:paused?'Take a breather.':'Eat five apples, then press E to arm a one-hit shield for ten seconds. Face enemy fire and press Space or F to shoot; each shot needs five seconds to recharge. Reach 800 to face the flying fortress.'}</p><button type="button" className="orbit-primary" onClick={over?restart:start}>{over?'Play again':paused?'Resume':'Start game'}</button>{over&&game.score>0&&<button type="button" className="orbit-save-run" onClick={showLeaderboard}>Save score / leaderboard</button>}</div></div>}
+ {(game.status==='ready'||over||paused)&&<div className="orbit-overlay"><div><h3>{over?(game.status==='won'?'Flight complete':'Flight ended'):paused?'Paused':'Ready for takeoff?'}</h3><p>{over?game.reason:paused?'Take a breather.':'Eat five apples, then press E to arm a one-hit shield for ten seconds. Face enemy fire and press Space or F to shoot; each shot needs five seconds to recharge. Reach 800 to face the flying fortress.'}</p><button type="button" className="orbit-primary" onClick={over?()=>restart(game.practice):start}>{over?(game.practice?'Retry practice':'Play again'):paused?'Resume':'Start game'}</button>{over&&scoreEligible(game)&&<button type="button" className="orbit-save-run" onClick={showLeaderboard}>Save score / leaderboard</button>}</div></div>}
  </div>
- <div className="orbit-under"><p>Arrows / WASD or swipe · Space / F: fire (5s recharge) · E: shield (10s) · P: pause.</p><div><button type="button" className="orbit-arm" data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} onClick={activateShield} disabled={!isPlaying||!game.shields||game.shieldActive} aria-label="Arm one-hit shield (E)">{game.shieldActive?'Shield · '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'Arm shield · E':'Shield · E'}</button><button type="button" className="orbit-pulse" data-locked={targetReady&&game.pulseCooldown===0} onClick={firePulse} disabled={!isPlaying||game.pulseCooldown>0} aria-label="Fire in the direction the head faces">{game.pulseCooldown>0?'Recharging · '+(Math.ceil(game.pulseCooldown/100)/10).toFixed(1)+'s':targetReady?'Fire · target lined up':'Fire · Space / F'}</button><button type="button" onClick={()=>{queuedFire.current=false;P(p=>!p)}} disabled={game.status!=='running'}>{paused?'Resume':'Pause'}</button><button type="button" onClick={restart}>Restart</button><button type="button" onClick={()=>U(music?null:shuffledJojiURL())} aria-pressed={music}>{music?'Music off':'Music on'}</button><button type="button" onClick={showLeaderboard}>Leaderboard</button></div></div>
+ <div className="orbit-under"><p>Arrows / WASD or swipe · Space / F: fire (5s recharge) · E: shield (10s) · P: pause.</p><div><button type="button" className="orbit-arm" data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} onClick={activateShield} disabled={!isPlaying||!game.shields||game.shieldActive} aria-label="Arm one-hit shield (E)">{game.shieldActive?'Shield · '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'Arm shield · E':'Shield · E'}</button><button type="button" className="orbit-pulse" data-locked={targetReady&&game.pulseCooldown===0} onClick={firePulse} disabled={!isPlaying||game.pulseCooldown>0} aria-label="Fire in the direction the head faces">{game.pulseCooldown>0?'Recharging · '+(Math.ceil(game.pulseCooldown/100)/10).toFixed(1)+'s':targetReady?'Fire · target lined up':'Fire · Space / F'}</button><button type="button" onClick={()=>{queuedFire.current=false;P(p=>!p)}} disabled={game.status!=='running'}>{paused?'Resume':'Pause'}</button><button type="button" onClick={()=>restart(game.practice)}>{game.practice?'Retry practice':'Restart'}</button><button type="button" onClick={()=>U(music?null:shuffledJojiURL())} aria-pressed={music}>{music?'Music off':'Music on'}</button>{game.practice?<button type="button" onClick={()=>restart(false)}>Normal game</button>:<button type="button" onClick={showLeaderboard}>Leaderboard</button>}</div></div>
  <ArrowPad turn={turn}/>
  </div>
  {music&&<aside className="orbit-music"><div className="orbit-record-art" aria-hidden="true"><span>♪</span></div><h3>Joji radio</h3><p><em>Piss In The Wind</em>, <em>BALLADS 1</em>, and <em>SMITHEREENS</em> · 42 tracks shuffled, starting with one from each album.</p><iframe title="Joji official music playlist" src={musicURL} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><small>YouTube may include ads. If playback is blocked, press Play.</small><a href="https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq" target="_blank" rel="noopener noreferrer">Listen on Spotify</a></aside>}
