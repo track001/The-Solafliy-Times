@@ -8,8 +8,7 @@ def check_garage(browser, url, width, check_width, navigate):
     def enter(page):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
-        navigate(page, "Learning")
-        page.get_by_role("button", name="The Garage", exact=True).click()
+        navigate(page, "The Garage")
         return page.get_by_role("region", name="The Garage")
     for signed_in in (False, True):
         context = browser.new_context(viewport={"width":width,"height":900}, reduced_motion="reduce")
@@ -50,6 +49,12 @@ def check_garage(browser, url, width, check_width, navigate):
         try:
             g=enter(page)
             check_width(page,f"{width}px Garage lookup")
+            controls=g.locator(".garage-research-fields input, .garage-research-fields select")
+            boxes=[controls.nth(i).bounding_box() for i in range(controls.count())]
+            assert all(abs(b["height"]-44)<1 for b in boxes), boxes
+            columns=3 if width>800 else 2
+            for i in range(0,len(boxes),columns):
+                assert max(b["y"] for b in boxes[i:i+columns])-min(b["y"] for b in boxes[i:i+columns])<1, boxes
             g.get_by_label("Symptom, repair, or fault code").fill("P0302")
             g.get_by_role("button",name="Search resources").click()
             expect(g.get_by_role("link",name="YouTube repair videos")).to_have_attribute("href","https://www.youtube.com/results?search_query=P0302%20repair%20diagnosis")
@@ -81,6 +86,17 @@ def check_garage(browser, url, width, check_width, navigate):
                 shelf=g.get_by_role("region",name="Saved vehicles")
                 expect(shelf.get_by_text("Fixture personal car",exact=True)).to_be_visible()
                 expect(shelf.get_by_text("Fixture second car",exact=True)).to_be_visible()
+                shelf.get_by_role("button",name="Edit vehicle").first.click()
+                shelf.get_by_label("Owner (optional)").fill("Fixture owner")
+                shelf.get_by_label("Relation (optional)").fill("Partner")
+                shelf.get_by_label("Vehicle notes (private)").fill("Fixture vehicle note")
+                shelf.get_by_role("button",name="Save vehicle").click()
+                expect(shelf.get_by_text("Vehicle saved privately.")).to_be_visible()
+                expect(shelf.get_by_text("Fixture owner",exact=True)).to_be_visible()
+                shelf.get_by_text("Vehicle notes",exact=True).click()
+                expect(shelf.get_by_text("Fixture vehicle note",exact=True)).to_be_visible()
+                assert page.evaluate("localStorage.getItem('solafliy:garage-vehicles-v1')") is None
+                assert json.loads(rows["solafliy:garage-vehicles-v1"])[0]["relation"]=="Partner"
                 shelf.get_by_role("button",name="Use for a job").first.click()
                 expect(g.get_by_label("Model",exact=True)).to_have_value("RAV4")
                 expect(g.get_by_label("Engine / trim (optional)",exact=True)).to_have_value("Fixture AWD")
@@ -102,11 +118,13 @@ def check_garage(browser, url, width, check_width, navigate):
                 check_width(page,f"{width}px Garage wishlist")
                 page.reload(wait_until="domcontentloaded")
                 page.locator("main[data-topic]").wait_for()
-                navigate(page, "Learning")
-                page.get_by_role("button",name="The Garage",exact=True).click()
+                navigate(page, "The Garage")
                 g.get_by_role("button",name="My garage").click()
                 expect(g.get_by_text("Fixture oil change",exact=True)).to_be_visible()
                 expect(g.get_by_text("Fixture personal car",exact=True)).to_be_visible()
+                expect(g.get_by_text("Fixture owner",exact=True)).to_be_visible()
+                g.get_by_text("Vehicle notes",exact=True).click()
+                expect(g.get_by_text("Fixture vehicle note",exact=True)).to_be_visible()
             else:
                 expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
                 expect(g.get_by_label("Private notes")).to_have_count(0)

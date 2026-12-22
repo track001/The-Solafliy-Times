@@ -14,6 +14,7 @@ export const TOPICS={'ENGR 3040':{label:'ENGR 3040',color:'#96dbbd',icon:'book'}
  Gaming:{label:'Gaming',color:'#9dc2ff',icon:'game'},
  Streaming:{label:'Streaming',color:'#ae9aee',icon:'tv'},
  Learning:{label:'Learning',color:'#83b58b',icon:'book'},
+ 'The Garage':{label:'The Garage',color:'#e9cb92',icon:'car'},
  'Career Opportunities':{label:'Career',color:'#d59a72',icon:'briefcase'},
  'The Human Element':{label:'The Human Element',short:'Human Element',color:'#cf9290',icon:'heart'},
  'Restaurants of the Week':{label:'Cooking & Dining',short:'Dining',color:'#ed937d',icon:'restaurant'},
@@ -25,7 +26,7 @@ export const TOPIC_GROUPS=[
  ['News & research',['Current Events','Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology']],
  ['Games & sport',['Chess','Speedcubing','Daily Games','Gaming','Competition Climbing']],
  ['Learning & work',['Learning','Career Opportunities','ENGR 3040','Whiteboard','Toolbelt','Technical Overview']],
- ['Life & planning',['The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker']]
+ ['Life & planning',['The Garage','The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker']]
 ];
 export function primaryTopics(width){
  return width>=1600?['Overview','Speedcubing','Quantitative Finance','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:

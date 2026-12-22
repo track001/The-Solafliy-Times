@@ -101,7 +101,7 @@ export function epaSpecRows(spec){const electric=String(spec.atvType||spec.atvty
 export const GARAGE_VEHICLES_KEY='solafliy:garage-vehicles-v1';
 export function parseVehicleList(input){
  try{const a=typeof input==='string'?JSON.parse(input):input;if(!Array.isArray(a))return [];
- return a.filter(x=>x&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=100).map(x=>Object.fromEntries(['id','title','year','make','model','trim'].map(k=>[k,typeof x[k]==='string'?x[k].slice(0,160):''])));
+ return a.filter(x=>x&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=100).map(x=>({...Object.fromEntries(['id','title','year','make','model','trim'].map(k=>[k,typeof x[k]==='string'?x[k].slice(0,160):''])),...Object.fromEntries(['owner','relation','notes'].filter(k=>typeof x[k]==='string').map(k=>[k,x[k].slice(0,k==='notes'?4000:160)]))}));
  }catch{return []}
 }
-export function mergeVehicles(seeds,saved){const map=new Map();for(const x of [...parseVehicleList(seeds),...parseVehicleList(saved)])map.set(x.id,x);return [...map.values()]}
+export function mergeVehicles(seeds,saved){const map=new Map();for(const x of [...parseVehicleList(seeds),...parseVehicleList(saved)])map.set(x.id,{...map.get(x.id),...x});return [...map.values()]}
