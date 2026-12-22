@@ -314,6 +314,8 @@ def check_gaming(page, width):
     page.get_by_role("button", name="Resume course", exact=True).click()
     expect(page.locator(".mini-pitch output")).to_have_text("Level 3/20")
     check_width(page, f"{width}px training progression")
+    page.keyboard.press("Escape")
+    expect(page.locator(".course-stage")).to_have_count(0)
     footer = page.locator(".gaming-footer-scene")
     button = footer.get_by_role("button", name="Cycle Counter-Strike 2 animation")
     for name in ("Smoke", "Flash", "Defuse", "Case reveal", "Round win", "Smoke"):
