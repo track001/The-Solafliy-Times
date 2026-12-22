@@ -369,10 +369,10 @@ def check_hidden_features(page, width):
     spotlight = page.locator(".michelin-card")
     expect(spotlight).to_be_visible()
     expect(spotlight.locator(".dining-preview span")).to_have_count(3)
-    spotlight.locator("summary").click()
+    spotlight.locator("summary.dining-summary").click()
     expect(spotlight.locator(".michelin-dishes .dining-dish")).to_have_count(3)
     check_width(page, f"{width}px Michelin spotlight")
-    spotlight.locator("summary").click()
+    spotlight.locator("summary.dining-summary").click()
 
     spark=page.get_by_role("button", name="D flip-flop")
     expect(spark).to_be_visible()
