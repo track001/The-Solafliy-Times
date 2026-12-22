@@ -11,3 +11,8 @@ test('date and local time reflect Mountain Time with DST',()=>{
  assert.equal(editionRunTime('bad'),'Not available');
  assert.equal(editionRunTime(null),'Not available');
 });
+
+test('midnight and noon in Denver use explicit day periods',()=>{
+ assert.match(editionRunTime('2026-12-20T07:00:00Z'),/12:00 AM MST/);
+ assert.match(editionRunTime('2026-12-20T19:00:00Z'),/12:00 PM MST/);
+});

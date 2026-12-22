@@ -7,5 +7,5 @@ export function editionRunTime(value){
  if(value===null||value===undefined||value==='')return 'Not available';
  const at=typeof value==='number'?value:Date.parse(value);
  if(!Number.isFinite(at))return 'Not available';
- return new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(at);
+ return new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',month:'short',day:'numeric',hour:'numeric',hour12:true,minute:'2-digit',timeZoneName:'short'}).format(at);
 }
