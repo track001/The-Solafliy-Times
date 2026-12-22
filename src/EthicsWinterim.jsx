@@ -163,8 +163,7 @@ function CourseArchive({folder,note}){
  const preview='https://drive.google.com/embeddedfolderview?id='+encodeURIComponent(id)+'#'+view;
  return <section className="ethics-course-archive" aria-label="Ti's course archive">
   <h3><FileText size={17} aria-hidden="true"/> My ENGR 3040 archive</h3>
-  <p>{note}</p>
-  <p className="ethics-archive-reflection">I read through some of my old work, and seeing so many familiar titles reminded me how much I've learned since then. If I could go back and submit better deliverables now, I would. I hope these materials help you build on what I learned and make the work your own. ♡ ti</p>
+  <p className="ethics-archive-reflection" style={{whiteSpace:"pre-line"}}>{note}</p>
   <div className="ethics-archive-actions"><a href={url.href} target="_blank" rel="noreferrer">Open Google Drive / request access</a><button type="button" aria-expanded={show} onClick={()=>setShow(v=>!v)}>{show?'Hide folder preview':'Browse folder preview'}</button></div>
   <p className="ethics-archive-help">Request access using your Google account if needed. The preview uses Google's own folder viewer. If it cannot display the private folder, open it directly in Drive.</p>
   {show&&<><div className="ethics-archive-toolbar">
