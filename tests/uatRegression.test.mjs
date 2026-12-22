@@ -34,7 +34,10 @@ test('custom palette darkness is bounded and the gallery has a visible fallback'
 });
 test('private invitation is not a public data bundle and is requested through account transport',()=>{
  assert.match(main,/if\(getAccountSnapshot\(\)\.state==='signed-in'\)setGiftOpen\(true\)/);
- assert.match(main,/secret&&auth\.state==='signed-in'/);
+ const footer=main.slice(main.indexOf("const signedIn=auth.state==='signed-in';",main.indexOf('function EngineeringFooter')),main.indexOf('className="circuit-sparks"'));
+ assert.match(footer,/const signedIn=auth\.state==='signed-in';/);
+ assert.match(footer,/const secret=type==='flipflop', interactive=secret/);
+ assert.match(footer,/interactive\?\{type:'button',onClick:signedIn\?onSecret:\(\)=>setFact\(previous=>nextCircuitFact\(previous\)\)/);
  assert.match(account,/request\('\/rest\/v1\/solafliy_private_invitation\?select=payload'\)/);
  assert.match(account,/owner!==snapshot.user\?\.id\|\|!accountReady\(\)/);
  assert.doesNotMatch(gift,/Reserved under |A Christmas gift from /);
