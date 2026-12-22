@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-22T04:19:46.671539+00:00",
+  "checkedAt": "2026-12-22T04:45:03.104833+00:00",
   "liveCheckedAt": null,
   "sources": {
     "Tension Climbing": "unavailable; previous metadata retained",
     "World Climbing": "unavailable; previous metadata retained",
-    "BetaBreakerz": "unavailable; previous metadata retained"
+    "BetaBreakerz": "ok"
   },
   "videos": [
     {
@@ -12,8 +12,7 @@
       "title": "77 Showdown — Open Finals - Goat Climbing Gym - Hackensack, NJ",
       "channel": "BetaBreakerz",
       "published": "2026-12-18T22:34:19+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "aqaxWaEgu9c",
@@ -28,32 +27,28 @@
       "title": "Full Commit Slab Flash Attempt 🤯 | Sophie Pošarlie at Tough Love 2026 #bouldering #shorts",
       "channel": "BetaBreakerz",
       "published": "2026-12-18T16:25:48+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "ces4zp_snh0",
       "title": "Betabreak Episode 25 - with Melina Costanza",
       "channel": "BetaBreakerz",
       "published": "2026-12-17T03:43:06+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "TDFhH6S8K2I",
       "title": "UNGRADED 2026 Finals Hit Different 🔥 #boulderingcomp",
       "channel": "BetaBreakerz",
       "published": "2026-12-15T20:43:55+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "8kCifEE3HyA",
       "title": "UNGRADED Youth and Open Finals - California Climbing Collective (CCC) San Francisco CA",
       "channel": "BetaBreakerz",
       "published": "2026-12-13T05:59:58+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "6jFx1z9hGr4",
@@ -68,24 +63,21 @@
       "title": "Taking flight for the win ✈️ : Matt Rodriguez at the Dark Horse 16 Finals  #bouldering",
       "channel": "BetaBreakerz",
       "published": "2026-12-10T18:54:12+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "kLBSvO48ZuE",
       "title": "Norah Chi fixes her shoe strap mid-send 🔥 #bouldering #climbing #shorts #aura",
       "channel": "BetaBreakerz",
       "published": "2026-12-08T04:46:46+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "NEXue6S0XPU",
       "title": "Whiteout Open Finals - Central Rock Gym Buffalo - Buffalo NY",
       "channel": "BetaBreakerz",
       "published": "2026-12-06T11:40:27+00:00",
-      "description": "Official channel upload. Watch the original for details.",
-      "live": false
+      "description": "Official channel upload. Watch the original for details."
     },
     {
       "id": "ZJh3ortJ7HA",
