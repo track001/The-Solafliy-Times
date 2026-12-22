@@ -118,7 +118,7 @@ def archive_lab(item, output, fetch_page=read_page, build_assets=build):
     try:
         html = fetch_page(url)
         headings = [normalize(h) for h in Page(html).headings]
-        if not any(normalize(part) in headings for part in title.split(" / ")):
+        if not any(normalize(part) in headings for part in [title, *title.split(" / ")]):
             raise ValueError("Archive heading did not match")
         dest = output / month
         manifest = build_assets({"month":month,"title":title,"assets":puzzle_assets(html)}, dest)

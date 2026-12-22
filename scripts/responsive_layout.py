@@ -955,6 +955,109 @@ def check_job_application(browser, url):
         context.close()
 
 
+
+def check_archive_labs(browser, url, width):
+    """Use actual built puzzle assets and a fictional account; never open a solution."""
+    import base64
+    import json
+    import time
+    user = {"id": "00000000-0000-4000-8000-000000000071", "email": "puzzle-fixture@example.test"}
+    claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time())+3600}).encode()).decode()
+    session = {"access_token": "fixture."+claims+".fixture", "user": user}
+    context = browser.new_context(viewport={"width":width,"height":900}, reduced_motion="reduce", device_scale_factor=1)
+    context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:solafliy") + "," + json.dumps(json.dumps(session)) + ")")
+    rows = {}
+    def mock(route):
+        req = route.request
+        if ".supabase.co/" not in req.url:
+            route.abort()
+            return
+        headers = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
+        if req.method=="OPTIONS":
+            route.fulfill(status=204,headers=headers)
+        elif "/rest/v1/rpc/newspaper_account_access" in req.url:
+            route.fulfill(json=True,headers=headers)
+        elif "/auth/v1/user" in req.url:
+            route.fulfill(json=user,headers=headers)
+        elif "/rest/v1/newspaper_desk" in req.url and req.method=="GET":
+            route.fulfill(json=[{"item_key":k,"payload":{"value":v}} for k,v in rows.items()],headers=headers)
+        elif "/rest/v1/newspaper_desk" in req.url and req.method=="POST":
+            for rec in req.post_data_json:
+                rows[rec["item_key"]]=rec["payload"]["value"]
+            route.fulfill(status=201,body="",headers=headers)
+        else:
+            route.abort()
+    context.route("https://**/*",mock)
+    page = context.new_page()
+    page.set_default_timeout(15000)
+    page.on("dialog", lambda dialog: dialog.accept())
+    try:
+        page.goto(url,wait_until="domcontentloaded")
+        expect(page.locator(".masthead-account")).to_contain_text(user["email"])
+        navigate(page,"Quantitative Finance")
+        puzzle=page.locator(".jane-street-puzzle")
+        expect(puzzle.get_by_text("The Art of Problem Solving",exact=True)).to_be_visible()
+        archive=puzzle.locator(".jsp-archive")
+        archive.locator(":scope > summary").click()
+        data=json.loads((ROOT/"dist/data/jane-street-archive.json").read_text())
+        entries={item["month"]:item for item in data["items"]}
+        test_months=["2026-11","2026-07","2025-05","2024-12"]
+        asset_count=0
+        for month in test_months:
+            item=entries.get(month)
+            assert item, "Missing archive entry "+month
+            archive.get_by_label("Search").fill(item["title"])
+            row=archive.locator(".jsp-archive-row").filter(has_text=item["title"]).first
+            expect(row).to_be_visible()
+            expect(row.get_by_role("link",name="Open Official Solution")).to_have_count(0)
+            row.get_by_role("button",name="Load Lab" if month>="2025-01" else "Load Puzzle",exact=True).click()
+            expect(puzzle.locator(".jsp-title h4")).to_have_text(item["title"])
+            expect(puzzle.get_by_role("link",name="Open Original Puzzle")).to_have_attribute("href",item["puzzleUrl"])
+            workspace=puzzle.locator(".jsp-materials")
+            expect(workspace).to_be_visible()
+            path=ROOT/"dist/data/jane-street-labs"/(month+".json")
+            manifest=json.loads(path.read_text()) if path.exists() else {}
+            sheets=manifest.get("sheets",[])
+            if sheets:
+                expect(workspace.locator(".jsp-sheet")).to_have_count(len(sheets))
+                workspace.locator(".jsp-sheet-library > summary").click()
+                first=workspace.locator(".jsp-sheet img").first
+                expect(first).to_be_visible()
+                first.scroll_into_view_if_needed()
+                page.wait_for_function("el=>el.complete&&el.naturalWidth>0",arg=first.element_handle(),timeout=15000)
+                assert "/"+month+"/" in first.get_attribute("src"), "Wrong month's asset"
+                asset_count+=1
+                workspace.get_by_role("button",name="Move / edit sheet").first.click()
+                expect(workspace.locator("canvas")).to_be_visible()
+            else:
+                expect(workspace.get_by_text("Open the original puzzle for its complete wording.",exact=False)).to_be_visible()
+            guide=puzzle.locator(".jsp-guided-study")
+            expect(puzzle.get_by_role("link",name="Open Official Solution")).to_have_count(0)
+            if month>="2025-01":
+                expect(guide.get_by_role("button",name="Load Guided Study")).to_be_visible()
+                expect(guide.locator("table")).to_have_count(0)
+                expect(guide.get_by_role("link",name="Read official solution")).to_have_count(0)
+                guide.get_by_role("button",name="Load Guided Study").click()
+                expect(guide.locator("table")).to_be_visible()
+                inputs=guide.locator("tbody input")
+                assert inputs.count()>0 and all(v=="" for v in inputs.evaluate_all("els=>els.map(e=>e.value)")), "Worksheet was not blank"
+                expect(guide.get_by_role("link",name="Read official solution")).not_to_be_visible()
+                check_width(page,f"{width}px {month} blank guided worksheet")
+                guide.get_by_role("button",name="Return to Independent Solve").click()
+                expect(guide.locator("table")).to_have_count(0)
+            else:
+                expect(guide).to_have_count(0)
+            check_width(page,f"{width}px {month} independent archive puzzle")
+            print(f"PASS {width}px archive {month}: {'source image loaded' if sheets else 'original puzzle link and blank desk'}; spoiler gate",flush=True)
+        if (ROOT/"dist/data/jane-street-labs").exists():
+            assert asset_count>=1,"Expected at least one actual archived puzzle image"
+        puzzle.get_by_role("button",name="Return to Current Puzzle").click()
+        expect(puzzle.get_by_role("link",name="Open Current Puzzle")).to_be_visible()
+        expect(puzzle.locator(".jsp-guided-study")).to_have_count(0)
+        print(f"PASS {width}px archive returned to independent current puzzle",flush=True)
+    finally:
+        context.close()
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -1226,6 +1329,12 @@ def main():
                     finally:
                         motion.close()
                 if not TI:
+                    for width in (390,1440):
+                        try:
+                            check_archive_labs(browser,url,width)
+                        except Exception as exc:
+                            failures.append(f'{width}px archive lab: {exc}')
+                            print(f'FAIL {failures[-1]}',flush=True)
                     for width,height in ((320,740),(390,844),(1440,900),(1280,720)):
                         try:
                             check_private_invitation(browser,url,width,height)

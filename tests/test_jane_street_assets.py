@@ -71,3 +71,11 @@ class AssetsTest(unittest.TestCase):
             self.assertEqual(result["sheets"][0]["path"],"jane-street-sheets/2025-12/page-1.png")
             self.assertTrue((Path(tmp)/"2025-12"/"page-1.png").exists())
             self.assertIsNone(archive_lab({**item,"puzzleUrl":"https://www.janestreet.com/puzzles/example-solution/"},Path(tmp),lambda _:html,fake_build))
+
+    def test_archive_combined_title_in_single_heading(self):
+        item = {"month":"2026-07","title":"‘Pent-Up’ Frustration 3 / Knight Moves 7","puzzleUrl":"https://www.janestreet.com/puzzles/pent-up-frustration-3-knight-moves-7-index/"}
+        html = "<h3>‘Pent-Up’ Frustration 3 / Knight Moves 7</h3>"
+        with tempfile.TemporaryDirectory() as tmp:
+            result = archive_lab(item,Path(tmp),lambda _:html,lambda puzzle,path:build(puzzle,path,fetch,render))
+            self.assertIsNotNone(result)
+            self.assertEqual(result["title"],item["title"])
