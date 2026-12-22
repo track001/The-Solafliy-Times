@@ -1332,7 +1332,7 @@ def main():
                     for width in (390,1440):
                         try:
                             from garage_browser import check_garage
-                            check_garage(browser,url,width,check_width)
+                            check_garage(browser,url,width,check_width,navigate)
                         except Exception as exc:
                             failures.append(f'{width}px Garage: {exc}')
                             print(f'FAIL {failures[-1]}',flush=True)

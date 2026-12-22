@@ -4,11 +4,11 @@ import json
 import time
 from playwright.sync_api import expect
 
-def check_garage(browser, url, width, check_width):
+def check_garage(browser, url, width, check_width, navigate):
     def enter(page):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
-        page.get_by_role("button", name="Learning", exact=True).first.click()
+        navigate(page, "Learning")
         page.get_by_role("button", name="The Garage", exact=True).click()
         return page.get_by_role("region", name="The Garage")
     for signed_in in (False, True):
