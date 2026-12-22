@@ -33,11 +33,12 @@ test('custom palette darkness is bounded and the gallery has a visible fallback'
  assert.match(main,/data-scene=\{\(shown\|\|g\).slug\}/);
 });
 test('private invitation is not a public data bundle and is requested through account transport',()=>{
- assert.match(main,/if\(requireAccount\('private-content'\)\)setGiftOpen\(true\)/);
+ assert.match(main,/if\(getAccountSnapshot\(\)\.state==='signed-in'\)setGiftOpen\(true\)/);
+ assert.match(main,/secret&&auth\.state==='signed-in'/);
  assert.match(account,/request\('\/rest\/v1\/solafliy_private_invitation\?select=payload'\)/);
  assert.match(account,/owner!==snapshot.user\?\.id\|\|!accountReady\(\)/);
  assert.doesNotMatch(gift,/Reserved under |A Christmas gift from /);
- assert.match(gift,/const ok=await accountStorage.setItem/);
+ assert.match(gift,/!data\?\.canAccept/);assert.match(gift,/await createInvitationCalendarEvent/);assert.match(gift,/await saveInvitationRSVP/);
  const sql=source('supabase/private-invitation.sql');
  assert.match(sql,/enable row level security/i);assert.match(sql,/grant select\(payload\) .* to authenticated/i);
  assert.match(sql,/newspaper_account_access\(\)/);assert.match(sql,/recipient_email = lower/);
