@@ -21,13 +21,15 @@ Both newspapers offer Current Events with at most three distinct reports, a US p
 | Identity | Supabase Auth and Google OAuth |
 | Session | Tab-scoped session storage, automatic Supabase renewal |
 | Account data | PostgreSQL, PostgREST, row-level ownership policies |
-| Personal workspace | Separate optional Calendar read-only and Tasks permissions |
+| Personal workspace | Optional Calendar read, Tasks, and read-only travel Docs access. Creating an event through an invitation requires separate event write consent. |
 | Flight services | Authenticated Supabase Edge Functions, public flight/airport sources |
 | Whiteboard | Canvas and owner-scoped gallery records |
 
 ## Account privacy
 
-The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. A private allowlist is not implemented; current access is governed by identity and row ownership. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
+See the [privacy notice](public/privacy.html) and [security notes](SECURITY.md). Password Bank opens Bitwarden in a separate tab. It does not sync vault contents. Recipes Together, meal plans, and shared groceries are visible to the authorized pair. Pantry checks are temporary.
+
+The public newspaper is readable without sign-in. Google establishes account identity; Calendar and Tasks require a separate optional authorization. A canceled connection does not intentionally invalidate an existing newspaper session. Account-owned records are saved through authenticated requests, not public feed files. The approved-account gate and row ownership policies restrict private desk access. Feature-specific roles have narrower access. Never commit private travel data, confidential work, credentials, or personal account records into GitHub Pages assets. Google service access may expire independently of the newspaper session. Supabase keys used in the client are public/publishable, not service-role secrets.
 
 ## Build and maintenance
 
