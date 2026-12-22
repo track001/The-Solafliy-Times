@@ -110,3 +110,16 @@
 @media(max-width:600px){.jsp-annotation-toolbar small,.jsp-layer-title p{font-size:11px}.jsp-layer-workspace .jsp-material-actions button{padding:6px 9px;min-height:36px}}
 
 .jsp-study-intro{border:1px solid var(--line, #7775);border-radius:12px;padding:1rem;margin:1rem 0}.jsp-study-intro ul{padding-left:1.3rem}.jsp-study-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.65rem}.jsp-study-fields label{display:grid;gap:.3rem;min-width:0}.jsp-study-fields textarea{width:100%;box-sizing:border-box;resize:vertical}.jsp-constraint{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.4rem;align-items:center;margin:.45rem 0}.jsp-constraint input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box}.jsp-study-scroll{max-width:100%;overflow-x:auto;margin:.6rem 0}.jsp-study-scroll table{border-collapse:collapse;width:100%}.jsp-study-scroll th,.jsp-study-scroll td{padding:.35rem;text-align:left;vertical-align:top}.jsp-study-scroll input{min-width:7rem;width:100%;box-sizing:border-box}.jsp-guided-study{margin-top:.8rem;padding:.75rem}.jsp-guided-study h5{margin:.5rem 0}.jsp-study-intro details{margin-top:.5rem}
+
+.jsp-course{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.jsp-course button{display:flex;flex-direction:column;align-items:flex-start;min-width:0;white-space:normal;text-transform:none;text-align:left;padding:16px;background:#151b25de;border:1px solid #b5dfff40;border-radius:14px;gap:8px}
+.jsp-course b{color:#ffdb99;font-size:1rem}
+.jsp-course span,.jsp-coach p{line-height:1.55;font-size:.9rem;color:#d5deea}
+.jsp-course button:is(:hover,:focus-visible),.jsp-coach summary:hover{border-color:#f2ce89;box-shadow:0 0 12px #ffda9129}
+.jsp-hints summary span,.jsp-practice{color:#ffda96;font-size:.88rem}
+.jsp-consent{padding:14px 0 4px;overflow-wrap:anywhere}
+.jsp-consent button{white-space:normal;margin:4px 8px 4px 0;min-height:44px;padding:10px 15px;border:1px solid #e2bb7380;border-radius:10px;background:#302a20;color:#ffe1a7}
+.jsp-consent button+button{color:#c7e6ff;background:#182632;border-color:#7cbae880}
+.jsp-coach .jsp-hint{margin-top:8px}
+.jane-street-puzzle :is(details,.jsp-layer-workspace){scroll-margin-top:96px}
+@media(max-width:800px){.jsp-course{grid-template-columns:1fr;gap:8px}.jsp-course button{padding:12px;gap:4px}}

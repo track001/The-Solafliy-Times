@@ -1,6 +1,6 @@
 import React, {useEffect, useState, useRef, useSyncExternalStore, useCallback} from 'react';
 import bundledPuzzle from '../public/data/jane-street-puzzle.json';
-import {CURRENT_PUZZLE, PUZZLE_ARCHIVE, hintsFor, puzzleStatus, validPuzzle} from './janeStreetHints.js';
+import {CURRENT_PUZZLE, PUZZLE_ARCHIVE, puzzleStatus, validPuzzle} from './janeStreetHints.js';
 import JaneStreetWorkspace from './JaneStreetWorkspace.jsx';
 import {normalizeMaterial,safePdf,officialLogo} from './janeStreetSheets.js';
 import bundledArchive from '../public/data/jane-street-archive.json';
@@ -9,6 +9,7 @@ import {archiveItems,readWork} from './janeStreetWork.js';
 import {JaneStreetArchive,JaneStreetNotebook} from './JaneStreetArchive.jsx';
 import {profileFor} from './janeStreetProfiles.js';
 import {PuzzleAcademy} from './JaneStreetStudy.jsx';
+import PuzzleCoach,{usedHints} from './PuzzleCoach.jsx';
 import './janeStreetPuzzle.css';
 
 const monthLabel = month => new Intl.DateTimeFormat('en-US', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(month+'-01T00:00:00Z'));
@@ -49,18 +50,21 @@ function PuzzleSession({owner,puzzle,archive,loadFailed,rawMaterials,materialsFa
   const switchPuzzle=item=>{if((item?.month||puzzle.month)===selected.month)return;if(!window.confirm('Switch puzzle? Save your notebook and export local imports first if needed.'))return;setArchived(item);setArchiveMaterials(null);progressRef.current=null;};
   useEffect(()=>{if(!archived)return;let active=true;fetch(import.meta.env.BASE_URL+'data/jane-street-labs/'+archived.month+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No preview');return r.json()}).then(data=>{if(active)setArchiveMaterials(data)}).catch(()=>{if(active)setArchiveMaterials({})});return()=>{active=false};},[archived]);
   const {fresh,newlyDetected} = puzzleStatus(puzzle);
-  const {prompts} = hintsFor(selected);
+  const root=useRef(null)
+  const [assisted,setAssisted]=useState({})
+  const practice=assisted[selected.month]||usedHints(owner,selected.month)||usedHints(null,selected.month)
+  const mark=()=>setAssisted(prev=>({...prev,[selected.month]:true}))
   const saved=owner?readWork(accountStorage,selected.month):null;
   const profile=archived?profileFor(archived):null;
   const current = fresh && !loadFailed;
   const materials=normalizeMaterial(archived?archiveMaterials:rawMaterials,selected);
   const pdf=materials?.pdf||(!archived?safePdf(puzzle.assets?.pdf):null);
   const logo=materials?.logo?import.meta.env.BASE_URL+materials.logo:officialLogo;
-  return <section className="panel jane-street-puzzle" aria-labelledby="jane-street-title">
+  return <section ref={root} className="panel jane-street-puzzle" aria-labelledby="jane-street-title">
     <div className="jsp-top">
       <div>
         <h3 id="jane-street-title" className="jsp-brand"><img key={logo} src={logo} alt="" width="24" height="24" onLoad={e=>{e.currentTarget.hidden=false;}} onError={e=>{e.currentTarget.hidden=true;}}/> Jane Street Puzzles</h3>
-        <p className="muted jsp-intro">Logic, mathematics, and creative problem solving from the quantitative trading firm.</p>
+        <p className="muted jsp-intro">Use this desk to try an idea, mark up the puzzle, and save a place to pick up later.</p>
       </div>
       <span className={'jsp-status'+(!archived&&newlyDetected&&current?' jsp-new':'')}>{archived?'Archived puzzle':!current?'Last verified':newlyDetected?'New puzzle detected':'Current puzzle'}</span>
     </div>
@@ -71,21 +75,17 @@ function PuzzleSession({owner,puzzle,archive,loadFailed,rawMaterials,materialsFa
         <p className="muted jsp-checked">{archived?'Archive checked: ':'Last checked: '}{archived?dateLabel(archive.checkedAt||puzzle.checkedAt):dateLabel(puzzle.checkedAt)}{newlyDetected && current && puzzle.detectedAt?' · Detected '+dateLabel(puzzle.detectedAt):''}</p>
       </div>
       <div className="jsp-links">
-        <a className="jsp-primary" href={archived?archived.puzzleUrl:CURRENT_PUZZLE} target="_blank" rel="noopener noreferrer">{archived?'Open Original Puzzle':'Open Current Puzzle'}</a>
+        {practice?<strong role="status" className="jsp-practice">Practice only · Do not submit</strong>:<a className="jsp-primary" href={archived?archived.puzzleUrl:CURRENT_PUZZLE} target="_blank" rel="noopener noreferrer">{archived?'Open Original Puzzle':'Open Current Puzzle'}</a>}
         {archived&&<button className="jsp-inline-button" onClick={()=>switchPuzzle(null)}>Return to Current Puzzle</button>}
         <a href={PUZZLE_ARCHIVE} target="_blank" rel="noopener noreferrer">Puzzle Archive</a>
       </div>
     </div>
-    {!current && <p className="muted jsp-notice" role="status">The latest check may be delayed or unavailable. Open Jane Street to confirm the current puzzle.</p>}
-    <PuzzleAcademy/>
+    {!current && !practice && <p className="muted jsp-notice" role="status">The latest check may be delayed or unavailable. Open Jane Street to confirm the current puzzle.</p>}
+    <PuzzleCoach key={'coach:'+selected.month} {...{root,puzzle:selected,owner,materials:materials||((archived?archiveMaterials:rawMaterials||materialsFailed)?{}:null),archived,profile,practice,mark}}/>
     {(materials||(archived?archiveMaterials:rawMaterials||materialsFailed))?<JaneStreetWorkspace key={'materials:'+selected.month+selected.title} materials={materials||{month:selected.month,title:selected.title,pdf,sheets:[],photos:[]}} initialProgress={saved?.title===selected.title?saved.workspace:null} onProgressChange={onProgressChange}/>:<p className="muted" role="status">Loading puzzle lab…</p>}
     <JaneStreetNotebook key={selected.month} puzzle={selected} items={[puzzle,...items]} owner={owner} progressRef={progressRef} profile={profile}/>
     <JaneStreetArchive items={items} puzzle={puzzle} complete={archive.complete===true} onLoad={switchPuzzle}/>
-    <details className="jsp-guide jsp-hints" key={'hints:'+puzzle.month+puzzle.title}>
-      <summary>Problem-Solving Prompts <span className="muted">Independent solve</span></summary>
-      <p className="muted">General prompts for any puzzle. No current-puzzle hints or answers.</p>
-      {prompts.map(([heading,content],i)=><details className="jsp-hint" key={heading}><summary>Hint {i+1}: {heading}</summary><p>{content}</p></details>)}
-    </details>
+    <details className="jsp-guide"><summary>Practice techniques on a separate example</summary><PuzzleAcademy/></details>
     <p className="muted jsp-foot">Checked with the morning and evening editions. Jane Street publishes the puzzle month, not necessarily an exact posting time.</p>
   </section>;
 }

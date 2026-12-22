@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {hintsFor, puzzleStatus, validPuzzle} from '../src/janeStreetHints.js';
 const data = {schema:1,title:'Shadowboxing',month:'2026-12',checkedAt:'2026-12-20',status:'verified',detectedAt:null};
-test('current puzzle receives only general prompts',()=>{
+test('independent mode exposes only general prompts',()=>{
   assert.equal(hintsFor(data).specific,false);
   assert.equal(hintsFor(data).prompts.length,3);
   assert.equal(hintsFor({...data,month:'2027-01'}).specific,false);
@@ -21,3 +21,12 @@ test('only expected data can render',()=>{
   assert.equal(validPuzzle({...data,checkedAt:'unknown'}),false);
   assert.equal(validPuzzle({}),false);
 });
+
+test('opted-in practice hints match both the edition and puzzle title',()=>{
+ const practice=hintsFor(data,true)
+ assert.equal(practice.specific,true)
+ assert.equal(practice.prompts.length,3)
+ assert.equal(hintsFor({...data,month:'2027-01'},true).specific,false)
+ assert.equal(hintsFor({...data,title:'Other'},true).specific,false)
+ assert.equal(hintsFor(data).specific,false)
+})
