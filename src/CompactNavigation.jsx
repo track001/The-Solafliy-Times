@@ -13,22 +13,29 @@ function TopicIcon({icon}){return <svg viewBox="0 0 24 24" width="16" height="16
 
 export default function CompactNavigation({active,navigate}){
  const [defaults,setPrimary]=useState(()=>primaryTopics(window.innerWidth)),[pinned,setPinned]=useState(false);
- const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='The Human Element'||!!auth.user)&&(x!=='Toolbelt'||!!helpUser()));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);const origin=chosen?[fixed,...normalize(chosen.routes)].slice(0,Math.min(7,defaults.length)):defaults.slice(0,7);const primary=!chosen&&auth.user?origin.filter(x=>x!=='Learning').flatMap(x=>x==='Career Opportunities'?[x,'ENGR 3040']:[x]):origin;const [,setRevision]=useState(0);useEffect(()=>{const refresh=()=>setRevision(v=>v+1);window.addEventListener('navigation-prefs-changed',refresh);return()=>window.removeEventListener('navigation-prefs-changed',refresh)},[]);
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='The Human Element'||!!auth.user)&&(x!=='Toolbelt'||!!helpUser()));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);const origin=chosen?[fixed,...normalize(chosen.routes)].slice(0,Math.min(7,defaults.length)):defaults.slice(0,7);const member=!!auth.user&&!auth.diningOnly;
+ const mode=accountStorage.getItem('solafliy:engr-placement')||'pin';
+ const primary=origin.filter(t=>t!=='ENGR 3040');
+ if(member&&['pin','keep'].includes(mode)){
+  if(!chosen&&primary.includes('Learning'))primary.splice(primary.indexOf('Learning'),1);
+  primary.splice(primary.includes('Career Opportunities')?primary.indexOf('Career Opportunities')+1:1,0,'ENGR 3040');
+ }
+ const [,setRevision]=useState(0);useEffect(()=>{const refresh=()=>setRevision(v=>v+1);window.addEventListener('navigation-prefs-changed',refresh);return()=>window.removeEventListener('navigation-prefs-changed',refresh)},[]);
  const menu=useRef(null),trigger=useRef(null);const open=pinned,hidden=!!TOPICS[active]&&!primary.includes(active);
  const close=()=>setPinned(false);
  useEffect(()=>{const update=()=>setPrimary(primaryTopics(window.innerWidth));window.addEventListener('resize',update);return()=>window.removeEventListener('resize',update)},[]);
  useEffect(()=>{const outside=e=>{if(!menu.current?.contains(e.target))close()};const esc=e=>{if(e.key==='Escape'){const inside=menu.current?.contains(document.activeElement);close();if(inside)trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc)}},[]);
  const choose=route=>{const fromMenu=menu.current?.contains(document.activeElement);navigate(route);close();if(fromMenu)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))};
  const topicButton=(route,compact=false)=>{const t=TOPICS[route];return <button key={route} type="button" className={active===route?'active':''} style={{'--tab-accent':t.color}} aria-current={active===route?'page':undefined} aria-pressed={active===route} title={t.label} onClick={()=>choose(route)}><TopicIcon icon={t.icon}/><span>{compact?t.short||t.label:t.label}</span></button>};
- return <nav className="cam-topic-nav" aria-label="Newspaper sections">
+ return <>{member&&<TermPrompt key={auth.user.id} mode={mode}/>}<nav className="cam-topic-nav"  aria-label="Newspaper sections">
   <div className="cam-nav-primary">{primary.filter(r=>r===fixed||available.includes(r)).map(route=>topicButton(route,true))}</div>
   <div className="cam-nav-more" ref={menu} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}>
    <button ref={trigger} type="button" className={'cam-nav-trigger'+(hidden?' active':'')} style={{'--tab-accent':hidden?TOPICS[active].color:'#e8bc69'}} aria-expanded={open} aria-current={hidden&&!open?'page':undefined} aria-controls={open?"cam-topic-menu":undefined} aria-label={hidden?TOPICS[active].label+', more topics':'More topics'} title={hidden?TOPICS[active].label:'More topics'} onClick={()=>{if(pinned)close();else setPinned(true)}}>
     <span>{hidden?(active==='Flight Tracker'?'Flights':TOPICS[active].short||TOPICS[active].label):'More'}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
    </button>
-   {open&&<div className="cam-nav-popover" id="cam-topic-menu">{groupedRemaining(primary).map(([label,routes])=><div key={label}><h3>{label}</h3><div className="cam-nav-group">{routes.filter(r=>available.includes(r)).map(route=>topicButton(route))}</div></div>)}</div>}
+   {open&&<div className="cam-nav-popover" id="cam-topic-menu">{groupedRemaining(primary).map(([label,routes])=><div key={label}><h3>{label}</h3><div className="cam-nav-group">{routes.filter(r=>available.includes(r)&&(r!=='ENGR 3040'||(member&&mode!=='archive'))).map(route=>topicButton(route))}</div></div>)}</div>}
   </div>
- </nav>
+ </nav></>
 }
 export function NavigationPreferences({}){
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='The Human Element'||!!auth.user)&&(x!=='Toolbelt'||!!helpUser()));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);
@@ -38,3 +45,23 @@ const [name,setName]=useState(''),[draft,setDraft]=useState(null),[notice,setNot
  return <section className="navigation-preferences" aria-label="Navigation preferences"><h3>Navigation</h3><p>Feed stays first. Bookmark six favorite sections in the order you want. Smaller screens keep the other sections under More.</p><p><strong>Default:</strong> {normalize(desktop).map(v=>TOPICS[v].label).join(' · ')}.</p><label>Active layout<select value={prefs.active||''} onChange={e=>save({presets,active:e.target.value})}><option value="">Default layout</option>{presets.map(v=><option key={v.name}>{v.name}</option>)}</select></label><div className="navigation-bookmarks">{order.map((route,i)=><label key={i}><span aria-hidden="true">★ {i+1}</span><select aria-label={'Favorite tab '+(i+1)} value={route} onChange={e=>{const next=[...order],at=next.indexOf(e.target.value);if(at>=0)next[at]=route;next[i]=e.target.value;setDraft(next)}}>{available.map(v=><option key={v} value={v}>{TOPICS[v].label}</option>)}</select></label>)}</div><label>Layout name<input maxLength={40} value={name} onChange={e=>setName(e.target.value)} placeholder={prefs.active||'My favorites'}/></label><div className="navigation-preference-actions"><button type="button" onClick={()=>{const title=name.trim()||prefs.active||'My favorites';save({active:title,presets:[...presets.filter(v=>v.name!==title),{name:title,routes:order}].slice(-12)});setName('')}}>Save favorites</button><button type="button" onClick={()=>save({active:'',presets})}>Restore navigation defaults</button></div><small role="status">{notice}</small></section>;
 }
 
+
+const denverDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver'}).format(new Date());
+function TermPrompt({mode}){
+ const [day,setDay]=useState(denverDate),dialog=useRef(null);
+ const show=day>='2027-01-15'&&mode==='pin';
+ useEffect(()=>{const timer=setInterval(()=>setDay(denverDate()),60000);return()=>clearInterval(timer)},[]);
+ useEffect(()=>{if(show)dialog.current?.showModal()},[show]);
+ return show?<dialog ref={dialog} aria-label="Winterim Navigation" style={{maxWidth:'min(410px,90vw)',background:'#18232e',color:'#fff4dd',border:'1px solid #96dbbd',borderRadius:16}}><h2>Wrapping Up ENGR 3040</h2><p>Where would you like to keep the course? You can always reopen it under Learning, including your textbook and progress.</p><Placement/></dialog>:null
+}
+export function Placement(){
+ const [msg,notify]=useState('');
+ const mode=accountStorage.getItem('solafliy:engr-placement')||'pin';
+ async function change(value){
+  notify('Saving…')
+  if(await accountStorage.setItem('solafliy:engr-placement',value)){
+    window.dispatchEvent(new Event('navigation-prefs-changed'));notify('Saved.')
+  }else notify('Unable to save. Please try again.')
+ }
+ return <div style={{display:'flex',flexWrap:'wrap',gap:6}}>{[['keep','Keep Pinned'],['more','Move to More'],['archive','Archive Tab']].map(([v,label])=><button key={v} type="button" aria-pressed={v===mode} disabled={msg==='Saving…'} onClick={()=>change(v)}>{label}</button>)}<small role="status">{msg}</small></div>
+}

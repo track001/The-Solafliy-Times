@@ -86,7 +86,13 @@ def check_toolbelt(browser,url,check_width):
         elif "/auth/v1/user" in r.url:
             route.fulfill(json=user,headers=cors)
         elif "/rest/v1/paper_course_parts" in r.url:
-            route.fulfill(json=[{"part":0,"body":base64.b64encode(pdf).decode()}],headers=cors)
+            from urllib.parse import urlparse,parse_qs
+            query=parse_qs(urlparse(r.url).query)
+            start=int(query.get('offset',['0'])[0])
+            if query['select']==['part']:
+                route.fulfill(json=[{'part':i} for i in range(39)],headers=cors)
+            else:
+                route.fulfill(json=[{'part':i,'body':base64.b64encode(pdf[i*len(pdf)//39:(i+1)*len(pdf)//39]).decode()} for i in range(start,min(start+3,39))],headers=cors)
         elif "/rest/v1/newspaper_shared_grocery" in r.url:
             if r.method=="PATCH":
                 body=r.post_data_json
@@ -357,6 +363,7 @@ def check_toolbelt(browser,url,check_width):
         tb.get_by_role("button",name="Close player").click()
         expect(tb.locator("video")).to_have_count(0)
         check_width(page,"390px TV tool")
+        rows['solafliy:navigation-presets-v1']='{"active":"Mine","presets":[{"name":"Mine","routes":["Weather","Chess"]}]}'
         page.goto(url,wait_until="domcontentloaded")
         pin=page.locator(".cam-nav-primary").get_by_role("button",name="ENGR 3040")
         pin.click()
@@ -366,6 +373,12 @@ def check_toolbelt(browser,url,check_width):
         page.locator(".ethics-search button").click()
         expect(page.locator(".ethics-results button").first).to_be_visible()
         check_width(page,"390px no-import reader")
+        page.get_by_text("Course Dates and Tab Settings",exact=True).click()
+        page.get_by_role("button",name="Archive Tab",exact=True).click()
+        expect(pin).to_have_count(0)
+        page.get_by_role("button",name="Keep Pinned",exact=True).click()
+        expect(pin).to_be_visible()
+        print("PASS saved preset, 39 textbook chunks, archive and restore",flush=True)
         print("PASS pinned ENGR 3040 automatic PDF, in-page canvas and keyword search",flush=True)
         page.goto(url+"?months=1",wait_until="domcontentloaded")
         memory=page.get_by_role("region",name="Months of the year")
