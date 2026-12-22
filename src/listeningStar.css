@@ -12,11 +12,9 @@
 .aoba-card iframe{border:0;width:100%;height:202px;border-radius:10px}
 .aoba-card .aoba-note{margin:0;color:#ebdfc4;font:italic 16px/1.45 Georgia,serif}
 .aoba-print{width:100%;border-radius:12px;display:block}
-.aoba-glint{transform-origin:0 0;animation:glimmer 5.8s ease-in-out infinite}
-.aoba-tide{stroke-dasharray:8 160;animation:tideline 9s linear infinite}
+
 .aoba-air{animation:surface 6.2s linear infinite}
-@keyframes tideline{from{stroke-dashoffset:12}to{stroke-dashoffset:-156}}
-@keyframes glimmer{0%,100%,64%{opacity:.05;transform:scale(.35)}32%{opacity:.92;transform:scale(1.15)}}
+
 @keyframes surface{0%{opacity:0}32%{opacity:.8;transform:translate(-1px,-6px)}100%{opacity:0;transform:translate(3px,-22px)}}
 @media(prefers-reduced-motion:reduce){.aoba-print g,.aoba-print path,.aoba-print circle{animation:none}}
 
@@ -29,10 +27,10 @@ body.aoba-window iframe{height:auto;aspect-ratio:16/9}
 .aoba-dust{opacity:.45}
 .aoba-wave{opacity:.25}
 @media(prefers-reduced-motion:no-preference){
- .aoba-drift{transform-origin:224px 160px;animation:float-print 10s ease-in-out infinite}
+
  .aoba-dust{animation:plankton-rise 12s linear infinite}
  .aoba-wave{animation:wave-roll 11s ease-in-out infinite alternate}
- @keyframes float-print{0%,100%{transform:translate(-2px,2px) rotate(-1deg)}50%{transform:translate(3px,-3px) rotate(1.6deg)}}
+
  @keyframes plankton-rise{0%,100%{opacity:0}40%{opacity:.7}100%{translate:4px -17px}}
  @keyframes wave-roll{from{translate:-32px 1px}to{translate:35px -1px}}
 }
@@ -72,24 +70,4 @@ body.aoba-window .aoba-print{height:clamp(112px,37dvh,155px)}
 .aoba-card .aoba-row label{cursor:pointer;font-size:12px;color:#c8e0dc;padding:5px}
 .aoba-card iframe,body.aoba-window iframe{height:200px;min-height:200px;border-radius:14px}
 .aoba-card:has(iframe) .aoba-print{height:102px}
-.whale-mist{opacity:0}
-@media(prefers-reduced-motion:no-preference){
- .moon-whale{transform-origin:220px 166px;animation:aoba-swim 11.6s ease-in-out infinite}
- .whale-breath{transform-origin:225px 172px;animation:aoba-breathe 5.8s ease-in-out infinite}
- .near-fin{transform-origin:203px 171px;animation:aoba-paddle 5.8s ease-in-out infinite}
- .far-fin{transform-origin:211px 163px;animation:aoba-paddle 5.8s ease-in-out -2s infinite reverse}
- .whale-eye{transform-origin:180px 165px;animation:aoba-blink 9s infinite}
- .whale-mist{animation:aoba-spray 11.6s ease-out infinite}
- @keyframes aoba-swim{
-  0%,100%{transform:translate(5px,1px) rotate(1deg)}
-  22%{transform:translate(-2px,-4px) rotate(4deg)}
-  47%{transform:translate(-9px,-8px) rotate(1deg)}
-  71%{transform:translate(-3px,5px) rotate(-6deg)}
-  88%{transform:translate(4px,6px) rotate(-2deg)}
- }
- @keyframes aoba-paddle{0%,100%{transform:rotate(-14deg)}45%{transform:rotate(19deg) scaleY(.9)}}
- @keyframes aoba-breathe{0%,100%{transform:scaleY(.98)}48%{transform:scaleY(1.06)}}
- @keyframes aoba-blink{0%,67%,71%,100%{transform:scaleY(1)}69%{transform:scaleY(.06)}}
- @keyframes aoba-spray{0%,39%,62%,100%{opacity:0}40%{opacity:.8;transform:translate(0,0)}49%{opacity:.9;transform:translate(var(--spray),-14px)}61%{transform:translate(calc(1.6 * var(--spray)),-6px);opacity:0}}
-}
 @media(max-width:350px){.aoba-card header strong span{display:none}}

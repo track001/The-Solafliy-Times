@@ -45,7 +45,7 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
             elif "/rest/v1/paper_listening_" in req.url:
                 assert signed_in
                 if "paper_listening_art" in req.url:
-                    data=[{"print_webp":"UklGRg=="}]
+                    data=[{"print_webp":"UklGRkIAAABXRUJQVlA4TDYAAAAvvoFvAA8w//M///MfeFDbSFLzD41TGp1tRuTtRfR/Akz+l//rmQFiD90OE6VzSP6X/+X/33Y="}]
                 elif "paper_listening_pair_note" in req.url:
                     data=[{"note":"Shared example"}]
                 else:
@@ -78,20 +78,40 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                 if signed_in:
                     star.click()
                     card=page.locator(".aoba-card")
-                    expect(card.locator(".moon-whale")).to_be_visible()
+                    expect(card.locator(".shirt-whale")).to_be_visible()
                     expect(card.locator(".aoba-note")).to_have_text("Shared example")
                     expect(card.locator(".whale-letter")).to_have_count(1 if width==1440 else 0)
                     expect(card.locator("iframe")).to_have_count(0)
                     assert card.bounding_box()["width"]<=290
+                    whale=card.locator(".shirt-whale")
+                    expect(whale).to_have_attribute("data-motion","still")
+                    page.emulate_media(reduced_motion="no-preference")
+                    expect(whale).to_have_attribute("data-motion","swimming")
+                    canvas=whale.locator("canvas")
+                    # Synthetic ink bars verify the front stays fixed while the tail moves.
+                    sample="""el=>{const ctx=el.getContext('2d');return [190,275].map(x=>{
+                      const col=ctx.getImageData((x-143)*4,0,1,376).data
+                      let sum=0,moment=0
+                      for(let i=0;i<376;i++){sum+=col[i*4+3];moment+=col[i*4+3]*i}
+                      return sum ? moment/sum : -1
+                    })}"""
+                    samples=[]
+                    for _ in range(5):
+                        samples.append(canvas.evaluate(sample))
+                        page.wait_for_timeout(250)
+                    assert samples[0][0]>0 and all(a==samples[0][0] and b>0 for a,b in samples)
+                    assert max(b for a,b in samples)-min(b for a,b in samples)>.4
                     card.locator(".whale-scene").click()
-                    expect(card.locator(".moon-whale")).to_have_count(0)
+                    expect(whale).to_have_attribute("data-motion","still")
                     card.locator(".whale-scene").click()
+                    expect(whale).to_have_attribute("data-motion","swimming")
+                    page.emulate_media(reduced_motion="reduce")
                     with page.expect_popup() as popup:
                         card.locator(".aoba-pop").click()
                     child=popup.value
-                    expect(child.locator(".moon-whale")).to_be_visible()
+                    expect(child.locator(".shirt-whale")).to_be_visible()
                     child.locator(".aoba-pop").click()
-                    expect(card.locator(".moon-whale")).to_be_visible()
+                    expect(card.locator(".shirt-whale")).to_be_visible()
                     card.get_by_role("button",name="Close Listening Card").click()
                     expect(card).to_have_count(0)
                 else:

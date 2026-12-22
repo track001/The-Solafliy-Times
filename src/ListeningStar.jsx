@@ -42,40 +42,67 @@ function listenMotion(fn){
  m.addEventListener('change',fn)
  return ()=>m.removeEventListener('change',fn)
 }
-function MoonWhale({id,still}){
- const tail=[
- 'M234 163 C251 162 269 158 280 143 C284 131 294 126 304 127 Q302 137 287 145 Q298 145 304 155 Q289 158 280 149 C265 170 249 179 229 180Z',
- 'M234 163 C251 165 268 179 282 171 C291 162 301 164 305 166 Q300 174 289 175 Q298 181 298 190 Q286 188 281 178 C260 183 246 179 229 180Z',
- 'M234 163 C253 153 264 140 273 132 C276 120 285 115 294 115 Q294 125 281 133 Q292 132 300 140 Q285 146 275 139 C263 150 251 172 229 180Z'
- ]
- const body='M159 163 C170 145 200 141 221 149 Q234 153 249 165 Q244 177 230 181 C207 191 177 189 161 176 Q154 170 159 163Z'
- return <g className="moon-whale" strokeLinecap="round" strokeLinejoin="round">
-  <defs>
-   <linearGradient id={id+'sea'} x1="0" y1="0" x2="0.4" y2="1">
-    <stop stopColor="#628d92"/><stop offset=".42" stopColor="#315666"/><stop offset="1" stopColor="#132a41"/>
-   </linearGradient>
-   <linearGradient id={id+'silk'}><stop stopColor="#fff4c6"/><stop offset="1" stopColor="#d6b27a"/></linearGradient>
-  </defs>
-  <g stroke="#ecd39c" strokeWidth=".85" fill={'url(#'+id+'sea)'}>
-   <path className="far-fin" d="M210 163 Q223 143 246 143 Q238 155 226 164Z"/>
-   <path d={tail[0]}>{!still&&<animate attributeName="d" dur="5.8s" repeatCount="indefinite" values={[tail[0],tail[1],tail[0],tail[2],tail[0]].join(';')} calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>}</path>
-   <g className="whale-breath">
-    <path d={body} stroke="none"/>
-    <path d="M247 164 Q234 153 221 149 C200 141 170 145 159 163 Q154 170 161 176 C177 189 207 191 230 181" fill="none"/>
-    <path d="M159 170 Q181 178 201 172 Q213 177 232 180 C210 190 177 189 161 176Z" fill={'url(#'+id+'silk)'} stroke="none"/>
-    {[0,1,2].map(i=><path key={i} fill="none" stroke="#987455" strokeWidth=".38" d={'M'+(163+i*4)+' '+(174+i*2)+' Q185 '+(182+i*2)+' 204 '+(175+i*3)}/>)}
-    <path d="M167 160 Q185 146 210 151" stroke="#b6ebde" strokeWidth=".6" fill="none"/>
-    <ellipse className="whale-eye" cx="180" cy="165" rx="1.65" ry="1.85" fill="#102332" stroke="#f5deae" strokeWidth=".45"/>
-    <circle cx="179.6" cy="164.3" r=".43" fill="white" stroke="none"/>
-    <path d="M183 168l4 -.5" stroke="#edb29c" strokeWidth="1.3" opacity=".75"/>
-    <path className="near-fin" d="M202 169 Q213 167 234 189 Q218 193 202 174" fill="#305767"/>
-    <g fill="#ffefbb" stroke="none">{Array.from({length:22},(_,i)=><circle key={i} cx={191+i*13%42} cy={154+i*7%11} r={i%4?.37:.75}/>)}</g>
-   </g>
-  </g>
-  {Array.from({length:7},(_,i)=><circle className="whale-mist" key={i} cx="193" cy="146" r={.45+i%3*.24} fill="#d6fff5" style={{'--spray':(i-3)*3+'px',animationDelay:i*.07+'s'}}/>)}
+// Use the exact clipped shirt ink for both the still and the moving whale.
+// A traveling bend affects the last third only. The tip trails the tail base.
+function ShirtWhale({src,still,ink}){
+ const canvas=React.useRef(null)
+ const [ready,setReady]=useState(false)
+ useEffect(()=>{
+  setReady(false)
+  if(still)return
+  const el=canvas.current,win=el.ownerDocument.defaultView
+  const ctx=el.getContext('2d')
+  if(!ctx||!win)return
+  let frame,disposed=false,last=-Infinity
+  const image=new win.Image()
+  image.onload=()=>{
+   if(disposed)return
+   const scale=4,w=el.width,h=el.height
+   const original=el.ownerDocument.createElement('canvas')
+   original.width=w;original.height=h
+   const source=original.getContext('2d')
+   if(!source)return
+   source.setTransform(scale,0,0,scale,-143*scale,-117*scale)
+   source.clip(new win.Path2D(bodyInk))
+   source.drawImage(image,0,0,447,447)
+   const pixels=source.getImageData(0,0,w,h),data=pixels.data
+   // Same gold color matrix as the surrounding printed stars and lettering.
+   for(let i=0;i<data.length;i+=4){
+    data[i+3]=data[i+3]*Math.min(1,Math.max(0,(2*data[i]+3*data[i+1]-data[i+2])/255-1.01))
+    data[i]=255;data[i+1]=237;data[i+2]=128
+   }
+   source.putImageData(pixels,0,0)
+   const root=(245-143)*scale,end=(295-143)*scale
+   const start=win.performance.now()
+   ctx.drawImage(original,0,0)
+   function paint(now){
+    if(disposed)return
+    frame=win.requestAnimationFrame(paint)
+    if(now-last<32)return
+    last=now
+    const phase=(now-start)*2*Math.PI/5300
+    ctx.clearRect(root,0,w-root,h)
+    for(let x=root;x<end;x++){
+     const u=(x-root)/(end-root)
+     const bend=phase-1.35*u
+     const offset=scale*u*u*(5.7*Math.sin(bend)+.55*Math.sin(2*bend+.25))
+     ctx.drawImage(original,x,0,1,h,x,offset,1,h)
+    }
+   }
+   paint(start)
+   setReady(true)
+  }
+  image.src='data:image/webp;base64,'+src
+  return ()=>{disposed=true;image.onload=null;win.cancelAnimationFrame(frame)}
+ },[src,still])
+ return <g className="shirt-whale" data-motion={still?'still':ready?'swimming':'loading'}>
+  {(still||!ready)&&ink}
+  {!still&&<foreignObject x="143" y="117" width="162" height="94" style={{opacity:ready?1:0}}>
+   <canvas ref={canvas} width="648" height="376" style={{display:'block',width:'100%',height:'100%'}}/>
+  </foreignObject>}
  </g>
 }
-function ShirtPrint({src,original}){
+function ShirtPrint({src,paused}){
  const id='ink'+React.useId().replace(/[^a-z0-9]/gi,'')
  const clips=[bodyInk,...stars.map(o=>o[2]),...planets,...letters]
  const ink=i=><g clipPath={'url(#'+id+'c'+i+')'}><use href={'#'+id}/></g>
@@ -85,7 +112,7 @@ function ShirtPrint({src,original}){
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(print)
  },[src])
  const still=React.useSyncExternalStore(listenMotion,reduceMotion,()=>true)
- return <svg className="aoba-print" role="img" aria-label="The golden sea creature and stars from Ichiko Aoba’s shirt" viewBox="125 99 198 124">
+ return <svg className="aoba-print" role="img" aria-label="The original gold whale and stars from Ichiko Aoba’s shirt" viewBox="125 99 198 124">
  <defs><radialGradient id="plankton"><stop stopColor="#ffffaf"/><stop offset="1" stopColor="#eeee63" stopOpacity="0"/></radialGradient>
  <image id={id} x="143" y="117" width="162" height="94" href={tinted}/>
  {clips.map((d,i)=><clipPath key={i} id={id+'c'+i}><path d={d}/></clipPath>)}
@@ -95,7 +122,7 @@ function ShirtPrint({src,original}){
  <path fill="#fff0bf" d="M257 110a10 10 0 1 0 12 15A12 12 0 0 1 257 110Z"/>
  <g className="aoba-drift">
  
- {original?ink(0):<MoonWhale id={id} still={still}/>}
+ <ShirtWhale src={src} still={still||paused} ink={ink(0)}/>
  {planets.map((_,i)=><g key={'p'+i} className="aoba-bob" style={inkTiming(i+6)}><g className="aoba-spark">{ink(1+stars.length+i)}</g></g>)}
  <g className="aoba-arc">
  {letters.map((_,i)=><g key={'l'+i} className="aoba-script" style={inkTiming(i+11)}><g className="aoba-spark">{ink(1+stars.length+planets.length+i)}</g></g>)}
@@ -104,18 +131,13 @@ function ShirtPrint({src,original}){
   {!still&&<animateMotion path="M143 166 C143 133 185 114 224 114 S307 115 309 149 C312 190 274 213 228 214 S143 202 143 166Z" dur="94s" begin={(-phase*94)+'s'} repeatCount="indefinite" rotate="0"/>}
   <g transform={'translate('+(-x)+' '+(-y)+')'}><g className="aoba-spark" style={inkTiming(i)}>{ink(i+1)}</g></g>
  </g>)}
- {[[194,158],[211,153],[224,150],[229,171],[249,153]].map(([x,y],i)=>
-  <g key={x} transform={'translate('+x+' '+y+')'}><g className="aoba-glint" style={{animationDelay:(-i*1.3)+'s'}}>
-   <circle r="5" fill="url(#plankton)" opacity=".48"/><path fill="#fffcb1" d="M0 -2.6L.45 -.45 2.5 0 .45 .46 0 2.6 -.45 .46 -2.5 0 -.45 -.45Z"/>
-  </g></g>)}
- {original&&<path className="aoba-tide" fill="none" stroke="#fffca1" strokeLinecap="round" strokeWidth=".72" d="M161 169Q178 182 210 184Q232 192 262 167Q277 154 289 145"/>}
  {[0,1,2,3].map(i=><circle key={i} className="aoba-air" cx={165-i*3} cy="165" r={.6+i*.11} fill="none" stroke="#f5ed94" strokeWidth=".42" style={{animationDelay:-1.45*i+'s'}}/>)}
  </g>
  {[0,1,2].map(i=><path className="aoba-wave" key={i} fill="none" stroke="#71c6e2" strokeWidth=".55" style={{animationDelay:-i*3+'s'}} d={'M75 '+(212+3*i)+' q24 -5 48 0t48 0t48 0t48 0t48 0t48 0'}/>)}
  </svg>
 }
 export default function ListeningStar({expanded,stopPick}){
- const [original,showOriginal]=useState(false),[letter,showLetter]=useState(false)
+ const [paused,setPaused]=useState(false),[letter,showLetter]=useState(false)
  const [card,setCard]=useState(null),[sound,enable]=useState(false),[index,pick]=useState(0),[busy,wait]=useState(false),[err,fail]=useState(false)
  const [title,id]=tracks[index]
  const [pop,setPop]=useState(null),[blocked,setBlocked]=useState(false)
@@ -126,7 +148,7 @@ export default function ListeningStar({expanded,stopPick}){
    setPop(null)
    child?.close()
  }
- function close(){showLetter(false);showOriginal(false);enable(false);setCard(null);dock();setBlocked(false)}
+ function close(){showLetter(false);setPaused(false);enable(false);setCard(null);dock();setBlocked(false)}
  function detach(){
    const child=window.open('','_blank','popup,width=316,height=392')
    setBlocked(!child)
@@ -173,7 +195,7 @@ export default function ListeningStar({expanded,stopPick}){
  <header><strong>青葉市子 <span>Ichiko Aoba</span></strong><button type="button" className="aoba-pop" aria-label={pop?"Return to Paper":"Pop Out Player"} onClick={pop?dock:detach}>{pop?"Dock":"Pop out"}</button><button type="button" aria-label="Close Listening Card" onClick={close}>×</button></header>
 
  {blocked&&<small>Allow pop-ups for this newspaper to open the player.</small>}
- <button type="button" className="whale-scene" onClick={()=>showOriginal(v=>!v)} aria-label={original?"Show swimming whale":"Show original shirt print"} title={original?"Show swimming whale":"Show original shirt print"}><ShirtPrint src={card.print_webp} original={original}/></button>
+ <button type="button" className="whale-scene" onClick={()=>setPaused(v=>!v)} aria-label={paused?"Resume tail motion":"Pause tail motion"} title={paused?"Resume tail motion":"Pause tail motion"}><ShirtPrint src={card.print_webp} paused={paused}/></button>
  {card.pairNote&&<p className="aoba-note">{card.pairNote}</p>}
  {card.note&&<div className="whale-letter"><button type="button" aria-expanded={letter} onClick={()=>showLetter(v=>!v)}>{letter?"Fold letter":"A little letter"}</button>{letter&&<p className="aoba-note">{card.note}</p>}</div>}
  <div className="aoba-row"><span aria-live="polite">{title}</span><button type="button" onClick={()=>pick(n=>(n+1+Math.floor(Math.random()*(tracks.length-1)))%tracks.length)}>Shuffle</button></div>
