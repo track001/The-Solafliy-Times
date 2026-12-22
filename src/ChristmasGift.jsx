@@ -1,13 +1,14 @@
 import React from 'react';
-import {accountStorage,accountReady,getPrivateInvitation,requireAccount,getAccountSnapshot,subscribeAccount} from './accountStorage.js';
+import {accountReady,getPrivateInvitation,getAccountSnapshot,subscribeAccount,getInvitationRSVP,saveInvitationRSVP,invitationCalendarToken,signIn,returningInvitationOAuth,clearGoogleAccess} from './accountStorage.js';
 import './giftFeatures.css';
+import {createInvitationCalendarEvent} from './invitationCalendar.js';
 
 export default function ChristmasGift({open,setOpen}){
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);
  const [accepted,setAccepted]=React.useState(false),[data,setData]=React.useState(null),[state,setState]=React.useState('loading'),[attempt,retry]=React.useState(0),[saving,setSaving]=React.useState(false),[saveError,setSaveError]=React.useState('');
- const closeRef=React.useRef(null),cardRef=React.useRef(null),owner=auth.user?.id;
+ const closeRef=React.useRef(null),cardRef=React.useRef(null),resumed=React.useRef(false),busy=React.useRef(false),owner=auth.user?.id;
  React.useEffect(()=>{
-  if(!open)return;
+  if(!open||!data||state!=='ready')return;
   const previousOverflow=document.body.style.overflow;
   document.body.style.overflow='hidden';
   closeRef.current?.focus({preventScroll:true});
@@ -21,28 +22,51 @@ export default function ChristmasGift({open,setOpen}){
   };
   document.addEventListener('keydown',dismiss);
   return()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',dismiss);requestAnimationFrame(()=>{if(document.activeElement===document.body||!document.activeElement)document.querySelector('.christmas-circuit-spark')?.focus({preventScroll:true})})};
- },[open,setOpen]);
+ },[open,setOpen,data,state]);
  React.useEffect(()=>{
   let live=true;
-  setData(null);setState('loading');setSaveError('');setSaving(false);
+  setData(null);setAccepted(false);setState('loading');setSaveError('');setSaving(false);busy.current=false;
   if(!open||!owner||!accountReady())return;
-  setAccepted(accountStorage.getItem('solafliy:christmas-rsvp-final')==='yes');
-  getPrivateInvitation().then(payload=>{
+  getPrivateInvitation().then(async payload=>{
+   if(!payload){if(live)setOpen(false);return}
+   const rsvp=await getInvitationRSVP().catch(()=>null);
    if(live&&getAccountSnapshot().user?.id===owner&&accountReady()){
-    setData(payload);setState(payload?'ready':'unavailable');
+    setData(payload);setAccepted(!!rsvp);setState('ready');
    }
   }).catch(()=>{if(live)setState('error')});
   return()=>{live=false};
  },[open,owner,attempt]);
  async function accept(){
-  if(!requireAccount('private-content')||saving)return;
-  setSaving(true);setSaveError('');
-  const ok=await accountStorage.setItem('solafliy:christmas-rsvp-final','yes');
-  if(getAccountSnapshot().user?.id!==owner)return;
-  setSaving(false);
-  if(ok)setAccepted(true);else setSaveError('Unable to confirm your response. Please try again.');
+  if(!data?.canAccept||!data.calendar||!accountReady()||busy.current||accepted)return;
+  const current=getAccountSnapshot();
+  if(current.user?.id!==owner)return;
+  busy.current=true;setSaving(true);setSaveError('');
+  if(!current.googleCalendarWrite){
+   const result=await signIn(true,{returnToTab:true,calendarWrite:true});
+   if(result===false){busy.current=false;setSaving(false);setSaveError('Calendar authorization could not start. Try again.')}
+   return;
+  }
+  let token;
+  try{
+   token=await invitationCalendarToken();
+   const guard=()=>accountReady()&&getAccountSnapshot().user?.id===owner;
+   const id=await createInvitationCalendarEvent(data.calendar,token,guard);
+   if(!guard())return;
+   await saveInvitationRSVP(id);
+   if(guard())setAccepted(true);
+  }catch(e){
+   if(getAccountSnapshot().user?.id!==owner)return;
+   if(e.status===401){clearGoogleAccess(token);setSaveError('Calendar authorization expired. Accept again to reconnect Google.')}
+   else if(e.status===403){clearGoogleAccess(token);setSaveError('Google did not grant event creation permission or Camendar is not writable by this account. Check shared-calendar permissions and try again.')}
+   else setSaveError('The calendar event or response could not be confirmed. Try again; the same event will not be duplicated.');
+  }finally{if(getAccountSnapshot().user?.id===owner){busy.current=false;setSaving(false)}}
  }
- if(!open||!owner||!accountReady())return null;
+ React.useEffect(()=>{
+  if(returningInvitationOAuth&&!resumed.current&&open&&data?.canAccept&&auth.googleCalendarWrite&&!accepted&&state==='ready'){
+   resumed.current=true;void accept();
+  }
+ },[open,data,auth.googleCalendarWrite,accepted,state]);
+ if(!open||!owner||!accountReady()||!data||state!=='ready')return null;
  return <div role="dialog" aria-modal="true" aria-label="Private invitation" className="christmas-overlay" onClick={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
    <section ref={cardRef} className="panel christmas-card gift-compact">
     <div className="gift-landscape" aria-hidden="true" style={{backgroundImage:'linear-gradient(180deg,#26372fba,#26372fd9),url("'+import.meta.env.BASE_URL+'lantern-city.svg")'}}/>
@@ -73,7 +97,7 @@ export default function ChristmasGift({open,setOpen}){
     <details className="gift-chef"><summary>{data.chefTitle} <span>Why he matters</span></summary><p>{data.chefText} {Array.isArray(data.chefLinks)&&data.chefLinks.filter(link=>typeof link.url==='string'&&/^https:\/\//.test(link.url)).map(link=><React.Fragment key={link.url}> · <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></React.Fragment>)}</p></details>
     <div className="gift-footer">
      <h3 className="christmas-greeting">{data.greeting}</h3>
-     <button type="button" className="gift-accept" disabled={saving||accepted} onClick={accept}>{saving?'Saving…':accepted?'Accepted ♡':'Accept invitation ♡'}</button>
+     {data.canAccept?<button type="button" className="gift-accept" disabled={saving||accepted} onClick={accept}>{saving?'Saving to Camendar…':accepted?'Accepted ♡ · On Camendar':'Accept invitation ♡'}</button>:<span role="status">{accepted?'Accepted ♡ · On Camendar':'Awaiting Cameron’s response'}</span>}
      {saveError&&<p role="alert">{saveError}</p>}
     </div></>}
    </section>

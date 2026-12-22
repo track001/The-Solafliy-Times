@@ -374,13 +374,12 @@ def check_hidden_features(page, width):
     check_width(page, f"{width}px Michelin spotlight")
     spotlight.locator("summary").click()
 
-    page.get_by_role("button", name="D flip-flop").click()
-    prompt = page.get_by_role("dialog", name="Private feature")
-    expect(prompt).to_be_visible()
-    expect(prompt.get_by_text("Sign in with an approved Google account", exact=False)).to_be_visible()
+    spark=page.get_by_role("img", name="D flip-flop")
+    expect(spark).to_be_visible()
+    spark.click()
+    expect(page.get_by_role("dialog",name="Private invitation")).to_have_count(0)
+    expect(page.get_by_role("dialog",name="Private feature")).to_have_count(0)
     expect(page.locator(".gift-reservation")).to_have_count(0)
-    prompt.get_by_role("button", name="Not now").click()
-    expect(prompt).not_to_be_visible()
 
     # Reduced-motion mode intentionally starts with fireflies disabled. Opt in
     # through Appearance, just as a reader can, without changing OS preferences.
@@ -506,6 +505,7 @@ def check_private_invitation(browser, url, width, height):
         invitation=page.get_by_role("dialog",name="Private invitation")
         expect(invitation.locator(".gift-date")).to_have_text(payload["date"])
         assert len(reads)==1
+        expect(invitation.get_by_role("button",name="Accept invitation",exact=False)).to_have_count(0)
         expect(invitation.locator(".gift-message p").first).to_have_text(payload["message"][0])
         reservation=invitation.locator(".gift-reservation")
         expect(reservation.locator(".gift-reservation-details")).not_to_be_visible()
@@ -1403,7 +1403,7 @@ def main():
                         assert page.locator(".circuit-sparks svg").first.evaluate("el=>getComputedStyle(el).animationName")=="arc-light", "Electrical arc missing"
                         for symbol in page.locator(".engineering-footer .circuit-symbol").all():
                             symbol.hover()
-                            expect(symbol.locator(".circuit-label")).to_be_visible()
+                            expect(symbol.locator(".circuit-explanation")).to_be_visible()
                         page.evaluate("window.scrollTo(0,0)")
                         page.get_by_role("button",name="Appearance",exact=True).click()
                         page.get_by_role("checkbox",name="Fireflies",exact=True).uncheck()

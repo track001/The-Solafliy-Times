@@ -364,7 +364,7 @@ body:has(.briefing-companion.companion-lit) .companion-lantern{
 @media(max-width:719px){.gift-masthead{margin-top:0;padding:3px 0 8px;gap:8px}.gift-masthead .masthead-left{gap:8px!important}.gift-masthead .masthead-left>button[aria-pressed]{padding:8px 12px!important;min-height:44px!important;font-size:14px!important}.edition-app .edition-hero{padding:10px 0 14px}.edition-app .edition-hero h1{font-size:clamp(31px,8.5vw,52px)}.edition-app .edition-hero-compact h1{font-size:clamp(24px,6vw,34px)}.gift-quick-links a{min-height:36px}.desk-welcome{grid-template-columns:1fr;gap:12px}.desk-welcome .desk-login-note{margin:12px 0}.masthead-account{font-size:11px}.masthead-email{max-width:220px}}
 
 /* An occasional tiny electrical fault is the only visual clue. */
-.engineering-footer button.christmas-circuit-spark{position:relative;overflow:visible}
+.engineering-footer .christmas-circuit-spark{position:relative;overflow:visible}
 .circuit-sparks{position:absolute;inset:0;pointer-events:none}
 .circuit-sparks i{position:absolute;top:47%;left:65%;width:2px;height:7px;border-radius:2px;background:#fff0b2;box-shadow:0 0 5px #fbd57e;opacity:0;transform-origin:center;animation:circuit-fault-spark 10s linear infinite}
 .circuit-sparks i:nth-child(1){--spark-x:13px;--spark-y:-13px;--spark-r:45deg}
@@ -492,7 +492,7 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .circuit-symbol:is(:hover,:focus) .circuit-label{display:block}
 .circuit-symbol:first-child .circuit-label{left:0}
 .circuit-symbol:last-child .circuit-label{right:0}
-.engineering-footer button.christmas-circuit-spark{opacity:1;color:#ffec9b;filter:drop-shadow(0 0 5px #ffb747)}
+.engineering-footer .christmas-circuit-spark{opacity:1;color:#ffec9b;filter:drop-shadow(0 0 5px #ffb747)}
 .engineering-footer .circuit-sparks svg{position:absolute;inset:-6px -9px;width:60px;height:48px;color:#bcefff;filter:drop-shadow(0 0 3px #55caff)}
 @media(prefers-reduced-motion:no-preference){
  .engineering-footer .circuit-sparks i{animation-duration:2.7s;width:3px;height:10px;box-shadow:0 0 7px #ffe979}
@@ -506,3 +506,11 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
  .circuit-symbol:nth-child(2) .circuit-label{left:-12px}
  .circuit-symbol:nth-last-child(2) .circuit-label{right:-12px}
 }
+
+/* Circuit teaching cards: keyboard focus, touch focus, and pointer hover. */
+.engineering-footer .circuit-symbol{position:relative;overflow:visible}
+.engineering-footer .circuit-explanation{display:none;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(235px,calc(100vw - 28px));z-index:35;white-space:normal;text-align:left;font:12px/1.5 system-ui,sans-serif;border:1px solid #c5a96b88;border-radius:9px;padding:10px;background:#17212c;color:#f1e6d0;box-shadow:0 6px 20px #0009;pointer-events:none;filter:none}
+.engineering-footer .circuit-explanation strong{display:block;color:#ffe1a6;font-size:13px;margin-bottom:4px}
+.engineering-footer .circuit-symbol:hover .circuit-explanation,.engineering-footer .circuit-symbol:focus .circuit-explanation{display:block}
+@media(max-width:650px){.engineering-footer .circuit-explanation{position:fixed;left:50%;bottom:16px}.engineering-footer .circuit-symbol:is(:hover,:focus){filter:none}}
+.engineering-footer .circuit-symbol:is(:hover,:focus) .circuit-label{display:none}

@@ -10,7 +10,7 @@ const listeners=new Set();
 export const subscribeAccount=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 export const getAccountSnapshot=()=>snapshot;
 function publish(state,message=''){
- snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
+ snapshot={state,user:state==='signed-in'?{id:session?.user?.id,email:session?.user?.email}:null,diningOnly:state==='signed-in'&&diningOnly,googleCalendarWrite:state==='signed-in'&&!diningOnly&&session?.google_calendar_write===true&&!!session?.provider_token,googleConnected:state==='signed-in'&&!diningOnly&&session?.google_services===true&&!!session?.provider_token,message};
  for(const fn of listeners)fn();
 }
 function status(s){window.dispatchEvent(new CustomEvent('desk-status',{detail:s}))}
@@ -31,14 +31,15 @@ const proof=callback?readIntent(PKCE):null;
 const validProof=p=>!!p&&/^[A-Za-z0-9_-]{43}$/.test(p.verifier)&&['signin','connect','arcade','popup'].includes(p.mode);
 export const returningFromOAuth=!!oauthCode&&validProof(proof)&&!legacy;
 const googleConnectIntent=proof?.mode==='connect'&&validProof(proof)?proof:null;
+export const returningInvitationOAuth=returningFromOAuth&&!oauthError&&googleConnectIntent?.calendarWrite===true;
 export const returningAccountTab=returningFromOAuth||oauthError&&validProof(proof)?readIntent(ACCOUNT_RETURN)?.tab:null;
 export const returningFromWhiteboardOAuth=(()=>{try{const at=Number(sessionStorage.getItem(WHITEBOARD_RETURN));if(callback)clearIntent(WHITEBOARD_RETURN);return (returningFromOAuth||oauthError&&validProof(proof))&&at>0&&Date.now()-at<15*60*1000}catch{return false}})();
 export function signInForWhiteboard(){try{sessionStorage.setItem(WHITEBOARD_RETURN,String(Date.now()))}catch{}return signIn()}
 function stripCallback(){const clean=new URLSearchParams(location.search);for(const k of ['code','error','error_code','error_description','access_token','refresh_token','provider_token','provider_refresh_token'])clean.delete(k);history.replaceState(null,'',location.pathname+(clean.size?'?'+clean:''))}
 const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function createProof(mode,owner=null){const verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));return {at:Date.now(),mode,owner,verifier,challenge}}
-function authURL(p,connect=false){const params=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL,code_challenge:p.challenge,code_challenge_method:'s256'});if(connect){params.set('scopes',scopes+(p.travelDocs?' https://www.googleapis.com/auth/documents.readonly':''));params.set('prompt','consent')}return URL+'/auth/v1/authorize?'+params}
-async function exchangeCode(code,p){if(!validProof(p)||typeof code!=='string'||!code||code.length>512)throw Error('Invalid sign-in callback');const data=await raw('/auth/v1/token?grant_type=pkce','POST',{auth_code:code,code_verifier:p.verifier});if(!data?.access_token||!data?.refresh_token||expiry(data.access_token)<=Date.now())throw Error('Invalid sign-in response');const connected=p.mode==='connect'&&typeof data.provider_token==='string'&&!!data.provider_token;return {access_token:data.access_token,refresh_token:data.refresh_token,provider_token:connected?data.provider_token:null,google_services:connected}}
+function authURL(p,connect=false){const params=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL,code_challenge:p.challenge,code_challenge_method:'s256'});if(connect){params.set('scopes',scopes+(p.calendarWrite?' https://www.googleapis.com/auth/calendar.events':'')+(p.travelDocs?' https://www.googleapis.com/auth/documents.readonly':''));params.set('prompt','consent')}return URL+'/auth/v1/authorize?'+params}
+async function exchangeCode(code,p){if(!validProof(p)||typeof code!=='string'||!code||code.length>512)throw Error('Invalid sign-in callback');const data=await raw('/auth/v1/token?grant_type=pkce','POST',{auth_code:code,code_verifier:p.verifier});if(!data?.access_token||!data?.refresh_token||expiry(data.access_token)<=Date.now())throw Error('Invalid sign-in response');const connected=p.mode==='connect'&&typeof data.provider_token==='string'&&!!data.provider_token;return {access_token:data.access_token,refresh_token:data.refresh_token,provider_token:connected?data.provider_token:null,google_services:connected,google_calendar_write:connected&&p.calendarWrite===true}}
 const ARCADE_TAB=STORE+':arcade-tab';
 export function rememberArcadeTab(tab){try{sessionStorage.setItem(ARCADE_TAB,tab)}catch{}}
 const ARCADE_RESUME=STORE+':arcade-resume',ARCADE_POPUP=STORE+':arcade-popup';
@@ -92,11 +93,11 @@ async function adoptArcadeSession(next,owner,priorGeneration){
  if(generation!==epoch)throw Error('Session changed');
  session=verified;persist();publish('signed-in');schedule();
 }
-export async function signIn(connect=false,{returnToTab=false,travelDocs=false}={}){
+export async function signIn(connect=false,{returnToTab=false,travelDocs=false,calendarWrite=false}={}){
  clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN);clearIntent(PKCE);
  try{
   const optional=connect===true&&snapshot.state==='signed-in'&&!!snapshot.user?.id;
-  const p=await createProof(optional?'connect':'signin',optional?snapshot.user.id:null);if(optional&&travelDocs)p.travelDocs=true;
+  const p=await createProof(optional?'connect':'signin',optional?snapshot.user.id:null);if(optional&&travelDocs)p.travelDocs=true;if(optional&&calendarWrite)p.calendarWrite=true;
   sessionStorage.setItem(PKCE,JSON.stringify(p));
   if(returnToTab)sessionStorage.setItem(ACCOUNT_RETURN,JSON.stringify({at:Date.now(),tab:sessionStorage.getItem(ARCADE_TAB)||'Overview'}));
   location.assign(authURL(p,optional));
@@ -148,7 +149,7 @@ async function ensureSession(force=false){
  if(generation!==epoch)throw Error('Session changed');
  if(!data?.access_token||!data?.refresh_token||!data?.user?.id){clearAccount('Session could not be renewed. Sign in again.');throw Error('Invalid refresh response')}
  if(prior.user?.id&&prior.user.id!==data.user.id){clearAccount('Account changed. Sign in again.');throw Error('Account changed')}
- next={paperStart:prior.paperStart||Date.now(),access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,user:data.user};
+ next={paperStart:prior.paperStart||Date.now(),access_token:data.access_token,refresh_token:data.refresh_token,provider_token:session?.provider_token||null,google_services:session?.google_services===true,google_calendar_write:session?.google_calendar_write===true,user:data.user};
  session=next;persist();
  }
  if(snapshot.state==='signed-in')await verifyAccountMember(next.access_token);
@@ -173,7 +174,7 @@ async function request(path,method='GET',body){
  const generation=epoch,owner=snapshot.user?.id;
  const s=await ensureSession();
  if(generation!==epoch||!owner||owner!==s.user?.id)throw Error('Session changed');
- const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
+ const checked=async token=>{if(diningOnly&&path!=='/rest/v1/rpc/paper_competition_reader'&&!(method==='GET'&&path.startsWith('/rest/v1/newspaper_shared_competitions?'))&&!(method==='GET'&&(path==='/rest/v1/solafliy_private_invitation?select=payload'||path==='/rest/v1/solafliy_invitation_rsvp?select=calendar_event_id'))&&path!=='/rest/v1/paper_feedback'&&!path.startsWith('/rest/v1/newspaper_saved_dining_lists')&&!path.startsWith('/rest/v1/rpc/newspaper_saved_dining_access')&&!path.startsWith('/rest/v1/newspaper_climbing_list'))throw Error('This account has access to shared lists only.');const result=await raw(path,method,body,token);if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');return result};
  try{return await checked(s.access_token)}
  catch(e){
  if(generation!==epoch)throw Error('Session changed');
@@ -191,6 +192,20 @@ export async function getPrivateInvitation(){
  const rows=await request('/rest/v1/solafliy_private_invitation?select=payload');
  if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');
  return Array.isArray(rows)&&rows.length===1?rows[0].payload:null;
+}
+export async function getInvitationRSVP(){
+ const rows=await request('/rest/v1/solafliy_invitation_rsvp?select=calendar_event_id');
+ return Array.isArray(rows)&&rows.length===1?rows[0].calendar_event_id:null;
+}
+export async function saveInvitationRSVP(eventId){
+ try{await request('/rest/v1/solafliy_invitation_rsvp','POST',{calendar_event_id:eventId})}
+ catch(e){if(e.status!==409)throw e}
+ if(await getInvitationRSVP()!==eventId)throw Error('Calendar response could not be confirmed.');
+}
+export async function invitationCalendarToken(){
+ const s=await ensureSession();
+ if(!s.google_calendar_write||!s.provider_token)throw Error('Authorize calendar event creation to continue.');
+ return s.provider_token;
 }
 // The server resolves the two household roles and excludes the personal wishlist.
 export async function getGarageView(){
@@ -240,7 +255,7 @@ export const accountStorage={
  return queue;
  }};
 export async function googleAccessToken(){const s=await ensureSession();if(s.google_services!==true||!s.provider_token)throw Error('Connect Google Calendar and Tasks to continue.');return s.provider_token}
-export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null,google_services:false};persist();if(snapshot.state==='signed-in')publish('signed-in')}}
+export function clearGoogleAccess(token){if(session?.provider_token===token){session={...session,provider_token:null,google_services:false,google_calendar_write:false};persist();if(snapshot.state==='signed-in')publish('signed-in')}}
 export function disconnectGoogleServices(){
  if(session?.provider_token)clearGoogleAccess(session.provider_token);
 }
