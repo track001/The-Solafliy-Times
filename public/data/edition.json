@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T18:24:29.604333+00:00",
+  "updated": "2026-12-22T18:31:09.408748+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1884,6 +1884,24 @@
     ],
     "AI & Emerging Technology": [
       {
+        "title": "Bringing real-time security oversight to AI agents",
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "source": "Google DeepMind",
+        "date": "2026-12-22T14:02:46+00:00",
+        "lane": "",
+        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
+        "category": "AI & Emerging Technology",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Reliability and safety",
+          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
+          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
+          "question": "What failure case would you intentionally include in a test suite?"
+        }
+      },
+      {
         "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
         "url": "https://arxiv.org/abs/2612.29452",
         "source": "arXiv · Preprint",
@@ -1899,24 +1917,6 @@
           "evidence": "Across five benchmarks spanning mathematics, law, and medicine, a probe on Qwen3.5-9B's attention heads achieves a mean AUROC of 0.824 for detecting incorrect…",
           "context": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
           "question": "Which independent test would give you confidence in the reported result?"
-        }
-      },
-      {
-        "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-        "url": "https://openai.com/index/human-oversight-of-ai-research",
-        "source": "OpenAI",
-        "date": "2026-12-18T11:30:00+00:00",
-        "lane": "",
-        "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Reliability and safety",
-          "evidence": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
-          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
-          "question": "What failure case would you intentionally include in a test suite?"
         }
       },
       {
@@ -2278,10 +2278,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T18:24:30.774962+00:00",
+    "updated": "2026-12-22T18:31:10.327134+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T18:24:02.542464+00:00",
+  "chessNewsUpdated": "2026-12-22T18:30:41.607382+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
