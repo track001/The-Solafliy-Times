@@ -67,12 +67,12 @@
     "https://en.chessbase.com/post/speed-chess-ch-2026-round-of-16": [
       {
         "author": "",
-        "published": "2026-12-14T15:31:36+00:00",
+        "published": "2026-12-04T14:16:05+00:00",
         "source": "Chess.com Articles",
-        "subject": "Sindarov",
+        "subject": "Carlsen",
         "subtitle": "",
-        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
-        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
+        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
+        "url": "https://www.chess.com/article/view/chess-rating-is-important"
       },
       {
         "author": "Lichess",
@@ -303,15 +303,15 @@
         "url": "https://www.quantbeckman.com/p/backtesting-building-your-backtesting"
       }
     ],
-    "https://www.speedcubersdigest.com/p/ezra-hirschi-solves-62-of-64-cubes": [
+    "https://www.worldcubeassociation.org/posts": [
       {
-        "author": "Daniel Evans",
-        "published": "2026-12-14T20:23:05+00:00",
-        "source": "Speedcubing.org",
-        "subject": "Blindfolded cubing",
-        "subtitle": "",
-        "title": "Charlie Eggins Breaks 3×3 Blindfolded World Record with 13.95 Average!",
-        "url": "https://speedcubing.org/blogs/news/charlie-eggins-3x3-blindfolded-world-record-13-95"
+        "author": "John Eppley",
+        "published": "2026-12-21T08:10:49+00:00",
+        "source": "Speedcuber’s Digest",
+        "subject": "Speedcubing regulations",
+        "subtitle": "Wang’s 3.67 average matched Geng’s personal best. A penalty would drop it to 3.83, leaving Wang in first.",
+        "title": "Xuanyi Geng Calls on WCA to “Wake Up” Over Yiheng Wang’s Timer Stop",
+        "url": "https://www.speedcubersdigest.com/p/xuanyi-geng-calls-on-wca-to-wake"
       }
     ]
   }
