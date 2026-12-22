@@ -9,12 +9,12 @@ import './timmyCompanion.css';
 function TimmyQuilt({waking}){
  const svgRef=React.useRef(null);
  const folded="M82 21 C85 19 89 20 91 24 C94 26 95 31 94 34 C94 39 89 42 85 41 C82 42 78 40 78 38 C76 34 78 30 79 27 C79 24 80 22 82 21 C82 21 82 21 82 21 Z";
- const drape="M2 15 C9 11 21 11 34 10 C43 5 62 5 73 10 C85 11 94 12 96 17 C97 25 97 37 95 43 C80 45 68 44 52 44 C36 44 20 45 3 43 C1 38 1 22 2 15 Z";
+ const drape="M22 5 C34 3 44 6 54 10 C68 12 86 11 94 14 C98 21 97 37 95 42 C86 45 65 44 50 44 C33 44 18 46 2 45 C4 38 8 32 11 25 C15 18 16 11 22 5 Z";
  const toss="M24 9 C40 0 47 12 56 15 C69 25 71 4 83 13 C93 19 98 26 94 34 C90 42 81 42 73 38 C65 45 53 37 45 37 C34 33 22 35 22 26 C20 20 22 13 24 9 Z";
- const breath="M2 15 C9 11 21 11 34 9 C43 4 62 4 73 9 C85 11 94 12 96 17 C97 25 97 37 95 43 C80 45 68 44 52 44 C36 44 20 45 3 43 C1 38 1 22 2 15 Z";
- const hemFull="M3 16 C14 11 24 12 34 11 C45 6 62 6 73 11 C85 12 93 13 95 17";
- const hemFold="M82 22 C85 20 88 22 90 24 C92 26 93 28 93 30 C94 31 94 32 94 33";
- const hemToss="M25 11 C39 3 46 13 56 17 C67 24 73 7 83 14 C89 18 94 22 95 28";
+ const breath="M22 4 C34 2 44 5 54 9 C68 12 86 11 94 14 C98 21 97 37 95 42 C86 45 65 44 50 44 C33 44 18 46 2 45 C4 38 8 32 11 24 C15 17 16 10 22 4 Z";
+ const hemFull="M24 6 C20 10 17 18 14 25 C11 32 7 38 5 44 C5 44 5 44 5 44";
+ const hemFold="M83 22 C80 24 81 26 80 28 C79 32 78 36 80 38 C81 39 82 39 83 39";
+ const hemToss="M26 10 C24 15 22 21 24 26 C25 30 29 32 34 33 C37 34 40 34 44 36";
  const blend=(a,b,t)=>{const nums=b.match(/-?\d+(?:\.\d+)?/g).map(Number);let i=0;return a.replace(/-?\d+(?:\.\d+)?/g,n=>String(Math.round((Number(n)+(nums[i++]-Number(n))*t)*100)/100))};
  React.useLayoutEffect(()=>{
   const svg=svgRef.current;if(!svg)return;
@@ -28,10 +28,10 @@ function TimmyQuilt({waking}){
    if(!waking||x<1)frame=requestAnimationFrame(draw)
   };draw(start);return()=>cancelAnimationFrame(frame)
  },[waking]);
- return <svg ref={svgRef} className="timmy-blanket" viewBox="0 0 98 48" aria-hidden="true">
+ return <svg ref={svgRef} className="timmy-blanket" viewBox="0 0 98 48" preserveAspectRatio="none" aria-hidden="true">
  <defs><linearGradient id="timmy-cloth-tone" x1="0" x2=".2" y1="0" y2="1"><stop stopColor="#c9e0cd"/><stop offset=".43" stopColor="#92b6a2"/><stop offset="1" stopColor="#527f77"/></linearGradient><clipPath id="timmy-cloth-clip"><path className="timmy-quilt-clip-path" d={waking?drape:folded}/></clipPath></defs>
  <path className="timmy-quilt-silhouette" d={waking?drape:folded} fill="url(#timmy-cloth-tone)" stroke="#536d60" strokeWidth="1.2" strokeLinejoin="round"/>
- <g clipPath="url(#timmy-cloth-clip)"><path d="M17 11 Q21 25 17 44 M34 10 Q40 28 36 44 M73 10 Q68 27 72 44 M88 12 Q86 29 88 44" fill="none" stroke="#456e65" strokeWidth="6" opacity=".18"/><path d="M20 12 Q23 25 20 42 M37 11 Q43 27 40 43 M70 11 Q65 27 69 43 M90 12 Q88 27 90 43" fill="none" stroke="#c2cbb9" strokeWidth="2" opacity=".20"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#637e70" strokeWidth=".9" strokeDasharray="2 3" opacity=".35"/></g>
+ <g clipPath="url(#timmy-cloth-clip)"><path d="M17 11 Q21 25 17 44 M36 2 Q40 28 30 48 M73 7 Q68 27 72 48 M88 8 Q86 29 88 48" fill="none" stroke="#456e65" strokeWidth="6" opacity=".18"/><path d="M20 12 Q23 25 20 42 M39 2 Q43 27 34 48 M70 7 Q65 27 69 48 M90 8 Q88 27 90 48" fill="none" stroke="#c2cbb9" strokeWidth="2" opacity=".20"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#637e70" strokeWidth=".9" strokeDasharray="2 3" opacity=".35"/></g>
  <path className="timmy-quilt-hem" d={waking?hemFull:hemFold} fill="none" stroke="#dcead4" strokeWidth="3.5" strokeLinecap="round"/>
  </svg>
 }

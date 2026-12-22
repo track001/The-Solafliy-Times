@@ -128,4 +128,4 @@
 /* Matte, generously sized woven quilt, resting across the bed. */
 .timmy-blanket{width:115%;left:1%;bottom:0;filter:drop-shadow(0 2px 1px #22352b70);z-index:3}.timmy-quilt-hem{stroke:#687e6e;opacity:.65}
 
-.timmy-blanket{position:absolute;width:126%;height:48%;left:-13%;bottom:-1px;z-index:5;overflow:visible;pointer-events:none}.timmy-quilt-silhouette{opacity:1}.timmy-bed{z-index:0}.timmy-stage[data-action=sleep] .timmy-facing{z-index:1}.timmy-stage[data-action=sleep] .timmy-blanket{filter:drop-shadow(0 3px 2px #18262388)}.timmy-stage[data-action=wake] .timmy-blanket{animation:timmy-quilt-fade 1.5s linear both}
+.timmy-blanket{position:absolute;width:75%;height:92%;left:39%;bottom:-13%;z-index:5;overflow:visible;pointer-events:none}.timmy-quilt-silhouette{opacity:1}.timmy-bed{z-index:0}.timmy-stage[data-action=sleep] .timmy-facing{z-index:1}.timmy-stage[data-action=sleep] .timmy-blanket{filter:drop-shadow(0 3px 2px #18262388)}.timmy-stage[data-action=wake] .timmy-blanket{animation:timmy-quilt-fade 1.5s linear both}
