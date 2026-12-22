@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {profileFor} from '../src/janeStreetProfiles.js';
+const archive=JSON.parse(readFileSync(new URL('../public/data/jane-street-archive.json',import.meta.url)));
+test('reviewed editions each have a distinct blank worksheet, not a current-puzzle hint',()=>{const recent=archive.items.filter(x=>x.month>='2025-01'&&x.month<='2026-11');assert.equal(recent.length,23);for(const item of recent){assert.ok(profileFor(item));assert.equal(profileFor({...item,solutionUrl:null}),null)}assert.equal(profileFor(archive.items.find(x=>x.month==='2024-12')),null);assert.equal(profileFor({month:'2026-12',title:'Shadowboxing',solutionUrl:'fake'}),null);});

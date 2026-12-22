@@ -1045,7 +1045,7 @@ def main():
                                         first_sheet = workspace.get_by_role("checkbox", name=sheets[0]["label"], exact=True)
                                         first_sheet.uncheck()
                                         expect(first_sheet).not_to_be_checked()
-                                        expect(page.locator(".jsp-print-target [data-selection-print] .jsp-print-page")).to_have_count(len(sheets)-1)
+                                        expect(page.locator(".jsp-print-target [data-selection-print] .jsp-print-page")).to_have_count(0)
                                         first_sheet.check()
                                         if len(sheets) > 1:
                                             if workspace.get_by_role("button", name="Layer Sheets").count():

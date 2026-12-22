@@ -2,8 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {hintsFor, puzzleStatus, validPuzzle} from '../src/janeStreetHints.js';
 const data = {schema:1,title:'Shadowboxing',month:'2026-12',checkedAt:'2026-12-20',status:'verified',detectedAt:null};
-test('current puzzle gets reviewed prompts without an answer',()=>{
-  assert.equal(hintsFor(data).specific,true);
+test('current puzzle receives only general prompts',()=>{
+  assert.equal(hintsFor(data).specific,false);
   assert.equal(hintsFor(data).prompts.length,3);
   assert.equal(hintsFor({...data,month:'2027-01'}).specific,false);
   assert.equal(hintsFor({...data,title:'Other'}).specific,false);

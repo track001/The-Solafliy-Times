@@ -1,7 +1,7 @@
 export const officialLogo='https://www.janestreet.com/assets/logo-icon-9e6fdb3acda4d55b6bd69fdbd70de6ee35c1e766594753226b6b144866872951.png';
 export const safePdf = url => typeof url==='string' && /^https:\/\/www\.janestreet\.com\/static\/pdfs\/puzzles\/[A-Za-z0-9_-]+\.pdf$/i.test(url) && !/solution/i.test(url) ? url : null;
 const safeImage = url => typeof url==='string' && /^https:\/\/www\.janestreet\.com\/(?:puzzles|static\/img\/puzzles)\/[A-Za-z0-9_-]+\.(?:jpg|jpeg|png|webp)$/i.test(url) && !/solution/i.test(url) ? url : null;
-const localPath = path => typeof path==='string' && /^jane-street-sheets\/(?:page-\d+\.png|reference-\d+\.(?:jpg|jpeg|png|webp)|logo\.png)$/i.test(path);
+const localPath = path => typeof path==='string' && /^jane-street-sheets\/(?:20\d{2}-(?:0[1-9]|1[0-2])\/)?(?:page-\d+\.png|reference-\d+\.(?:jpg|jpeg|png|webp)|logo\.png)$/i.test(path);
 export function normalizeMaterial(data,puzzle) {
   if(data?.schema!==1 || data.month!==puzzle.month || data.title!==puzzle.title)return null;
   const normalizeList = input => Array.isArray(input) ? input.slice(0,12).filter(s=>s&&typeof s.id==='string'&&/^(?:page|reference)-\d+$/.test(s.id)&&localPath(s.path)&&s.path!=='jane-street-sheets/logo.png').map(s=>({id:s.id,label:s.id.startsWith('page-')?'Sheet '+s.id.split('-')[1]:'Original Image '+s.id.split('-')[1],path:s.path,source:safeImage(s.source)})) : [];

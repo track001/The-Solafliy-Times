@@ -4,6 +4,7 @@ The original PDF remains on Jane Street. Only current issue preview images are
 generated in the Pages artifact. This never downloads a solution or a leaderboard.
 """
 import json
+from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from pathlib import Path
 import re
@@ -13,7 +14,7 @@ import tempfile
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
 
-from .jane_street_puzzle import official_asset
+from .jane_street_puzzle import official_asset, puzzle_assets, read_page, normalize, Page
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public/data"
@@ -107,10 +108,46 @@ def build(puzzle, output, fetch=download, render=rasterize):
     print(f"Jane Street assets: {len(manifest['sheets'])} sheets; {len(manifest['photos'])} reference images")
     return manifest
 
+def archive_lab(item, output, fetch_page=read_page, build_assets=build):
+    """Use only the published puzzle page, never its solution."""
+    month = item.get("month", "")
+    url = item.get("puzzleUrl", "")
+    title = item.get("title", "")
+    if not re.fullmatch(r"20\d{2}-(?:0[1-9]|1[0-2])", month) or not re.fullmatch(r"https://www\.janestreet\.com/puzzles/[A-Za-z0-9_-]+-index/?", url):
+        return None
+    try:
+        html = fetch_page(url)
+        headings = [normalize(h) for h in Page(html).headings]
+        if not any(normalize(part) in headings for part in title.split(" / ")):
+            raise ValueError("Archive heading did not match")
+        dest = output / month
+        manifest = build_assets({"month":month,"title":title,"assets":puzzle_assets(html)}, dest)
+        for item in manifest["sheets"] + manifest["photos"]:
+            item["path"] = f"jane-street-sheets/{month}/" + Path(item["path"]).name
+        if manifest["logo"]:
+            manifest["logo"] = f"jane-street-sheets/{month}/logo.png"
+        return manifest
+    except (OSError, ValueError, HTTPException, subprocess.SubprocessError) as exc:
+        print("Archived puzzle preview unavailable:", month, type(exc).__name__)
+        return None
+
+def archive_labs(current, archive, output, data):
+    # Two years of published editions; older puzzles retain the original link
+    # and manual import desk. Rebuild on publication, never download solutions.
+    items = sorted((item for item in archive.get("items", []) if item.get("month", "") < current["month"]), key=lambda item:item["month"], reverse=True)[:23]
+    target = data / "jane-street-labs"
+    target.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for manifest in pool.map(lambda item:archive_lab(item, output), items):
+            if manifest:
+                (target / (manifest["month"] + ".json")).write_text(json.dumps(manifest, indent=2) + "\n")
+
 def main():
     puzzle = json.loads((DATA / "jane-street-puzzle.json").read_text())
     shared = build(puzzle, OUT)
     (DATA / "jane-street-sheets.json").write_text(json.dumps(shared, indent=2) + "\n")
+
+    archive_labs(puzzle, json.loads((DATA / "jane-street-archive.json").read_text()), OUT, DATA)
 
 if __name__ == "__main__":
     main()

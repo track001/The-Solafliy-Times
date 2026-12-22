@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from scripts.jane_street_puzzle import puzzle_assets, refresh, CURRENT, official_asset
-from scripts.jane_street_assets import build, LOGO
+from scripts.jane_street_assets import build, LOGO, archive_lab
 
 PDF = "https://www.janestreet.com/static/pdfs/puzzles/dec-2026.pdf"
 PHOTO = "https://www.janestreet.com/puzzles/shadowboxing.jpg"
@@ -60,3 +60,14 @@ class AssetsTest(unittest.TestCase):
             data=build({**PUZZLE,"assets":{"pdf":None,"images":[PHOTO]}},Path(tmp),fetch,render)
             self.assertEqual(len(data["sheets"]),1)
             self.assertFalse(data["photos"])
+
+    def test_archive_lab_keeps_month_scoped_assets_and_rejects_solution(self):
+        item = {"month":"2025-12","title":"Example","puzzleUrl":"https://www.janestreet.com/puzzles/example-index/"}
+        with tempfile.TemporaryDirectory() as tmp:
+            def fake_build(puzzle, path):
+                return build(puzzle,path,fetch,render)
+            html = '<h3>Example</h3><a href="'+PDF+'">PDF</a><img src="'+PHOTO+'">'
+            result = archive_lab(item,Path(tmp),lambda _:html,fake_build)
+            self.assertEqual(result["sheets"][0]["path"],"jane-street-sheets/2025-12/page-1.png")
+            self.assertTrue((Path(tmp)/"2025-12"/"page-1.png").exists())
+            self.assertIsNone(archive_lab({**item,"puzzleUrl":"https://www.janestreet.com/puzzles/example-solution/"},Path(tmp),lambda _:html,fake_build))
