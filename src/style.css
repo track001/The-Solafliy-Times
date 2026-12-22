@@ -628,3 +628,7 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .edition-app .compact-masthead .masthead-account{grid-column:2;margin-left:4px;width:calc(100% - 4px);padding-left:0}
 
 @media(max-width:719px){.edition-app .compact-masthead .masthead-primary-nav{align-self:start}}
+
+.edition-app footer p.muted:has(>a[href$="privacy.html"]){text-align:center;margin:10px auto;max-width:650px;line-height:1.7}
+.edition-app footer p.muted>a[href$="privacy.html"]{display:inline-flex;align-items:center;gap:6px;font:400 13px/1.7 "DM Sans",system-ui,sans-serif;color:#d98999;text-decoration:none;letter-spacing:normal;text-transform:none}
+.edition-app footer p.muted>a[href$="privacy.html"]:is(:hover,:focus-visible){color:#f0bdc7;text-decoration:underline}
