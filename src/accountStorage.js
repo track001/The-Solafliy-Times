@@ -406,4 +406,4 @@ for(const kind of ['pointerdown','keydown','wheel','touchstart','pointermove']){
 }
 window.addEventListener('focus',deadline)
 document.addEventListener('visibilitychange',deadline)
-setInterval(deadline,5000)
+const deadlineTimer=setInterval(deadline,5000);deadlineTimer?.unref?.()
