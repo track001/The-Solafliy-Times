@@ -8,15 +8,40 @@ import readerStyles from './ethicsWinterim.css?inline';
 import './toolbelt/toolbelt.css';
 import ExportShelf from './toolbelt/ExportShelf.jsx';
 const AssignmentPDFEditor=React.lazy(()=>import('./toolbelt/Documents.jsx').then(m=>({default:m.PDFStudio})));
+// Course Schedule from the Winterim 2027 ENGR 3040-OL1 & OL2 syllabus.
+// Each row is its own assignment, including separate discussion posts and readings.
+// The third entry is the old grouped checkbox index, used only for progress compatibility.
 const dates=[
-['2026-12-22','Checklist; Discussion 1 class profile; Discussions 2 and 3 initial posts'],
-['2026-12-26','Read chapters 1 and 2; Discussions 2 and 3; Case Study 1 preparation'],
-['2026-12-29','Discussions 4 and 5 initial posts'],
-['2027-01-02','Read chapter 3, sections 3.1–3.12; Case Study 1 and discussion 4; Individual Response 1 draft; Case Study 1 summary; Discussion 5'],
-['2027-01-05','Discussions 6 and 7 initial posts'],
-['2027-01-09','Read chapters 4 and 5; Discussion 6; Individual Response 1 final; Final research topic; Scenario; Discussion 7'],
-['2027-01-12','Discussion 8 initial post'],
-['2027-01-15','Read chapter 6, chapter 7 sections 7.1–7.3, and chapter 8; Discussion 8; Case Study 2; Individual Response 2 final; Final research paper']];
+ ['2026-12-22',[
+  ['1','Checklist',0],['1','Discussion 1 Class Profile',1],['2a','Discussion 2 Initial Post',2],['3a','Discussion 3 Initial Post',2]
+ ]],
+ ['2026-12-26',[
+  ['2','Read Chapter 1',0],['2','Discussion 2',1],['3','Read Chapter 2',0],['3','Discussion 3',1],['3','Case Study 1 Prep',2]
+ ]],
+ ['2026-12-29',[
+  ['4a','Discussion 4 Initial Post',0],['5a','Discussion 5 Initial Post',0]
+ ]],
+ ['2027-01-02',[
+  ['4','Read Chapter 3, Sections 3.1 - 3.7',0],['4','Case Study 1/Discussion 4',1],['4','Individual Response 1 Draft',2],
+  ['5','Read Chapter 3, Sections 3.8 - 3.12',0],['5','Case Study 1 Summary',3],['5','Discussion 5',4]
+ ]],
+ ['2027-01-05',[
+  ['6a','Discussion 6 Initial Post',0],['7a','Discussion 7 Initial Post',0]
+ ]],
+ ['2027-01-09',[
+  ['6','Read Chapter 4',0],['6','Discussion 6',1],['6','Individual Response 1 Final',2],['6','Final Research Topic',3],
+  ['7','Read Chapter 5',0],['7','Scenario',4],['7','Discussion 7',5]
+ ]],
+ ['2027-01-12',[
+  ['8a','Discussion 8 Initial Post',0]
+ ]],
+ ['2027-01-15',[
+  ['8','Read Chapter 6',0],['8','Discussion 8',1],['8','Case Study 2',2],['9','Read Chapter 7.1-7.3, Chapter 8',0],
+  ['9','Individual Response 2 Final',3],['9','Final Research Paper',4]
+ ]]
+];
+const assignmentId=(date,task)=>date+':assignment:'+task[0]+':'+task[1];
+const assignmentDone=(done,date,task)=>done[assignmentId(date,task)]??!!done[date+':'+task[2]];
 const key='solafliy:ethics-winterim-2027';
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const difference=(date,from)=>Math.round((Date.parse(date)-Date.parse(from))/86400000);
@@ -181,8 +206,8 @@ export default function EthicsWinterim(){
  useEffect(()=>{const timer=setInterval(()=>D(today()),60000);return()=>clearInterval(timer)},[]);
  useEffect(()=>{let active=true;R(null);if(owner)readEthicsResources().then(r=>{if(active)R({owner,data:r})}).catch(()=>{});return()=>{active=false}},[owner]);
  const left=Math.max(0,difference('2027-01-15',day)),spring=Math.max(0,difference('2027-01-19',day)),start='2026-12-21';
- async function check(id){const next={...done,[id]:!done[id]};if(await accountStorage.setItem(key,JSON.stringify(next))){C(next);E('')}else E('Could not save progress. Try again.')}
+ async function check(date,task){const id=assignmentId(date,task);const next={...done,[id]:!assignmentDone(done,date,task)};if(await accountStorage.setItem(key,JSON.stringify(next))){C(next);E('')}else E('Could not save progress. Try again.')}
  if(!owner)return <section className="panel"><h2>Engineering Ethics</h2><p>Sign in with your approved account to open the private course desk.</p><button onClick={()=>requireAccount()}>Sign in</button></section>;
- return <div className="ethics-desk"><header><small>UCCS · Winterim 2027 · OL1 / OL2 combined</small><h2>ENGR 3040 · Engineering Ethics</h2><p>December 21 to January 15 · Spring semester begins January 19</p></header><div className="winter-plan"><div>{resources?.note&&<section className="ethics-card ethics-note"><Heart size={19}/><p>{resources.note}</p></section>}<p>My favorite case study was the Ford Pinto. Love, Ti.</p><button className="go-read" onClick={()=>document.querySelector('.book-shell')?.scrollIntoView({block:'start'})}>Read Textbook</button></div><div><div className="ethics-calendar">{Array.from({length:30},(_,i)=>{const d=new Date(Date.UTC(2026,11,21+i)).toISOString().slice(0,10),event=dates.find(x=>x[0]===d);return <button key={d} disabled={!event} aria-label={nice(d)} aria-pressed={selected===d} onClick={()=>pick(selected===d?null:d)} data-today={d===day} data-due={!!event} data-spring={d==='2027-01-19'}><small>{nice(d).split(',')[0]}</small><strong>{Number(d.slice(-2))}</strong><span>{d==='2027-01-15'?'Due · End':event?'Due':d==='2027-01-19'?'Spring':''}</span></button>})}</div></div></div><div className="ethics-agenda">{dates.filter(([d])=>selected?d===selected:d===(dates.find(([date])=>date>=day)||dates.at(-1))[0]).map(([d,t])=><details key={d} open><summary>{nice(d)} · {t.split(';').length} items</summary>{t.split(';').map((task,i)=><label key={i}><input type="checkbox" checked={!!done[d+':'+i]} onChange={()=>check(d+':'+i)}/>{task.trim()}</label>)}</details>)}</div>{error&&<p role="alert">{error}</p>}<a href="https://canvas.uccs.edu/" target="_blank" rel="noreferrer">Open Canvas</a><details><summary>All Assignments</summary>{dates.map(([d,t])=><button key={d} onClick={()=>pick(d)}>{nice(d)} · {t.split(';').length} Tasks</button>)}</details><details><summary>Course Dates and Tab Settings</summary><Placement/><div className="ethics-counts"><div><strong>{left}</strong><span>Days until Winterim ends</span></div><div><strong>{spring}</strong><span>Days until spring begins</span></div><div><strong>3</strong><span>Full days between courses</span></div></div><progress value={Math.max(0,Math.min(26,difference(day,start)+1))} max="26" aria-label="Winterim course progress"/></details><details><summary>Course Resources</summary><p><strong>Ethics, Technology, and Engineering: An Introduction</strong><br/>Ibo van de Poel and Lambèr Royakkers · First edition, 2011 · ISBN 9781444330953. Same edition as Fall 2021.</p><p>A case study examines a real situation, stakeholders, ethical tradeoffs, and consequences. For each reading, identify the decision, affected people, obligations, alternatives, and your reasoning.</p>{resources?.guide&&<p><a href={resources.guide} target="_blank" rel="noreferrer">Original study guide and case-study worksheet</a></p>}{resources?.folder&&<a href={resources.folder} target="_blank" rel="noreferrer">Shared study resources folder</a>}{resources?.archive_folder&&<CourseArchive key={resources.archive_folder} folder={resources.archive_folder} note={resources.archive_note}/>}<p>Use original notes and study templates for preparation, not previous graded submissions.</p></details><details className="ethics-card" onToggle={e=>setEditorOpen(e.currentTarget.open)}><summary><strong>PDF assignment editor & export</strong></summary><p>Open an authorized assignment PDF to edit visible text, fill fields, annotate, sign, or export. Files stay in this browser unless you choose to save or share them.</p>{editorOpen&&<React.Suspense fallback={<p role="status">Opening PDF editor…</p>}><AssignmentPDFEditor/><ExportShelf workspace="ethics-pdf"/></React.Suspense>}</details><PdfReader/></div>
+ return <div className="ethics-desk"><header><small>UCCS · Winterim 2027 · OL1 / OL2 combined</small><h2>ENGR 3040 · Engineering Ethics</h2><p>December 21 to January 15 · Spring semester begins January 19</p></header><div className="winter-plan"><div>{resources?.note&&<section className="ethics-card ethics-note"><Heart size={19}/><p>{resources.note}</p></section>}<p>My favorite case study was the Ford Pinto. Love, Ti.</p><button className="go-read" onClick={()=>document.querySelector('.book-shell')?.scrollIntoView({block:'start'})}>Read Textbook</button></div><div><div className="ethics-calendar">{Array.from({length:30},(_,i)=>{const d=new Date(Date.UTC(2026,11,21+i)).toISOString().slice(0,10),event=dates.find(x=>x[0]===d);return <button key={d} disabled={!event} aria-label={nice(d)} aria-pressed={selected===d} onClick={()=>pick(selected===d?null:d)} data-today={d===day} data-due={!!event} data-spring={d==='2027-01-19'}><small>{nice(d).split(',')[0]}</small><strong>{Number(d.slice(-2))}</strong><span>{d==='2027-01-15'?'Due · End':event?'Due':d==='2027-01-19'?'Spring':''}</span></button>})}</div></div></div><div className="ethics-agenda">{dates.filter(([d])=>selected?d===selected:d===(dates.find(([date])=>date>=day)||dates.at(-1))[0]).map(([d,t])=><details key={d} open><summary>{nice(d)} · {t.length} items</summary>{t.map(task=><label key={assignmentId(d,task)}><input type="checkbox" checked={assignmentDone(done,d,task)} onChange={()=>check(d,task)}/><span>{task[1]} <small style={{fontSize:'11px',opacity:.8,marginLeft:6}}>Module {task[0]}</small></span></label>)}</details>)}</div>{error&&<p role="alert">{error}</p>}<a href="https://canvas.uccs.edu/" target="_blank" rel="noreferrer">Open Canvas</a><details><summary>All Assignments</summary>{dates.map(([d,t])=><button key={d} onClick={()=>pick(d)}>{nice(d)} · {t.length} Tasks</button>)}</details><details><summary>Course Dates and Tab Settings</summary><Placement/><div className="ethics-counts"><div><strong>{left}</strong><span>Days until Winterim ends</span></div><div><strong>{spring}</strong><span>Days until spring begins</span></div><div><strong>3</strong><span>Full days between courses</span></div></div><progress value={Math.max(0,Math.min(26,difference(day,start)+1))} max="26" aria-label="Winterim course progress"/></details><details><summary>Course Resources</summary><p><strong>Ethics, Technology, and Engineering: An Introduction</strong><br/>Ibo van de Poel and Lambèr Royakkers · First edition, 2011 · ISBN 9781444330953. Same edition as Fall 2021.</p><p>A case study examines a real situation, stakeholders, ethical tradeoffs, and consequences. For each reading, identify the decision, affected people, obligations, alternatives, and your reasoning.</p>{resources?.guide&&<p><a href={resources.guide} target="_blank" rel="noreferrer">Original study guide and case-study worksheet</a></p>}{resources?.folder&&<a href={resources.folder} target="_blank" rel="noreferrer">Shared study resources folder</a>}{resources?.archive_folder&&<CourseArchive key={resources.archive_folder} folder={resources.archive_folder} note={resources.archive_note}/>}<p>Use original notes and study templates for preparation, not previous graded submissions.</p></details><details className="ethics-card" onToggle={e=>setEditorOpen(e.currentTarget.open)}><summary><strong>PDF assignment editor & export</strong></summary><p>Open an authorized assignment PDF to edit visible text, fill fields, annotate, sign, or export. Files stay in this browser unless you choose to save or share them.</p>{editorOpen&&<React.Suspense fallback={<p role="status">Opening PDF editor…</p>}><AssignmentPDFEditor/><ExportShelf workspace="ethics-pdf"/></React.Suspense>}</details><PdfReader/></div>
 }
 
