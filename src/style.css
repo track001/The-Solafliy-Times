@@ -493,7 +493,7 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .circuit-symbol:first-child .circuit-label{left:0}
 .circuit-symbol:last-child .circuit-label{right:0}
 .engineering-footer .christmas-circuit-spark{--circuit-spark-glow:#ffb747;opacity:1;color:#ffec9b;filter:drop-shadow(0 0 5px var(--circuit-spark-glow))}
-.engineering-footer .circuit-sparks svg{position:absolute;inset:-6px -9px;width:60px;height:48px;color:inherit;filter:drop-shadow(0 0 3px var(--circuit-spark-glow))}
+.engineering-footer .circuit-sparks svg{position:absolute;inset:-6px -9px;width:60px;height:48px;color:#ffd29a;filter:drop-shadow(0 0 3px var(--circuit-spark-glow))}
 @media(prefers-reduced-motion:no-preference){
  .engineering-footer .circuit-sparks i{animation-duration:2.7s;width:3px;height:10px;box-shadow:0 0 7px var(--circuit-spark-glow)}
  .engineering-footer .circuit-sparks svg{animation:arc-light 3.1s ease-out infinite}
@@ -514,3 +514,9 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .engineering-footer .circuit-symbol:hover .circuit-explanation,.engineering-footer .circuit-symbol:focus .circuit-explanation{display:block}
 @media(max-width:650px){.engineering-footer .circuit-explanation{position:fixed;left:50%;bottom:16px}.engineering-footer .circuit-symbol:is(:hover,:focus){filter:none}}
 .engineering-footer .circuit-symbol:is(:hover,:focus) .circuit-label{display:none}
+
+/* Compact instructional guidance matches the page's small supporting text. */
+.edition-app details.section-guide,.edition-app details.section-guide :is(p,h3,h4,summary,a,li,small){font-size:13px!important;line-height:1.5!important}
+.edition-app details.section-guide :is(h3,h4){margin:8px 0 3px!important;font-weight:650}
+.edition-app details.section-guide p{margin:3px 0 8px!important}
+.edition-app details.section-guide details{padding:6px 8px!important;margin:6px 0 2px!important}
