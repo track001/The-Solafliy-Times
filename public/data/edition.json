@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T17:31:53.595587+00:00",
+  "updated": "2026-12-22T17:38:35.013205+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1572,6 +1572,13 @@
     ],
     "Gaming": [
       {
+        "title": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist - Polygon.com",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xcnRONEpROUwzZ1RpeFZKRTk4MmdjX29JSGRuNW9heVBaZ0pkWnFuRmJRUm10Y0pZUGFSYmRKa2kwSFowcloyRGsyWVdmWkF2d1V1U3U2clBfTjFwbEdhdXd3czlrb0dMNkRnc2FGUGR3Mko4cE9CUVg5TQ?oc=5",
+        "source": "Polygon.com",
+        "game": "Rocket League",
+        "date": "2026-12-20T21:03:51+00:00"
+      },
+      {
         "title": "The ultimate list of all Rocket League crossovers (2026, updated) - Esports.gg",
         "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkTjN1ellwYlJOSnNHZ0s3cUdKdWQtZk4wLTctdUhLNlphWW9MbmN5S1pwS3JQYlRTTk9UVlJaMTNkazBiRWhCYUhHM0EweC1rX213bjBmVWdnRUpVNHJiLXNHOU9RX01ybURvYkVIaEhSZFFuUE5STzhWc1NFZw?oc=5",
         "source": "Esports.gg",
@@ -2232,10 +2239,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T17:31:54.483916+00:00",
+    "updated": "2026-12-22T17:38:36.825342+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T17:31:26.066995+00:00",
+  "chessNewsUpdated": "2026-12-22T17:38:05.365568+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
