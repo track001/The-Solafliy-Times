@@ -97,3 +97,11 @@ export async function loadModelCatalog(make,year){
 }
 
 export function epaSpecRows(spec){const electric=String(spec.atvType||spec.atvtype||'').toUpperCase()==='EV'||String(spec.fuelType1||spec.fuelType||'').toLowerCase()==='electricity';const unit=electric?'MPGe':'MPG';return [['City '+unit,spec.city08],['Highway '+unit,spec.highway08],['Combined '+unit,spec.comb08],['Fuel',spec.fuelType],...(electric?[['EPA estimated range (mi)',Number(spec.range)>0?spec.range:null],['Electricity use (kWh/100 mi)',Number(spec.combE)>0?spec.combE:null],['Electric motor',spec.evMotor]]:[['Engine displacement (L)',spec.displ],['Cylinders',spec.cylinders]]),['Drive',spec.drive],['Transmission',spec.trany]].filter(([,x])=>x!==undefined&&x!==null&&x!=='')}
+
+export const GARAGE_VEHICLES_KEY='solafliy:garage-vehicles-v1';
+export function parseVehicleList(input){
+ try{const a=typeof input==='string'?JSON.parse(input):input;if(!Array.isArray(a))return [];
+ return a.filter(x=>x&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=100).map(x=>Object.fromEntries(['id','title','year','make','model','trim'].map(k=>[k,typeof x[k]==='string'?x[k].slice(0,160):''])));
+ }catch{return []}
+}
+export function mergeVehicles(seeds,saved){const map=new Map();for(const x of [...parseVehicleList(seeds),...parseVehicleList(saved)])map.set(x.id,x);return [...map.values()]}
