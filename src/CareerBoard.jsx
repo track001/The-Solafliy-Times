@@ -1,3 +1,5 @@
+import {CareerPreferences,useCareerOwner,savedProfile} from './CareerPreferences.jsx'
+import {personalize} from './careerPreferences.js'
 import {JobApplicationBadge} from './JobApplicationEditor.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
 import React,{useState} from 'react';
@@ -8,7 +10,7 @@ function Icon({name,size=14}){
 }
 export function JobCard({job,rank,saved,toggle,region='All'}){
  const pay=jobPay(job,region),timing=studentTiming(job),f=fitOf(job),id=savedJobId(job,saved),active=!!saved[id],priority=timing.status==='mismatch'?'Eligibility mismatch':rank<=3&&f.band==='recommended'&&timing.status==='aligned'?'Apply first':f.band==='recommended'?'Strong match':f.band==='stretch'?'Stretch · lower priority':'Verify fit';
- return <article className="career-card"><div className="career-card-head"><div><div className="career-rank" data-high={rank<=3&&f.band==='recommended'&&timing.status==='aligned'}><b>{String(rank).padStart(2,'0')}</b><span style={{color:timing.status==='mismatch'?'#efaa9a':f.color}}>{priority}</span></div><h3>{displayTitle(job.title)}</h3><p className="career-company">{job.company}</p></div><button type="button" className="career-star" aria-pressed={active} aria-label={(active?'Remove saved job: ':'Save job: ')+job.title} onClick={()=>toggle(id,{...job,kind:'job'})}>{active?'★':'☆'}</button></div>
+ return <article className="career-card"><div className="career-card-head"><div><div className="career-rank" data-high={rank<=3&&f.band==='recommended'&&timing.status==='aligned'}><b>{String(rank).padStart(2,'0')}</b><span style={{color:timing.status==='mismatch'?'#efaa9a':f.color}}>{priority}</span></div><h3>{displayTitle(job.title)}</h3><p className="career-company">{job.company}</p>{job.preferenceReason&&<small className="career-match">{job.preferenceReason}</small>}</div><button type="button" className="career-star" aria-pressed={active} aria-label={(active?'Remove saved job: ':'Save job: ')+job.title} onClick={()=>toggle(id,{...job,kind:'job'})}>{active?'★':'☆'}</button></div>
  <p className="career-location"><Icon name="pin"/>{locationLabel(job,region)}</p><p className="career-student-timing" data-status={timing.status}>{timing.label}</p>{pay.kind==='listed'?<p className="career-pay">{pay.label}</p>:<details className="career-pay-estimate compact-disclosure"><summary><span>{pay.label}</span><small>Market estimate</small></summary><p>{displayProse(pay.reason)}</p>{pay.sources?.map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label} <Icon name="external" size={11}/></a>)}</details>}
  <div className="career-tags"><span>{specialty(job)}</span><span>{stageOf(job)}</span>{job.workplace&&job.workplace!=='Not specified'&&<span>{job.workplace}</span>}{(job.skills||[]).slice(0,2).map(s=><span key={s}>{s}</span>)}</div>
  {job.deadline&&<p className="career-deadline">Apply by {job.deadline}</p>}
@@ -38,10 +40,18 @@ function BoardLinks({region,track,stage,query}){
  ['LinkedIn','https://www.linkedin.com/jobs/search/?keywords='+q+'&location='+l],['Indeed','https://www.indeed.com/jobs?q='+q+'&l='+l],['Glassdoor','https://www.glassdoor.com/Job/jobs.htm?sc.keyword='+q+'&locKeyword='+l],['Handshake','https://app.joinhandshake.com/stu/postings'],['ClearanceJobs','https://www.clearancejobs.com/jobs?keywords='+q+'&location='+l],['ZipRecruiter','https://www.ziprecruiter.com/jobs-search?search='+q+'&location='+l],['USAJOBS','https://www.usajobs.gov/Search/Results?k='+q+'&l='+l],['Adzuna','https://www.adzuna.com/search?q='+q+'&where='+l]
  ]}/>
 }
-export default function CareerBoard({career,saved={},toggle}){
+export default function CareerBoard(props){
+ const owner=useCareerOwner()
+ return <PersonalBoard key={owner||'guest'} {...props} owner={owner}/>
+}
+function PersonalBoard({owner,career,saved={},toggle}){
+ const [profile,apply]=useState(()=>owner?savedProfile():null),[paused,pause]=useState(false)
+ const personalizeList=(jobs,savedView)=>personalize(jobs,paused?null:profile,specialty,savedView)
+
  const [view,V]=useState('location'),[region,R]=useState('COS'),[track,T]=useState('All specialties'),[stage,S]=useState('All stages'),[query,Q]=useState(''),[savedOnly,Z]=useState(false);
- const ranked=rankJobs(career?.jobs),groups=careerGroups(ranked,{view,region,track,stage,query,savedOnly,saved});
+ const ranked=personalizeList(rankJobs(career?.jobs),savedOnly),groups=careerGroups(ranked,{view,region,track,stage,query,savedOnly,saved});
  return <section className="career-board"><div><h2>Career opportunities</h2><p className="muted">Student-compatible internships, co-ops and 2027 graduate engineering pathways. Colorado Springs is the first priority; Denver Metro is an intermediate option, followed by Seattle / Bellevue and Chicago Metro. On-site and hybrid engineering roles only.</p><p className="career-collection muted">{career?.updated?'Last collection: '+new Date(career.updated).toLocaleDateString('en-US',{timeZone:'America/Denver'})+' · '+career.checked+'/'+career.total+' employer queries reached':'Awaiting employer board collection.'}</p></div>
+ {owner&&<CareerPreferences owner={owner} profile={profile} apply={apply} paused={paused} pause={pause}/>}
  <div className="career-controls" aria-label="Group opportunities"><button aria-pressed={view==='location'} onClick={()=>V('location')}>By location</button><button aria-pressed={view==='specialty'} onClick={()=>V('specialty')}>By specialty</button></div>
  <div className="career-controls">{[...REGIONS,['All','All locations']].map(([key,name])=><button key={key} aria-pressed={region===key} onClick={()=>R(key)}>{name}</button>)}</div>
  <div className="career-controls career-filters"><select value={track} aria-label="Engineering specialty" onChange={e=>T(e.target.value)}>{['All specialties',...TRACKS].map(t=><option key={t}>{t}</option>)}</select><select value={stage} aria-label="Career stage" onChange={e=>S(e.target.value)}>{['All stages',...STAGES].map(t=><option key={t}>{t}</option>)}</select><input value={query} aria-label="Search career opportunities" placeholder="Company, role, skill…" onChange={e=>Q(e.target.value)}/><button aria-pressed={savedOnly} onClick={()=>Z(x=>!x)}>☆ Saved only</button></div>
