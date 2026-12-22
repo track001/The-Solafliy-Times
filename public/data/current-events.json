@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T14:06:17.636104+00:00",
+  "updated": "2026-12-22T14:13:03.204109+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -26,7 +26,7 @@
       "title": "Top Democrat says a US invasion of Cuba would be an 'invitation to disaster'",
       "summary": "Military action, which some believe may happen soon, could lead to a costly occupation, the incoming chairman of the Senate Armed Services Committee tells the…",
       "source": "BBC",
-      "published": "2026-12-22T13:29:59+00:00",
+      "published": "2026-12-22T14:06:08+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckddd7d41nljo?at_medium=RSS&at_campaign=rss",
       "responses": []
     },
@@ -41,5 +41,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T14:06:17.636104+00:00"
+  "attemptedAt": "2026-12-22T14:13:03.204109+00:00"
 }
