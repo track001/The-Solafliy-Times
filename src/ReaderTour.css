@@ -19,3 +19,12 @@ dialog.sol-tour button:not(:disabled):is(:hover,:focus-visible){box-shadow:0 0 1
 .st-dots{display:flex;gap:5px}.st-dots i{width:6px;height:6px;background:#526574;border-radius:8px}.st-dots i[data-current=true]{width:17px;background:var(--tour-color)}
 @media(max-width:385px){.sol-tour .st-controls,.sol-tour .st-top{padding-inline:9px}.st-dots{gap:3px}.sol-tour .st-copy{min-height:0}.sol-tour .st-scene{gap:4px}.sol-tour .st-scene span{padding:7px}}
 @media(max-height:540px){.sol-tour .st-scene,.sol-tour .st-night{display:none}.sol-tour .st-copy{min-height:0;padding-top:0}}
+
+.sol-tour .st-sign{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 20px;max-width:92%;width:330px}
+.st-sign>img{width:21%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 18px #fac88c45}
+.st-sign span{width:52%;aspect-ratio:2.05;overflow:hidden;mix-blend-mode:screen}
+.st-sign span img{display:block;width:165%;max-width:none;transform:translate(-18%,-39%);filter:invert(1)}
+.st-sign span:last-child{width:13%;aspect-ratio:.92;background:#ffabad;filter:drop-shadow(0 0 1px #ffa1a144)}
+.st-sign span:last-child img{width:290%;transform:translate(-25%,-15%);mix-blend-mode:multiply;filter:invert(1) contrast(1.45)}
+.sol-tour .st-by{color:#ffe0ac;text-align:center;font:italic 1.25rem Georgia,serif}
+@media(max-width:365px){.sol-tour .st-dots{display:none}.sol-tour .st-copy p{font-size:.9rem}}

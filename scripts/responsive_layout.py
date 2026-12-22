@@ -779,7 +779,7 @@ def check_auth_navigation(browser, url):
             tour=page.get_by_role("dialog",name="Newspaper tour")
             expect(tour).to_be_visible()
             tour.get_by_role("button",name="Next",exact=True).click()
-            expect(tour).to_contain_text("2 of 5")
+            expect(tour).to_contain_text("2 of 7")
             tour.get_by_role("button",name="Skip tour").click()
             expect(tour).to_have_count(0)
         check_width(page, "390px after simulated secure sign-in")
