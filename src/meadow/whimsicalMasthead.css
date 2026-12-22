@@ -1,0 +1,166 @@
+/* Small ornaments, drawn in CSS. No downloads or sound. */
+.ti-masthead-brief{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
+.ti-storybook-lamp{width:24px;height:50px;position:relative;display:block;flex:0 0 24px;pointer-events:none;user-select:none;isolation:isolate}
+.ti-storybook-lamp>span{position:absolute;display:block}
+.ti-lamp-halo{top:-8px;left:-10px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#ffd78d3d 0%,#f4ab5320 25%,#e7a65e09 50%,transparent 72%)}
+.ti-lamp-finial{top:0;left:10px;width:4px;height:5px;background:#675d59;clip-path:polygon(50% 0,100% 65%,80% 100%,20% 100%,0 65%)}
+.ti-lamp-roof{top:4px;left:3px;width:18px;height:8px;background:linear-gradient(148deg,#77716b 0%,#302a2b 45%,#211e23 80%);clip-path:polygon(50% 0,69% 24%,82% 67%,100% 86%,100% 100%,0 100%,0 86%,18% 67%,31% 24%);z-index:3}
+.ti-lamp-glass{top:11px;left:5px;width:14px;height:13px;background:linear-gradient(90deg,#30272a 0 12%,#daa55e 13% 21%,#ffdb94 22% 44%,#4e3b2c 45% 54%,#f1bd73 55% 81%,#322831 83%);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);z-index:2}
+.ti-lamp-glass i{position:absolute;inset:1px 3px;background:radial-gradient(ellipse at 50% 45%,#fff2cc86,transparent 65%)}
+.ti-lamp-collar{top:23px;left:8px;width:8px;height:4px;background:#4b4140;border-radius:1px 1px 4px 4px;z-index:4}
+.ti-lamp-post{top:25px;left:10px;width:4px;height:21px;background:linear-gradient(90deg,#29252a,#6d625c 34%,#30292b 60%,#242025);border-radius:1px}
+.ti-lamp-base{bottom:1px;left:7px;width:10px;height:5px;background:linear-gradient(130deg,#73685f,#30292d 70%);clip-path:polygon(30% 0,70% 0,80% 62%,100% 100%,0 100%,20% 62%)}
+
+/* The narrow pasture occupies the same lane as the previous procession. */
+.ti-sheep-track{position:relative;height:38px;overflow:hidden;pointer-events:none;user-select:none;margin:0 0 2px;contain:layout paint;background:linear-gradient(to bottom,transparent calc(100% - 5px),#d9ba9c30 calc(100% - 5px),#d9ba9c30 calc(100% - 4px),transparent calc(100% - 4px))}
+.ti-sheep-wander{--wool:#f4e9d6;--wool-shade:#bdb3a7;--face:#5c555a;--sheep-scale:1;position:absolute;width:31px;height:22px;opacity:.96;transition:left var(--walk-duration) linear,bottom var(--walk-duration) ease-in-out;transform-origin:50% 100%;transform:scale(var(--sheep-scale))}
+.ti-sheep-1{--wool:#e3d1b2;--wool-shade:#a99b87;--face:#514c50;--sheep-scale:.91}
+.ti-sheep-2{--wool:#f4eee1;--wool-shade:#b6aea4;--face:#655d60;--sheep-scale:.84}
+.ti-sheep{position:absolute;inset:0;display:block;transform:scaleX(var(--face-direction));transform-origin:50% 100%}
+.ti-sheep>span{position:absolute;display:block}
+.ti-sheep-shadow{position:absolute;left:3px;right:2px;height:2px;bottom:0;border-radius:50%;background:#13111b66}
+.ti-sheep-wool{left:3px;top:1px;width:23px;height:15px;border-radius:48% 52% 42% 45%;background:radial-gradient(circle at 17% 39%,#fff7e98a 0 14%,transparent 17%),radial-gradient(circle at 48% 24%,#fff9ea86 0 15%,transparent 17%),radial-gradient(circle at 75% 42%,#fff6e76d 0 14%,transparent 17%),linear-gradient(150deg,var(--wool) 22%,var(--wool) 57%,var(--wool-shade) 100%);box-shadow:inset 0 -1px 0 #64584945,0 0 0 .5px #51465288;transform-origin:50% 65%}
+.ti-sheep-wool i{position:absolute;left:5px;top:-1px;width:12px;height:5px;background:var(--wool);border-radius:60% 60% 35% 35%;box-shadow:4px 3px 0 -1px var(--wool)}
+.ti-sheep-tail{width:5px;height:6px;left:0;top:8px;border-radius:70% 38% 65% 70%;transform:rotate(22deg);background:var(--wool-shade)}
+.ti-sheep-head{right:0;top:4px;width:13px;height:11px;transform-origin:3px 4px;transition:transform .5s ease}
+.ti-sheep-face{position:absolute;right:0;top:1px;width:10px;height:10px;border-radius:48% 48% 52% 52%;background:linear-gradient(145deg,#878080,var(--face) 55%);transform:rotate(9deg);box-shadow:0 0 0 .5px #352f39}
+.ti-sheep-face i{position:absolute;top:2px;right:2px;width:2px;height:2px;border-radius:50%;background:#fff4df;box-shadow:0 0 0 .45px #24202c}
+.ti-sheep-ear{position:absolute;top:0;right:6px;width:5px;height:3px;background:var(--face);border-radius:50% 50% 50% 30%;transform:rotate(25deg)}
+.ti-sheep-leg{bottom:1px;height:7px;width:2px;border-radius:0 0 2px 2px;background:linear-gradient(#797071,#4a4149 75%);transform-origin:50% 10%;transform:rotate(0)}
+.ti-sheep-leg-a{left:7px}.ti-sheep-leg-b{left:11px}.ti-sheep-leg-c{left:20px}.ti-sheep-leg-d{left:24px}
+.is-walking .ti-sheep-leg{animation:ti-sheep-step .94s ease-in-out infinite}
+.is-walking .ti-sheep-leg-b,.is-walking .ti-sheep-leg-c{animation-delay:-.47s}
+.is-walking .ti-sheep-wool{animation:ti-sheep-bob .94s ease-in-out infinite}
+.is-grazing .ti-sheep-head{transform:translate(0,5px) rotate(34deg);animation:ti-sheep-nibble 1.9s ease-in-out .55s infinite}
+.is-grazing .ti-sheep-tail{animation:ti-sheep-tail 3.4s ease-in-out infinite}
+@keyframes ti-sheep-step{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}}
+@keyframes ti-sheep-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.8px)}}
+@keyframes ti-sheep-nibble{0%,100%{transform:translate(0,5px) rotate(34deg)}50%{transform:translate(0,5.8px) rotate(40deg)}}
+@keyframes ti-sheep-tail{0%,85%,100%{transform:rotate(22deg)}92%{transform:rotate(-10deg)}}
+
+/* Sparse, quiet winter weather that never intercepts clicks. */
+.ti-snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;z-index:5}
+.ti-snowfall i{position:absolute;top:-5px;width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#fff8ee;opacity:var(--flake-opacity);animation:ti-snow-drift var(--fall-time) linear var(--fall-delay) infinite}
+@keyframes ti-snow-drift{from{transform:translate3d(0,-6px,0)}45%{transform:translate3d(var(--drift),45vh,0)}to{transform:translate3d(0,calc(100vh + 10px),0)}}
+@media(max-width:650px){.ti-masthead-brief{gap:4px}.ti-storybook-lamp{transform:scale(.92);transform-origin:left center;flex-basis:22px}.ti-snowfall i:nth-child(n+21){display:none}}
+@media(prefers-reduced-motion:reduce){.ti-sheep-wander,.ti-sheep-head{transition:none}.ti-sheep-leg,.ti-sheep-wool,.ti-sheep-head,.ti-sheep-tail{animation:none!important}.ti-snowfall{display:none}}
+
+/* Nordic Christmas knits dress the sheep only in snowfall. The wool remains visible around each little sweater. */
+.ti-sheep-wander{z-index:1}
+.ti-sheep-0{--knit:#a94246;--knit-shadow:#6c292f;--knit-pattern:#f6dcbd}
+.ti-sheep-1{--knit:#477559;--knit-shadow:#284c3a;--knit-pattern:#f6e2bd}
+.ti-sheep-2{--knit:#a33e50;--knit-shadow:#76283b;--knit-pattern:#e7d6b3}
+.ti-sheep-sweater{position:absolute;display:block;left:3px;top:0;width:17px;height:14px;border-radius:5px 5px 4px 4px;box-shadow:inset 0 -1px 0 var(--knit-shadow),0 .25px .5px #20161f99;background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 2px),linear-gradient(to bottom,var(--knit-shadow) 0 1px,var(--knit) 1px 3px,var(--knit-pattern) 3px 4px,var(--knit) 4px 10px,var(--knit-pattern) 10px 11px,var(--knit) 11px 13px,var(--knit-shadow) 13px);}
+.ti-sheep-sweater::before{content:'';position:absolute;top:5px;left:3px;width:11px;height:4px;background:repeating-linear-gradient(90deg,transparent 0 1px,var(--knit-pattern) 1px 2px,transparent 2px 4px);clip-path:polygon(0 50%,18% 0,36% 50%,54% 0,72% 50%,90% 0,100% 50%,90% 100%,72% 50%,54% 100%,36% 50%,18% 100%);}
+.ti-sheep-sweater::after{content:'';position:absolute;top:0;right:0;width:2px;height:14px;border-radius:0 4px 4px 0;background:repeating-linear-gradient(to bottom,var(--knit-shadow) 0 1px,var(--knit) 1px 2px);opacity:.85}
+
+/* Lanterns inspired by colonial-era tin and glass candle lanterns; no extra controls. */
+.ti-pasture-lantern{position:absolute;width:12px;height:18px;transform:translateX(-50%);z-index:0;pointer-events:none;isolation:isolate}
+.ti-pasture-lantern>span{display:block;position:absolute}
+.ti-pasture-lantern-glow{inset:-6px -10px -7px;border-radius:50%;background:radial-gradient(ellipse,#ffcb7277 0%,#e9ad5633 25%,#e9ad560b 55%,transparent 72%);animation:ti-pasture-glimmer 5.1s ease-in-out var(--lantern-delay) infinite;z-index:-1}
+.ti-pasture-lantern-handle{top:0;left:4px;width:4px;height:4px;border:.8px solid #a99a82;border-radius:50%;background:transparent}
+.ti-pasture-lantern-roof{top:3px;left:0;width:12px;height:4px;clip-path:polygon(50% 0,100% 70%,100% 100%,0 100%,0 70%);background:linear-gradient(#99907f,#4a423a 63%,#27242b)}
+.ti-pasture-lantern-glass{top:7px;left:1.5px;width:9px;height:8px;border-radius:0 0 1px 1px;background:linear-gradient(90deg,#4b3b2c 0 13%,#fdce7e 13% 43%,#634a36 43% 55%,#ffe4aa 55% 86%,#4a382b 86%);box-shadow:0 0 5px #eec58665}
+.ti-pasture-lantern-base{top:15px;left:0;width:12px;height:2px;border-radius:0 0 1px 1px;background:linear-gradient(#8b765c,#3a302e);box-shadow:0 2px 3px #1b172299}
+@keyframes ti-pasture-glimmer{0%,100%{opacity:.75}45%{opacity:.93}65%{opacity:.82}}
+@media(max-width:650px){.ti-pasture-lantern:nth-child(4){display:none}}
+@media(prefers-reduced-motion:reduce){.ti-pasture-lantern-glow{animation:none}}
+
+.ti-puppy-meadow{position:relative;isolation:isolate;overflow:hidden;height:190px;margin:12px 0 14px;border-radius:14px;background:radial-gradient(ellipse at 76% 5%,#5b648b55 0,transparent 45%),linear-gradient(180deg,#132340,#273d56 62%,#264945);border:1px solid #b2c6d340}
+.meadow-stars{position:absolute;inset:0}.meadow-stars i{position:absolute;width:2px;height:2px;background:#f9eec9;border-radius:50%;box-shadow:0 0 7px #f1d898;animation:meadowTwinkle 4s infinite alternate;animation-delay:var(--twinkle)}@keyframes meadowTwinkle{0%,30%{opacity:.32}100%{opacity:1}}
+.meadow-moon{position:absolute;top:15px;right:18%;width:37px;height:37px;border-radius:50%;background:#ffeab6;box-shadow:0 0 20px #ffe7a87a,0 0 50px #e5cb9e55}
+.meadow-hill{position:absolute;width:115%;height:112px;left:-7%;bottom:-36px;transform:rotate(-2deg);border-radius:52% 64% 0 0}
+.meadow-hill-back{background:#35564b;bottom:5px;transform:rotate(5deg);box-shadow:inset 0 4px 30px #adc4a022}
+.meadow-hill-front{background:radial-gradient(ellipse at 22% 15%,#78956b66,transparent 40%),linear-gradient(160deg,#46704c,#1d453e 78%);box-shadow:inset 0 4px 18px #9db48330}
+.meadow-tree{position:absolute;right:12%;bottom:35px;width:78px;height:95px}.meadow-tree b{position:absolute;left:36px;bottom:0;width:12px;height:60px;background:#5a453c;border-radius:30%}.meadow-tree i{position:absolute;width:50px;height:53px;background:#264f42;border-radius:55%;box-shadow:inset 3px 4px 14px #92ad7a44;z-index:1}.meadow-tree i:nth-child(1){left:1px;top:13px}.meadow-tree i:nth-child(2){right:0;top:16px}.meadow-tree i:nth-child(3){left:17px;top:0}
+.meadow-puppies{position:absolute;bottom:20px;left:18%;width:114px;height:100px;transition:left 6s ease-in-out,bottom 6s ease-in-out;filter:drop-shadow(0 7px 8px #0b172e88);z-index:2;display:grid;place-items:center}
+.meadow-puppies img{width:148px;height:148px;object-fit:contain;max-width:none;transform:translate(-14px,-19px)}
+.meadow-puppies[data-pose="1"]{left:42%;bottom:29px}.meadow-puppies[data-pose="2"]{left:57%;bottom:17px}.meadow-puppies[data-pose="3"]{left:74%;bottom:35px}.meadow-puppies[data-pose="treat"]{left:49%;transition:left 1s ease}
+.meadow-treat-apple{position:absolute;left:46%;bottom:19px;width:13px;height:12px;border-radius:48% 48% 50% 50%;background:#e99079;box-shadow:0 0 9px #fac9a5}.meadow-treat-apple:before{content:'';position:absolute;width:7px;height:3px;background:#9acb84;left:6px;top:-3px;border-radius:80% 0;transform:rotate(-22deg)}
+.meadow-tools{position:absolute;bottom:8px;left:12px;z-index:3}.meadow-tools button{padding:5px 10px;background:#20332ad9;border:1px solid #abc6a57a;color:#e8edce;border-radius:20px;font-size:.72rem}
+@media(max-width:600px){.ti-puppy-meadow{height:154px}.meadow-puppies{width:90px;height:90px}.meadow-puppies img{width:112px;height:112px;transform:translate(-8px,-9px)}.meadow-puppies[data-pose="3"]{left:64%}.meadow-tree{right:9%;transform:scale(.8);transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.meadow-stars i{animation:none}.meadow-puppies{transition:none}}
+
+/* Original articulated Maltese puppets: position, gait, ears, paws and expressions are separate. */
+.meadow-actors{position:absolute;inset:0;pointer-events:none;z-index:2}
+.meadow-dog{--fur:#fbf6ed;--shade:#dfd4c3;--ear:#eee3d3;--inner:#e9c6bd;--collar:#82bad1;position:absolute;left:clamp(46px,var(--dog-x),calc(100% - 46px));bottom:20px;width:88px;height:104px;transform:translateX(-50%);transition:left var(--dog-travel) ease-in-out;isolation:isolate}
+.meadow-dog-honey{--fur:#ffe3a9;--shade:#eabb83;--ear:#f0ce92;--inner:#efbd9c;--collar:#d7978c}
+.dog-ground-shadow{position:absolute;bottom:1px;left:13px;width:62px;height:10px;background:#0a282e66;border-radius:50%;filter:blur(2px)}
+.dog-rig{position:absolute;inset:0;transform-origin:50% 96%;filter:drop-shadow(0 2px 2px #14242d44)}
+.dog-rig>span,.dog-head>span,.dog-head i,.dog-face>span,.dog-face>i,.dog-muzzle>i{position:absolute;display:block}
+.dog-tail{z-index:0;left:60px;top:59px;width:22px;height:19px;background:linear-gradient(145deg,var(--fur),var(--shade));border-radius:75% 40% 70% 30%;transform:rotate(-25deg);transform-origin:5px 15px;animation:dog-wag .65s ease-in-out infinite}
+.dog-back-leg{top:78px;width:17px;height:22px;border-radius:45%;background:linear-gradient(var(--shade),var(--fur) 75%);transform-origin:50% 4px;z-index:1}
+.dog-leg-left{left:26px}.dog-leg-right{left:47px}.dog-back-leg i,.dog-front-leg i{position:absolute;bottom:-2px;left:-1px;width:19px;height:10px;background:var(--fur);border-radius:58%;box-shadow:inset 0 -2px var(--shade)}
+.dog-torso{top:55px;left:23px;width:43px;height:39px;border-radius:44% 46% 49% 49%;background:radial-gradient(ellipse at 32% 25%,#fff8,transparent 62%),linear-gradient(145deg,var(--fur) 46%,var(--shade));z-index:2;box-shadow:inset -3px -3px 7px #68472c18}
+.dog-chest{position:absolute;top:9px;left:11px;width:22px;height:23px;background:#fff5;border-radius:48%}
+.dog-front-leg{top:58px;width:16px;height:27px;border-radius:50%;background:linear-gradient(90deg,var(--fur),var(--shade));transform-origin:50% 4px;z-index:3}.dog-arm-left{left:17px;transform:rotate(12deg)}.dog-arm-right{left:56px;transform:rotate(-12deg)}
+.dog-collar{top:55px;left:27px;width:34px;height:8px;border-radius:7px;background:var(--collar);z-index:4;box-shadow:inset 0 -2px #0002}.dog-collar i{position:absolute;left:14px;top:5px;width:7px;height:8px;border-radius:50%;background:#f6d789;border:1px solid #b49b64}
+.dog-head{width:78px;height:65px;top:3px;left:5px;z-index:5;transform-origin:50% 83%}
+.dog-ear{width:22px;height:32px;top:8px;border-radius:55% 55% 62% 62%;background:radial-gradient(ellipse at 48% 70%,var(--inner),transparent 43%),linear-gradient(140deg,var(--fur),var(--ear) 75%);z-index:0;transform-origin:50% 18%}.dog-ear-left{left:1px;transform:rotate(24deg)}.dog-ear-right{right:1px;transform:rotate(-24deg)}
+.dog-face{position:absolute;inset:6px 8px 1px;border-radius:46% 48% 43% 44%;background:radial-gradient(ellipse at 30% 17%,#fff9,transparent 58%),linear-gradient(145deg,var(--fur) 65%,var(--shade));box-shadow:inset -2px -2px 4px #a87e5220;z-index:2}
+.dog-fluff{width:20px;height:20px;background:var(--fur);top:25px;border-radius:52%;z-index:1}.dog-fluff-left{left:4px}.dog-fluff-right{right:4px}
+.dog-eye{top:25px;width:6px;height:7px;background:#34282a;border-radius:50%;animation:dog-blink 5.2s infinite}.dog-eye:after{content:'';position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;left:1px;top:1px}.dog-eye-left{left:17px}.dog-eye-right{right:17px}.meadow-dog-honey .dog-eye{animation-delay:1.3s}
+.dog-cheek{top:34px;width:8px;height:4px;border-radius:50%;background:#e9a4a1;opacity:.52}.dog-cheek-left{left:9px}.dog-cheek-right{right:9px}
+.dog-muzzle{top:32px;left:20px;width:22px;height:14px;border-radius:50%;background:#fff5}
+.dog-nose{width:7px;height:5px;left:8px;top:0;border-radius:55% 55% 70% 70%;background:#382d2a}
+.dog-smile{left:6px;top:5px;width:12px;height:6px;border-bottom:1.8px solid #443333;border-radius:0 0 60% 60%}
+.meadow-dog[data-running=true] .dog-rig{animation:dog-run-hop .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-back-leg{animation:dog-run-leg .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-front-leg{animation:dog-run-arm .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-leg-right,.meadow-dog[data-running=true] .dog-arm-left{animation-delay:-.21s}
+.meadow-dog[data-running=true] .dog-ear-left{animation:dog-ear-left .42s ease-in-out infinite}.meadow-dog[data-running=true] .dog-ear-right{animation:dog-ear-right .42s ease-in-out infinite}
+.meadow-dog[data-running=true] .dog-head{animation:dog-look .84s ease-in-out infinite}
+.meadow-dog-honey[data-running=true] .dog-rig{animation-delay:-.12s}
+@keyframes dog-run-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes dog-run-leg{0%,100%{transform:rotate(-29deg) translateY(-1px)}50%{transform:rotate(27deg) translateY(0)}}@keyframes dog-run-arm{0%,100%{transform:rotate(27deg)}50%{transform:rotate(-27deg)}}
+@keyframes dog-ear-left{0%,100%{transform:rotate(24deg)}50%{transform:rotate(41deg) translateY(-2px)}}@keyframes dog-ear-right{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-41deg) translateY(-2px)}}@keyframes dog-look{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}@keyframes dog-wag{0%,100%{transform:rotate(-35deg)}50%{transform:rotate(14deg)}}@keyframes dog-blink{0%,43%,48%,100%{transform:scaleY(1)}45%,46%{transform:scaleY(.1)}}
+.meadow-dog[data-scene=hug] .dog-rig{animation:dog-hug-sway 2.4s ease-in-out infinite;--lean:10deg}.meadow-dog-honey[data-scene=hug] .dog-rig{--lean:-10deg}
+.meadow-dog-snow[data-scene=hug] .dog-arm-right{transform:rotate(-77deg);transition:transform .4s}.meadow-dog-honey[data-scene=hug] .dog-arm-left{transform:rotate(77deg);transition:transform .4s}.meadow-dog[data-scene=hug] .dog-eye{animation:none;height:3px;background:transparent;border-bottom:2px solid #493833}.meadow-love{position:absolute;left:55.5%;bottom:119px;color:#ffc1b9;font-size:23px;animation:dog-heart 1.7s ease-in-out infinite;z-index:3}
+@keyframes dog-hug-sway{0%,100%{transform:rotate(var(--lean))}50%{transform:rotate(calc(var(--lean) * .7)) translateY(-2px)}}@keyframes dog-heart{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(-7px);opacity:1}}
+.meadow-dog[data-scene=rest]{bottom:25px}.meadow-dog[data-scene=rest] .dog-rig{transform:translateY(9px) rotate(13deg);animation:dog-breathe 3.4s ease-in-out infinite}.meadow-dog-honey[data-scene=rest] .dog-rig{--rest-lean:-13deg;animation-delay:-1s}.meadow-dog-snow[data-scene=rest] .dog-rig{--rest-lean:13deg}.meadow-dog[data-scene=rest] .dog-back-leg{transform:rotate(65deg) translateY(-4px)}.meadow-dog[data-scene=rest] .dog-eye{animation:none;background:none;border-bottom:2px solid #4d3b33;height:3px}.meadow-dog[data-scene=rest] .dog-tail{animation-duration:3s}.meadow-dog[data-scene=eat] .dog-head{animation:dog-nibble .68s ease-in-out infinite}.meadow-dog-snow[data-scene=eat] .dog-arm-right{transform:rotate(-65deg)}.meadow-dog-honey[data-scene=eat] .dog-arm-left{transform:rotate(65deg)}.meadow-treat-apple{bottom:32px;left:calc(50% - 7px);z-index:4}.meadow-treat-apple[data-eating=true]{animation:dog-eat-apple 3s linear forwards}
+@keyframes dog-breathe{0%,100%{transform:translateY(9px) rotate(var(--rest-lean))}50%{transform:translateY(7px) rotate(var(--rest-lean))}}@keyframes dog-nibble{0%,100%{transform:rotate(-4deg) translateY(3px)}50%{transform:rotate(4deg) translateY(6px)}}@keyframes dog-eat-apple{0%,45%{opacity:1}100%{opacity:0;transform:scale(.5)}}
+@media(max-width:600px){.meadow-dog{width:88px;height:104px;bottom:10px;transform:translateX(-50%) scale(.77);transform-origin:50% 100%}.meadow-dog[data-scene=rest]{bottom:14px}.meadow-love{bottom:88px;font-size:18px}.meadow-treat-apple{bottom:20px}}
+@media(prefers-reduced-motion:reduce){.meadow-dog,.meadow-dog *,.meadow-love,.meadow-treat-apple{animation:none!important;transition:none!important}.meadow-dog[data-scene=rest] .dog-rig{transform:translateY(9px) rotate(var(--rest-lean))}}
+
+/* Flat, hand-drawn inspired original puppy styling. Each limb remains separately articulated. */
+.meadow-dog{--ink:#352f35;--fur:#f8f4ed;--ear:#ede6df;--shade:#e7ded5;--collar:#8eb7ba}
+.meadow-dog-honey{--fur:#e8c5a3;--ear:#dfb38d;--shade:#d5a680;--collar:#be796c}
+.dog-rig{filter:none}
+.dog-tail,.dog-back-leg,.dog-torso,.dog-front-leg,.dog-ear,.dog-face{box-sizing:border-box;border:2.5px solid var(--ink);background:var(--fur);box-shadow:none}
+.dog-tail{left:60px;top:61px;width:19px;height:16px;border-radius:80% 22% 68% 30%}
+.dog-back-leg{top:77px;width:20px;height:22px;border-radius:42% 42% 48% 48%}
+.dog-leg-left{left:23px}.dog-leg-right{left:45px}
+.dog-back-leg i,.dog-front-leg i,.dog-chest,.dog-fluff{display:none}
+.dog-torso{top:50px;left:20px;width:49px;height:43px;border-radius:39% 43% 26% 28%}
+.dog-front-leg{top:57px;width:17px;height:27px;border-radius:46% 50% 55% 55%;border-top-color:transparent;transform-origin:50% 5px}
+.dog-arm-left{left:16px}.dog-arm-right{left:55px}
+.dog-head{width:82px;height:62px;top:0;left:3px}
+.dog-ear{top:12px;width:23px;height:33px;border-radius:48% 57% 53% 55%;background:var(--ear);z-index:3}
+.dog-ear-left{left:0;transform:rotate(23deg)}.dog-ear-right{right:0;transform:rotate(-23deg)}
+.meadow-dog-snow .dog-ear{top:1px;height:26px;width:20px;border-radius:58% 42% 47% 54%;background:var(--fur);z-index:0}
+.dog-face{inset:7px 8px 0;border-radius:46% 49% 43% 47%;background:var(--fur);z-index:2}
+.meadow-dog-snow .dog-face:before{content:'';position:absolute;left:17px;top:-7px;width:13px;height:10px;background:var(--fur);border:2.5px solid var(--ink);border-bottom:none;border-right:none;border-radius:9px 1px 0 0;transform:rotate(12deg)}
+.dog-eye{top:26px;width:4.5px;height:5px;background:var(--ink)}
+.dog-eye-left{left:17px}.dog-eye-right{right:17px}.dog-eye:after{display:none}
+.dog-cheek{top:35px;width:7px;height:4px;opacity:.65;background:#d78f8e}
+.dog-muzzle{top:30px;left:20px;width:23px;height:17px;background:none}
+.dog-nose{left:8px;width:7px;height:5px;background:var(--ink)}
+.dog-smile{left:7px;top:4px;width:8px;height:7px;border:none;border-left:2px solid var(--ink);border-radius:0}
+.dog-smile:before,.dog-smile:after{content:'';position:absolute;top:3px;width:10px;height:5px;border-bottom:2px solid var(--ink);border-radius:0 0 65% 65%}
+.dog-smile:before{right:6px;transform:rotate(13deg)}.dog-smile:after{left:-2px;transform:rotate(-13deg)}
+.dog-collar{top:57px;left:26px;width:36px;height:5px;background:var(--collar);border:0;box-shadow:none;border-radius:50%;z-index:4}
+.dog-collar i{display:none}.meadow-dog-snow .dog-collar{width:10px;height:9px;left:42px;top:56px;transform:rotate(-18deg);border-radius:2px 6px 6px 2px}
+.meadow-dog[data-scene=hug] .dog-arm-left,.meadow-dog[data-scene=hug] .dog-arm-right{border-top-color:var(--ink)}
+.meadow-dog-honey[data-scene=gift] .dog-arm-left{transform:rotate(77deg)}
+.meadow-dog-snow[data-scene=gift] .dog-arm-right{transform:rotate(-49deg)}
+.dog-flower{z-index:6;left:0;top:41px;width:18px;height:31px;transform-origin:50% 100%;animation:flower-offer 1.8s ease-in-out infinite}
+.dog-flower i{position:absolute;left:8px;top:9px;width:3px;height:21px;background:#70936e;border-radius:3px;transform:rotate(-12deg)}
+.dog-flower b{position:absolute;left:5px;top:6px;width:9px;height:9px;border:1.5px solid var(--ink);border-radius:50%;background:#f4d584;box-shadow:-5px -4px 0 1px #d58d9a,5px -4px 0 1px #d58d9a,-5px 5px 0 1px #d58d9a,5px 5px 0 1px #d58d9a}
+@keyframes flower-offer{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-24deg) translateX(-3px)}}
+.meadow-dog[data-scene=rest] .dog-front-leg{transform:rotate(42deg) translateY(4px)}
+.meadow-dog-honey[data-scene=rest] .dog-front-leg{transform:rotate(-42deg) translateY(4px)}
+
+/* Soft hand-drawn original dogs; simple ink dots, no human eye highlights. */
+.meadow-dog{--ink:#332c2a;--fur:#fff8eb;--ear:#fff8eb}.meadow-dog-honey{--fur:#eac59a;--ear:#d7a66d;--collar:#c78072}.dog-face{inset:7px 5px 0;border-radius:46% 51% 46% 48%}.dog-head{left:3px;width:82px;height:62px}.dog-ear{border-width:2.5px;top:8px;height:34px;width:23px;border-radius:50% 45% 56% 53%}.meadow-dog-snow .dog-ear{top:1px;height:29px;width:25px;z-index:1}.meadow-dog-snow .dog-ear-left{left:0}.meadow-dog-snow .dog-ear-right{right:0}.meadow-dog-honey .dog-ear{top:15px;height:31px;width:21px;border-radius:48% 45% 58% 67%}.meadow-dog-honey .dog-ear-left{left:1px}.meadow-dog-honey .dog-ear-right{right:1px}.dog-eye{width:3.5px;height:3.5px;top:26px;background:var(--ink);border:0;box-shadow:none}.dog-eye-left{left:21px}.dog-eye-right{right:21px}.dog-eye:after{display:none!important}.dog-cheek{display:none}.dog-muzzle{left:24px;top:30px;width:22px}.dog-nose{width:5px;height:4px;left:8px}.dog-torso{left:18px;width:53px;height:43px;border-radius:40% 40% 35% 36%}.dog-front-leg,.dog-back-leg{border-radius:45% 45% 43% 43%}.dog-tail{width:16px;height:17px;left:62px;top:62px}.meadow-dog[data-scene=hug] .dog-eye,.meadow-dog[data-scene=rest] .dog-eye{width:5px;height:2.5px;border-bottom:1.5px solid var(--ink);background:none}
+/* Slow, coordinated strolls rather than bouncing in place. */
+.meadow-dog{transition-timing-function:linear}.meadow-dog[data-running=true] .dog-rig,.meadow-dog[data-running=true] .dog-back-leg,.meadow-dog[data-running=true] .dog-front-leg,.meadow-dog[data-running=true] .dog-ear{animation-duration:1.05s}.meadow-dog[data-running=true] .dog-leg-right,.meadow-dog[data-running=true] .dog-arm-left{animation-delay:-.525s}.meadow-dog[data-running=true] .dog-head{animation:none}.meadow-dog .dog-tail{animation-duration:3.5s}.meadow-dog[data-scene=hug] .dog-rig{animation-duration:7s}.meadow-dog[data-scene=rest] .dog-rig{animation-duration:6s}.meadow-dog[data-scene=eat] .dog-head{animation-duration:1.8s}
+@keyframes dog-run-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}@keyframes dog-run-leg{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}@keyframes dog-run-arm{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}@keyframes dog-ear-left{0%,100%{transform:rotate(24deg)}50%{transform:rotate(28deg)}}@keyframes dog-ear-right{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-28deg)}}

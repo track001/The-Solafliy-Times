@@ -1,0 +1,867 @@
+.meadow-wrap .ti-puppy-meadow{height:clamp(190px,22vw,260px);position:relative;overflow:hidden;isolation:isolate;transition:background 3s}
+.meadow-wrap .ti-puppy-meadow[data-light=day]{background:linear-gradient(#91c6d7,#e0eac7)}
+.meadow-wrap .ti-puppy-meadow[data-light=sunset]{background:linear-gradient(#6f78a2,#e59e83 75%,#fad9a6)}
+.meadow-wrap .ti-puppy-meadow[data-light=night]{background:linear-gradient(145deg,#18233e,#34415b)}
+.meadow-wrap [data-light=day] .meadow-stars,.meadow-wrap [data-light=sunset] .meadow-stars{opacity:0}
+.meadow-wrap .meadow-moon{right:auto;transform:translate(-50%,-50%);transition:left 5s,top 5s;background:#ffebad;z-index:0}
+.meadow-wrap [data-light=day] .meadow-moon{background:#fff0a0;box-shadow:0 0 34px #ffe7a0b0}
+.meadow-wrap [data-light=sunset] .meadow-moon{background:#ffcf8b}
+.meadow-wrap [data-weather=cloud] .meadow-moon,.meadow-wrap [data-weather=rain] .meadow-moon,.meadow-wrap [data-weather=snow] .meadow-moon,.meadow-wrap [data-weather=hail] .meadow-moon{opacity:.25}
+.meadow-wrap [data-season=fall] .meadow-tree i{background:#be8250}.meadow-wrap [data-season=fall] .meadow-tree i:nth-child(2){background:#ba5d42}.meadow-wrap [data-season=fall] .meadow-tree i:nth-child(3){background:#d3a15b}.meadow-wrap [data-season=fall] .meadow-hill-front{background:#8b8856}
+.meadow-wrap [data-season=winter] .meadow-hill-front{background:#c5d9df}.meadow-wrap [data-season=winter] .meadow-hill-back{background:#91b0b8}.meadow-wrap [data-season=winter] .meadow-tree i{background:#698987;box-shadow:inset 0 8px #e9f2ef}
+.meadow-wrap [data-season=spring] .meadow-hill-front{background:#6a9166}.meadow-wrap [data-season=summer] .meadow-hill-front{background:#64865b}
+.meadow-clouds{position:absolute;inset:0}.meadow-clouds i{position:absolute;width:92px;height:29px;background:#c4d0db88;border-radius:50%;top:21%;left:13%;box-shadow:20px -8px #c4d0db88,40px 3px #c4d0db88}.meadow-clouds i:nth-child(2){left:43%;top:8%}.meadow-clouds i:nth-child(3){left:76%;top:25%}
+.meadow-bench{position:absolute;left:31%;bottom:33px;width:66px;height:30px;z-index:1}.meadow-bench i,.meadow-bench b{position:absolute;background:#88644a;border:2px solid #4f493c;border-radius:3px;width:100%;height:14px}.meadow-bench b{bottom:3px;height:7px}.meadow-bench span{position:absolute;bottom:-3px;left:7px;width:4px;height:10px;background:#493e38;box-shadow:46px 0 #493e38}
+.meadow-pond{position:absolute;left:57%;bottom:1px;width:25%;height:36px;background:#80afbb;border-radius:60%;border:2px solid #6b969e;opacity:.9}.meadow-pond i{position:absolute;width:14px;height:8px;border-radius:55%;background:#e8d69f;top:10px;left:20%;animation:duck-drift 8s ease-in-out infinite alternate}.meadow-pond i:before{content:'';position:absolute;width:7px;height:7px;border-radius:50%;background:#e8d69f;right:-1px;top:-4px}.meadow-pond i:after{content:'';position:absolute;width:4px;height:3px;background:#e6a65a;right:-4px;top:-1px}.meadow-pond i:nth-child(2){left:48%;top:15px;animation-delay:-3s}.meadow-pond i:nth-child(3){left:66%;top:7px;animation-delay:-5s}@keyframes duck-drift{to{transform:translateX(15px)}}
+.meadow-clock-board{position:absolute;left:37%;bottom:62px;display:grid;gap:2px;padding:5px 7px;background:#51483d;border:1px solid #a88e69;color:#fff3ca;font-size:10px;line-height:1.2;border-radius:3px;z-index:1}.meadow-clock-board span{display:flex;justify-content:space-between;gap:6px}.meadow-clock-board:after{content:'';position:absolute;height:24px;width:4px;background:#6e5742;top:100%;left:50%}
+.meadow-leaf,.meadow-precip i{position:absolute;top:-12px;width:8px;height:5px;background:var(--leaf-color);border-radius:100% 0;animation:meadow-fall 10s var(--delay) infinite linear;pointer-events:none;z-index:1}.meadow-piles i{position:absolute;width:25px;height:7px;bottom:16px;left:15%;background:#b87b49;border-radius:60%}.meadow-piles i:nth-child(2){left:47%}.meadow-piles i:nth-child(3){left:87%}@keyframes meadow-fall{0%{transform:translate(0,0) rotate(0deg);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translate(20px,220px) rotate(220deg);opacity:0}}
+.meadow-precip i{height:10px;width:2px;border-radius:50%;background:#afd4e9;animation-duration:var(--fall);z-index:3}.meadow-precip[data-type=snow] i,.meadow-precip[data-type=hail] i{width:4px;height:4px;background:#f1f8ff}.meadow-flowers i{position:absolute;bottom:18px;width:4px;height:17px;background:#50704c}.meadow-flowers i:before{content:'';position:absolute;top:-5px;width:8px;height:8px;left:-2px;border-radius:50%;background:#885b34;box-shadow:0 -4px #f2cb64,4px 0 #f2cb64,-4px 0 #f2cb64,0 4px #f2cb64}.meadow-snowman{position:absolute;bottom:28px;left:72%;width:32px;height:50px;z-index:1}.meadow-snowman i,.meadow-snowman b{position:absolute;background:#f2f8f7;border:1px solid #8faeaf;border-radius:50%;width:32px;height:29px;bottom:0}.meadow-snowman b{width:23px;height:22px;bottom:24px;left:4px}.meadow-snowman span{position:absolute;left:13px;top:15px;width:4px;height:4px;background:#353b43;border-radius:50%;box-shadow:7px 0 #353b43}.meadow-snowman[data-build=true]{animation:snow-build 9s ease-in-out both}@keyframes snow-build{from{clip-path:inset(75% 0 0)}to{clip-path:inset(0)}}.meadow-crumbs i{position:absolute;left:65%;bottom:32px;width:3px;height:3px;background:#e4c99b;border-radius:50%;box-shadow:6px 4px #e4c99b,12px 2px #e4c99b;animation:duck-drift 2s infinite alternate}
+.meadow-settings{background:#19262ce8;border:1px solid #a0b6b03c;border-radius:0 0 10px 10px;padding:8px 12px;color:#e9eee7;font-size:.83rem}.meadow-settings summary{cursor:pointer;line-height:1.5}.meadow-settings form,.meadow-config{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin:8px 0}.meadow-settings label{display:grid;gap:4px;flex:1;min-width:90px}.meadow-settings input,.meadow-settings select{min-width:0;width:100%}.meadow-settings small{color:#c1cec6}.meadow-wrap .dog-flower b{box-shadow:-5px -4px 0 1px #eac55f,5px -4px 0 1px #eac55f,-5px 5px 0 1px #eac55f,5px 5px 0 1px #eac55f}.meadow-wrap .meadow-dog[data-running=true] .dog-rig{animation-duration:1.4s}
+@media(max-width:600px){.meadow-clock-board{font-size:9px;left:30%;bottom:70px}.meadow-bench{left:26%;transform:scale(.8)}.meadow-wrap .meadow-dog{bottom:24px}.meadow-wrap .meadow-tree{max-width:50px}.meadow-pond{width:34%;left:55%}}
+@media(prefers-reduced-motion:reduce){.meadow-wrap *, .meadow-wrap *:before,.meadow-wrap *:after{animation:none!important;transition:none!important}}
+
+.meadow-wrap .meadow-dog[data-scene=bench]{bottom:47px}.meadow-wrap .meadow-dog[data-scene=bench] .dog-back-leg{transform:rotate(60deg) translateY(-4px)}.meadow-wrap .meadow-dog[data-scene=bench] .dog-front-leg{transform:rotate(15deg)}.meadow-wrap .meadow-dog[data-scene=bench] .dog-rig{animation:dog-breathe 6s ease-in-out infinite;--rest-lean:0deg}.meadow-wrap .meadow-bench{left:calc(33% - 49px);width:98px}.meadow-wrap .meadow-bench span{box-shadow:80px 0 #493e38}
+@media(max-width:600px){.meadow-wrap .meadow-dog[data-scene=bench]{bottom:44px}}
+/* Weather-specific storybook details. Water is out of the walking path. */
+.meadow-wrap .meadow-clock-board{left:4%;bottom:auto;top:12px;z-index:4;font-variant-numeric:tabular-nums;min-width:104px}
+.meadow-wrap .meadow-clock-board:after{height:17px}
+.meadow-wrap .meadow-pond{left:68%;width:29%;height:46px;bottom:2px;overflow:visible}
+.meadow-pond[data-frozen=true]{background:linear-gradient(155deg,#deedf0,#a7c7d4 60%,#e0f3f2);border-color:#a0c0cb;box-shadow:inset 0 2px 0 #f0ffffab}
+.meadow-ice-cracks{position:absolute;inset:0;width:100%;height:100%;color:#8baebf;opacity:.24}
+[data-weather=snow] .meadow-ice-cracks{opacity:.6}
+[data-weather=hail] .meadow-ice-cracks{opacity:.82;animation:ice-crackle 4s ease-in-out infinite}
+@keyframes ice-crackle{0%,100%{opacity:.55}55%{opacity:.95}}
+.meadow-ice-duck{position:absolute;width:19px;height:20px;transform:translate(-50%,-50%);z-index:1}
+.meadow-ice-duck span{position:absolute;display:block}
+.ice-duck-body{bottom:2px;left:1px;width:16px;height:10px;background:#f2d995;border:1px solid #ba9b61;border-radius:55% 50% 60% 55%}
+.ice-duck-head{top:4px;right:1px;width:9px;height:9px;background:#f2d995;border-radius:50%;border:1px solid #ba9b61}
+.ice-duck-head:before{content:"";position:absolute;right:1px;top:3px;width:1.5px;height:1.5px;background:#46382e;border-radius:50%}
+.ice-duck-head:after{content:"";position:absolute;right:-4px;top:4px;width:4px;height:3px;background:#d59250;border-radius:0 50% 50% 0}
+.ice-duck-hat{right:1px;top:0;width:10px;height:6px;background:var(--duck-winter-color);border-radius:6px 6px 1px 1px;border-bottom:2px solid #efe6c8}
+.ice-duck-hat:before{content:"";position:absolute;top:-3px;left:4px;width:4px;height:4px;background:var(--duck-winter-color);border-radius:50%}
+.ice-duck-scarf{right:1px;top:11px;width:9px;height:3px;background:var(--duck-winter-color);border-radius:2px}
+.ice-duck-scarf:after{content:"";position:absolute;right:1px;top:1px;width:3px;height:5px;background:var(--duck-winter-color);transform:rotate(-14deg)}
+.ice-duck-boots{bottom:-3px;left:4px;width:5px;height:5px;background:#6e5144;border-radius:2px;box-shadow:7px 0 #6e5144}
+.meadow-wrap .meadow-dog[data-ice=false]{left:clamp(38px,var(--dog-x),calc(68% - 46px))}
+.meadow-wrap .meadow-dog[data-ice=true]{bottom:18px;left:clamp(calc(68% + 14px),var(--dog-x),calc(97% - 26px))}
+.meadow-wrap .meadow-snowman{left:55%;bottom:28px}
+.meadow-wrap .meadow-love{left:40%}
+.meadow-wrap .meadow-treat-apple{left:calc(43% - 7px)}
+.meadow-wrap .meadow-crumbs i{left:69%;bottom:25px}
+.meadow-wrap .meadow-dog[data-winter=true]{--winter-knit:#7899b1}
+.meadow-wrap .meadow-dog-honey[data-winter=true]{--winter-knit:#b46e74}
+.dog-beanie{z-index:6;left:17px;top:-7px;width:48px;height:23px;background:var(--winter-knit);border:2px solid var(--ink);border-radius:50% 50% 15% 15%;box-shadow:inset 0 -5px #f5e8d0}
+.dog-beanie:before{content:"";position:absolute;left:17px;top:-9px;width:12px;height:12px;border-radius:50%;background:#f2e6cf;border:2px solid var(--ink)}
+.dog-winter-scarf{z-index:5;top:56px;left:21px;width:46px;height:10px;background:var(--winter-knit);border:2px solid var(--ink);border-radius:6px}
+.dog-winter-scarf:after{content:"";position:absolute;right:4px;top:6px;height:20px;width:10px;border-radius:2px;background:var(--winter-knit);border:1px solid var(--ink);transform:rotate(-14deg);box-shadow:inset 0 -3px #f5e8d0}
+.meadow-wrap .meadow-dog[data-winter=true] .dog-back-leg i{display:block;bottom:-2px;background:#715748;border:1.5px solid var(--ink);border-radius:5px;box-shadow:inset 0 2px #d2b79b}
+.meadow-precip{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.meadow-precip i{top:-22px;animation:meadow-precip-drop var(--fall) var(--delay) linear infinite;background:none;border-radius:0}
+.meadow-precip[data-type=rain] i{width:1px;height:18px;background:linear-gradient(transparent,#9cc8f5);opacity:.45;rotate:12deg;border-radius:0;animation-name:meadow-rain}
+@keyframes meadow-rain{from{transform:translate3d(0,0,0)}to{transform:translate3d(-47px,290px,0)}}
+.meadow-precip[data-type=snow] i{width:var(--flake-size);height:var(--flake-size);color:#f4fbff;background:none;opacity:.84;animation-name:meadow-snow}
+.meadow-precip[data-type=snow] svg{display:block;width:100%;height:100%}
+@keyframes meadow-snow{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(12px,145px) rotate(65deg)}100%{transform:translate(-6px,290px) rotate(120deg)}}
+.meadow-precip[data-type=hail] i{width:var(--flake-size);height:var(--flake-size);border-radius:45%;background:radial-gradient(circle at 28% 28%,#f5fcff,#b0c5d9 60%,#829eb5);animation-name:meadow-hail}
+@keyframes meadow-hail{0%{transform:translate(0,0);opacity:1}85%{transform:translate(-10px,260px)}92%{transform:translate(-14px,246px)}100%{transform:translate(-18px,290px);opacity:0}}
+@media(max-width:600px){.meadow-wrap .meadow-clock-board{left:5px;top:7px;min-width:90px;font-size:9px}.meadow-wrap .meadow-dog[data-ice=false]{left:clamp(31px,var(--dog-x),calc(68% - 35px))}.meadow-wrap .meadow-dog[data-ice=true]{bottom:17px;transform:translateX(-50%) scale(.62)}.meadow-wrap .meadow-pond{height:37px}.meadow-wrap .meadow-snowman{left:57%;transform:scale(.8)}}
+/* The landscape faces south: east at left, west at right. */
+.meadow-wrap .ti-puppy-meadow{height:clamp(224px,25vw,290px);--mountain-back:#6d8495;--mountain-front:#536c7f;--mountain-snow:#e1edf0}
+.meadow-wrap [data-light=night]{--mountain-back:#38485f;--mountain-front:#303c53;--mountain-snow:#8797aa}
+.meadow-wrap [data-light=sunrise],.meadow-wrap [data-light=sunset]{--mountain-back:#9b839a;--mountain-front:#746c88;--mountain-snow:#f6d5c3;background:linear-gradient(#777eac,#eeaa87 73%,#f6d9a5)}
+.meadow-wrap [data-light=sunrise] .meadow-stars{opacity:0}
+.meadow-mountains{position:absolute;right:0;bottom:46px;width:70%;height:68%;z-index:0;pointer-events:none}
+.meadow-mountains svg{width:100%;height:100%;display:block}
+.meadow-compass{position:absolute;z-index:4;right:8px;top:8px;padding:4px 8px;border:1px solid #f1e6c04d;border-radius:7px;background:#25384ac9;color:#f9edcc;text-align:center;line-height:1.2;font-size:11px}
+.meadow-compass>span{display:flex;justify-content:space-between;gap:10px}.meadow-compass small{display:block;font-size:9px;margin-top:3px;color:#fff2db}
+.meadow-wrap .meadow-clock-board{left:5%;top:auto;bottom:49px;z-index:2;min-width:132px;padding:7px 9px;font-size:12px;line-height:1.3;gap:3px;box-shadow:0 2px 4px #16262955}
+.meadow-wrap .meadow-clock-board>span{display:flex;align-items:center;justify-content:space-between;gap:10px;white-space:nowrap}
+.meadow-wrap .meadow-clock-board b{font-size:12px;color:#fff5d0;font-variant-numeric:tabular-nums}
+.meadow-wrap .meadow-clock-board:after{height:33px;width:6px;background:#705641;border-radius:0 0 2px 2px}
+.meadow-wrap .meadow-bench{left:calc(33% - 65px);width:130px;height:36px;bottom:33px}.meadow-wrap .meadow-bench span{box-shadow:108px 0 #493e38}.meadow-wrap .meadow-bench i{height:20px}
+.meadow-wrap .meadow-snowman{left:calc(56% - 18px);bottom:12px;z-index:2}
+.meadow-wrap .meadow-pond{left:68%;width:29%;height:46px}
+.meadow-duck{--duck-scale:1;position:absolute;width:26px;height:25px;transform:translate(-50%,-50%) scale(var(--duck-scale));transform-origin:50% 80%;animation:duck-float 7s var(--duck-offset) ease-in-out infinite alternate;z-index:1}
+.meadow-duck[data-baby=true]{--duck-scale:.68}
+.meadow-duck span{position:absolute;display:block;box-sizing:border-box}
+.duck-body{left:2px;bottom:2px;width:21px;height:13px;background:#f7d68b;border:1px solid #b28b57;border-radius:60% 44% 50% 55%;box-shadow:inset -4px -2px #e7b76b}
+.duck-body:after{content:"";position:absolute;left:4px;top:3px;width:10px;height:6px;border-radius:60% 0 70% 60%;background:#ffe4ab;transform:rotate(-12deg)}
+.duck-neck{right:0;bottom:8px;width:13px;height:14px;transform-origin:4px 12px;animation:duck-dip 13s var(--duck-offset) ease-in-out infinite}
+.duck-head{right:1px;top:0;width:12px;height:12px;background:#f8dc97;border:1px solid #b28b57;border-radius:50%}
+.duck-head:before{content:"";position:absolute;width:2px;height:2px;top:4px;right:3px;background:#493828;border-radius:50%}
+.duck-head:after{content:"";position:absolute;right:-4px;top:6px;width:6px;height:3px;background:#e9a34f;border-radius:25% 65% 65% 25%}
+.duck-scarf{right:0;bottom:1px;width:12px;height:4px;background:var(--duck-color);border-radius:3px;z-index:2;box-shadow:inset 0 -1px #fff3}
+.duck-scarf:after{content:"";position:absolute;right:2px;top:3px;width:4px;height:7px;background:var(--duck-color);border-radius:1px;transform:rotate(-20deg)}
+.duck-hat{right:1px;top:-3px;width:12px;height:7px;background:var(--duck-color);border-bottom:2px solid #f2e5ca;border-radius:8px 8px 2px 2px}
+.duck-hat:before{content:"";position:absolute;top:-3px;left:4px;width:4px;height:4px;background:var(--duck-color);border-radius:50%}
+.duck-feet{display:none!important}
+.meadow-duck[data-frozen=true],.meadow-duck[data-shore=true]{animation:none}
+.meadow-duck[data-frozen=true] .duck-neck{animation:none}
+.meadow-duck[data-frozen=true] .duck-feet,.meadow-duck[data-shore=true] .duck-feet{display:block!important;bottom:-1px;left:6px;background:#e7a253;border-radius:3px;width:5px;height:5px;box-shadow:7px 0 #e7a253}
+.meadow-duck[data-frozen=true] .duck-feet{background:#765548;box-shadow:7px 0 #765548}
+.meadow-duck-shore{position:absolute;z-index:1;left:63%;width:8%;bottom:8px;height:33px}
+.meadow-duck[data-shore=true]{bottom:0;transform-origin:50% 100%;animation:duck-graze-walk 9s var(--duck-offset) ease-in-out infinite alternate}
+.meadow-duck[data-shore=true] .duck-neck{animation:duck-graze 9s var(--duck-offset) ease-in-out infinite}
+@keyframes duck-float{0%{transform:translate(-50%,-50%) scale(var(--duck-scale))}100%{transform:translate(-44%,-46%) scale(var(--duck-scale))}}
+@keyframes duck-dip{0%,42%,72%,100%{transform:rotate(0)}50%,62%{transform:rotate(82deg) translate(1px,3px)}}
+@keyframes duck-graze{0%,35%,75%,100%{transform:rotate(0)}45%,65%{transform:rotate(68deg)}}
+@keyframes duck-graze-walk{0%{transform:translateX(-4px) scale(var(--duck-scale))}100%{transform:translateX(5px) scale(var(--duck-scale))}}
+.meadow-wrap .meadow-crumbs i{left:66%;bottom:22px;background:#f5d497}
+.meadow-flowers>span{position:absolute;bottom:8px;width:3px;height:var(--flower-height);background:#4d7849;border-radius:2px;transform-origin:bottom;animation:flower-breeze 4s var(--delay) ease-in-out infinite alternate}
+.meadow-flowers>span b{position:absolute;left:-4px;top:50%;width:9px;height:5px;border-radius:80% 10% 80% 10%;background:#6d9b57;transform:rotate(-25deg)}
+.meadow-flowers>span i{position:absolute;bottom:auto;top:calc(var(--flower-size) / -2);left:calc(var(--flower-size) / -2 + 1px);width:var(--flower-size);height:var(--flower-size);background:#ecba4a;border:1px solid #be8838;border-radius:50%;box-shadow:0 -3px 0 -1px #ffdb69,3px -1px 0 -1px #ffd268,2px 3px 0 -1px #ffd268,-2px 3px 0 -1px #ffd268,-3px -1px 0 -1px #ffdb69}
+.meadow-flowers>span i:before{width:46%;height:46%;top:27%;left:27%;border-radius:50%;background:#77542d;box-shadow:none}
+@keyframes flower-breeze{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+.meadow-hail-field{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.hail-pellet{position:absolute;height:var(--size);width:var(--size);background:radial-gradient(circle at 30% 20%,#fff,#b6c7dc 60%,#8299b4);border-radius:42%;animation:hail-land var(--drop-duration) linear both}
+@keyframes hail-land{from{transform:translate(-12px,-310px)}to{transform:translate(0,0)}}
+.hail-splat{position:absolute;width:9px;height:4px;border-radius:50%;border:1px solid #e3f1ff;animation:hail-impact 2.2s ease-out forwards;transform:translate(-50%,50%)}
+.hail-splat[data-pond=true]{border-color:#eaffff;box-shadow:0 0 3px #d2eaff}
+@keyframes hail-impact{0%{opacity:1;transform:translate(-50%,50%) scale(.3)}20%{opacity:.7;transform:translate(-50%,50%) scale(1.3)}100%{opacity:0;transform:translate(-50%,50%) scale(1.9)}}
+.hail-crack{position:absolute;width:26px;height:18px;transform:translate(-50%,50%);color:#779fb3;filter:drop-shadow(0 0 1px #f3fbff);opacity:.85}
+.meadow-wrap .meadow-dog[data-fall=true]{--winter-knit:#b87959}
+.meadow-wrap .meadow-dog-honey[data-fall=true]{--winter-knit:#85956a}
+.meadow-wrap .meadow-dog[data-fall=true] .dog-front-leg i{display:block;background:var(--winter-knit);box-shadow:inset 0 2px #f5e1bf;border:1.5px solid var(--ink);border-radius:50%}
+.meadow-wrap .meadow-treat-apple.apple-one{left:calc(43% - 37px)}.meadow-wrap .meadow-treat-apple.apple-two{left:calc(43% + 25px)}
+.dog-holding-apple{width:13px;height:12px;background:#dc6759;border:1px solid #a94942;border-radius:45%;top:77px;left:35px;z-index:6}
+.dog-holding-apple:before{content:"";position:absolute;left:6px;top:-4px;width:6px;height:3px;background:#679159;border-radius:70% 0;transform:rotate(-20deg)}
+.dog-squishy-duck{position:absolute;top:62px;left:7px;width:27px;height:31px;z-index:7;transform-origin:65% 48%;animation:squishy-sway 1.3s ease-in-out infinite alternate;filter:drop-shadow(0 1px 1px #352d3755)}
+.dog-squishy-duck span{position:absolute;display:block}
+.squishy-body{left:4px;bottom:3px;width:19px;height:19px;background:#ffe16f;border:1px solid #eead57;border-radius:48% 45% 50% 50%}
+.squishy-head{left:2px;top:3px;width:23px;height:17px;border:1px solid #edb35c;border-radius:50%;background:#ffdf66}
+.squishy-head:before{content:"";position:absolute;left:5px;top:5px;width:2px;height:2px;background:#47363b;border-radius:50%;box-shadow:10px 0 #47363b}
+.squishy-head:after{content:"";position:absolute;left:7px;top:9px;width:9px;height:5px;background:#f3ad46;border-radius:48%}
+.squishy-cap{left:1px;top:0;width:24px;height:8px;border-radius:65% 65% 15% 15%;background:#e7b9e1;box-shadow:inset 0 -2px #f5d8f0}
+.squishy-jacket{left:3px;bottom:5px;width:21px;height:13px;border-left:5px solid #e4b0dd;border-right:5px solid #e4b0dd;border-radius:20%;box-sizing:border-box}
+.squishy-feet{left:5px;bottom:1px;width:8px;height:4px;background:#f0a94a;box-shadow:10px 0 #f0a94a;border-radius:50%}
+@keyframes squishy-sway{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(1px)}}
+@media(max-width:600px){.meadow-wrap .meadow-clock-board{left:6px;bottom:78px;padding:5px 6px;min-width:103px;font-size:9px}.meadow-wrap .meadow-clock-board b{font-size:10px}.meadow-wrap .meadow-clock-board:after{height:60px}.meadow-wrap .meadow-bench{width:106px;left:calc(33% - 53px);transform:none}.meadow-wrap .meadow-bench span{box-shadow:86px 0 #493e38}.meadow-wrap .meadow-pond{height:37px}.meadow-mountains{width:79%;height:60%}.meadow-compass{font-size:10px}.meadow-wrap .meadow-snowman{left:calc(55% - 18px)}}
+.hail-cracks-layer{position:absolute;inset:0;clip-path:ellipse(14.5% 23px at 82.5% calc(100% - 25px))}
+@media(max-width:600px){.hail-cracks-layer{clip-path:ellipse(14.5% 18.5px at 82.5% calc(100% - 20.5px))}}
+
+.meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:crumb-toss 3s ease-in-out infinite}
+@keyframes crumb-toss{0%,75%,100%{transform:rotate(-12deg)}25%,45%{transform:rotate(-78deg)}}
+.meadow-wrap .meadow-crumbs i{animation:crumb-arc 3s ease-out infinite}.meadow-wrap .meadow-crumbs i:nth-child(2){animation-delay:.13s}.meadow-wrap .meadow-crumbs i:nth-child(3){animation-delay:.28s}
+@keyframes crumb-arc{0%,16%{opacity:0;transform:translate(-20px,-28px)}25%{opacity:1;transform:translate(-16px,-32px)}52%,90%{opacity:1;transform:translate(0,0)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.meadow-wrap .meadow-crumbs i,.meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:none}}
+
+.meadow-snowman .snowman-hat{position:absolute;left:5px;top:-6px;width:21px;height:13px;background:#263849;border-radius:5px 5px 1px 1px;transform:rotate(-8deg);box-shadow:0 2px #a66e72}.meadow-snowman .snowman-hat:after{content:'';position:absolute;left:-5px;right:-5px;bottom:-2px;height:4px;background:#263849;border-radius:4px}.meadow-snowman .snowman-scarf{position:absolute;left:4px;top:23px;width:23px;height:6px;background:#a66065;border-radius:4px;transform:rotate(4deg);z-index:2}.meadow-snowman .snowman-scarf:after{content:'';position:absolute;right:3px;top:3px;width:7px;height:13px;background:#a66065;border-radius:1px 1px 3px 3px;transform:rotate(-14deg)}.meadow-snowman .snowman-nose{position:absolute;top:20px;left:17px;width:8px;height:4px;background:#d89750;clip-path:polygon(0 0,100% 50%,0 100%)}.meadow-snowman i:after{content:'';position:absolute;top:10px;left:14px;width:3px;height:3px;background:#495056;border-radius:50%;box-shadow:0 7px #495056}
+.squishy-jacket{bottom:3px;height:10px;border-radius:18% 18% 30% 30%}.meadow-dog[data-scene="carry"] .dog-squishy-duck{animation:squishy-sway 1.3s ease-in-out infinite alternate,duck-paw-switch 24s 4s steps(1,end) infinite}.meadow-dog[data-scene="squish"] .dog-squishy-duck{left:51px;animation:duck-squeeze 4s 5s ease-in-out 4}.meadow-dog[data-scene="squish"] .dog-arm-right,.meadow-dog-honey[data-scene="squish"] .dog-arm-left{animation:duck-reach 4s 5s ease-in-out 4}@keyframes duck-paw-switch{0%,100%{left:7px}50%{left:51px}}@keyframes duck-squeeze{0%,100%{scale:1}45%,55%{scale:.88 1.05}}@keyframes duck-reach{0%,100%{rotate:0deg}45%,55%{rotate:-16deg}}@media(prefers-reduced-motion:reduce){.meadow-dog[data-scene] .dog-squishy-duck,.meadow-dog[data-scene="squish"] .dog-arm-right,.meadow-dog-honey[data-scene="squish"] .dog-arm-left{animation:none}}
+
+/* Four articulated limbs, no duplicate paws. */
+.meadow-dog .dog-front-leg{height:24px;width:16px;top:59px;border-radius:45%;border-top-color:transparent}.meadow-dog .dog-back-leg{height:20px;top:78px}.meadow-dog .dog-tail{width:12px;height:12px;top:70px;left:65px;z-index:0}.meadow-dog .dog-squishy-duck{left:54px;top:64px;z-index:9;width:27px;height:31px;animation:squishy-sway 2.6s ease-in-out infinite alternate}.meadow-dog-snow[data-scene=carry] .dog-arm-right,.meadow-dog-snow[data-scene=run] .dog-arm-right,.meadow-dog-snow[data-scene=bench] .dog-arm-right{animation:none;transform:rotate(-38deg)}.meadow-dog-snow[data-scene=squish] .dog-squishy-duck{left:49px;top:66px;animation:duck-squeeze 4s ease-in-out infinite}.meadow-dog-snow[data-scene=carry] .dog-squishy-duck{animation:squishy-sway 2.6s ease-in-out infinite alternate}.dog-summer-visor{z-index:7;left:23px;top:4px;width:47px;height:12px;background:#dda977;border-radius:50% 50% 22% 22%;border:2px solid #674e4e;transform:rotate(-5deg)}.meadow-dog-honey .dog-summer-visor{background:#8cc5bc}.dog-icecream{z-index:8;left:50px;top:65px;width:13px;height:27px;transform:rotate(-10deg)}.dog-icecream i{position:absolute;bottom:0;left:1px;width:13px;height:17px;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,#bd8452 0 2px,#e2b879 2px 4px)}.dog-icecream b{position:absolute;top:0;width:17px;height:14px;background:#efb5c5;border-radius:50% 50% 30% 30%;box-shadow:inset 0 -2px #d38c9e}.dog-icecream b:after{content:'';position:absolute;right:2px;top:10px;width:4px;height:8px;border-radius:4px;background:#efb5c5;animation:icecream-melt 4s infinite}.meadow-dog-honey .dog-icecream b,.meadow-dog-honey .dog-icecream b:after{background:#f7dea9}@keyframes icecream-melt{0%{transform:scaleY(.3)}100%{transform:scaleY(1.2)}}.meadow-duck-shore[data-frozen=true]{left:59%;width:10%;bottom:5px;z-index:4}.hail-crack{transform:translate(-50%,50%) rotate(var(--crack-angle));color:#3c7088;opacity:.95}.hail-crack svg{width:100%;height:100%}.meadow-fish{position:absolute;z-index:5;width:17px;height:9px;background:#f6af51;border-radius:60% 55% 45% 45%;animation:meadow-fish-jump 12s infinite;opacity:0}.meadow-fish i{position:absolute;left:-6px;top:0;width:8px;height:9px;background:#e9963e;clip-path:polygon(0 0,100% 50%,0 100%)}.meadow-fish b{position:absolute;right:3px;top:2px;width:2px;height:2px;background:#402b24;border-radius:50%}@keyframes meadow-fish-jump{0%,74%,100%{opacity:0;transform:translate(-50%,2px) rotate(-20deg)}76%{opacity:1;transform:translate(-50%,-5px) rotate(-25deg)}80%{opacity:1;transform:translate(4px,-28px) rotate(10deg)}85%{opacity:0;transform:translate(14px,2px) rotate(45deg)}}.meadow-clock-board>span{cursor:help}.meadow-dst-warning{font-size:9px;color:#fff0a6;background:#74543e;padding:3px;border-radius:3px;white-space:normal}.meadow-wrap .meadow-clock-board{z-index:6}.meadow-clock-board>span:focus-visible{outline:1px solid #f9d893}@media(prefers-reduced-motion:reduce){.meadow-fish,.dog-icecream b:after,.meadow-dog .dog-squishy-duck{animation:none!important}}
+
+.meadow-grass{position:absolute;left:63%;bottom:7px;width:60px;height:14px;z-index:1}.meadow-grass i{position:absolute;width:12px;height:12px;background:#709353;clip-path:polygon(0 100%,0 31%,35% 75%,48% 0,62% 75%,100% 20%,83% 100%)}.meadow-fish-school{position:absolute;inset:0;overflow:hidden;border-radius:50%;pointer-events:none}.meadow-swimming-fish{position:absolute;left:8%;bottom:var(--fish-y);width:12px;height:7px;opacity:.75;background:#ed9a42;border-radius:50%;animation:pond-fish-swim 29s var(--fish-delay) infinite ease-in-out}.meadow-swimming-fish i{position:absolute;left:-5px;top:0;border-right:6px solid #e49a48;border-top:4px solid transparent;border-bottom:4px solid transparent}.meadow-swimming-fish b{position:absolute;right:2px;top:2px;background:#654229;width:2px;height:2px;border-radius:50%}.meadow-fish-splash{position:absolute;left:45%;bottom:45%;width:13px;height:5px;border:1px solid #d8f6ff;border-radius:50%;animation:pond-fish-ripple 29s infinite;opacity:0}@keyframes pond-fish-swim{0%,100%{transform:translateX(0)}40%{transform:translateX(125px)}48%{transform:translate(137px,-16px) rotate(-22deg)}53%{transform:translate(142px,0) rotate(20deg)}85%{transform:translateX(20px) scaleX(-1)}}@keyframes pond-fish-ripple{0%,47%,58%,100%{opacity:0;transform:scale(.5)}51%{opacity:.65;transform:scale(2)}}@media(prefers-reduced-motion:reduce){.meadow-swimming-fish,.meadow-fish-splash{animation:none}}
+
+/* Short storybook activities and season-aware props. */
+.meadow-wrap .ti-puppy-meadow[data-light=sunrise],.meadow-wrap .ti-puppy-meadow[data-light=sunset]{background:linear-gradient(color-mix(in srgb,#719dc0 calc((1 - var(--twilight-depth,.6))*100%),#77749e),color-mix(in srgb,#abc9d4 calc((1 - var(--twilight-depth,.6))*100%),#f0a887) 73%,#f6d9a5)}
+.meadow-wrap [data-season=fall] .meadow-grass i{background:#b6a05c}.meadow-wrap [data-weather=snow] .meadow-grass,.meadow-wrap [data-frozen=true] .meadow-grass{display:none}.meadow-tree b{clip-path:polygon(0 0,100% 0,100% 80%,0 80%)}
+.meadow-duck[data-shore=true]{animation:duck-graze-walk 6s var(--duck-offset) ease-in-out infinite alternate}.meadow-duck[data-shore=true] .duck-feet{animation:duck-footstep .55s steps(2) infinite}.meadow-duck:not([data-shore=true]){animation:duck-float 8s var(--duck-offset) ease-in-out infinite alternate}
+@keyframes duck-graze-walk{0%{transform:translateX(-17px) scale(var(--duck-scale))}45%{transform:translateX(2px) scale(var(--duck-scale))}100%{transform:translateX(22px) scale(var(--duck-scale))}}@keyframes duck-footstep{50%{translate:2px -2px}}
+.meadow-fish-school{overflow:visible;z-index:0}.meadow-betta,.meadow-betta-jump{--fish:#db5c69;--fin:#f29191;position:absolute;display:block;width:16px;height:8px;bottom:var(--fish-y,7px);left:15%;opacity:.84;animation:betta-route 18s var(--fish-delay,0s) ease-in-out infinite}.meadow-betta[data-color=blue]{--fish:#3977c4;--fin:#7cbbef}.betta-body{position:absolute;left:3px;top:1px;width:12px;height:7px;border-radius:55% 75% 65% 55%;background:var(--fish);box-shadow:inset 0 -2px #202a4a33}.betta-body:after{content:'';position:absolute;right:2px;top:2px;width:1.4px;height:1.4px;background:#222;border-radius:50%}.betta-tail{position:absolute;left:-5px;top:-3px;width:10px;height:14px;border-radius:70% 20% 35% 70%;background:var(--fin);clip-path:polygon(0 0,55% 12%,100% 50%,65% 92%,0 100%,20% 50%);animation:betta-tail .65s ease-in-out infinite alternate}.betta-fin{position:absolute;left:5px;bottom:-3px;width:10px;height:5px;background:var(--fin);border-radius:0 0 70% 70%;rotate:-15deg}@keyframes betta-tail{to{transform:scaleX(.7) rotate(11deg)}}@keyframes betta-route{0%,100%{transform:translate(0,0)}37%{transform:translate(65px,-3px)}48%{transform:translate(78px,0) scaleX(1)}51%{transform:translate(78px,0) scaleX(-1)}95%{transform:translate(0,0) scaleX(-1)}}
+.meadow-betta-jump{left:38%;bottom:13px;animation:betta-jump 16s ease-in-out infinite;opacity:0;z-index:3}@keyframes betta-jump{0%,72%,87%,100%{opacity:0;transform:translate(0,0) rotate(-30deg)}73%{opacity:1;transform:translate(0,0) rotate(-30deg)}78%{opacity:1;transform:translate(14px,-29px) rotate(5deg)}83%{opacity:1;transform:translate(28px,0) rotate(55deg)}84%{opacity:0;transform:translate(28px,0) rotate(60deg)}}.meadow-betta-splash{position:absolute;left:calc(38% + 29px);bottom:12px;width:16px;height:5px;border:1px solid #d9f2f6;border-radius:50%;animation:betta-splash 16s infinite;opacity:0}.meadow-betta-splash i,.rain-puddle i{position:absolute;background:#d7f6fa;width:3px;height:5px;border-radius:50%;left:50%;top:-5px;animation:betta-drop 16s infinite;--dx:10px}.meadow-betta-splash i:nth-child(2){--dx:-9px}.meadow-betta-splash i:nth-child(3){--dx:1px}@keyframes betta-splash{0%,82%,91%,100%{opacity:0;scale:.3}84%{opacity:1;scale:1}90%{opacity:.2;scale:2}}@keyframes betta-drop{0%,82%,91%,100%{opacity:0;transform:translate(0,0)}85%{opacity:1;transform:translate(var(--dx),-15px)}90%{opacity:0;transform:translate(var(--dx),0)}}
+.meadow-shared-ducky{position:absolute;left:40%;bottom:48px;width:30px;height:34px;margin-left:-15px;z-index:7;pointer-events:none}.meadow-shared-ducky .dog-squishy-duck{position:relative;top:auto;left:auto;animation:none;width:30px;height:34px}.meadow-shared-ducky[data-play=squish]{animation:puppy-squeeze 1.9s ease-in-out infinite}.meadow-dog-snow[data-scene=squish] .dog-arm-right,.meadow-dog-honey[data-scene=squish] .dog-arm-left{height:30px;animation:none;transform-origin:50% 1%;z-index:8}.meadow-dog-snow[data-scene=squish] .dog-arm-right{transform:rotate(-68deg) translateY(2px)}.meadow-dog-honey[data-scene=squish] .dog-arm-left{transform:rotate(68deg) translateY(2px)}@keyframes puppy-squeeze{0%,100%{transform:scale(1)}45%,60%{transform:scale(.63,1.28)}80%{transform:scale(1.1,.93)}}
+.meadow-shared-ducky[data-play=catch]{animation:puppy-catch 3.6s ease-in-out infinite}.meadow-shared-ducky[data-play=balance]{animation:puppy-balance 4s ease-in-out infinite}@keyframes puppy-catch{0%,100%{transform:translate(-34px,0) rotate(-15deg)}25%{transform:translate(0,-75px) rotate(55deg)}50%{transform:translate(34px,0) rotate(15deg)}75%{transform:translate(0,-75px) rotate(-55deg)}}@keyframes puppy-balance{0%,100%{transform:translate(-35px,-56px) rotate(-8deg)}40%{transform:translate(-35px,-56px) rotate(8deg)}50%,90%{transform:translate(35px,-56px) rotate(8deg)}}
+.meadow-dog[data-scene=catch] .dog-arm-left,.meadow-dog[data-scene=catch] .dog-arm-right{animation:puppy-catch-paws 1.8s ease-in-out infinite}.meadow-dog[data-scene=balance] .dog-rig{animation:puppy-giggle .65s ease-in-out infinite}.meadow-dog[data-scene=balance] .dog-eye{background:none;border-bottom:2px solid #493833;height:3px}.meadow-dog[data-scene=fish] .dog-head{rotate:13deg}.meadow-dog[data-scene=sun] .dog-arm-right{transform:rotate(-125deg)}.meadow-dog[data-scene=sun] .dog-head{rotate:-10deg}.meadow-dog[data-scene=breeze] .dog-rig{animation:puppy-shiver .2s ease-in-out infinite alternate}@keyframes puppy-giggle{50%{transform:translateY(-3px) rotate(2deg)}}@keyframes puppy-shiver{to{translate:1px 0;rotate:1deg}}@keyframes puppy-catch-paws{50%{transform:rotate(-110deg)}}
+.rain-hood{position:absolute;inset:-4px -3px -1px;border:8px solid #edc657;border-bottom-width:4px;border-radius:50%;z-index:0;box-shadow:0 0 0 1px #695231;pointer-events:none}.meadow-dog[data-rain=true] .dog-front-leg{background:#dfac43}.meadow-dog[data-rain=true] .dog-head .dog-face{z-index:3}.meadow-rain-props{position:absolute;inset:0;pointer-events:none;z-index:6}.rain-puddle{position:absolute;left:calc(40% - 73px);bottom:10px;width:58px;height:13px;border-radius:50%;background:#97c4d5ab;box-shadow:0 0 0 2px #bdd7df77}.rain-puddle i{animation:rain-splash 1.25s infinite;--dx:20px}.rain-puddle i:nth-child(2){--dx:-20px;animation-delay:.15s}.rain-puddle i:nth-child(3){--dx:8px;animation-delay:.1s}.rain-puddle i:nth-child(4){--dx:-8px;animation-delay:.22s}.meadow-dog-snow[data-scene=rainplay] .dog-rig{animation:rain-hop 1.25s ease-in-out infinite}.meadow-dog-honey[data-scene=rainplay] .dog-arm-left{transform:rotate(105deg)}@keyframes rain-hop{0%,100%{translate:0 0}50%{translate:0 -11px}}@keyframes rain-splash{0%,40%,100%{opacity:0;transform:translate(0,0)}52%{opacity:1;transform:translate(var(--dx),-15px)}80%{opacity:0;transform:translate(var(--dx),0)}}
+.meadow-shared-treat{position:absolute;bottom:26px;left:40%;translate:-50% 0;z-index:9;pointer-events:none}.treat-tong{position:relative;width:46px;height:24px;border-radius:0 0 60% 60%;background:#f4e6d5;border:1px solid #854e39;text-align:center;box-shadow:inset 0 -4px #cdb19c}.treat-tong b{font-size:7px;color:#8a332a;position:absolute;top:8px;left:0;right:0;line-height:1}.rice-cakes{position:absolute;left:-1px;right:-1px;top:-7px;height:13px;background:#b63c1d;border-radius:50%;display:flex;align-items:center;justify-content:center}.rice-cakes i{height:9px;width:4px;background:#f8ab6c;border-radius:3px;rotate:30deg;box-shadow:inset 1px 0 #ffe3b3}.rice-cakes i:nth-child(2n){rotate:-30deg}.treat-steam{position:absolute;bottom:100%;width:100%;height:20px;display:flex;justify-content:center;gap:6px}.treat-steam i{width:4px;height:15px;border-left:2px solid #fff8;border-radius:50%;animation:treat-steam 1.8s infinite}.treat-steam i:nth-child(2){animation-delay:-.6s}.treat-steam i:nth-child(3){animation-delay:-1.2s}@keyframes treat-steam{to{transform:translateY(-10px) scale(1.2);opacity:0}}
+.treat-galbi{display:flex;align-items:center;justify-content:center;gap:2px;width:58px;background:#e8ddbf;padding:5px 2px;border-radius:50%}.treat-galbi>i{width:16px;height:22px;background:repeating-linear-gradient(135deg,#694329 0 3px,#a26a37 3px 6px);border:1px solid #4e3224;border-radius:5px;rotate:14deg;display:flex;align-items:flex-end;justify-content:space-around}.treat-galbi b{background:#edce9a;width:3px;height:5px;border-radius:50%;border:1px solid #a57a4a}
+.treat-sandos,.treat-crema{display:flex;gap:5px}.treat-sandos>span{position:relative;width:29px;height:26px;background:#fff5df;clip-path:polygon(0 100%,100% 100%,100% 0);border-radius:5px;box-shadow:inset -4px 0 #ebd8b8}.treat-sandos i{position:absolute;width:8px;height:9px;background:#df5564;border-radius:55% 55% 60% 60%;bottom:4px;right:3px;border:2px solid #fff}.treat-sandos i:nth-child(2){bottom:10px;right:4px;scale:.85}.treat-sandos b{position:absolute;bottom:1px;right:0;width:25px;height:4px;border-radius:50%;background:#fff}
+.treat-crema>span{position:relative;width:23px;height:31px;border:1px solid #fff9;border-radius:2px 2px 6px 6px;background:linear-gradient(transparent 0 8%,#f8efd9db 9%);box-shadow:inset 3px 0 #fff5;overflow:hidden}.treat-crema i{position:absolute;width:7px;height:9px;background:#e75b65;border-radius:50% 50% 65% 65%;top:6px;left:3px;rotate:20deg}.treat-crema i:nth-child(2){left:13px;top:8px}.treat-crema i:nth-child(3){left:9px;top:15px}.treat-crema i:nth-child(4){top:20px}.treat-crema b{position:absolute;bottom:2px;left:0;right:0;font-size:5px;color:#5c4938;text-align:center}.treat-crema [data-chocolate=true]:after{content:'';position:absolute;inset:0 0 21px;background:repeating-linear-gradient(145deg,transparent 0 4px,#613629 4px 6px,transparent 6px 9px)}
+@media(max-width:600px){.meadow-shared-ducky{bottom:38px;scale:.78}.meadow-shared-treat{bottom:21px;scale:.85}.rain-puddle{bottom:6px}.meadow-tools button{font-size:10px;padding:3px 6px}}
+@media(prefers-reduced-motion:reduce){.meadow-wrap .meadow-betta,.meadow-wrap .meadow-betta-jump,.meadow-wrap .meadow-betta-splash,.meadow-wrap .meadow-shared-ducky,.meadow-wrap .meadow-duck,.meadow-wrap .meadow-duck *,.meadow-wrap .rain-puddle i,.meadow-wrap .treat-steam i{animation:none!important}.meadow-betta[data-color=blue]{left:53%}}
+
+.meadow-shared-treat{left:43%}.meadow-betta{transition:translate .38s ease-out}.meadow-betta-splash i:before,.meadow-betta-splash i:after{content:none}
+.meadow-wrap .ti-puppy-meadow .meadow-snowman{left:9%;bottom:57px;transform:scale(.8);transform-origin:bottom}
+.tiny-board,.tiny-book,.tiny-cube{position:absolute;pointer-events:none;z-index:20;bottom:45px;left:33%;animation:propIn .25s .85s both}.tiny-board{margin-left:-32px;width:64px;display:grid;grid-template-columns:repeat(8,8px);outline:2px solid #593321;transform:perspective(155px) rotateX(32deg);bottom:30px}.tiny-board span{display:block;height:8px;text-align:center;font:8px/8px serif;text-shadow:0 0 1px #191215}.tiny-cube{width:34px;height:34px;margin-left:8px;bottom:57px}.tiny-book{margin-left:-42px;bottom:58px;background:#dedbcc;color:#555;border:3px solid #24232b;border-radius:3px;font:15px/10px serif;padding:2px 3px;transform:rotate(-10deg)}@keyframes propIn{from{opacity:0}to{opacity:1}}
+.ti-puppy-meadow .meadow-tools{position:absolute;z-index:45;inset:7px auto auto 7px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100% - 14px)}.ti-puppy-meadow .meadow-tools button{max-width:100%;font-size:11px;padding:6px 9px;line-height:1.2;background:#16242de0;border:1px solid #e9eed088;border-radius:14px;color:#fff}.meadow-wrap .ti-puppy-meadow .meadow-clock-board{top:47px;left:8px;bottom:auto}.fish-water{position:absolute;inset:2px;overflow:hidden;border-radius:50%;clip-path:ellipse(49% 48%)}.meadow-pond .meadow-betta-jump{animation:pond-hop 37s linear infinite;left:36%;bottom:15px}.meadow-pond .meadow-betta-splash{left:57%;bottom:14px;animation:pond-drop 37s linear infinite}.meadow-duck[data-quack=yes] .duck-neck:after{content:'quack!';position:absolute;left:-9px;top:-22px;white-space:nowrap;background:#fff7de;color:#4e3727;font:italic bold 10px Georgia;padding:3px 6px;border-radius:12px;animation:duck-word 1.4s both}
+@keyframes pond-hop{0%,70%,72.6%,100%{opacity:0;transform:none}70.1%{opacity:1;left:36%;transform:rotate(-42deg)}71.25%{opacity:1;left:46%;transform:translateY(-29px) rotate(0)}72.5%{opacity:1;left:57%;transform:rotate(45deg)}}@keyframes pond-drop{0%,72.4%,74%,100%{opacity:0;scale:.45}72.6%{opacity:1;scale:1}73.8%{opacity:.2;scale:1.8}}@keyframes duck-word{0%,100%{opacity:0}20%,76%{opacity:1;translate:0 -3px}}
+.meadow-shared-ducky .dog-squishy-duck{display:block}.meadow-shared-ducky .dog-squishy-duck:before{content:'';position:absolute;background:#ffdc65;width:14px;height:17px;left:7px;top:10px;border-radius:8px}.meadow-shared-ducky .squishy-head{top:4px;left:3px}.meadow-shared-ducky .squishy-body{bottom:2px;left:5px}
+.ti-puppy-meadow .picnic{position:absolute;width:139px;height:91px;bottom:16px;left:43%;margin-left:-69px;z-index:16;pointer-events:none;overflow:visible}.warm-wisp{animation:wisp 1.9s ease-out infinite}.chop-lift{animation:lift-food 2.6s ease-in-out infinite}.sip-motion{animation:lift-cup 2.6s ease-in-out 2}.big-sip,.tiny-sip{transform-origin:0px 77px;animation:gulp .65s 1.2s forwards}.tiny-sip{animation-name:sip;animation-delay:1.65s}.sip-wow{opacity:0;animation:surprise 2s 1.9s}.berry-drop{animation:fall-fruit 1.2s 1.65s ease-in forwards}.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-eye{animation:big-eyes 2s 1.9s}
+@keyframes lift-food{0%,100%{transform:none}38%,60%{transform:translate(-16px,-22px)}54%{transform:translate(-17px,-24px)}}@keyframes lift-cup{0%,100%{transform:none}40%,60%{transform:translateY(-16px) rotate(-6deg)}}@keyframes wisp{from{opacity:0}35%{opacity:.92}to{opacity:0;transform:translate(4px,-23px)}}@keyframes gulp{to{transform:scaleY(.48)}}@keyframes sip{to{transform:scaleY(.93)}}@keyframes surprise{20%,80%{opacity:1;transform:translateY(-8px)}}@keyframes big-eyes{22%,75%{scale:1.6}}@keyframes fall-fruit{to{transform:translate(12px,49px) rotate(140deg)}}
+.cafe-chess{position:absolute;bottom:37px;left:33%;margin-left:-45px;width:90px;height:37px;z-index:12;pointer-events:none;animation:propIn .3s .9s both}.cafe-chess:before{content:'';position:absolute;inset:8px -4px -6px;background:#885237;border:2px solid #512f22;border-radius:50%;box-shadow:0 4px #5e3825}.cafe-chess:after{content:'';position:absolute;width:9px;height:21px;background:#633921;top:45px;left:41px}.cafe-board{position:absolute;inset:2px 1px 0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);transform:perspective(98px) rotateX(25deg);outline:2px solid #563a20}.cafe-chess b{position:absolute;line-height:1;font-family:serif;transform:translate(-50%,-60%);text-shadow:0 .65px 1px #3c2318;-webkit-text-stroke:.25px #513221}
+.meadow-wrap .meadow-rain-props{z-index:14}.pool-still{position:absolute;left:calc(40% - 80px);bottom:11px;width:72px;height:11px;z-index:2;border-radius:50%;background:#a9d2df99;box-shadow:84px 4px 0 -3px #bdddec80}.ti-puppy-meadow[data-frozen=true] :is(.pool-still,.rain-puddle,.meadow-grass),.ti-puppy-meadow[data-season=winter] .meadow-grass{display:none}
+@media(max-width:600px){.ti-puppy-meadow .picnic{scale:.81;bottom:10px}.ti-puppy-meadow .meadow-tools button{font-size:10px;padding:5px 6px}.meadow-wrap .ti-puppy-meadow .meadow-clock-board{top:auto;bottom:4px;left:2px;scale:.76;transform-origin:left bottom}.cafe-chess{scale:.83}}
+@media(prefers-reduced-motion:reduce){.picnic *,.meadow-pond .meadow-betta-jump,.meadow-pond .meadow-betta-splash{animation:none!important}}
+.meadow-pond .meadow-betta-splash i{animation:landing-drops 37s linear infinite}@keyframes landing-drops{0%,72.45%,74%,100%{opacity:0;transform:none}72.6%{opacity:1}73.1%{opacity:1;transform:translate(var(--dx),-10px)}73.9%{opacity:0;transform:translate(var(--dx),1px)}}
+.ti-puppy-meadow[data-snack="2"] .sip-motion{animation-name:sando-bite}@keyframes sando-bite{0%{transform:none}32%,55%{transform:translateY(-19px) rotate(-7deg)}62%,100%{transform:scale(.83) translateY(5px)}}
+
+/* Keep the fish in a shallow arc in front of the ducks. */
+.meadow-pond .fish-water .meadow-betta{left:15%;bottom:13%;animation:curious-swim 17s ease-in-out var(--fish-delay) infinite}
+.meadow-pond .fish-water .meadow-betta[data-color=blue]{animation-duration:22s;bottom:22%}
+@keyframes curious-swim{0%,100%{left:15%;transform:scaleX(1)}18%,24%{left:32%;transform:scaleX(1) translateY(-1px)}46%{left:69%;transform:scaleX(1)}50%{left:69%;transform:scaleX(-1)}75%{left:39%;transform:scaleX(-1)}96%{left:15%;transform:scaleX(-1)}}
+.meadow-pond .meadow-betta-jump{animation-name:quiet-hop}
+@keyframes quiet-hop{0%,70%,72.6%,100%{opacity:0}70.1%{opacity:1;left:54%;transform:rotate(-45deg)}71.25%{opacity:1;left:62%;transform:translateY(-29px)}72.5%{opacity:1;left:69%;transform:rotate(48deg)}}
+.meadow-pond .meadow-betta-splash{left:69%}
+.meadow-duck .duck-neck{transition:rotate .9s}
+.meadow-duck[data-curious=yes] .duck-neck{rotate:12deg}
+.meadow-duck[data-quack=yes] .duck-neck:after{content:'quack';animation-duration:1.7s}
+.snack-stage{position:absolute;inset:0;z-index:16;pointer-events:none}
+.cream-dot,.kiss-mark,.berry-splat{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.ti-puppy-meadow[data-snack="2"] .sip-motion{animation:soft-bite 9.4s ease-in-out both;transform-origin:0 52px}
+@keyframes soft-bite{0%,95%,100%{transform:translateY(19px)}14%,23%,64%,73%{transform:translateY(3px) rotate(-4deg)}33%,58%,83%{transform:translateY(17px) rotate(3deg)}}
+.berry-drop{animation:berry-tumble 4.35s ease-in forwards}
+@keyframes berry-tumble{0%{transform:translateY(17px)}30%,48%{transform:translateY(2px)}72%{transform:translate(6px,19px) rotate(95deg)}96%{transform:translate(10px,46px) rotate(160deg)}100%{opacity:0;transform:translate(10px,50px) scale(1.35,.35)}}
+.berry-splat{animation:splat-bloom 3.6s 4.18s both}
+@keyframes splat-bloom{0%,100%{opacity:0;transform:scale(.3)}8%{opacity:1;transform:scale(1.23,.88)}18%,80%{opacity:1;transform:scale(1)}}
+.ti-puppy-meadow:is([data-snack="3"],[data-snack="4"]) .meadow-dog .dog-head{animation:none}
+.ti-puppy-meadow:is([data-snack="3"],[data-snack="4"]) .sip-motion{--rest:translate(-11px,29px);--sip:translate(4px,22px);animation:slow-drink 4.2s ease-in-out both}
+.ti-puppy-meadow[data-snack="3"] .sip-motion.his-cup{--rest:translate(10px,29px);--sip:translate(6px,22px)}
+.ti-puppy-meadow[data-snack="4"] .sip-motion.his-cup{--rest:translate(14px,22px);--sip:translate(0,8px);animation-duration:6.8s;animation-iteration-count:3}
+.ti-puppy-meadow[data-snack="4"] .sip-motion.her-cup{animation-duration:8.8s;animation-delay:1.2s!important;animation-iteration-count:2}
+@keyframes slow-drink{0%,12%,82%,100%{transform:var(--rest)}32%,59%{transform:var(--sip)}}
+.big-sip{animation:gulp 1.05s 1.3s forwards}.tiny-sip{animation:sip 1s 1.8s forwards}
+.sip-wow{animation:surprise 4.5s 3.4s both}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-eye{animation:big-eyes 4.8s 3.2s}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-head{animation:double-take 9.7s both}
+@keyframes double-take{0%,33%,95%,100%{transform:none}43%,77%{transform:translate(5px,-4px) rotate(10deg)}51%{transform:translate(3px,-2px) rotate(6deg)}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .dog-head{animation:bashful 9.7s both}
+@keyframes bashful{0%,44%,95%,100%{transform:none}56%,76%{transform:translate(2px,5px) rotate(-9deg)}}
+[data-snack="3"] .meadow-dog-honey .cream-dot{position:absolute;left:43px;top:38px;width:7px;height:5px;background:#fff6da;border-radius:60%;box-shadow:2px 2px #774430,-3px 2px #fff6da;z-index:9;animation:cream-smile 6.4s 2.8s both}
+@keyframes cream-smile{12%,87%{opacity:1}}
+[data-snack="4"] :is(.snack-stage,.meadow-actors){animation:coffee-walk 21s ease-in-out both}
+@keyframes coffee-walk{0%,100%{translate:0}32%,54%{translate:9%}82%{translate:4%}}
+[data-snack="4"] .meadow-dog .dog-back-leg{animation:stroll-step .91s ease-in-out 7,stroll-step .91s 11.5s ease-in-out 10}
+[data-snack="4"] .meadow-dog-honey .dog-back-leg{animation-delay:.14s,11.7s}
+[data-snack="4"] .meadow-dog .dog-leg-right{animation-direction:reverse}
+@keyframes stroll-step{0%,100%{transform:rotate(-14deg)}27%{transform:translateY(-4px) rotate(0)}52%{transform:rotate(14deg)}}
+[data-snack="4"] .meadow-dog-snow .dog-arm-right,[data-snack="4"] .meadow-dog-honey .dog-arm-left{height:25px;z-index:7;transform-origin:50% 0}
+[data-snack="4"] .meadow-dog-snow .dog-arm-right{transform:rotate(-69deg)}
+[data-snack="4"] .meadow-dog-honey .dog-arm-left{transform:rotate(69deg)}
+.ti-puppy-meadow[data-snack="4"] .meadow-dog .dog-head{animation:watch-pond 5s 6.4s both}
+.ti-puppy-meadow[data-snack="4"] .meadow-dog-honey .dog-head{animation-delay:7.6s}
+@keyframes watch-pond{30%,68%{transform:translate(3px,2px) rotate(6deg)}}
+.meadow-actors .meadow-dog-honey .dog-tail{animation-delay:-1.15s}
+.meadow-actors .meadow-dog-honey .dog-eye{animation-delay:-1.8s}
+.meadow-actors .meadow-dog[data-scene=hug] .dog-rig{animation:lean-in 5.6s 1s ease-in-out both}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-rig{animation-delay:.25s}
+@keyframes lean-in{0%,100%{transform:none}24%,80%{transform:rotate(var(--lean)) translateY(-2px)}}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-arm-right{transition-delay:.8s}
+.meadow-actors .meadow-dog[data-scene=catch] :is(.dog-arm-left,.dog-arm-right){animation:pass-paws 3.6s ease-in-out infinite}
+.meadow-actors .meadow-dog-honey[data-scene=catch] :is(.dog-arm-left,.dog-arm-right){animation-delay:-1.8s;--throw-angle:88deg}
+@keyframes pass-paws{0%,100%{transform:rotate(var(--throw-angle,-88deg))}14%,78%{transform:rotate(0)}}
+.meadow-actors [data-scene=gift] .dog-flower{animation:present-flower 7s both}
+@keyframes present-flower{0%,14%{transform:translateX(7px)}32%{transform:translate(-10px,-3px) rotate(-18deg)}54%,100%{transform:translate(-33px,9px) rotate(-28deg)}}
+.meadow-dog-snow[data-scene=gift] .dog-head{animation:thank-you 7s both}
+@keyframes thank-you{0%,45%,88%,100%{transform:none}59%,70%{transform:translate(13px,-1px) rotate(12deg)}}
+.meadow-dog-snow[data-scene=gift] .kiss-mark{position:absolute;right:-15px;top:21px;color:#e74b69;font:18px Georgia;z-index:9;animation:kiss-heart 1.9s 4s both}
+@keyframes kiss-heart{10%,65%{opacity:1}100%{opacity:0;transform:translate(6px,-29px)}}
+}
+@media(max-width:600px){.ti-puppy-meadow .picnic{transform-origin:50% 100%}.ti-puppy-meadow .her-cup{translate:-8px 0}.ti-puppy-meadow .his-cup{translate:8px 0}}
+
+.ti-puppy-meadow[data-snack="4"] .meadow-dog-snow .dog-arm-left{transform:rotate(35deg)}
+.ti-puppy-meadow[data-snack="4"] .meadow-dog-honey .dog-arm-right{transform:rotate(-35deg)}
+.cube-clock{position:absolute;z-index:23;bottom:12px;left:33%;transform:translateX(-50%);padding:3px 8px;background:#192430e6;color:#fff1bd;border:1px solid #fff0caa6;box-shadow:0 2px 6px #23303944;font:bold 12px/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;border-radius:9px;pointer-events:none;white-space:nowrap}
+.cube-clock[data-finished=true]{color:#9ef7ca;border-color:#adffcf}
+.solve-heart{position:absolute;bottom:98px;left:33%;color:#ed6a83;font-size:18px;z-index:26;pointer-events:none;text-shadow:0 1px 2px white}
+.ti-puppy-meadow .meadow-dog:is([data-scene=hug],[data-scene=rest]) .dog-eye,.ti-puppy-meadow[data-solved=true] .meadow-dog .dog-eye{height:6px;width:8px;border-radius:50% 50% 0 0;border:0;border-top:2.4px solid var(--ink);background:none;animation:none;translate:-1px 1px}
+.ti-puppy-meadow .meadow-dog[data-scene=rest] .dog-eye{rotate:180deg}
+.ti-puppy-meadow[data-solved=true] .meadow-dog .dog-cheek,.ti-puppy-meadow .meadow-dog[data-scene=hug] .dog-cheek{display:block;background:#f59a8e;opacity:.6;border-radius:50%;height:4px;width:9px}
+@media(prefers-reduced-motion:no-preference){
+.meadow-wrap .meadow-dog-honey[data-running=true] .dog-rig{animation-duration:1.13s;animation-delay:-.59s}
+.meadow-wrap .meadow-dog-snow[data-running=true] .dog-rig{animation-duration:1.52s;animation-delay:-.09s}
+.meadow-wrap .meadow-dog-honey[data-running=true] :is(.dog-back-leg,.dog-front-leg,.dog-ear){animation-duration:.89s}
+.meadow-wrap .meadow-dog-honey[data-running=true] :is(.dog-leg-right,.dog-arm-left){animation-delay:-.445s}
+.meadow-wrap .meadow-dog-honey[data-scene=balance] .dog-rig{animation-delay:-.36s;animation-duration:.83s}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-snow .dog-rig{animation:solve-squeeze 5.6s ease-in-out both}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-honey .dog-rig{animation:solve-reply 4.8s .7s ease-in-out both}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-snow .dog-arm-right{animation:solve-arm 5.6s both;z-index:8;height:30px;transform-origin:top}
+.meadow-wrap .ti-puppy-meadow[data-solved=true] .meadow-dog-honey .dog-arm-left{animation:solve-arm 4.8s .7s both;--angle:75deg;z-index:8;transform-origin:top}
+.ti-puppy-meadow[data-solved=true] .tiny-book{animation:put-down .45s forwards}
+.ti-puppy-meadow[data-solved=true] .tiny-cube{animation:lower-cube .75s forwards}
+.solve-heart{animation:happy-heart 4.7s .52s both}
+@keyframes happy-heart{0%,100%{opacity:0;transform:translate(-50%,8px) scale(.35)}17%,76%{opacity:1;transform:translate(-50%,-5px) scale(1.1)}}
+@keyframes put-down{to{translate:-16px 13px;rotate:-14deg;opacity:.15}}
+@keyframes lower-cube{to{translate:25px 10px;scale:.76}}
+@keyframes solve-arm{19%,85%{transform:rotate(var(--angle,-82deg))}}
+@keyframes solve-squeeze{8%{transform:translate(0,-8px) rotate(-4deg)}22%,80%{transform:translate(8px,-1px) rotate(9deg)}45%,63%{transform:translate(10px,-3px) rotate(7deg)}}
+@keyframes solve-reply{20%,75%{transform:translate(-4px,0) rotate(-6deg)}50%{transform:translate(-5px,-2px) rotate(-4deg)}}
+}
+.ti-puppy-meadow .dog-face .dog-smile{border-left:0;left:9px}
+.ti-puppy-meadow .dog-face .dog-smile:after{left:0}
+.ti-puppy-meadow .dog-face .dog-smile:before{right:8px}
+.ti-puppy-meadow .meadow-betta[data-color=red],.ti-puppy-meadow .meadow-betta-jump{--fish:#970718;--fin:#be0c1b}
+.ti-puppy-meadow .meadow-betta[data-color=red]{opacity:1}
+.sunflower-slope{position:absolute;left:3%;width:93%;bottom:76px;height:32px;pointer-events:none;transform:rotate(-2deg)}
+.sunflower-slope i{position:absolute;width:2px;height:16px;background:#426136;transform-origin:bottom}
+.sunflower-slope i:before,.sunflower-slope i:after{position:absolute;content:''}
+.meadow-wrap .dog-flower b,.sunflower-slope i:before{width:7px;height:7px;left:-3px;background:#784017;border-radius:50%;box-shadow:0 -4px #ffcf33,3px -3px #ffbd18,4px 0 #ffcf33,3px 3px #ffbd18,0 4px #ffcf33,-3px 3px #ffbd18,-4px 0 #ffcf33,-3px -3px #ffbd18}
+.sunflower-slope i:after{width:6px;height:4px;left:1px;top:10px;border-radius:80% 0;background:#598538}
+[data-frozen=true] .sunflower-slope{filter:saturate(.7);opacity:.83}
+.game-record{position:absolute;left:50%;transform:translateX(-50%);bottom:-34px;width:186px;font:600 10px/1.35 system-ui;text-align:center;color:#ffeab4;background:#192625e8;border-radius:10px;padding:2px;white-space:nowrap}
+.ti-puppy-meadow .berry-drop{animation:slip 4.35s linear both}
+@keyframes slip{0%{transform:translateY(19px)}30%,49%{transform:translateY(2px)}72%,82%{transform:translateY(17px)}91%{transform:translate(9px,19px) rotate(31deg);animation-timing-function:cubic-bezier(.42,0,1,1)}99.9%{opacity:1;transform:translate(11px,46px) rotate(124deg)}100%{opacity:0;transform:translate(11px,47px)}}
+.ti-puppy-meadow .berry-splat{animation:splat-bloom 1.62s 4.28s both}
+.berry-splat ellipse{display:none}
+.landed-fruit{animation:nibble 11.6s linear both}
+@keyframes nibble{0%,37%{opacity:0}37.5%,43%{opacity:1;transform:scale(1)}52%{opacity:1;transform:scale(.86)}62%{opacity:1;transform:scale(.65)}72%{opacity:1;transform:scale(.44)}78%{opacity:1;transform:scale(.25)}80%,100%{opacity:0;transform:scale(0)}}
+.ti-puppy-meadow[data-scene=rainplay] .meadow-dog-snow .dog-smile{width:11px;height:8px;left:6px;top:6px;background:linear-gradient(#56352d 46%,#ed9295 47%);border-radius:3px 3px 65% 65%;border:1px solid #513026}
+.ti-puppy-meadow[data-scene=rainplay] .meadow-dog-snow .dog-smile:before,.ti-puppy-meadow[data-scene=rainplay] .meadow-dog-snow .dog-smile:after{display:none}
+.ti-puppy-meadow[data-scene=rainplay] .dog-eye{width:5px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 1px,#352924 1.2px)}
+.ti-puppy-meadow[data-scene=rainplay] .meadow-dog-snow .dog-arm-left{rotate:60deg}
+.ti-puppy-meadow[data-scene=rainplay] .meadow-dog-snow .dog-arm-right{rotate:-58deg}
+.ti-puppy-meadow[data-scene=ducks] .meadow-duck-shore{z-index:5;left:69%;width:31px}
+.ti-puppy-meadow[data-scene=ducks] .meadow-duck-shore .meadow-duck{animation:none;transform:scale(var(--duck-scale));left:0!important}
+.ti-puppy-meadow[data-scene=ducks] .meadow-duck-shore .meadow-duck[data-baby=true]{left:21px!important}
+.ti-puppy-meadow[data-scene=ducks] .meadow-duck-shore .duck-neck{animation:eat-seed 3s .9s infinite}
+.ti-puppy-meadow[data-scene=ducks] .meadow-duck-shore [data-baby=true] .duck-neck{animation-delay:1.14s}
+@keyframes eat-seed{0%,36%,82%,100%{transform:none}49%,65%{transform:translateY(5px) rotate(80deg)}56%{transform:translateY(3px) rotate(49deg)}}
+.ti-puppy-meadow[data-scene=ducks] .meadow-crumbs i{left:calc(69% + 28px);bottom:11px;opacity:0;z-index:6;animation:feed-seed 3s .9s infinite;--source:-5vw}
+.ti-puppy-meadow[data-feeder=snow] .meadow-crumbs i{--source:-12vw}
+.ti-puppy-meadow[data-scene=ducks] .meadow-crumbs i:nth-child(2){animation-delay:1.05s;margin-left:7px}
+.ti-puppy-meadow[data-scene=ducks] .meadow-crumbs i:nth-child(3){animation-delay:1.18s;margin-left:14px}
+@keyframes feed-seed{0%,16%{opacity:0;transform:translate(var(--source),-47px)}19%{opacity:1;transform:translate(var(--source),-47px)}28%{transform:translate(calc(var(--source)*.5),-64px);animation-timing-function:ease-in}47%,51%{opacity:1;transform:none}54%,100%{opacity:0}}
+.ti-puppy-meadow[data-feeder=snow] .meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:none}
+@media(prefers-reduced-motion:no-preference){
+.ti-puppy-meadow[data-feeder=snow] .meadow-dog-snow[data-scene=ducks] .dog-arm-right,.ti-puppy-meadow[data-feeder=honey] .meadow-dog-honey[data-scene=ducks] .dog-arm-right{animation:crumb-toss 3s .9s ease-in-out infinite}
+}
+.ti-puppy-meadow .meadow-tools{flex-wrap:nowrap;align-items:stretch}
+.ti-puppy-meadow .meadow-tools button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:420px){.ti-puppy-meadow .meadow-tools{gap:3px}.ti-puppy-meadow .meadow-tools button{padding:5px 4px;font-size:clamp(9px,2.7vw,11px);letter-spacing:0}}
+/* One score sheet. The labels follow the colors, even when the pups swap seats. */
+.ti-puppy-meadow .move-card{pointer-events:none;position:absolute;right:4%;top:54px;z-index:25;width:min(46%,408px);color:white;background:#222b36f5;font:600 14px/1.35 system-ui;font-variant-numeric:tabular-nums;letter-spacing:0;border-radius:11px;box-shadow:0 3px 12px #10162144;overflow:hidden}
+.move-card>div:first-child{padding:5px;text-align:center;color:#ffe5a3;font-size:13px}
+.move-card .score-line{display:grid;grid-template-columns:36% repeat(4,minmax(0,1fr));align-items:center;text-align:center;min-height:32px;background:#fff;color:#111}
+.move-card .score-line[data-side=Black]{background:#101116;color:white}
+.score-line strong{text-align:left;padding-left:7px;font-size:13px}
+.score-line small{font-size:.8em;margin-right:1px}
+.score-line span[data-new=true]{background:#ffe192;color:#151515;border-radius:6px;padding-block:3px}
+@media(max-width:800px){
+.ti-puppy-meadow[data-scene=chess] .meadow-compass{display:none}
+.ti-puppy-meadow .move-card{top:40px;right:50%;transform:translateX(50%);width:min(96%,370px);font-size:clamp(11px,3.1vw,14px)}
+.move-card .score-line{min-height:24px;grid-template-columns:36% repeat(4,minmax(0,1fr))}
+.move-card>div:first-child,.move-card .score-line strong{font-size:clamp(11px,3vw,13px);padding:3px}
+.ti-puppy-meadow[data-scene=chess]{min-height:243px}
+}
+.ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-eye{border:0;background:#302422;border-radius:50%;width:4.6px;height:5.3px;rotate:0deg;translate:none;animation:none}
+.ti-puppy-meadow .meadow-actors .dog-face .dog-muzzle .dog-smile{top:5px;left:4px;width:13px;height:6px;border:0;border-bottom:2px solid #3c2a24;border-radius:0 0 60% 60%;background:none}
+.ti-puppy-meadow .meadow-actors .dog-muzzle .dog-smile:before,.ti-puppy-meadow .meadow-actors .dog-muzzle .dog-smile:after{content:none}
+.ti-puppy-meadow[data-scene=rainplay] .meadow-actors .dog-face .dog-muzzle .dog-smile{height:8px;width:15px;left:3px}
+.ti-puppy-meadow[data-scene=rainhold] .meadow-dog-honey .dog-arm-left{transform:rotate(105deg)}
+.ti-puppy-meadow[data-scene=rainhold] .rain-puddle i{display:none}
+.howie[data-action=warm]{left:calc(40% - 45px - var(--w)*.5 + 20px);transition-duration:1.4s;animation:tuck-away 14s linear both}
+.howie[data-action=warm] .howie-turn{transform:scaleX(-1)}
+.howie[data-action=warm] .beg-paw{animation:begging .43s 1.5s 6}
+.howie[data-action=warm] .howie-breathe{animation:ask-up 14s ease both}
+@keyframes ask-up{13%,28%{transform:translateY(-6px) rotate(-22deg)}}
+@keyframes tuck-away{
+ 0%,28%,88%,100%{opacity:1;transform:none}
+ 34%,80%{opacity:1;transform:translate(-18px,-39px) scale(.72)}
+ 35.71%,78.57%{opacity:0;transform:translate(-20px,-44px) scale(.25)}
+}
+[data-scene=rainhold]:has(.howie[data-action=warm]) .meadow-dog-snow .raincoat{animation:warm-bundle 14s ease-in-out both;transform-origin:50% 0}
+@keyframes warm-bundle{
+ 0%,30%,85%,100%{transform:none}
+ 35.71%,78.57%{transform:scale(1.32,1.35);border-radius:40% 40% 52% 52%;filter:drop-shadow(0 2px 1px #468cb65c)}
+ 56%{transform:scale(1.38,1.39);border-radius:40% 40% 52% 52%}
+}
+[data-scene=rainhold]:has(.howie[data-action=warm]) .meadow-dog-snow .dog-front-leg{animation:snug-arms 14s ease both;z-index:7;transform-origin:50% 0}
+[data-scene=rainhold] .dog-arm-left{--fold:-54deg}
+[data-scene=rainhold] .dog-arm-right{--fold:54deg}
+@keyframes snug-arms{0%,25%,90%,100%{transform:none}31%,85%{transform:translateY(10px)}36%,78%{transform:translateY(6px) rotate(var(--fold))}}
+@media(max-width:600px){.howie[data-action=warm]{bottom:-5px}}
+.ti-puppy-meadow .sunflower-slope{left:1.5%;width:47%;bottom:78px;transform:rotate(3deg)}
+.ti-puppy-meadow .sunflower-slope i{transform-origin:bottom center}
+.ti-puppy-meadow .wipe-tissue{display:none}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .cream-dot{left:21px;top:35px;width:29px;height:6px;border-radius:48% 46% 60% 35%;background:#602706;box-shadow:inset 3px 1px #fff0cf,4px 2px #713013,-2px 1px #863817;animation:chocolate 14s linear both}
+.cream-dot:after{content:'';position:absolute;right:3px;top:4px;width:4px;height:6px;border-radius:50%;background:#632705;box-shadow:-15px -2px #763219}
+@keyframes chocolate{0%,19%{opacity:0}23%,62%{opacity:1;clip-path:inset(-4px -6px -8px -4px)}68%{opacity:1;clip-path:inset(-4px -6px -8px 48%)}74%,100%{opacity:0;clip-path:inset(-4px -6px -8px 110%)}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .wipe-tissue{display:block;position:absolute;z-index:12;top:31px;left:24px;width:22px;height:17px;border:1px solid #8099ae;background:linear-gradient(130deg,white 48%,#d7e7f1 50%,#fff 61%);border-radius:3px 1px 5px 2px;animation:wipe-face 14s ease-in-out both}
+.wipe-tissue:before{content:'';position:absolute;top:6px;left:-10px;width:14px;height:12px;border-radius:55%;border:2px solid #493329;background:#fffaf0}
+.wipe-tissue:after{content:'';position:absolute;left:10px;top:7px;width:9px;height:4px;background:#804225;border-radius:50%;animation:stain 14s both}
+@keyframes stain{0%,64%{opacity:0}75%,100%{opacity:.8}}
+@keyframes wipe-face{0%,51%,88%,100%{opacity:0;transform:translate(-55px,25px) rotate(-15deg)}55%,84%{opacity:1;transform:translate(-38px,14px) rotate(-18deg)}61%{opacity:1;transform:translate(-11px,1px) rotate(-12deg)}66%{transform:translate(3px,2px)}69%{transform:translate(-3px,0)}75%{opacity:1;transform:translate(14px,2px) rotate(12deg)}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .dog-arm-right{z-index:8;transform-origin:top;animation:offer-tissue 14s both}
+@keyframes offer-tissue{0%,50%,88%,100%{transform:none}57%,81%{transform:rotate(-98deg) scaleY(1.6)}65%,75%{transform:rotate(-116deg) scaleY(2.25)}}
+/* Short, rounded park companions based on the case drawings. */
+.ti-puppy-meadow .meadow-actors .meadow-dog{--ink:#382619;--fur:#fffdf6}
+.ti-puppy-meadow .meadow-actors .meadow-dog-honey{--fur:#ffdf9f}
+.meadow-actors .dog-head .park-portrait{position:absolute;display:block;left:-3px;top:3px;width:88px;height:60px;overflow:visible;z-index:1}
+.meadow-actors .meadow-dog .dog-head .dog-face{background:transparent;border:none;inset:7px 5px 0;overflow:visible;z-index:4}
+.meadow-actors .meadow-dog .dog-head .dog-face:before{content:none}
+.ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-face .dog-eye{width:4.2px;height:4.2px;top:25px;background:#281a12;border-radius:50%;border:0;animation:none}
+.meadow-actors .dog-face .dog-eye-left{left:25px}
+.meadow-actors .dog-face .dog-eye-right{right:25px}
+.meadow-actors .dog-face .dog-muzzle{left:25px;top:29px}
+.meadow-actors .dog-face .dog-nose{left:8px;width:6px;height:4px}
+.meadow-actors .meadow-dog .dog-torso{top:52px;left:15px;width:58px;height:42px;border-radius:42% 42% 47% 47%;background:var(--fur)}
+.meadow-actors .dog-rig .dog-front-leg{background:var(--fur);width:19px;border-radius:45% 48% 56% 56%}
+.meadow-actors .dog-rig .dog-arm-left{left:10px}
+.meadow-actors .dog-rig .dog-arm-right{left:59px}
+.meadow-actors .dog-rig .dog-collar{display:none}
+.meadow-actors .meadow-dog[data-rain=true] .rain-hood{z-index:2;inset:2px 5px -1px}
+.meadow-actors .meadow-dog-snow[data-rain=true] .park-portrait{scale:.8}
+/* The head and belly meet under the collar. Paws retain their own pivots. */
+.meadow-actors .dog-rig .park-body{position:absolute;inset:0;z-index:2;width:88px;height:104px;overflow:visible}
+.ti-puppy-meadow .meadow-actors .meadow-dog{--ink:#181414;--fur:#fffefe}
+.ti-puppy-meadow .meadow-actors .meadow-dog-honey{--fur:#e7cda1}
+.meadow-actors .meadow-dog-honey .dog-rig .dog-collar{display:block;top:44px;left:15px;width:58px;height:15px;box-sizing:border-box;background:none;border:0;border-bottom:3.8px solid #dc816f;border-radius:50%;z-index:6;pointer-events:none}
+.meadow-actors .meadow-dog-honey:is([data-fall=true],[data-winter=true],[data-rain=true]) .dog-rig .dog-collar{z-index:4}
+.meadow-actors .dog-rig .dog-front-leg{border-width:3px;border-top-color:transparent;background:var(--fur);border-radius:40% 40% 60% 60%}
+.meadow-actors .meadow-dog-snow .dog-rig .dog-front-leg{border-style:dashed dashed solid}
+.meadow-actors .meadow-dog-honey .dog-rig .dog-tail{background:transparent;border:0;border-top:2.7px solid var(--ink);border-bottom:2.7px solid var(--ink);height:7px;width:13px;left:72px;top:75px}
+.meadow-actors .dog-head .park-portrait .flop{transform-origin:21px 18px}
+.meadow-actors .dog-rig .dog-head .dog-face .dog-nose{border-radius:50% 50% 65% 65%;background:#130f10}
+.meadow-actors .dog-rig .dog-head .dog-face .dog-smile{border-bottom-width:2.5px}
+.ti-puppy-meadow .meadow-actors .dog-head .dog-muzzle .dog-smile{border-bottom-color:#181414}
+.ti-puppy-meadow .meadow-actors .meadow-dog:is([data-scene=balance],[data-scene=rainplay],[data-scene=catch]) .dog-muzzle .dog-smile,.ti-puppy-meadow[data-solved=true] .meadow-dog-snow .dog-face .dog-muzzle .dog-smile{width:14px;height:9px;top:6px;border:2px solid #181414;border-radius:2px 2px 80% 80%;background:linear-gradient(#251a19 22%,#b86259 23%)}
+.ti-puppy-meadow .meadow-actors [data-scene=gift] .dog-face .dog-cheek,.ti-puppy-meadow[data-snack="3"] .meadow-dog-honey .dog-face .dog-cheek{display:block;top:34px;width:3px;height:3px;box-shadow:4px 1px #ee9885;background:#ee9885;border-radius:60%;opacity:.78}
+.meadow-actors [data-scene=gift] .dog-cheek-left{left:16px}
+.meadow-actors [data-scene=gift] .dog-cheek-right{right:18px}
+.meadow-actors .meadow-dog-snow[data-scene=hug]{z-index:3}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-arm-right{z-index:8}
+.meadow-actors .meadow-dog[data-scene=hug] .dog-head{transform-origin:50% 86%}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-rig{animation:lean-close 7s both}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-rig{animation:welcome 7s both}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-face{animation:peek 7s both}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-face{animation:nuzzle 7s both}
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-arm-right{animation:wrap-paw 7s both}
+@keyframes lean-close{0%,12%,100%{transform:none}32%,77%{transform:translate(10px,2px) rotate(8deg)}51%{transform:translate(13px,3px) rotate(11deg)}}
+@keyframes welcome{0%,21%,100%{transform:none}35%{transform:translate(-2px,-4px) rotate(4deg)}47%,78%{transform:translate(-4px,0) rotate(-5deg)}}
+@keyframes peek{0%,24%,100%{translate:0}43%,80%{translate:10px -4px}}
+@keyframes nuzzle{0%,15%,100%{translate:0;opacity:1}25%,87%{translate:12px 0;opacity:1}33%,78%{translate:23px 0;opacity:0}}
+@keyframes wrap-paw{0%,12%,100%{transform:rotate(0)}30%,81%{transform:rotate(-91deg) scaleY(1.54)}49%,60%{transform:rotate(-99deg) scaleY(1.66)}}
+/* Quiet pose: the retriever stretches out, then the Maltese settles over him. */
+@media(max-width:600px){
+.meadow-actors .meadow-dog-snow[data-scene=hug] .dog-rig{translate:5px 0}
+.meadow-actors .meadow-dog-honey[data-scene=hug] .dog-rig{translate:-5px 0}
+}
+
+/* Short plush silhouettes, ears that tip independently and consistent neck layers. */
+.meadow-actors .meadow-dog{transition:left var(--dog-travel) cubic-bezier(.35,0,.35,1),bottom .55s ease}
+.meadow-actors .meadow-dog .dog-head{transition:top .4s,left .4s;overflow:visible}
+.meadow-actors .dog-rig>:is(.park-body,.dog-tail,.dog-collar,.dog-front-leg){transition:opacity .35s,scale .32s}
+.meadow-actors .meadow-dog .dog-head .dog-winter-scarf{position:absolute;display:block;box-sizing:border-box;z-index:3;top:53px;left:13px;width:56px;height:10px;border-radius:35% 35% 55% 55%;background:var(--winter-knit);pointer-events:none}
+.meadow-actors .meadow-dog .dog-head .dog-winter-scarf:after{right:6px;height:14px;top:6px}
+.meadow-actors .meadow-dog-honey .dog-head .flop.far-ear{translate:0 -1px}
+.meadow-actors .dog-head .park-portrait .flop{transform-origin:20px 21px}
+.meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-eye-left{left:22px}
+.meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-eye-right{right:22px}
+.meadow-actors .meadow-dog-honey .dog-head .dog-face .dog-muzzle{top:27px}
+.meadow-actors .meadow-dog-honey[data-scene=eat] .dog-head{animation-delay:-.4s}
+.meadow-actors .meadow-dog-snow[data-scene=eat] .dog-head{animation-duration:2.1s}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey{z-index:6}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey .dog-rig{animation:winner-lean 5.5s ease-in-out both}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey .dog-face{animation:winner-turn 5.5s both}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-snow .dog-head{animation:happy-tilt 5.5s both}
+.ti-puppy-meadow[data-mate=true] .meadow-actors .meadow-dog-snow .dog-face .dog-cheek-right{display:block;right:13px;top:33px;background:#f6a195;border-radius:50%;width:8px;height:5px;animation:kiss-blush 5.5s both}
+.mate-heart{position:absolute;left:calc(33% - 7px);bottom:123px;font:700 17px sans-serif;z-index:9;color:#f06979;text-shadow:0 1px 2px white;animation:kiss-blush 5.5s both;pointer-events:none}
+@keyframes winner-lean{0%,100%{transform:none}32%,55%{transform:translate(-17px,1px) rotate(-13deg)}}
+@keyframes winner-turn{0%,100%{translate:0}27%,58%{translate:-16px 0}}
+@keyframes happy-tilt{0%,20%,100%{rotate:0deg}38%,66%{rotate:7deg}}
+@keyframes kiss-blush{0%,25%,85%,100%{opacity:0;scale:.45}34%,64%{opacity:1;scale:1}}
+.betta-table{position:absolute;bottom:15px;left:max(2px,calc(33% - 123px));width:49px;height:17px;border-top:5px solid #825639;border-radius:3px;z-index:2;pointer-events:none}
+.betta-table:before,.betta-table:after{content:'';position:absolute;top:0;height:16px;width:5px;background:#68422d;left:5px}
+.betta-table:after{left:auto;right:5px}
+.winter-bowl{position:absolute;bottom:100%;margin-bottom:5px;left:3px;width:42px;height:34px;box-sizing:border-box;border:2px solid #edffff;border-radius:38% 38% 48% 48%;background:linear-gradient(transparent 18%,#d9ffff 19%,#94dbef 24%,#5292bf);box-shadow:inset 4px -2px 4px #fffa;overflow:hidden}
+.winter-bowl .meadow-betta{left:20%;bottom:45%;scale:.72;animation:bowl-glide 3.8s ease-in-out infinite alternate}
+.winter-bowl .meadow-betta[data-color=blue]{left:47%;bottom:13%;scale:-.72 .72;animation-delay:-2s}
+@keyframes bowl-glide{to{translate:5px 2px}}
+@media(max-width:600px){.betta-table{scale:.83;transform-origin:bottom left}.mate-heart{bottom:100px}}
+@media(prefers-reduced-motion:reduce){.winter-bowl *,.mate-heart{animation:none!important}}
+
+.meadow-actors .buddy-bag{position:absolute;inset:0;width:88px;height:104px;overflow:visible;z-index:3;pointer-events:none;transform-origin:50% 57%}
+.meadow-actors .meadow-dog-honey .buddy-bag{scale:-1 1}
+.meadow-actors .meadow-dog[data-running=true] .buddy-bag{animation:bag-step .64s ease-in-out alternate infinite}
+.meadow-actors .meadow-dog .buddy-bag{transition:translate .4s,rotate .4s}
+@keyframes bag-step{to{rotate:5deg}}
+.ti-puppy-meadow .nap-switch{position:absolute;display:flex;align-items:center;gap:5px;top:42px;left:7px;padding:5px 9px;z-index:45;cursor:pointer;border-radius:17px;color:#fff;background:#172738da;border:1px solid #f4edc777;font:500 11px/1.2 system-ui}
+.ti-puppy-meadow .nap-switch input{width:14px;height:14px;margin:0;accent-color:#8ed6bc}
+.ti-puppy-meadow .nap-switch:has(:checked){background:#423667;color:#fff7d9}
+.pond-camp{display:flex;position:absolute;z-index:15;bottom:13px;left:57%;transform:translateX(-50%);width:min(56%,216px);pointer-events:none;animation:camp-arrive .45s ease-out}
+.bedroll{position:relative;width:50%;transform-origin:50% 97%;animation:quilt-breathe 4.6s ease-in-out infinite}
+.bedroll+.bedroll{animation-delay:-2.1s;animation-duration:5.2s}
+.bedroll svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 3px 1px #202d3840)}
+.mug-lift{transform-origin:55px 65px;animation:camp-sip 7.5s ease-in-out infinite}
+.cocoa-steam{animation:camp-steam 2s infinite}
+.dreams{position:absolute;left:46%;top:0;color:white;text-shadow:0 1px 3px #152233,0 0 4px #192542;font:bold 14px system-ui}
+.dreams i{position:absolute;animation:camp-zz 4.8s linear infinite;opacity:0}
+.bedroll+.bedroll .dreams i{animation-duration:5.4s}
+.dreams i:nth-child(2){animation-delay:-1.6s}
+.dreams i:nth-child(3){animation-delay:-3.2s}
+.ti-puppy-meadow .howie[data-action=bed]{left:calc(57% - min(28%,108px) - var(--w) - 7px);bottom:21px;transition-duration:.6s}
+.howie[data-action=bed] svg{position:relative;transform-origin:bottom center;animation:quilt-breathe 3.2s infinite}
+.howie[data-action=bed] .howie-step,.howie[data-action=bed] .howie-wag{animation:none}
+.howie[data-action=bed] .howie-step{transform:translateY(-8px)}
+.heated-bed{display:flex;justify-content:space-evenly;position:absolute;bottom:-5px;left:-13%;width:126%;height:14px;border-radius:50%;background:#ffdd9d;border:2px solid #863826;box-shadow:0 3px #ce6445,0 0 14px 6px #ffb953cc}
+.heated-bed i{position:relative;bottom:calc(var(--w) * .9);font:700 17px/1 sans-serif;animation:camp-steam 2.3s infinite}
+.heated-bed i:before{content:'∿';display:block;transform:rotate(90deg);color:#ffe7a5;text-shadow:0 0 3px #df6220}
+.heated-bed i:nth-child(2){animation-delay:-1.4s}
+.heated-bed i:nth-child(3){animation-delay:-.7s}
+@keyframes camp-sip{0%,22%,72%,100%{transform:none}35%,56%{transform:translate(0,-13px) rotate(-9deg)}45%{transform:translate(0,-14px) rotate(-13deg)}}
+@keyframes camp-arrive{from{opacity:0;translate:0 7px}}
+@keyframes quilt-breathe{50%{transform:scale(.996,1.026)}}
+@keyframes camp-zz{0%{opacity:0;transform:translate(0,0) scale(.65)}19%,74%{opacity:1}55%{transform:translate(6px,-25px)}100%{opacity:0;transform:translate(19px,-51px) scale(1.3)}}
+@keyframes camp-steam{0%{opacity:0}40%{opacity:1}100%{opacity:0;translate:2px -12px}}
+@media(max-width:600px){
+.ti-puppy-meadow .nap-switch{top:48px;padding:4px 6px;font-size:10px}
+.ti-puppy-meadow:is([data-scene=chess],[data-scene=readcube]) .nap-switch{top:auto;bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.pond-camp,.pond-camp *,.howie[data-action=bed] *{animation:none!important}.dreams i:last-child{opacity:1;top:-16px}}
+.meadow-actors .meadow-dog[data-rain=true] .buddy-bag{z-index:6}
+
+/* Head, jacket and cuffs each move with the joint underneath. */
+.meadow-actors .meadow-dog[data-rain=true] .park-portrait{scale:.88}
+.meadow-actors .clear-hood{position:absolute;width:96px;height:71px;top:-4px;left:-7px;z-index:2;overflow:visible}
+.meadow-actors svg.raincoat{position:absolute;top:49px;left:6px;width:76px;height:44px;z-index:5;overflow:visible}
+.meadow-actors .meadow-dog[data-rain=true] .dog-rig .dog-front-leg{
+  background:linear-gradient(#cceaff99 0 65%,#7cb5d9 65% 75%,transparent 75%),var(--fur);
+  border:2.5px solid #75b1d8;border-top-color:transparent;z-index:7
+}
+.meadow-actors .meadow-dog[data-rain=true] .dog-rig .dog-arm-left{left:7px}
+.meadow-actors .meadow-dog[data-rain=true] .dog-rig .dog-arm-right{left:62px}
+.meadow-actors .meadow-dog-honey:is([data-scene=rainplay],[data-scene=rainhold]) .dog-rig .dog-arm-left{transform:rotate(107deg);transform-origin:50% 12%;width:19px;height:27px}
+.meadow-actors .meadow-dog-honey .rain-leaf{position:absolute;left:-139px;top:-65px;width:160px;height:128px;z-index:6;overflow:visible;pointer-events:none;transform-origin:130px 121px;animation:leaf-bob 5.3s ease-in-out infinite}
+@keyframes leaf-bob{50%{rotate:-2deg}}
+
+.ti-puppy-meadow .meadow-tools .nap-switch{position:static;inset:auto;flex:none;white-space:nowrap;box-sizing:border-box;margin:0;border-radius:14px;align-self:stretch}
+@media(max-width:600px){
+ .ti-puppy-meadow .meadow-tools{gap:3px;width:calc(100% - 14px)}
+ .ti-puppy-meadow .meadow-tools .nap-switch{padding:3px 4px;gap:3px;font-size:10px}
+ .ti-puppy-meadow .meadow-tools .nap-switch input{width:12px;height:12px}
+ .ti-puppy-meadow .meadow-tools button{flex:1 1 auto;line-height:1.1;padding:3px;overflow-wrap:normal}
+}
+.meadow-actors .meadow-dog:not([data-rain=true]) .park-portrait{scale:1.045 1.025;transform-origin:center bottom}
+.meadow-actors .dog-rig .park-body{scale:1.015 .90;transform-origin:50% 53%}
+.plush-foot{transform-origin:19px 75px}
+.meadow-actors [data-running=true] .plush-foot{animation:plush-stride 1s ease-in-out infinite}
+.meadow-actors [data-running=true] .right-paw{animation-delay:-.5s}
+.meadow-actors .meadow-dog-honey[data-running=true] .plush-foot{animation-duration:.84s;animation-delay:-.21s}
+.meadow-actors .meadow-dog-honey[data-running=true] .right-paw{animation-delay:-.63s}
+.meadow-actors .meadow-dog-snow[data-scene=rainplay] .plush-foot{animation:plush-stride 1.25s ease-in-out infinite}
+.meadow-actors .meadow-dog-snow[data-scene=rainplay] .right-paw{animation-delay:-.24s}
+@keyframes plush-stride{0%,54%,100%{transform:none}76%{transform:translateY(-3px) rotate(8deg) scaleY(.9)}}
+.ti-puppy-meadow .meadow-actors .plush-mouth{width:25px;height:20px;position:absolute;left:50%;top:26px;transform:translateX(-50%);overflow:visible}
+.ti-puppy-meadow .meadow-actors .plush-mouth .dog-smile{fill:none;stroke:#171214}
+.tiny-tongue{transform-origin:14px 11px;scale:1 .84;transition:scale .25s}
+.meadow-dog:is([data-scene=rest],[data-scene=breeze]) .tiny-tongue{scale:1 0}
+.meadow-dog:is([data-running=true],[data-scene=rainplay],[data-scene=hug],[data-scene=catch]) .tiny-tongue{animation:tongue-bounce .86s ease-in-out infinite alternate}
+@keyframes tongue-bounce{from{scale:1 .8}to{scale:1 1.12}}
+.ti-puppy-meadow[data-snack="3"] .meadow-dog-snow .plush-mouth{animation:oh-wow 14s both}
+@keyframes oh-wow{0%,25%,58%,100%{scale:1}32%,49%{scale:.72 1.15}}
+.meadow-actors .meadow-dog-honey .flop{transform-origin:20px 21px;animation:listen-left 8.4s ease-in-out infinite}
+.meadow-actors .meadow-dog-honey .flop.far-ear{animation:listen-right 6.7s .34s ease-in-out infinite}
+@keyframes listen-left{0%,25%,47%,100%{rotate:0deg}32%{rotate:15deg}36%{rotate:7deg}39%{rotate:10deg}}
+@keyframes listen-right{0%,12%,28%,68%,91%,100%{rotate:-4deg}18%{rotate:10deg}74%{rotate:18deg}83%{rotate:6deg}}
+.meadow-actors .meadow-dog-honey:is([data-running=true],[data-scene=catch],[data-scene=balance],[data-scene=rainplay]) .flop{animation:play-left 1.04s ease-in-out infinite}
+.meadow-actors .meadow-dog-honey:is([data-running=true],[data-scene=catch],[data-scene=balance],[data-scene=rainplay]) .far-ear{animation:play-right 1.23s -.26s ease-in-out infinite}
+@keyframes play-left{0%,100%{rotate:0deg}38%{rotate:24deg}62%{rotate:-7deg}80%{rotate:5deg}}
+@keyframes play-right{0%,100%{rotate:-5deg}25%{rotate:13deg}47%{rotate:6deg}65%{rotate:19deg}}
+.ti-puppy-meadow:is([data-mate=true],[data-solved=true],[data-scene=hug],[data-scene=eat],[data-scene=gift]) .meadow-dog-honey .flop{animation:perky-left 3.1s ease-in-out both}
+.ti-puppy-meadow:is([data-mate=true],[data-solved=true],[data-scene=hug],[data-scene=eat],[data-scene=gift]) .meadow-dog-honey .far-ear{animation:perky-right 3.7s .18s ease-in-out both}
+@keyframes perky-left{0%,100%{rotate:0deg}13%{rotate:28deg}24%,57%{rotate:14deg}67%{rotate:21deg}}
+@keyframes perky-right{0%,100%{rotate:0deg}21%{rotate:23deg}32%{rotate:8deg}48%,62%{rotate:17deg}}
+.ti-puppy-meadow .plush-mouth .dog-smile::before,.ti-puppy-meadow .plush-mouth .dog-smile::after{content:none}
+.ti-puppy-meadow[data-mate=true] .meadow-dog-honey .plush-mouth{animation:kiss-lips 5.5s both;transform-origin:left center}
+@keyframes kiss-lips{0%,23%,68%,100%{scale:1}34%,56%{scale:.5 .87}}
+
+.meadow-tools .tool-short{display:none}
+@media(max-width:570px){
+ .meadow-tools .tool-short{display:inline}
+ .meadow-tools .tool-long{display:none}
+ .ti-puppy-meadow .meadow-tools button,.ti-puppy-meadow .meadow-tools .nap-switch{font-size:clamp(9px,2.7vw,11px);padding:5px 3px;white-space:nowrap}
+}
+.meadow-tools [aria-pressed=true]{box-shadow:0 0 8px #ffc898}
+.meadow-wrap .meadow-actors .dog-flower b{border:none;left:5px;top:3px;scale:1.45}
+.meadow-wrap .dog-flower i{background:#426136}
+.meadow-wrap .dog-flower i:after{content:'';position:absolute;top:9px;width:10px;height:6px;background:#598538;border-radius:80% 0}
+.ti-puppy-meadow .howie:is([data-action=lap],[data-action=lick]) .howie-tongue{opacity:1;transform-origin:66px 52px;scale:1;animation:puppy-lap .45s ease-in-out infinite}
+.ti-puppy-meadow .howie[data-action=lick] .howie-tongue{animation:puppy-lick .58s 2.25s 5 both}
+@keyframes puppy-lap{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1.2) rotate(-10deg)}}
+@keyframes puppy-lick{0%,100%{transform:scaleY(.1)}55%{transform:rotate(-68deg) scaleY(1.4)}}
+.ti-puppy-meadow{--shelf:calc(100% - 35px);--shore:min(68%,calc(100% - 148px));--bank:calc(var(--shore) + 13px);--reach:35px;--carry:46px}
+.ti-puppy-meadow .betta-table{left:calc(var(--shelf) - 24px);scale:1;box-sizing:border-box;height:22px}
+.ti-puppy-meadow .winter-bowl{bottom:37px;left:calc(var(--shelf) - 21px);margin:0;z-index:16;transform-origin:center;transition:bottom .75s ease,rotate 1s ease,left 2s ease-in-out}
+.ti-puppy-meadow[data-transfer]{--center:var(--shelf)}
+.ti-puppy-meadow:is([data-transfer=carry],[data-transfer=dip],[data-transfer=lift],[data-transfer=fill],[data-transfer=tip],[data-transfer=release]){--center:var(--bank)}
+.ti-puppy-meadow[data-transfer] .winter-bowl{left:calc(var(--center) - 21px);bottom:var(--carry)}
+.ti-puppy-meadow:is([data-transfer=meet],[data-transfer=place]) .winter-bowl{bottom:37px}
+.ti-puppy-meadow:is([data-transfer=dip],[data-transfer=lift],[data-transfer=tip],[data-transfer=release]) .winter-bowl{bottom:18px}
+.ti-puppy-meadow[data-transfer=tip] .winter-bowl{rotate:106deg}
+.ti-puppy-meadow[data-transfer] .meadow-dog{left:calc(var(--center) - var(--reach));bottom:12px;transition:left 2s ease-in-out,bottom .5s}
+.ti-puppy-meadow[data-transfer=meet] .meadow-dog{transition-duration:1s}
+.ti-puppy-meadow[data-transfer] .meadow-dog-honey{left:calc(var(--center) + var(--reach))}
+[data-transfer] .dog-rig{transition:translate .72s,rotate .72s}
+[data-transfer] .meadow-dog-honey .dog-arm-left{rotate:52deg}
+[data-transfer] .meadow-dog-snow .dog-arm-right{rotate:-52deg}
+:is([data-transfer=dip],[data-transfer=lift],[data-transfer=tip],[data-transfer=release]) .meadow-dog-snow .dog-rig{translate:-4px 17px;rotate:19deg}
+:is([data-transfer=dip],[data-transfer=lift],[data-transfer=tip],[data-transfer=release]) .meadow-dog-honey .dog-rig{translate:4px 16px;rotate:-16deg}
+:is([data-transfer=dip],[data-transfer=lift]) .meadow-dog-honey .dog-arm-left{rotate:13deg;transform-origin:50% 0;transition:rotate .45s}
+:is([data-transfer=carry],[data-transfer=home]) .plush-foot{animation:plush-stride .72s ease-in-out 3}
+:is([data-transfer=carry],[data-transfer=home]) .right-paw{animation-delay:-.36s}
+.water-scoop{position:absolute;left:22px;width:36px;height:20px;bottom:29px;z-index:18;pointer-events:none;animation:scoop-fish 1.3s both}
+.water-scoop:after{content:'';position:absolute;inset:auto 0 -5px;height:8px;border:2px solid #241c16;border-top:0;border-radius:0 0 80% 80%;background:#e7cda1}
+.cupped-fish .meadow-betta{animation:none;scale:.74;bottom:5px}
+[data-transfer=tip] .water-scoop{animation:release-fish 1.3s both}
+[data-transfer=tip] .water-scoop:after{background:#b8efff9c;border-color:#ccf4ff}
+[data-transfer] .meadow-betta-jump,[data-transfer] .meadow-betta-splash{display:none}
+@keyframes scoop-fish{0%{translate:20px -4px}65%{translate:10px -23px}100%{translate:0 -16px}}
+@keyframes release-fish{0%,26%{translate:0 0;opacity:0}43%{translate:15px 0;opacity:1}100%{translate:42px 12px}}
+@media(max-width:600px){.ti-puppy-meadow{--reach:28px;--carry:39px}}
+.ti-puppy-meadow[data-scene=pushie] .meadow-dog-snow{left:33%;z-index:5}
+.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{animation:run-back 16.2s both;--home:calc(33% + 51px)}
+@media(max-width:600px){.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{--home:calc(33% + 39px)}}
+@keyframes run-back{0%{left:var(--home)}30%,61%{left:var(--turnaround)}69%,100%{left:var(--home)}}
+[data-scene=pushie] .meadow-dog-honey .left-paw{animation:plush-stride .72s 7,plush-stride .44s 9.8s 3}
+[data-scene=pushie] .meadow-dog-honey .right-paw{animation:plush-stride .72s -.36s 7,plush-stride .44s 9.58s 3}
+[data-scene=pushie] .meadow-dog-snow .dog-front-leg{opacity:0}
+.voice-toy{position:absolute;top:51px;left:12px;width:64px;z-index:12;filter:drop-shadow(0 0 5px #ffde9c)}
+.voice-toy svg{display:block;width:100%;overflow:visible}
+.toy-stuffing{transform-origin:32px 23px;animation:toy-compress 2.2s 1.7s 3}
+@keyframes toy-compress{0%,55%,100%{scale:1}19%{scale:.75 1.1}33%{scale:1.04 .97}}
+.toy-paw{animation:toy-cuddle 2.2s 1.7s 3;--squeeze:6px}
+.toy-paw.right{--squeeze:-6px}
+@keyframes toy-cuddle{0%,55%,100%{translate:0}19%{translate:var(--squeeze) 0}}
+.toy-speech{position:absolute;bottom:calc(100% + 57px);left:-10px;background:#fff8e6;border:2px solid #493126;border-radius:15px;color:#432720;white-space:nowrap;font:700 14px/1.2 system-ui;padding:5px 9px;opacity:0;animation:toy-says 2.2s 1.95s 3}
+.toy-speech:after{content:'';position:absolute;bottom:-6px;left:45%;width:10px;height:10px;rotate:45deg;background:#fff8e6}
+@keyframes toy-says{0%,93%,100%{opacity:0;scale:.86}13%,77%{opacity:1;scale:1}}
+.comfort-kiss{position:absolute;z-index:17;color:#fa7585;font:700 17px system-ui;text-shadow:0 0 3px white;opacity:0;animation:toy-says 1.1s 11.8s 1}
+.cheek-kiss{top:9px;left:-5px}
+
+@media(prefers-reduced-motion:reduce){.ti-puppy-meadow .voice-toy *{animation:none}.voice-toy .toy-speech{opacity:1}}
+
+/* Align the scoop and paw in the same local coordinates. */
+.cupped-fish{position:absolute;left:calc(var(--bank) - 40px);bottom:0;width:80px;height:80px;z-index:17;pointer-events:none}
+.scoop-arm{position:absolute;inset:0;width:80px;height:80px;overflow:visible;stroke-linecap:round}
+.ti-puppy-meadow .meadow-actors .meadow-dog-snow:not(:has(.dog-winter-scarf)) .dog-rig .dog-collar{
+ display:block;position:absolute;left:15px;top:44px;width:58px;height:16px;box-sizing:border-box;
+ transform:none;background:none;border:0;border-bottom:4px solid #89c5ef;border-radius:50%;z-index:6;box-shadow:none
+}
+.ti-puppy-meadow .meadow-actors .meadow-dog-snow .dog-collar :is(i,b){display:none}
+.pond-camp.quilt-pair{gap:0;width:min(46%,178px);bottom:5px}
+.quilt-pair .bedroll::before{content:"";position:absolute;inset:auto 3% 0;height:9%;border-radius:50%;background:radial-gradient(ellipse,#22304659,transparent 72%)}
+.ti-puppy-meadow[data-scene=nap] .howie[data-action=bed]{left:calc(57% - min(23%,89px) - var(--w) - 7px);bottom:13px}
+.quilt-pair .bedroll svg{overflow:hidden}
+.quilt-pair .dreams{top:2%}
+.ti-puppy-meadow[data-scene=pushie] .meadow-dog-snow .dog-rig>:not(.seated-maltese){display:none!important}
+.seated-maltese,.seated-body,.pat-paw{position:absolute;inset:0;width:88px;height:104px;overflow:visible}
+.seated-maltese{transform-origin:50% 95%;animation:toy-sit .55s ease-out}
+@keyframes toy-sit{from{translate:0 -4px;opacity:.55}}
+.seated-maltese .voice-toy{top:53px;left:15px;width:53px;filter:none}
+.seated-maltese .voice-toy:before{content:'';position:absolute;inset:-32px;border-radius:50%;background:radial-gradient(ellipse,#fff2b9 0%,#ffe3a7b8 29%,#ffd9934f 49%,transparent 70%);animation:toy-light 2.2s 1.7s 3, toy-light 1.45s 14.45s 1}
+.seated-maltese .voice-toy svg{position:relative}
+.seated-maltese .toy-paw{fill:#fff9e6}
+.seated-maltese .toy-speech{left:-15px}
+.seated-maltese .toy-reply{animation:toy-says 1.55s 14.45s 1}
+@keyframes toy-light{0%,100%{opacity:.6;scale:.96}24%,61%{opacity:1;scale:1.13}}
+.seated-body .toy-tears{animation:little-tears 16.2s both;transform-origin:46px 40px}
+@keyframes little-tears{0%,51%{opacity:0;scale:1 .02}55%{opacity:1;scale:1 .45}61%,72%{opacity:1;scale:1 1}78%,100%{opacity:0}}
+.sad-eyes{animation:crumple 16.2s both}
+.toy-dots{animation:crumple 16.2s reverse both}
+@keyframes crumple{0%,46%,78%,100%{opacity:0}50%,73%{opacity:1}}
+@keyframes toy-eyes{0%,46%,78%,100%{opacity:1}50%,73%{opacity:0}}
+.toy-dots{animation-name:toy-eyes;animation-direction:normal}
+.soft-frown{animation:three-frowns 16.2s both}
+@keyframes three-frowns{
+ 0%,10%,81%,100%{d:path("M35 45 Q41 50 46 45 Q51 50 57 45")}
+ 16%,24%{d:path("M35 46 Q41 47 46 45 Q51 47 57 46")}
+ 30%,38%{d:path("M35 48 Q41 46 46 45 Q51 46 57 48")}
+ 44%,73%{d:path("M35 51 Q41 47 46 45 Q51 47 57 51")}
+}
+.ti-puppy-meadow[data-scene=pushie] .meadow-dog-honey{z-index:6}
+[data-scene=pushie] .meadow-dog-honey .dog-rig{animation:comfort-lean 16.2s both}
+@keyframes comfort-lean{0%,68%,81%,100%{transform:none}73%,76%{transform:translate(-8px,3px) rotate(-10deg)}}
+[data-scene=pushie] .meadow-dog-honey .dog-face{animation:comfort-turn 16.2s both}
+@keyframes comfort-turn{0%,66%,94%,100%{translate:0}72%,78%{translate:-13px 0}83%,89%{translate:-7px 4px}}
+[data-scene=pushie] .meadow-dog-honey .dog-arm-left{animation:fold-arm 16.2s both}
+@keyframes fold-arm{0%,77%,95%,100%{opacity:1}79%,93%{opacity:0}}
+.pat-paw{z-index:9;animation:soft-pats 16.2s both;transform-origin:15px 61px}
+@keyframes soft-pats{
+ 0%,77%,95%,100%{opacity:0;rotate:-83deg}
+ 80%,85%,90%,92%{opacity:1;rotate:5deg}
+ 83%,88%{opacity:1;rotate:-13deg}
+}
+@media(prefers-reduced-motion:reduce){.seated-body :is(.toy-tears,.sad-eyes),.pat-paw,.toy-reply{display:none}.voice-toy:before{animation:none!important}}
+.ti-puppy-meadow[data-transfer=lift] .meadow-dog-honey .dog-arm-left{visibility:hidden}
+
+.ti-puppy-meadow .meadow-tools button.next-activity{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding-block:2px;line-height:1.12;white-space:nowrap;min-width:9em}
+.next-activity small{font-size:.94em;color:#ffdf9d}
+@media(max-width:570px){.ti-puppy-meadow .meadow-tools button.next-activity{min-width:6.4em}}
+.ti-puppy-meadow[data-scene=rest] .meadow-actors{z-index:14}
+.ti-puppy-meadow .meadow-actors .meadow-dog[data-scene=pause]{left:var(--dog-x);bottom:9px}
+[data-scene=pause] .dog-head{animation:quiet-look 7s ease-in-out infinite;transform-origin:50% 85%}
+.meadow-dog-honey[data-scene=pause] .dog-head{animation-delay:1.3s;animation-direction:reverse;--tilt:-8deg}
+@keyframes quiet-look{0%,75%,100%{rotate:0deg}25%,50%{rotate:var(--tilt,8deg)}}
+@media(max-width:600px){.ti-puppy-meadow .meadow-actors .meadow-dog[data-scene=pause]{bottom:7px}}
+
+.ti-puppy-meadow{--snow-site:max(96px,16%);--snow-gap:51px}
+.meadow-wrap .ti-puppy-meadow .meadow-snowman{left:calc(var(--snow-site) - 16px);bottom:46px}
+.ti-puppy-meadow[data-scene=build] .meadow-actors{z-index:9}
+.ti-puppy-meadow[data-scene=build] .meadow-dog-snow{left:calc(var(--snow-site) - var(--snow-gap));bottom:10px}
+.ti-puppy-meadow[data-scene=build] .meadow-dog-honey{left:calc(var(--snow-site) + var(--snow-gap));bottom:10px}
+[data-scene=build] .meadow-dog-snow .dog-arm-right{animation:pat-snow 2.4s 1s 3;transform-origin:50% 10%;--pat:-105deg}
+[data-scene=build] .meadow-dog-honey .dog-arm-left{animation:pat-snow 2.4s 2.2s 3;transform-origin:50% 10%;--pat:105deg}
+@keyframes pat-snow{0%,68%,100%{rotate:0deg}30%,44%{rotate:var(--pat);scale:1 1.17}}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog{bottom:12px;left:calc(81% - 42px)}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog-honey{left:min(calc(100% - 45px),calc(81% + 42px));--turn-delay:.45s}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog-snow{left:min(calc(100% - 129px),calc(81% - 42px))}
+.ice-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;background:linear-gradient(#122341ab,transparent 76%);animation:ice-dusk 10.5s both}
+.ice-sky canvas{display:block;width:100%;height:100%}
+@keyframes ice-dusk{0%,100%{opacity:0}18%,82%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ [data-ice=true] .dog-rig{animation:sky-turn 9.6s var(--turn-delay,0s) both}
+ [data-ice=true] :is(.dog-face,.buddy-bag){animation:sky-back 9.6s var(--turn-delay,0s) both}
+ [data-ice=true] .dog-head{animation:track-star 9.6s var(--turn-delay,0s) both}
+}
+@keyframes sky-turn{0%,10%,95%,100%{scale:1 1}16%,88%{scale:.37 .98}22%,82%{scale:1 1}}
+@keyframes sky-back{0%,14%,90%,100%{opacity:1}16%,88%{opacity:0}}
+@keyframes track-star{0%,14%,94%,100%{rotate:0deg}28%,44%{rotate:-13deg}78%,86%{rotate:11deg}}
+@media(max-width:600px){
+ .ti-puppy-meadow{--snow-site:max(85px,21%);--snow-gap:42px}
+ .ti-puppy-meadow[data-scene=build] .meadow-clock-board{visibility:hidden}
+ .ti-puppy-meadow[data-scene=ice] .meadow-dog-snow{left:calc(100% - 107px)}
+ .ti-puppy-meadow[data-scene=ice] .meadow-dog-honey{left:calc(100% - 37px)}
+ .ti-puppy-meadow .meadow-tools button.next-activity:has(small){min-width:7.2em}
+ .next-activity small{font-size:.9em}
+}
+.ti-puppy-meadow[data-scene=ice] .meadow-actors{z-index:17}
+.ti-puppy-meadow[data-scene=ice] .ice-sky{z-index:5}
+.whistling{position:absolute;z-index:14;top:8px;left:-2px;animation:whistle-time 16.2s both;color:#fff5ba;text-shadow:0 1px 3px #19273f,0 0 4px #493633;font:700 18px Georgia}
+.whistling i{position:absolute;animation:whistle-note 2s infinite both}
+.whistling i:nth-child(2){animation-delay:.65s}
+.whistling i:nth-child(3){animation-delay:1.3s}
+@keyframes whistle-note{0%{opacity:0;translate:0 12px}32%{opacity:1}100%{opacity:0;translate:-25px -28px;rotate:-16deg}}
+@keyframes whistle-time{0%,7%,56%,100%{opacity:0}12%,53%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ [data-scene=pushie] .meadow-dog-honey .dog-rig{animation:comfort-lean 16.2s both,mountain-turn 16.2s both}
+ [data-scene=pushie] .meadow-dog-honey :is(.dog-face,.buddy-bag){animation:mountain-view 16.2s both}
+ [data-scene=pushie] .meadow-dog-honey .dog-face{animation:comfort-turn 16.2s both,mountain-view 16.2s both}
+ [data-scene=pushie] .meadow-dog-honey .dog-head{animation:notice-toy 16.2s both}
+}
+@keyframes mountain-turn{0%,20%,60%,100%{scale:1 1}24%,56%{scale:.42 1}28%,52%{scale:1 1}}
+@keyframes mountain-view{0%,22%,58%,100%{opacity:1}24%,56%{opacity:0}}
+@keyframes notice-toy{0%,20%,65%,100%{rotate:0deg}30%,50%{rotate:8deg}58%,61%{rotate:-12deg}}
+.thermometer,.sneeze{display:none}
+[data-tea=true] :is(.snack-stage,.meadow-actors){animation:none}
+[data-tea=true] .meadow-dog-honey .dog-head{animation:tea-sneeze 21s both!important;transform-origin:50% 85%}
+[data-tea=true] .meadow-dog-honey .dog-cheek{background:#f38271;opacity:.7}
+[data-tea=true] .meadow-dog-honey .tiny-tongue{opacity:0}
+[data-tea=true] .sneeze{display:block;position:absolute;top:-15px;left:58px;z-index:16;color:#fff5d6;font:italic bold 15px Georgia;text-shadow:0 1px 3px #361f12,0 0 4px #382221;animation:achoo 21s both}
+[data-tea=true] .thermometer{display:block;position:absolute;left:77px;top:61px;width:42px;height:8px;z-index:14;background:#f5ffff;border:1.6px solid #272533;border-radius:6px;transform-origin:0 50%;animation:take-temp 21s both}
+[data-tea=true] .thermometer:before{content:'';position:absolute;right:-9px;top:1px;width:10px;height:4px;border-radius:4px;background:#9abec7;border:1px solid #313843}
+[data-tea=true] .thermometer i{display:block;border-radius:2px;margin:1px 6px;height:5px;background:#addbdc;box-shadow:inset 12px 0 #eb876e}
+[data-tea=true] .meadow-dog-snow{z-index:9}
+[data-tea=true] .meadow-dog-snow .dog-arm-right{animation:check-paw 21s both}
+[data-tea=true] .tea-tag{transform-origin:14px 28px;animation:tea-swing 2.3s ease-in-out infinite alternate}
+.ti-puppy-meadow[data-tea=true][data-snack="4"] .sip-motion.his-cup{animation:tea-break 21s both}
+@keyframes tea-swing{from{rotate:-6deg}to{rotate:8deg}}
+@keyframes tea-break{0%,22%,69%,100%{transform:translate(12px,16px)}31%,39%,80%,91%{transform:translate(0,7px)}47%,65%{transform:translate(14px,20px)}}
+@keyframes tea-sneeze{0%,9%,21%,100%{rotate:0deg}14%{rotate:9deg;translate:0 -3px}16%{rotate:-14deg;translate:-3px 5px}20%{translate:0 0}48%,65%{rotate:-7deg}}
+@keyframes achoo{0%,14%,25%,100%{opacity:0;scale:.65}16%,21%{opacity:1;scale:1}}
+@keyframes take-temp{0%,32%,78%,100%{opacity:0;rotate:26deg}38%,72%{opacity:1;rotate:-12deg}47%,65%{opacity:1;rotate:-53deg}}
+@keyframes check-paw{0%,32%,78%,100%{transform:rotate(-25deg)}39%,71%{transform:rotate(-69deg)}47%,65%{transform:rotate(-88deg)}}
+@media(max-width:600px){[data-tea=true] .thermometer{width:59px}}
+@media(prefers-reduced-motion:reduce){.whistling{display:none}.tea-tag{animation:none!important}}
+/* The pond and shelf use permanent shoreline coordinates in every scene. */
+.ti-puppy-meadow .meadow-pond{left:var(--shore);right:67px;width:auto;box-sizing:border-box}
+.ti-puppy-meadow .meadow-duck-shore{left:calc(var(--shore) - 5%)}
+.ti-puppy-meadow .meadow-duck-shore[data-frozen=true]{left:var(--shore);width:calc(100% - var(--shore) - 72px)}
+.ti-puppy-meadow:is([data-transfer=meet],[data-transfer=pick],[data-transfer=home],[data-transfer=place]) .meadow-dog-honey{left:calc(var(--shelf) - 21px)}
+.ti-puppy-meadow:is([data-transfer=meet],[data-transfer=pick],[data-transfer=home],[data-transfer=place]) .meadow-dog-snow{left:calc(var(--shelf) - 21px - 2 * var(--reach))}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog-honey{left:min(calc(100% - 103px),calc(81% + 42px))}
+.ti-puppy-meadow[data-scene=ice] .meadow-dog-snow{left:min(calc(100% - 187px),calc(81% - 42px))}
+@media(max-width:600px){
+ .ti-puppy-meadow[data-scene=ice] .meadow-dog-honey{left:calc(100% - 95px)}
+ .ti-puppy-meadow[data-scene=ice] .meadow-dog-snow{left:calc(100% - 161px)}
+}
+/* Carry between both paws, then slide the bowl onto the shelf at the end. */
+.ti-puppy-meadow:is([data-transfer=pick],[data-transfer=home]) .winter-bowl{left:calc(var(--shelf) - 42px - var(--reach))}
+.ti-puppy-meadow:is([data-transfer=pick],[data-transfer=place]) .winter-bowl{transition-duration:.75s,.75s,.72s}
+.ti-puppy-meadow:is([data-transfer=pick],[data-transfer=place]) .meadow-dog-honey .dog-arm-right{rotate:-60deg;transition:rotate .65s}
+
+.park-controls{display:flex;gap:6px;align-items:flex-start;margin:0 0 10px}
+.park-controls .meadow-settings{flex:1;min-width:0}
+.park-controls>button{font:600 12px system-ui;color:#e6f4e9;background:#19262ce8;border:1px solid #baded964;border-radius:12px;white-space:nowrap;padding:9px 10px;cursor:pointer}
+.park-controls>button:is(:hover,:focus-visible){box-shadow:0 0 10px #a5eee34d}
+.park-controls:has(details[open]){flex-wrap:wrap}
+.park-controls details[open]{flex-basis:100%}
+.park-controls:has(button[aria-expanded=false]) .meadow-settings{display:none}
+.park-controls:has(button[aria-expanded=false]){justify-content:center}
+.meadow-wrap{container-type:inline-size}
+.ti-puppy-meadow .meadow-dog-snow[data-scene=rainplay]{bottom:5px}
+.ti-puppy-meadow .meadow-dog-snow[data-scene=rainplay] :is(.dog-rig,.plush-foot){animation:none}
+.meadow-wrap .meadow-rain-props{z-index:1}
+.ti-puppy-meadow .rain-puddle{width:84px;left:calc(40% - 87px);bottom:5px;height:17px;background:radial-gradient(ellipse,#89bfd6c9,#a0d3ebc9)}
+.splash-hit{position:absolute;top:45%;width:44px;height:7px;margin-left:-22px}
+.splash-hit:before{content:'';position:absolute;inset:0;border:1px solid #edffff;border-radius:50%;animation:ripple-hit .62s var(--hit) both}
+:is(.rain-puddle,.paw-pool) .splash-hit i:nth-child(n){top:0;left:72%;animation:impact-drop .44s var(--hit) both}
+:is(.rain-puddle,.paw-pool) .splash-hit i:nth-child(even){left:22%}
+@keyframes ripple-hit{from{opacity:0;scale:.6}14%{opacity:1}to{opacity:0;scale:1.8}}
+@keyframes impact-drop{0%{opacity:0;translate:0 0}12%{opacity:1}44%{translate:calc(var(--dx) * .5) var(--splash)}90%{opacity:.8}100%{opacity:0;translate:var(--dx) 1px}}
+/* Keep walking routes on the bank. On smaller screens the rear path runs behind the water. */
+.ti-puppy-meadow{--turnaround:calc(var(--shore) - 40px)}
+.ti-puppy-meadow[data-frozen=false]:is([data-scene=ducks],[data-scene=fish]) .meadow-dog-honey{left:calc(var(--shore) - 33px)}
+.ti-puppy-meadow[data-frozen=false]:is([data-scene=ducks],[data-scene=fish]) .meadow-dog-snow{left:calc(var(--shore) - 111px)}
+.ti-puppy-meadow[data-transfer] .meadow-dog-honey{bottom:43px}
+.ti-puppy-meadow[data-transfer] .meadow-dog-snow{bottom:43px}
+.ti-puppy-meadow:is([data-transfer=dip],[data-transfer=lift],[data-transfer=tip],[data-transfer=release]) .dog-rig{translate:0 7px}
+.ti-puppy-meadow[data-transfer] .winter-bowl{--carry:65px}
+.ti-puppy-meadow:is([data-transfer=dip],[data-transfer=lift],[data-transfer=tip],[data-transfer=release]) .winter-bowl{bottom:34px}
+@container(max-width:460px){
+ .ti-puppy-meadow{--turnaround:69%}
+ .ti-puppy-meadow[data-frozen=false]:not([data-transfer]):not([data-scene=rainplay],[data-scene=rainhold],[data-scene=apples],[data-scene=ducks],[data-scene=fish],[data-scene=chess],[data-scene=bench],[data-scene=readcube]) :is(.meadow-actors,.snack-stage,.meadow-shared-ducky,.meadow-love,.howie[data-action=berry],.howie[data-action=cleanup]){margin-bottom:37px}
+ .ti-puppy-meadow[data-frozen=false] .meadow-dog-honey:is([data-scene=rainplay],[data-scene=rainhold]){bottom:41px}
+ .ti-puppy-meadow[data-frozen=false]:is([data-scene=ducks],[data-scene=fish]) .meadow-dog-snow{left:max(34px,calc(var(--shore) - 95px))}
+ .ti-puppy-meadow[data-frozen=false]:is([data-scene=ducks],[data-scene=fish]) .meadow-dog-honey{left:calc(var(--shore) - 26px)}
+}
+.apple-tree{position:absolute;left:33%;bottom:5px;transform:translateX(-50%);width:168px;overflow:visible;z-index:1;pointer-events:none}
+.ti-puppy-meadow[data-scene=apples] .meadow-actors{z-index:5}
+.ti-puppy-meadow[data-scene=apples] .meadow-dog-snow{left:calc(33% - 60px);bottom:5px}
+.ti-puppy-meadow[data-scene=apples] .meadow-dog-honey{left:calc(33% + 60px);bottom:5px}
+.pick-fruit{animation:harvest 5s var(--wait) both}
+[data-scene=apples] .meadow-dog-snow .dog-arm-right{--reach-angle:-139deg;animation:reach-fruit 12s 1s 2}
+[data-scene=apples] .meadow-dog-honey .dog-arm-left{--reach-angle:139deg;animation:reach-fruit 12s 7s 2}
+[data-scene=apples] .dog-front-leg{transform-origin:50% 10%;z-index:10}
+@keyframes harvest{0%{translate:0 0}16%{translate:1px 5px}47%{translate:var(--dx) 37px}68%,100%{translate:var(--dx) var(--dy)}}
+@keyframes reach-fruit{0%,9%,49%,100%{rotate:0deg}17%,22%{rotate:var(--reach-angle);scale:1 1.4}39%{rotate:calc(var(--reach-angle)*.42);scale:1 1.1}}
+@container(max-width:460px){
+ .ti-puppy-meadow[data-scene=apples] .meadow-dog-snow{left:calc(33% - 48px)}
+ .ti-puppy-meadow[data-scene=apples] .meadow-dog-honey{left:calc(33% + 48px)}
+ .ti-puppy-meadow[data-scene=apples] .meadow-actors{bottom:43px}
+ .apple-tree{width:124px;bottom:47px}
+}
+
+@container(max-width:460px){
+ .ti-puppy-meadow[data-scene=rainplay] .rain-leaf{top:-48px}
+ .ti-puppy-meadow[data-scene=rainplay] .meadow-clock-board{bottom:48px}
+}
+.ti-puppy-meadow[data-scene=apples] .meadow-clock-board{visibility:hidden}
+.ti-puppy-meadow[data-scene=apples] .meadow-tree:first-of-type{opacity:.45}
+
+.ti-puppy-meadow .howie[data-action=splash]{transition-duration:.9s;bottom:4px}
+.ti-puppy-meadow .howie[data-action=splash] svg{transform-origin:50% 93%;animation:none}
+.ti-puppy-meadow .paw-pool{width:124%;left:-12%;height:10px;bottom:-2px;background:#91c3dcad;box-shadow:0 0 0 1px #c2ebf694}
+.ti-puppy-meadow .paw-pool:before,.ti-puppy-meadow .paw-pool:after{display:none}
+.paw-pool .splash-hit{scale:.74;z-index:2}
+.paw-pool .splash-hit i{position:absolute;width:3px;height:5px;background:#dcfaff;border-radius:50%;--dx:19px}
+.paw-pool .splash-hit i:nth-child(even){--dx:-16px}
+.paw-pool .splash-hit i:nth-child(3){--dx:7px}
+.paw-pool .splash-hit i:nth-child(4){--dx:-7px}
+.ti-puppy-meadow[data-transfer=meet] .meadow-dog{transition-duration:3.15s,.7s}
+.ti-puppy-meadow:is([data-transfer=carry],[data-transfer=home]) :is(.winter-bowl,.meadow-dog){transition:left 2.78s ease-in-out,bottom .75s,rotate 1s}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog{left:calc(var(--shore) - 119px);transition:left 3.75s ease-in-out,bottom .9s 2.75s}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog-honey{left:calc(var(--shore) - 39px)}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look],[data-transfer=return]) .winter-bowl{bottom:37px;left:calc(var(--shelf) - 21px)}
+.ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .dog-front-leg{rotate:0deg;transition:rotate .65s}
+@media(prefers-reduced-motion:no-preference){
+ .ti-puppy-meadow:is([data-transfer=meet],[data-transfer=carry],[data-transfer=home],[data-transfer=stroll]) .plush-foot{animation:plush-stride .86s ease-in-out infinite}
+ .ti-puppy-meadow[data-transfer] .meadow-dog-snow .right-paw{animation-delay:-.43s}
+ .ti-puppy-meadow[data-transfer] .meadow-dog-honey .left-paw{animation-delay:-.17s}
+ .ti-puppy-meadow[data-transfer] .meadow-dog-honey .right-paw{animation-delay:-.6s}
+ [data-transfer=look] .dog-head{animation:quiet-look 2.5s both}
+ [data-transfer=look] .meadow-dog-honey .dog-head{animation-delay:.35s;--tilt:-7deg}
+}
+@container(max-width:460px){
+ .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog{left:calc(40% - 36px)}
+ .ti-puppy-meadow:is([data-transfer=stroll],[data-transfer=look]) .meadow-dog-honey{left:calc(40% + 36px)}
+}
+/* Start the return from the current interpolated position, even mid-stride. */
+.ti-puppy-meadow[data-transfer=return] .meadow-actors .meadow-dog{
+ left:calc(40% - 58px);bottom:9px;transition:left 2.34s ease-in-out .32s,bottom .8s ease 1.8s
+}
+.ti-puppy-meadow[data-transfer=return] .meadow-actors .meadow-dog-honey{left:calc(40% + 58px)}
+@media(prefers-reduced-motion:no-preference){
+ .ti-puppy-meadow[data-transfer=return] .meadow-dog .plush-foot{animation:plush-stride .76s ease-in-out .32s 3}
+ .ti-puppy-meadow[data-transfer=return] .meadow-dog .right-paw{animation-delay:.57s}
+}

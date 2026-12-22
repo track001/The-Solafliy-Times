@@ -201,6 +201,13 @@ export async function getGarageView(){
  return Array.isArray(view?.vehicles)&&typeof view.editable==='boolean'?view:null
 }
 // Fetch only the recipient-specific reminder field; never retrieve the surprise invitation from My Desk.
+// Only the invitation recipient can access the personalized meadow. Fetch no invitation payload.
+export async function canUsePersonalMeadow(){
+ if(!accountReady()||diningOnly)return false;
+ const owner=snapshot.user?.id,generation=epoch;
+ const rows=await request('/rest/v1/solafliy_private_invitation?select=recipient_email');
+ return generation===epoch&&owner===snapshot.user?.id&&accountReady()&&!diningOnly&&Array.isArray(rows)&&rows.length===1;
+}
 export async function getArcadeNote(){
  if(!accountReady()||diningOnly)return '';
  const owner=snapshot.user.id,generation=epoch;

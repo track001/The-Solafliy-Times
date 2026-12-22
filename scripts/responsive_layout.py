@@ -20,7 +20,7 @@ TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & E
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
               "Daily Games", "Whiteboard", "Competition Climbing", "Gaming", "Learning",
-              "Career Opportunities", "Restaurants of the Week",
+              "Career Opportunities", "Restaurants of the Week", "The Human Element",
               "Streaming", "Weather", "Flight Tracker", "Technical Overview"]
 LABELS = {"Overview": ["Feed"], "Digital Signal Processing": ["DSP", "Digital Signal Processing"],
           "Electrical Engineering": ["EE", "Electrical Engineering"],
@@ -1084,6 +1084,72 @@ def check_archive_labs(browser, url, width):
     finally:
         context.close()
 
+
+def check_puppy_meadow(browser, url, width):
+    """Guest, other approved account, and invitation recipient, using only fixture data."""
+    import base64, json, time
+    for role in ("guest", "other", "recipient"):
+        context = browser.new_context(viewport={"width":width,"height":900}, reduced_motion="reduce")
+        user={"id":"00000000-0000-4000-8000-000000000031","email":"meadow-fixture@example.test"}
+        if role != "guest":
+            claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
+            session={"access_token":"fixture."+claims+".fixture","user":user}
+            context.add_init_script("sessionStorage.setItem('newspaper-session:solafliy',"+json.dumps(json.dumps(session))+")")
+        reads=[]
+        def mock(route):
+            req=route.request
+            headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
+            if req.method=="OPTIONS": route.fulfill(status=204,headers=headers)
+            elif "/auth/v1/user" in req.url: route.fulfill(json=user,headers=headers)
+            elif "/rest/v1/rpc/newspaper_account_access" in req.url: route.fulfill(json=True,headers=headers)
+            elif "/rest/v1/newspaper_desk" in req.url: route.fulfill(json=[],headers=headers)
+            elif "/rest/v1/solafliy_private_invitation?select=recipient_email" in req.url:
+                assert role!="guest" and req.headers.get("authorization","").startswith("Bearer ")
+                reads.append(req.url)
+                route.fulfill(json=[{"recipient_email":user["email"]}] if role=="recipient" else [],headers=headers)
+            else: route.abort()
+        context.route("https://**/*",mock)
+        page=context.new_page()
+        try:
+            page.goto(url,wait_until="domcontentloaded")
+            page.locator("main[data-topic]").wait_for()
+            if role!="guest": expect(page.locator(".masthead-account")).to_contain_text(user["email"])
+            navigate(page,"The Human Element")
+            meadow=page.get_by_role("region",name="Puppy meadow",exact=True)
+            scene=meadow.get_by_role("region",name="Animated Maltese meadow")
+            expect(scene).to_be_visible()
+            expect(scene.locator(".meadow-dog")).to_have_count(2)
+            check_width(page,f"{width}px {role} puppy meadow")
+            meadow.get_by_role("button",name="Hide Puppies").click()
+            expect(scene).to_have_count(0)
+            meadow.get_by_role("button",name="Show Puppies").click()
+            expect(scene).to_be_visible()
+            meadow.locator(".meadow-settings summary").click()
+            meadow.get_by_label("Season",exact=True).select_option("fall")
+            meadow.get_by_label("Weather",exact=True).select_option("rain")
+            expect(scene).to_have_attribute("data-season","fall")
+            expect(scene).to_have_attribute("data-weather","rain")
+            meadow.get_by_label("Season",exact=True).select_option("winter")
+            meadow.get_by_label("Weather",exact=True).select_option("snow")
+            expect(scene).to_have_attribute("data-frozen","true")
+            expect(scene).to_have_attribute("data-season","winter")
+            meadow.get_by_label("Weather",exact=True).select_option("hail")
+            expect(scene.locator(".howie-coat")).to_have_attribute("data-outfit","christmas")
+            if role=="recipient":
+                expect(meadow.get_by_role("button",name="Plushie",exact=True)).to_be_visible()
+                expect(meadow.get_by_role("button",name="Give Howie a Treat",exact=True)).to_be_visible()
+                assert reads
+                page.get_by_role("button",name="Sign out",exact=True).first.click()
+                expect(page.get_by_role("button",name="Sign in with Google",exact=True)).to_be_visible()
+                navigate(page,"The Human Element")
+                expect(meadow.get_by_role("button",name="Plushie",exact=True)).to_have_count(0)
+            else:
+                expect(meadow.get_by_role("button",name="Plushie",exact=True)).to_have_count(0)
+                expect(meadow.get_by_role("button",name="Give little dog a treat",exact=True)).to_be_visible()
+                if role=="guest": assert not reads
+        finally: context.close()
+        print(f"PASS {width}px {role} meadow visibility, seasons, collapse, and privacy",flush=True)
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp, SITE).symlink_to(ROOT / "dist", target_is_directory=True)
@@ -1094,6 +1160,11 @@ def main():
             with sync_playwright() as pw:
                 chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
                 browser = pw.chromium.launch(executable_path=chrome, headless=True)
+                if "--meadow-only" in __import__("sys").argv:
+                    for width in (390,1440):
+                        check_puppy_meadow(browser,url,width)
+                    browser.close()
+                    return
                 if "--garage-only" in __import__("sys").argv:
                     from garage_browser import check_garage
                     for width in (390, 1440):
@@ -1366,6 +1437,12 @@ def main():
                     finally:
                         motion.close()
                 if not TI:
+                    for width in (390,1440):
+                        try:
+                            check_puppy_meadow(browser,url,width)
+                        except Exception as exc:
+                            failures.append(f'{width}px puppy meadow: {exc}')
+                            print(f'FAIL {failures[-1]}',flush=True)
                     for width in (390,1440):
                         try:
                             from garage_browser import check_garage
