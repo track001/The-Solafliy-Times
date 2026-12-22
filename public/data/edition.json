@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T15:41:54.833344+00:00",
+  "updated": "2026-12-22T15:49:41.393497+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -969,6 +969,19 @@
     "The Human Element": [],
     "Competition Climbing": [
       {
+        "title": "Brent Barghahn Climbs Magic Line 5.14c in Yosemite",
+        "url": "https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/",
+        "source": "Gripped",
+        "date": "Tue, 22 Dec 2026 15:45:17 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Brent Barghahn makes the ninth known ascent of the splitter test-piece</p>\n<p>The post <a href=\"https://gripped.com/news/brent-barghahn-climbs-magic-line-5-14c-in-yosemite/\">Brent Barghahn Climbs Magic Line 5.14c in Yosemite</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Brent Barghahn makes the ninth known ascent of the splitter test-piece The post Brent Barghahn Climbs Magic Line 5.14c in Yosemite appeared first on Gripped…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Michaela Kiersch Sending Juneru V15",
         "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
         "source": "Gripped",
@@ -1067,19 +1080,6 @@
         "lane": "Culture & industry",
         "description": "<p>Conditions on Rauchkofel were nearly perfect for a team of three to fire up a new route in a push</p>\n<p>The post <a href=\"https://gripped.com/news/new-300-metre-m6-up-snowy-north-face-in-italy/\">New 300-metre M6 Up Snowy North Face in Italy</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Czech climbers, brothers Petr Disman and Marek Disman, and Lukáš Vaňourek have continued their exploration of the north face of Rauchkofel (2,653 m) above the…",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
-        "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
-        "source": "Gripped",
-        "date": "Fri, 18 Dec 2026 01:19:26 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé</p>\n<p>The post <a href=\"https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/\">Mélissa Le Nevé Climbs Greenspit 5.14a Trad</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Mélissa Le Nevé recently climbed Didier Berthod’s Greenspit 5.14a trad.",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -1212,6 +1212,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+        "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
+        "source": "Gripped",
+        "date": "Fri, 18 Dec 2026 01:19:26 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé</p>\n<p>The post <a href=\"https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/\">Mélissa Le Nevé Climbs Greenspit 5.14a Trad</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Mélissa Le Nevé recently climbed Didier Berthod’s Greenspit 5.14a trad.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "Climbing Fighting for a Place at 2032 Olympics",
@@ -2200,10 +2213,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T15:41:55.903312+00:00",
+    "updated": "2026-12-22T15:49:42.203406+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T15:41:24.822232+00:00",
+  "chessNewsUpdated": "2026-12-22T15:49:10.655534+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
