@@ -8,7 +8,12 @@ const google=(q)=>'https://www.google.com/search?q='+enc(q);
 export function researchLinks(v){
  const name=vehicleName(v),q=queryFor(v);
  if(!q)return [];
+ const tesla=catalogKey(v.make)==='tesla';
+ const modelY=tesla&&catalogKey(v.model)==='model y';
+ const modelY2020= modelY&&Number(v.year)>=2020&&Number(v.year)<=2024;
  return [
+ ...(tesla?[['Tesla service information','https://service.tesla.com/','Official manufacturer service manuals and repair information'],['Tesla owner manuals','https://www.tesla.com/ownersmanual/','Official manuals by model and generation']]:[]),
+ ...(modelY2020?[['Tesla Model Y 2020–2024 service manual','https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html','Factory service information for qualified technicians'],['Tesla Model Y 2020–2024 owner manual','https://www.tesla.com/ownersmanual/index-model-y-2024.html','Official owner instructions and vehicle care']]:[]),
  ['Repair manuals & specifications',google(q+' factory service manual specifications'),'Manufacturer or reference; verify exact configuration'],
  ['Manufacturer service bulletins',google(name+' '+(v.issue||v.category||'')+' manufacturer technical service bulletin'),'Manufacturer documents; confirm applicability'],
  ['Diagrams & component locations',google(q+' OEM repair diagram component location'),'Confirm source and model before use'],
@@ -40,3 +45,53 @@ export function parseGarage(raw){try{const p=JSON.parse(raw);return {jobs:Array.
 export const dividerVoltage=(s,a,b)=>s*b/(a+b);
 export const money=n=>Number(n||0);
 export function totals(jobs){return jobs.reduce((t,j)=>({cost:t.cost+money(j.partsCost)+money(j.otherCost),earned:t.earned+money(j.earned)}),{cost:0,earned:0})}
+
+// Manufacturer-reported NHTSA vPIC catalog. The small starter list keeps the
+// input useful before the network responds; it is not a comprehensive database.
+const VPIC='https://vpic.nhtsa.dot.gov/api/vehicles/';
+export const STARTER_MAKES=[['Tesla',441],['Toyota',448],['Honda',474],['Ford',460],['Chevrolet',467],['BMW',452],['Porsche',584],['Nissan',478],['Subaru',523],['Mazda',473],['Hyundai',498],['Kia',499],['Volkswagen',482],['Audi',582],['Mercedes-Benz',449],['GMC',472],['Dodge',476],['Lexus',515],['Volvo',485],['Acura',475],['Jeep',0],['Ram',0],['Rivian',0]].map(([name,id])=>({name,id}));
+export const STARTER_MODELS={tesla:['Model 3','Model Y','Model S','Model X','Cybertruck','Roadster','Semi','Cybercab']};
+export const catalogKey=s=>String(s||'').trim().toLowerCase();
+export const yearOptions=()=>Array.from({length:new Date().getFullYear()+2-1981},(_,i)=>String(new Date().getFullYear()+1-i));
+export function suggestionMatches(values,input,limit=8){
+ const q=catalogKey(input);const unique=[...new Map(values.filter(Boolean).map(v=>[catalogKey(v),v])).values()];
+ return [...unique.filter(v=>catalogKey(v).startsWith(q)),...unique.filter(v=>!catalogKey(v).startsWith(q)&&catalogKey(v).includes(q))].slice(0,limit);
+}
+export function parseMakeCatalog(data){return asList(data?.Results).filter(r=>typeof r?.MakeName==='string'&&Number.isInteger(Number(r.MakeId))&&Number(r.MakeId)>0).map(r=>({name:r.MakeName,id:Number(r.MakeId)}))}
+export function mergeMakeCatalog(...groups){const map=new Map();for(const group of groups)for(const make of group){const k=catalogKey(make.name);if(!map.has(k))map.set(k,make);else if(!map.get(k).id&&make.id)map.set(k,{...map.get(k),id:make.id});}return [...map.values()]}
+export function modelCatalogURL(make,year=''){
+ if(!make?.name)return null;
+ const yr=/^\d{4}$/.test(year)&&Number(year)>1995&&Number(year)<=new Date().getFullYear()+2;
+ const id=Number(make.id);const validId=Number.isInteger(id)&&id>0;
+ const path=validId?(yr?'GetModelsForMakeIdYear/makeId/'+id+'/modelyear/'+year:'GetModelsForMakeId/'+id):(yr?'GetModelsForMakeYear/make/'+enc(make.name)+'/modelyear/'+year:'GetModelsForMake/'+enc(make.name));
+ return VPIC+path+'?format=json';
+}
+export function parseModelCatalog(data,make){
+ const rows=asList(data?.Results);
+ return [...new Set(rows.filter(r=>typeof r?.Model_Name==='string'&&(make.id?Number(r.Make_ID)===Number(make.id):catalogKey(r.Make_Name)===catalogKey(make.name))).map(r=>r.Model_Name))];
+}
+let makeCache=null;let makesRequest=null;const modelCache=new Map();
+export function loadMakeCatalog(){
+ if(makeCache)return Promise.resolve(makeCache);
+ if(makesRequest)return makesRequest;
+ makesRequest=Promise.allSettled(['car','truck','multipurpose passenger vehicle'].map(type=>fetchPublic(VPIC+'GetMakesForVehicleType/'+enc(type)+'?format=json').then(parseMakeCatalog))).then(res=>{
+ const groups=res.filter(r=>r.status==='fulfilled').map(r=>r.value);
+ if(groups.some(g=>g.length))makeCache=mergeMakeCatalog(STARTER_MAKES,...groups);
+ return makeCache||STARTER_MAKES;
+ }).finally(()=>{makesRequest=null});
+ return makesRequest;
+}
+export async function loadModelCatalog(make,year){
+ const url=modelCatalogURL(make,year);if(!url)return {models:[],yearSpecific:false,source:'unavailable'};
+ if(modelCache.has(url))return modelCache.get(url);
+ const request=(async()=>{
+ const broad=modelCatalogURL(make);
+ for(const endpoint of [...new Set([url,broad])]){
+ try{const models=parseModelCatalog(await fetchPublic(endpoint),make);if(models.length)return {models,yearSpecific:endpoint!==broad,source:'NHTSA'}}catch{}
+ }
+ return {models:STARTER_MODELS[catalogKey(make.name)]||[],yearSpecific:false,source:'fallback'};
+ })();
+ modelCache.set(url,request);
+ const result=await request;if(result.source==='fallback')modelCache.delete(url);
+ return result;
+}
