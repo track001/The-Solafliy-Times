@@ -1,3 +1,4 @@
+import {MealPlan} from './MealPlan.jsx'
 import React from 'react';
 import {monthlyMichelinPick} from './michelinSpotlight.js';
 import './giftFeatures.css';
@@ -13,7 +14,7 @@ export default function MichelinSpotlight(){
     <p className="dining-vibe">{p.why}</p>
     <div className="michelin-highlight-preview"><span className="michelin-preview-label">Inspector highlights</span><div className="dining-preview">{p.highlights.map(([dish])=><span key={dish}>{dish}</span>)}</div></div>
    </summary>
-   <div className="dining-expanded">
+   <div className="dining-expanded"><MealPlan place={p}/>
     <div className="dining-menu-title"><h4>What caught Michelin’s attention</h4><span>Past menu highlights</span></div>
     <div className="michelin-dishes">{p.highlights.map(([dish,description])=><div className="dining-dish" key={dish}><div><strong>{dish}</strong><p>{description}</p></div></div>)}</div>
     <p className="dining-helper">{p.note} Dishes are examples from previous Michelin commentary, not a guarantee of availability.</p>
