@@ -52,7 +52,7 @@ function TermPrompt({mode}){
  const show=day>='2027-01-15'&&mode==='pin';
  useEffect(()=>{const timer=setInterval(()=>setDay(denverDate()),60000);return()=>clearInterval(timer)},[]);
  useEffect(()=>{if(show)dialog.current?.showModal()},[show]);
- return show?<dialog ref={dialog} aria-label="Winterim Navigation" style={{maxWidth:'min(410px,90vw)',background:'#18232e',color:'#fff4dd',border:'1px solid #96dbbd',borderRadius:16}}><h2>Wrapping Up ENGR 3040</h2><p>Where would you like to keep the course? You can always reopen it under Learning, including your textbook and progress.</p><Placement/></dialog>:null
+ return show?<dialog ref={dialog} aria-label="Winterim Navigation" style={{maxWidth:'min(410px,90vw)',background:'#18232e',color:'#fff4dd',border:'1px solid #96dbbd',borderRadius:16}}><h2>Wrapping Up ENGR 3040</h2><p>Where would you like to keep the course? You can always reopen it from My Desk, including your textbook and progress.</p><Placement/></dialog>:null
 }
 export function Placement(){
  const [msg,notify]=useState('');
