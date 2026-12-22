@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-22T18:53:20.751034+00:00",
+  "updated": "2026-12-22T19:00:11.657966+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -14,13 +14,21 @@
     },
     {
       "region": "United States",
-      "kind": "disaster",
-      "title": "Top Democrat says a US invasion of Cuba would be an 'invitation to disaster'",
-      "summary": "Military action, which some believe may happen soon, could lead to a costly occupation, the incoming chairman of the Senate Armed Services Committee tells the…",
+      "kind": "policy",
+      "title": "Trump confirms deal to sell historic building near White House to his library foundation",
+      "summary": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the…",
       "source": "BBC",
-      "published": "2026-12-22T14:06:08+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckddd7d41nljo?at_medium=RSS&at_campaign=rss",
-      "responses": []
+      "published": "2026-12-22T18:59:35+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump announces sale of Red Cross HQ in Washington to his library foundation",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-22T17:29:05+00:00"
+        }
+      ]
     },
     {
       "region": "Europe",
@@ -33,5 +41,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-22T18:53:20.751034+00:00"
+  "attemptedAt": "2026-12-22T19:00:11.657966+00:00"
 }
