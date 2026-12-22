@@ -97,6 +97,25 @@ def check_garage(browser, url, width, check_width, navigate):
                 expect(shelf.get_by_text("Fixture vehicle note",exact=True)).to_be_visible()
                 assert page.evaluate("localStorage.getItem('solafliy:garage-vehicles-v1')") is None
                 assert json.loads(rows["solafliy:garage-vehicles-v1"])[0]["relation"]=="Partner"
+                shelf.get_by_role("button",name="Add a vehicle").click()
+                shelf.get_by_label("Vehicle nickname").fill("QA new vehicle")
+                shelf.get_by_label("Year",exact=True).fill("2022")
+                shelf.get_by_label("Make",exact=True).fill("Honda")
+                shelf.get_by_label("Model",exact=True).fill("Civic")
+                shelf.get_by_label("Owner (optional)").fill("QA owner")
+                shelf.get_by_label("Relation (optional)").fill("Family")
+                shelf.get_by_label("Vehicle notes (private)").fill("QA note original")
+                shelf.get_by_role("button",name="Save vehicle").click()
+                card=shelf.locator("article").filter(has_text="QA new vehicle")
+                expect(card).to_be_visible()
+                card.get_by_role("button",name="Edit vehicle").click()
+                shelf.get_by_label("Vehicle notes (private)").fill("QA note revised")
+                shelf.get_by_label("Relation (optional)").fill("Friend")
+                shelf.get_by_role("button",name="Save vehicle").click()
+                expect(card.get_by_text("Friend",exact=True)).to_be_visible()
+                card.get_by_text("Vehicle notes",exact=True).click()
+                expect(card.get_by_text("QA note revised",exact=True)).to_be_visible()
+                check_width(page,f"{width}px new vehicle and notes")
                 shelf.get_by_role("button",name="Use for a job").first.click()
                 expect(g.get_by_label("Model",exact=True)).to_have_value("RAV4")
                 expect(g.get_by_label("Engine / trim (optional)",exact=True)).to_have_value("Fixture AWD")
@@ -123,8 +142,21 @@ def check_garage(browser, url, width, check_width, navigate):
                 expect(g.get_by_text("Fixture oil change",exact=True)).to_be_visible()
                 expect(g.get_by_text("Fixture personal car",exact=True)).to_be_visible()
                 expect(g.get_by_text("Fixture owner",exact=True)).to_be_visible()
-                g.get_by_text("Vehicle notes",exact=True).click()
+                g.locator("article").filter(has_text="Fixture personal car").get_by_text("Vehicle notes",exact=True).click()
                 expect(g.get_by_text("Fixture vehicle note",exact=True)).to_be_visible()
+                card=g.locator("article").filter(has_text="QA new vehicle")
+                expect(card.get_by_text("QA owner",exact=True)).to_be_visible()
+                expect(card.get_by_text("Friend",exact=True)).to_be_visible()
+                card.get_by_text("Vehicle notes",exact=True).click()
+                expect(card.get_by_text("QA note revised",exact=True)).to_be_visible()
+                page.get_by_role("button",name="Sign out",exact=True).first.click()
+                expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
+                expect(g.get_by_role("region",name="Saved vehicles")).to_have_count(0)
+                assert "QA note revised" not in g.inner_text()
+                assert "Fixture personal car" not in g.inner_text()
+                assert page.evaluate("localStorage.getItem('solafliy:garage-vehicles-v1')") is None
+                print(f"PASS {width}px add/edit/reload/sign-out private profiles",flush=True)
+
             else:
                 expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
                 expect(g.get_by_label("Private notes")).to_have_count(0)
@@ -136,3 +168,4 @@ def check_garage(browser, url, width, check_width, navigate):
         finally:
             context.close()
     print(f"PASS {width}px Garage search, lab, comparison, and private records",flush=True)
+

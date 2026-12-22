@@ -1068,6 +1068,12 @@ def main():
             with sync_playwright() as pw:
                 chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
                 browser = pw.chromium.launch(executable_path=chrome, headless=True)
+                if "--garage-only" in __import__("sys").argv:
+                    from garage_browser import check_garage
+                    for width in (390, 1440):
+                        check_garage(browser,url,width,check_width,navigate)
+                    browser.close()
+                    return
                 failures = []
                 for width in (320, 390, 768, 1440):
                     context = browser.new_context(viewport={"width": width, "height": 900},
