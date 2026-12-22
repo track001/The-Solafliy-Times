@@ -113,3 +113,6 @@
 /* Match the specificity of the newspaper's generic section sizing. */
 .edition-app .rocket-course{width:min(100%,680px);max-width:680px;margin:14px auto 0}
 .edition-app .rocket-course .rocket-footer details{margin:0;padding:0;border:0;background:none;box-shadow:none}
+
+
+.course-stage{position:fixed;inset:0;z-index:15000;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at top,#233452,#080e1d 80%);padding:clamp(5px,2vw,24px);color:#f1fbff}.course-stage .rocket-course{margin:auto;width:min(100%,920px);max-width:none;background:#10172ddd;border:1px solid #447fa1;padding:clamp(8px,1.6vw,20px);border-radius:20px;box-sizing:border-box}.course-stage .rocket-board{touch-action:none;cursor:crosshair;max-width:min(100%,85vh);margin:auto}.course-stage .rocket-board svg{width:100%;height:auto;max-height:none;display:block}.course-stage button{cursor:pointer;touch-action:manipulation;color:#d2edff;background:#243154;border:1px solid #49678e;padding:8px;border-radius:9px}.course-stage :is(.rocket-primary,button[aria-pressed=true]){background:#55edd4;color:#092d40;font-weight:700}.course-stage .rocket-level-head h3{color:#ffc184}.course-stage .rocket-level-head{position:sticky;top:0;background:#10172d;z-index:3}

@@ -9,7 +9,7 @@ export const TIMMY_ACTIONS=Object.freeze([
  {action:'trip',duration:3400,rest:1600,message:'Oof! Back on your feet.'},
  {action:'walk',rest:950,message:'Another little adventure.'},
  {action:'read',duration:3900,rest:1500,message:'Look at us learning!'},
- {action:'wave',duration:2800,rest:1200,message:'Hi Cameron!'},
+ {action:'wave',duration:2800,rest:1200,message:'Hi there!'},
  {action:'sneeze',duration:2600,rest:1600,message:'Achoo!'},
  {action:'sip',duration:5100,rest:2200,message:'Mmm. Soup.'}
 ].map(Object.freeze));
@@ -113,4 +113,4 @@ export function timmyLook(point,target,size,previous=1){
 export function timmySpeechOffset(point,width,size){
  return Math.max(8-point.x,Math.min(size/2-76,width-point.x-168));
 }
-export const TIMMY_GREETING=Object.freeze({action:'wave',duration:3000,rest:450,message:'Hi Cameron!'});
+export const TIMMY_GREETING=Object.freeze({action:'wave',duration:3000,rest:450,message:'Hi there!'});

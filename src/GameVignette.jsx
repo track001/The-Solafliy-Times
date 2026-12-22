@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom';import {getAccountSnapshot} from './accountStorage.js';
 import DirectionIcon from './DirectionIcon.jsx';
 import React, {useEffect,useRef,useState} from 'react';
 import {newSoccerRound,takeShot,levelConfig,defenderPosition,requirementMet,shotAngle,TECHNIQUES,REQUIREMENTS,W,H,R,TOTAL_LEVELS} from './carSoccer.js';
@@ -64,8 +65,8 @@ function SmokeScene(){
   </div>;
 }
 
-const ROCKET_PROGRESS='solafliy.rocket-course.v2';
-function loadRocketProgress(){try{return newSoccerRound(Number(sessionStorage.getItem(ROCKET_PROGRESS))||0);}catch{return newSoccerRound();}}
+const ROCKET_PROGRESS=()=> 'solafliy.course.v3.'+(getAccountSnapshot().user?.id||'guest');
+function loadRocketProgress(){try{return newSoccerRound(Number(localStorage.getItem(ROCKET_PROGRESS()))||0);}catch{return newSoccerRound();}}
 function RocketScene(){
  const [open,setOpen]=useState(false);
  const [scene,setScene]=useState(loadRocketProgress);
@@ -75,10 +76,10 @@ function RocketScene(){
  const config=levelConfig(scene.level),complete=scene.goals===TOTAL_LEVELS;
  const allowed=config.tools.includes(tech)&&scene.boost>=TECHNIQUES[tech].cost;
  const preview=!motion&&!scene.scored&&!scene.failed&&allowed?takeShot(scene,tech,power,angle):null;
- const previewPoints=preview?.trace.slice(0,scene.level<=3?300:scene.level<=8?23:scene.level<=13?12:9)||[];
+ const previewPoints=preview?.trace.slice(0,scene.level<=3?300:scene.level<=8?65:scene.level<=13?38:24)||[];
  const stop=()=>{cancelAnimationFrame(animation.current);busy.current=false;setMotion(null)};
  useEffect(()=>()=>cancelAnimationFrame(animation.current),[]);
- useEffect(()=>{try{sessionStorage.setItem(ROCKET_PROGRESS,String(scene.goals));}catch{/* play still works without session storage */}},[scene.goals]);
+ useEffect(()=>{try{localStorage.setItem(ROCKET_PROGRESS(),String(scene.goals));}catch{/* play still works without session storage */}},[scene.goals]);
  function reset(next=false,all=false){
   stop();
   const n=newSoccerRound(all?0:next?scene.goals:scene.level-1);
@@ -92,13 +93,13 @@ function RocketScene(){
   busy.current=true;
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce){busy.current=false;setScene(n);return;}
-  const start=performance.now(),duration=Math.min(1850,Math.max(650,n.trace.length*13));
+  const start=performance.now(),duration=Math.min(860,Math.max(240,n.trace.length*6));
   setMotion({point:n.trace[0],trail:[],angle,approach:0});
   function tick(now){
-   const progress=Math.min(1,(now-start)/duration),idx=Math.min(n.trace.length-1,Math.floor(Math.max(0,(progress-.18)/.82)*(n.trace.length-1)));
+   const progress=Math.min(1,(now-start)/duration),idx=Math.min(n.trace.length-1,Math.floor(Math.max(0,(progress-.035)/.965)*(n.trace.length-1)));
    const point=n.trace[idx],next=n.trace[Math.min(idx+1,n.trace.length-1)];
    const direction=next===point?angle:Math.atan2(next.y-point.y,next.x-point.x);
-   setMotion({point,trail:n.trace.slice(0,idx+1),angle:direction,approach:Math.min(1,progress/.18),progress});
+   setMotion({point,trail:n.trace.slice(Math.max(0,idx-20),idx+1),angle:direction,approach:Math.min(1,progress/.035),progress});
    if(progress<1)animation.current=requestAnimationFrame(tick);
    else {busy.current=false;setScene(n);setMotion(null);}
   }
@@ -124,17 +125,18 @@ function RocketScene(){
  const path=pts=>pts.map(q=>q.x+','+q.y).join(' ');
  const flags=config.need.map(k=>({text:REQUIREMENTS[k],done:requirementMet(scene,k)}));
  if(config.finish)flags.push({text:TECHNIQUES[config.finish].name+' finish',done:scene.scored});
- return <section className="mini-pitch rocket-course" aria-label="Rocket League inspired training">
+ useEffect(()=>{if(!open)return;const prev=document.body.style.overflow;document.body.style.overflow='hidden';function key(e){if(e.key==='Escape')setOpen(false)}window.addEventListener('keydown',key);return()=>{document.body.style.overflow=prev;window.removeEventListener('keydown',key)}},[open])
+ const panel=<section className="mini-pitch rocket-course"  aria-label="Rocket League inspired training">
    <div className="mini-pitch-top"><div><strong>Rocket League</strong><span className="rocket-subtitle"> · Training course</span></div><output aria-live="polite">{complete?'20/20 complete!':scene.scored?'Goal! · '+scene.goals+'/20':'Level '+scene.level+'/20'}</output></div>
    <div className="mini-pitch-pips" aria-label={scene.goals+' of 20 levels cleared'}>{Array.from({length:TOTAL_LEVELS},(_,i)=><i key={i} className={i<scene.goals?'cleared':i===scene.level-1?'current':''}/>)}</div>
-   {!open?<div className="rocket-intro"><p>20 original tactical drills · about 15 minutes</p><button type="button" className="rocket-primary" onClick={()=>setOpen(true)}>{scene.goals||scene.turn?'Resume course':'Play training course'}</button></div>:<>
+   {!open?<div className="rocket-intro"><p>20 levels · Drag to line up a shot. Cleared levels save on this device.</p><button type="button" className="rocket-primary" onClick={()=>setOpen(true)}>{scene.goals||scene.turn?'Resume course':'Play training course'}</button></div>:<>
     <div className="rocket-level-head"><div><h3>{config.level}. {config.name}</h3><p>{config.hint}</p></div><button type="button" className="rocket-quiet" onClick={()=>setOpen(false)} disabled={!!motion}>Minimize</button></div>
     <div className="rocket-status"><div><span>Touches left</span><strong>{Math.max(0,config.turns-scene.turn)} / {config.turns}</strong></div><div><span>Boost</span><strong>{scene.boost} <span className="rocket-meter" aria-hidden="true"><i style={{width:scene.boost+'%'}}/></span></strong></div><div><span>Retries</span><strong>{attempts}</strong></div></div>
     <div className="rocket-objectives" aria-label="Level objectives">{flags.length?flags.map(f=><span key={f.text} className={f.done?'done':''}>{f.done?'✓':'○'} {f.text}</span>):<span>○ Score a goal</span>}{scene.level>=13&&<span>Finish from outside the marked goal area</span>}</div>
-    <div className="mini-pitch-board rocket-board" tabIndex={0} role="group" aria-label="Rocket League pitch. Click or tap to aim. Left and right arrows adjust aim; up and down change power; Enter takes the selected shot." onKeyDown={keyboard} onPointerDown={aim}>
+    <div className="mini-pitch-board rocket-board" tabIndex={0} role="group" aria-label="Rocket League pitch. Click or tap to aim. Left and right arrows adjust aim; up and down change power; Enter takes the selected shot." onKeyDown={keyboard} onPointerDown={e=>{e.currentTarget.focus({preventScroll:true});e.currentTarget.setPointerCapture(e.pointerId);aim(e)}} onPointerMove={e=>{if(e.buttons===1)aim(e)}}>
      <svg className="game-vignette game-vignette--rocket" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-      <rect width={W} height={H} rx="9" fill="#102a30"/>
-      {Array.from({length:10},(_,i)=><rect key={i} x={i*44} y="0" width="44" height={H} fill={i%2?'#1c4240':'#193b3a'}/>)}
+      <rect width={W} height={H} rx="9" fill="#10173c"/>
+      {Array.from({length:10},(_,i)=><rect key={i} x={i*44} y="0" width="44" height={H} fill={i%2?'#184b68':'#193e61'}/>)}
       <rect x="7" y="7" width={W-14} height={H-14} rx="8" fill="none" stroke="#a4dbce" strokeOpacity=".48" strokeWidth="1.5"/>
       <path d={`M${W/2} 7V${H-7}`} stroke="#9bc9bf" strokeOpacity=".34" strokeDasharray="5 5"/><circle cx={W/2} cy={H/2} r="33" fill="none" stroke="#9bc9bf" strokeOpacity=".3"/>
       <rect x={config.level>=13?config.finishLine:W-42} y={config.level>=13?7:config.goal-config.gap/2-16} width={config.level>=13?W-R-config.finishLine:35} height={config.level>=13?H-14:config.gap+32} fill="#e1cf9a" fillOpacity=".06" stroke="#c3a672" strokeOpacity=".3" strokeDasharray="3 4"/>
@@ -166,7 +168,7 @@ function RocketScene(){
      </svg>
     </div>
     <div className="rocket-aim-controls"><button type="button" disabled={!!motion||scene.scored||scene.failed} onClick={()=>setAngle(v=>v-Math.PI/90)} aria-label="Aim counterclockwise 2 degrees"><DirectionIcon direction="counterclockwise" size={15}/> 2°</button><span>Aim {Math.round(((angle*180/Math.PI)%360+360)%360)}°</span><button type="button" disabled={!!motion||scene.scored||scene.failed} onClick={()=>setAngle(v=>v+Math.PI/90)} aria-label="Aim clockwise 2 degrees">2° <DirectionIcon direction="clockwise" size={15}/></button></div>
-    <div className="rocket-board-caption"><span>Tap pitch to aim · {scene.level<=3?'full trajectory preview':scene.level<=8?'short trajectory preview':'aim guide only'}</span><span>Solid rings: current defense · dashed: next turn</span></div>
+    <div className="rocket-board-caption"><span>Drag to aim · progress saved on this device · {scene.level<=3?'full trajectory preview':scene.level<=8?'short trajectory preview':'aim guide only'}</span><span>Solid rings: current defense · dashed: next turn</span></div>
     <div className="rocket-techniques" aria-label="Shot technique">{config.tools.map(key=><button type="button" key={key} aria-pressed={tech===key} disabled={!!motion||scene.scored||scene.failed||scene.boost<TECHNIQUES[key].cost} onClick={()=>setTech(key)}><strong>{TECHNIQUES[key].name}</strong>{TECHNIQUES[key].cost>0&&<small>{TECHNIQUES[key].cost} boost</small>}</button>)}</div>
     <p className="rocket-tech-tip">{TECHNIQUES[tech].description}{tech==='dribble'&&' Only dribbles collect boost pads.'}</p>
     <div className="rocket-action-row">
@@ -177,6 +179,7 @@ function RocketScene(){
     <div className="rocket-footer"><div>{scene.scored?<button type="button" className="rocket-primary" onClick={()=>reset(!complete,complete)}>{complete?'Play again':'Next level'}</button>:<button type="button" disabled={!!motion} onClick={()=>reset()}>{scene.failed?'Retry level':'Reset level'}</button>}</div><details><summary>Controls & tactics</summary><p>Each shot uses one touch. The car lines up automatically so you can focus on shot placement. Tap any point on the pitch to aim; choose softer power for control, or stronger power for distance. On keyboard, focus the pitch and use arrow keys to aim/adjust power, then Enter to strike. Side walls bounce the ball. Dribble through gold pads to restore boost. Lift the ball over low or tall defenders, but let it fall before entering the net. Defenders shift only after each touch. Complete the listed objectives before attempting the goal.</p><p>Original turn-based training mini-game, not an official Rocket League mode.</p></details></div>
    </>}
  </section>;
+ return open?createPortal(<div className="course-stage" role="dialog" aria-label="Car soccer training">{panel}</div>,document.body):panel
 }
 
 export default function GameVignette({game}){
@@ -184,3 +187,4 @@ export default function GameVignette({game}){
   if(game==='Rocket League')return <RocketScene/>;
   return null;
 }
+

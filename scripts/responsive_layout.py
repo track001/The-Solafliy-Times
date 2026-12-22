@@ -20,7 +20,7 @@ TI_ROUTES = ["Feed", "Current Events", "Flight Tracker", "Cyber & Tech", "AI & E
 CAM_ROUTES = ["Overview", "Current Events", "Digital Signal Processing", "Electrical Engineering",
               "Quantitative Finance", "AI & Emerging Technology", "Chess", "Speedcubing",
               "Daily Games", "Whiteboard", "Competition Climbing", "Gaming", "Learning",
-              "Career Opportunities", "The Human Element", "Restaurants of the Week",
+              "Career Opportunities", "Restaurants of the Week",
               "Streaming", "Weather", "Flight Tracker", "Technical Overview"]
 LABELS = {"Overview": ["Feed"], "Digital Signal Processing": ["DSP", "Digital Signal Processing"],
           "Electrical Engineering": ["EE", "Electrical Engineering"],

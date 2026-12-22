@@ -28,7 +28,7 @@ def test_live(browser, width, height, mobile):
         expect(actor.locator(".timmy-bead-eye")).to_have_count(2,timeout=10000)
         expect(actor).to_have_attribute("data-action","wave",timeout=7000)
         bubble=actor.locator(".timmy-speech")
-        expect(bubble).to_have_text("Hi Cameron!")
+        expect(bubble).to_have_text("Hi there!")
         assert float(bubble.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"))>=12
         actor.evaluate("""el=>{window.__timmySpeechTimes=[performance.now()];let prior=el.querySelector('.timmy-speech')?.textContent||'';new MutationObserver(()=>{let next=el.querySelector('.timmy-speech')?.textContent||'';if(next&&next!==prior)window.__timmySpeechTimes.push(performance.now());prior=next;}).observe(el,{subtree:true,childList:true,characterData:true});}""")
         bb=bubble.bounding_box()
@@ -211,3 +211,4 @@ with sync_playwright() as p:
         if failures: raise AssertionError("\\n".join(failures))
     finally:
         browser.close()
+

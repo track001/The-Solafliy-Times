@@ -1,30 +1,30 @@
 // All newspaper sections have stable route IDs, independent of their short labels.
-export const TOPICS={
+export const TOPICS={Toolbelt:{label:'Toolbelt',color:'#e0b693',icon:'briefcase'},
  Overview:{label:'Feed',color:'#a9c9ee',icon:'feed'},
  'Current Events':{label:'Current Events',short:'News',color:'#d8b78c',icon:'globe'},
  'Digital Signal Processing':{label:'Digital Signal Processing',short:'DSP',color:'#87adce',icon:'wave'},
  'Electrical Engineering':{label:'Electrical Engineering',short:'EE',color:'#83b58b',icon:'chip'},
  'Quantitative Finance':{label:'Quantitative Finance',short:'Quant Finance',color:'#e8bc69',icon:'chart'},
  'AI & Emerging Technology':{label:'AI & Emerging Technology',short:'AI & Tech',color:'#b8a8d8',icon:'chip'},
- Chess:{label:'Chess',color:'#e8bc69',icon:'chess'},
- Speedcubing:{label:'Speedcubing',color:'#e8bc69',icon:'cube'},
- 'Daily Games':{label:'Daily Games',short:'Daily Games',color:'#e8bc69',icon:'game'},
- Whiteboard:{label:'Whiteboard',color:'#e8bc69',icon:'pencil'},
+ Chess:{label:'Chess',color:'#e3ce80',icon:'chess'},
+ Speedcubing:{label:'Speedcubing',color:'#ffb27b',icon:'cube'},
+ 'Daily Games':{label:'Daily Games',short:'Daily Games',color:'#72ddc9',icon:'game'},
+ Whiteboard:{label:'Whiteboard',color:'#a1df94',icon:'pencil'},
  'Competition Climbing':{label:'Climbing & Culture',color:'#a2c8a7',icon:'mountain'},
- Gaming:{label:'Gaming',color:'#e8bc69',icon:'game'},
- Streaming:{label:'Streaming',color:'#e8bc69',icon:'tv'},
+ Gaming:{label:'Gaming',color:'#9dc2ff',icon:'game'},
+ Streaming:{label:'Streaming',color:'#ae9aee',icon:'tv'},
  Learning:{label:'Learning',color:'#83b58b',icon:'book'},
  'Career Opportunities':{label:'Career',color:'#d59a72',icon:'briefcase'},
  'The Human Element':{label:'The Human Element',short:'Human Element',color:'#cf9290',icon:'heart'},
- 'Restaurants of the Week':{label:'Cooking & Dining',short:'Dining',color:'#cf9290',icon:'restaurant'},
- Weather:{label:'Weather',color:'#a9c9ee',icon:'weather'},
- 'Flight Tracker':{label:'Flight Tracker',color:'#a9c9ee',icon:'plane'},
- 'Technical Overview':{label:'Technical Overview',short:'Tech Overview',color:'#a9c9ee',icon:'chip'}
+ 'Restaurants of the Week':{label:'Cooking & Dining',short:'Dining',color:'#ed937d',icon:'restaurant'},
+ Weather:{label:'Weather',color:'#88d8f9',icon:'weather'},
+ 'Flight Tracker':{label:'Flight Tracker',color:'#afb7ff',icon:'plane'},
+ 'Technical Overview':{label:'Technical Overview',short:'Tech Overview',color:'#9ed0b2',icon:'chip'}
 };
 export const TOPIC_GROUPS=[
  ['News & research',['Current Events','Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology']],
  ['Games & sport',['Chess','Speedcubing','Daily Games','Gaming','Competition Climbing']],
- ['Learning & work',['Learning','Career Opportunities','Whiteboard','Technical Overview']],
+ ['Learning & work',['Learning','Career Opportunities','Whiteboard','Toolbelt','Technical Overview']],
  ['Life & planning',['The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker']]
 ];
 export function primaryTopics(width){
