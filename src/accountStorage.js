@@ -248,7 +248,7 @@ export async function initializeAccount(){
     const next=await exchangeCode(oauthCode,proof);
     const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
     if(!user?.id||proof.owner&&proof.owner!==user.id)throw Error('Account mismatch');
-    if(sessionStorage.getItem('feedback-open')&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true){
+    if((sessionStorage.getItem('feedback-open')||(proof.mode==='signin'&&user.app_metadata?.provider==='google'))&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true&&await raw('/rest/v1/rpc/paper_competition_reader','POST',{},next.access_token).catch(()=>false)!==true){
  sessionStorage.setItem(STORE+':help',JSON.stringify({access_token:next.access_token,user:{user_metadata:{given_name:user.user_metadata?.given_name}}}));clearAccount();return}
  sessionStorage.removeItem(STORE+':help');session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
    }catch{notice='Secure sign-in could not be verified. Please try again with the intended Google account.'}
@@ -409,3 +409,17 @@ for(const kind of ['pointerdown','keydown','wheel','touchstart','pointermove']){
 window.addEventListener('focus',deadline)
 document.addEventListener('visibilitychange',deadline)
 const deadlineTimer=setInterval(deadline,5000);deadlineTimer?.unref?.()
+
+// A guest Google session is scoped to the same limited reader as Help.
+// The two resources have independent server-side read policies.
+export async function loadListeningCard(){
+ const generation=epoch
+ const token=snapshot.user?(await ensureSession())?.access_token:limited()?.access_token
+ if(!token)throw Error('Sign in first')
+ const [art,notes]=await Promise.all([
+   raw('/rest/v1/paper_listening_art?select=print_webp&id=eq.1','GET',undefined,token),
+   raw('/rest/v1/paper_listening_note?select=note&id=eq.1','GET',undefined,token).catch(()=>[])
+ ])
+ if(generation!==epoch||!helpUser())throw Error('Session changed')
+ return {print_webp:art?.[0]?.print_webp,note:notes?.[0]?.note}
+}

@@ -103,6 +103,16 @@ export default function StreamCompanions(){
 
  return <div className={'stream-companion-walk'+(paused?' is-paused':'')} data-rest={!walk} aria-label="Ren and Stimpy walking along the streaming shelf">
  <Trail/>
+ <svg className="trail-tethers" aria-hidden="true" viewBox="193 28 363 536" preserveAspectRatio="none" strokeLinecap="round" strokeLinejoin="round">
+  <g transform="translate(0 179)">
+  <path d="M225 299L346 315M225 348L346 364" fill="none" stroke="#5d4330" strokeWidth="15"/>
+  <path d="M225 297L346 313M225 346L346 362" fill="none" stroke="#b28a5b" strokeWidth="8"/>
+  <path d="M241 385V271L255 260L267 271V385M319 385V287L331 276L343 287V385" fill="#996e49" stroke="#5d4330" strokeWidth="4"/>
+  <path d="M248 294V366M326 308V379" stroke="#d6ab74" strokeWidth="4"/>
+  </g>
+  <path d="M211 172Q198 339 255 467Q319 323 338 123M395 148Q392 331 255 467Q457 362 507 184M240 465L268 470M241 473L267 464" stroke="#eee2bb" strokeWidth="1.9" fill="none"/>
+ </svg>
+
  <svg className="trail-title" viewBox="193 28 363 170" role="img" aria-label="Ren and Stimpy">
  <defs>
  <filter id="title-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.15"/></filter>
@@ -110,13 +120,6 @@ export default function StreamCompanions(){
  <g id="title-print"><image href={titleArt} width="738" height="414" clipPath="url(#title-window)" filter="url(#title-ink)"/></g>
  {[193,317,360,474].map((x,i)=><clipPath key={x} id={'title-cut-'+i}><rect x={x} y="28" width={[124,43,114,82][i]} height="174"/></clipPath>)}
  </defs>
- <g className="trail-tethers" strokeLinecap="round" strokeLinejoin="round">
-  <path d="M225 299L346 315M225 348L346 364" fill="none" stroke="#5d4330" strokeWidth="15"/>
-  <path d="M225 297L346 313M225 346L346 362" fill="none" stroke="#b28a5b" strokeWidth="8"/>
-  <path d="M241 375V271L255 260L267 271V375M319 385V287L331 276L343 287V385" fill="#996e49" stroke="#5d4330" strokeWidth="4"/>
-  <path d="M248 294V366M326 308V379" stroke="#d6ab74" strokeWidth="4"/>
-  <path d="M211 172Q207 239 255 288Q319 235 338 123M395 148Q392 231 255 288Q442 278 507 184M240 286L268 291M241 294L267 285" stroke="#eee2bb" strokeWidth="1.9" fill="none"/>
- </g>
  {[0,1,2,3].map(i=><g key={i} className={'balloon-letter group-'+i}><use href="#title-print" clipPath={'url(#title-cut-'+i+')'}/></g>)}
  </svg>
  <div ref={pair} data-gag={beat>=13&&beat<18?gag:''} className="stream-companion-pair" aria-hidden="true">

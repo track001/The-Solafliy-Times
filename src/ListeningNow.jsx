@@ -1,5 +1,6 @@
+import ListeningStar from './ListeningStar.jsx'
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
-import {subscribeAccount,getAccountSnapshot,loadListeningPicks,canEditListeningPicks,saveListeningPicks,lookupMusicMetadata} from './accountStorage.js';
+import {subscribeAccount,getAccountSnapshot,helpUser,loadListeningPicks,canEditListeningPicks,saveListeningPicks,lookupMusicMetadata} from './accountStorage.js';
 import {publicEntries,parseDrafts,parseLink,youtubeSearch,youtubeEmbed} from './listeningLogic.js';
 import './listeningNow.css';
 const paths={
@@ -122,6 +123,7 @@ export default function ListeningNow({person,accent}){
   <button type="button" className="listening-toggle" aria-expanded={open} onClick={toggle}>
    <Music2 size={16}/><span className="listening-toggle-text"><strong>{person}’s Current Rotation</strong><small>{entries.length?summary(entries[0],0)+(entries.length>1?' · +'+(entries.length-1):''):loadError?'Unable to load picks':row?'No songs selected yet':'Loading picks…'}</small></span><ChevronDown className={open?'listening-chevron open':'listening-chevron'} size={15}/>
   </button>
+  {helpUser()&&<ListeningStar key={owner||'reader'} expanded={open&&!drafts} stopPick={()=>setActive(null)}/>}
   {open&&<div className="listening-body">
    {drafts&&allowed?<form onSubmit={publish} className="listening-form">
     <p>Paste up to three Spotify or YouTube links. Playback uses YouTube when a matching video is available. Your picks and notes are public.</p>

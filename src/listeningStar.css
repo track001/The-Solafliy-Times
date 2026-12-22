@@ -1,0 +1,20 @@
+.star-entry{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.listening-now .star-entry button{font-size:13px;border-radius:16px;color:#f5e9a1;background:#182336;border:1px solid #dace844d;padding:5px 11px}
+.star-entry button span{color:#fcf591;font-size:17px;text-shadow:0 0 7px #f2ea6e}
+.aoba-card{position:fixed;z-index:1600;right:12px;bottom:66px;width:min(334px,calc(100vw - 24px));max-height:calc(100dvh - 86px);overflow:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:13px;border-radius:20px;background:linear-gradient(160deg,#202a3cf7,#111b2bf7);backdrop-filter:blur(16px);border:1px solid #dfd28a69;color:#f0f3ec;font:14px/1.45 system-ui;box-shadow:0 8px 35px #0006}
+.aoba-card header,.aoba-row,.aoba-card label{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}
+.aoba-card header{position:static;color:#f8efb2;font:17px Georgia,serif;background:none;padding:0;margin:0}
+.aoba-card input{margin:0;width:16px;height:16px;accent-color:#f8efb2}
+.aoba-card button{font:600 13px system-ui;color:#f6eda6;padding:5px 10px;border-radius:18px;background:#283445;border:1px solid #e2d89466;cursor:pointer}
+.aoba-card header button{font-size:19px;padding:1px 8px}
+.aoba-card a{color:#b2e1da}
+.aoba-card iframe{border:0;width:100%;height:202px;border-radius:10px}
+.aoba-card .aoba-note{margin:0;color:#ebdfc4;font:italic 16px/1.45 Georgia,serif}
+.aoba-print{width:100%;border-radius:12px;display:block}
+.aoba-glint{transform-origin:0 0;animation:glimmer 5.8s ease-in-out infinite}
+.aoba-tide{stroke-dasharray:8 160;animation:tideline 9s linear infinite}
+.aoba-air{animation:surface 6.2s linear infinite}
+@keyframes tideline{from{stroke-dashoffset:12}to{stroke-dashoffset:-156}}
+@keyframes glimmer{0%,100%,64%{opacity:.05;transform:scale(.35)}32%{opacity:.92;transform:scale(1.15)}}
+@keyframes surface{0%{opacity:0}32%{opacity:.8;transform:translate(-1px,-6px)}100%{opacity:0;transform:translate(3px,-22px)}}
+@media(prefers-reduced-motion:reduce){.aoba-print g,.aoba-print path,.aoba-print circle{animation:none}}

@@ -63,3 +63,5 @@
 @keyframes plank-stomp{0%,34%,55%,100%{transform:none}22%{transform:translateY(-13px)}38%{transform:scale(1.08,.87)}}
 @keyframes plank-tip{0%,26%{transform:rotate(-4deg)}35%,50%{transform:rotate(6deg)}64%{transform:rotate(-3deg)}85%,100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.stream-companion-walk .balloon-letter{animation:none}}
+
+.stream-companion-walk .trail-tethers{position:absolute;left:6px;top:2px;width:min(145px,47%);height:calc(100% - 12px);max-height:none;pointer-events:none}
