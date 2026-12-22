@@ -6,21 +6,21 @@ import PersonalMemoryCue from './PersonalMemoryCue.jsx';
 
 function StarIcon({filled=false}){return <svg width="17" height="17" viewBox="0 0 24 24" fill={filled?'currentColor':'none'} stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg>}
 
-export default function RailMemory(){
+export default function RailMemory({initialRouteId,initialStopId}={}){
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
- const [routeId,setRouteId]=useState(ROUTES[0].id);
+ const [routeId,setRouteId]=useState(()=>ROUTES.some(r=>r.id===initialRouteId)?initialRouteId:ROUTES[0].id);
  const route=ROUTES.find(r=>r.id===routeId)||ROUTES[0];
- return <RailLab key={route.id+':'+(auth.user?.id||'guest')} route={route} auth={auth} routeId={routeId} setRouteId={setRouteId}/>;
+ return <RailLab key={route.id+':'+(auth.user?.id||'guest')} route={route} auth={auth} routeId={routeId} setRouteId={setRouteId} initialStopId={initialStopId}/>;
 }
-function RailRain(){
+function RailRain({direction='forward'}){
  const [paused,setPaused]=useState(false);
- return <div className="rail-ambience"><div className={'rail-rain-scene'+(paused?' rail-paused':'')} aria-hidden="true"><div className="rail-rain-city"/><div className="rail-rain-track"/><div className="rail-rain-train"><i/><i/><i/><i/></div>{Array.from({length:18},(_,i)=><span className="rail-raindrop" key={i} style={{left:((i*41+5)%100)+'%',animationDelay:-(i*.37)+'s',animationDuration:(1.35+(i%5)*.17)+'s'}}/>)}</div><button type="button" className="rail-rain-toggle" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?'Resume rain':'Pause rain'}</button></div>;
+ return <div className="rail-ambience"><div className={'rail-rain-scene'+(paused?' rail-paused':'')+(direction==='reverse'?' rail-reverse':'')} aria-hidden="true"><div className="rail-rain-city"/><div className="rail-chicago-towers"><i/><i/><i/><i/><i/></div><span className="rail-chicago-label">Chicago · night ride</span><div className="rail-rain-track"/><div className="rail-rain-train"><i/><i><span className="rail-duck"><b/><em/></span></i><i/><i/></div>{Array.from({length:18},(_,i)=><span className="rail-raindrop" key={i} style={{left:((i*41+5)%100)+'%',animationDelay:-(i*.37)+'s',animationDuration:(1.35+(i%5)*.17)+'s'}}/>)}</div><button type="button" className="rail-rain-toggle" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?'Resume animation':'Pause animation'}</button></div>;
 }
-function RailLab({route,auth,routeId,setRouteId}){
+function RailLab({route,auth,routeId,setRouteId,initialStopId}){
  const signedIn=auth.state==='signed-in'&&!!auth.user?.id;
  const readRecord=()=>parseRailRecord(accountStorage.getItem(RAIL_STORAGE_KEY),route);
  const [record,setRecord]=useState(readRecord),[mode,setMode]=useState('study'),[direction,setDirection]=useState('forward'),[scope,setScope]=useState('all');
- const [selected,setSelected]=useState(route.stops[0].id),[notesFor,setNotesFor]=useState('route'),[draft,setDraft]=useState(()=>readRecord().note),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
+ const [selected,setSelected]=useState(()=>route.stops.some(s=>s.id===initialStopId)?initialStopId:route.stops[0].id),[notesFor,setNotesFor]=useState('route'),[draft,setDraft]=useState(()=>readRecord().note),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);
  const [round,setRound]=useState([]),[step,setStep]=useState(0),[guess,setGuess]=useState(''),[hint,setHint]=useState(false),[feedback,setFeedback]=useState(''),[resolved,setResolved]=useState(false),[results,setResults]=useState([]);
  const saving=useRef(false),alive=useRef(true),input=useRef(null),editor=useRef(null);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false}},[]);
@@ -69,13 +69,13 @@ function RailLab({route,auth,routeId,setRouteId}){
  }
  function reveal(){if(!target||resolved)return;setFeedback('The stop is '+displayStop(target)+'.');setResolved(true);setResults(old=>[...old,{id:target.id,correct:false}]);}
  function next(){setStep(s=>s+1);setGuess('');setHint(false);setFeedback('');setResolved(false);requestAnimationFrame(()=>input.current?.focus());}
- function viewStudy(){setMode('study');setFeedback('');}
+ function viewStudy(){setDirection('forward');setMode('study');setFeedback('');}
  function noteOnStop(stop){changeEditor(stop.id);editor.current?.scrollIntoView({block:'nearest',behavior:'instant'});}
  const StarButton=({stop,compact=false,concealed=false})=><button type="button" className="rail-star" disabled={busy} title={record.stars.includes(stop.id)?'Remove from starred stops':'Star for review'} aria-label={(record.stars.includes(stop.id)?'Unstar ':'Star ')+(concealed?'current stop':displayStop(stop))} aria-pressed={record.stars.includes(stop.id)} onClick={()=>toggleStar(stop)}><StarIcon filled={record.stars.includes(stop.id)}/>{!compact&&<span>{record.stars.includes(stop.id)?'Starred for review':'Star for review'}</span>}</button>;
  return <section className="panel rail-memory" data-signed-in={signedIn} aria-labelledby="rail-memory-title" style={{'--rail-color':route.color}}>
-  <header className="rail-header"><div><h3 id="rail-memory-title">Airport train lines</h3><p className="muted">Build a mental route through the stops, then recall the journey in either direction.</p></div><label className="rail-route-label">Choose a line<select aria-label="Choose a line" value={routeId} disabled={busy} onChange={e=>setRouteId(e.target.value)}>{ROUTES.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label></header>
+  <header className="rail-header"><div><h3 id="rail-memory-title">Train lines</h3><p className="muted">Build a mental route through the stops, then recall the journey in either direction.</p></div><label className="rail-route-label">Choose a line<select aria-label="Choose a line" value={routeId} disabled={busy} onChange={e=>setRouteId(e.target.value)}>{ROUTES.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}</select></label></header>
   <div className="rail-route-heading"><span className="rail-dot" aria-hidden="true"/><div><h4>{route.name}</h4><span className="muted">{route.description} · {route.stops.length} {route.countLabel||'stops'}</span></div></div>
-  <RailRain/>
+  <RailRain direction={direction}/>
   <div className="rail-modes" aria-label="Train practice mode">{[['study','Study route'],['forward','Forward recall'],['reverse','Reverse recall']].map(([id,label])=><button type="button" key={id} aria-pressed={id==='study'?mode==='study':mode==='quiz'&&direction===id} onClick={()=>id==='study'?viewStudy():start(id)}>{label}</button>)}</div>
   <div className="rail-settings"><label>Practice section<select aria-label="Practice section" value={scope} onChange={e=>{const s=e.target.value;if(mode==='quiz')start(direction,s);else setScope(s)}}><option value="all">Entire {route.countLabel?'connection':'line'}</option>{route.sections.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}<option value="starred" disabled={!sortedStars.length}>Starred stops ({sortedStars.length})</option></select></label>{mode==='study'?<><button type="button" onClick={()=>start('forward')}>Start forward</button><button type="button" onClick={()=>start('reverse')}>Start reverse</button></>:<button type="button" onClick={()=>start()}>Restart round</button>}</div>
   {mode==='study'?<>
