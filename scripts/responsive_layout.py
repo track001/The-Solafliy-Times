@@ -1331,6 +1331,13 @@ def main():
                 if not TI:
                     for width in (390,1440):
                         try:
+                            from garage_browser import check_garage
+                            check_garage(browser,url,width,check_width)
+                        except Exception as exc:
+                            failures.append(f'{width}px Garage: {exc}')
+                            print(f'FAIL {failures[-1]}',flush=True)
+                    for width in (390,1440):
+                        try:
                             check_archive_labs(browser,url,width)
                         except Exception as exc:
                             failures.append(f'{width}px archive lab: {exc}')

@@ -1,0 +1,91 @@
+"""The Garage public research, responsive layout, and account-safe persistence."""
+import base64
+import json
+import time
+from playwright.sync_api import expect
+
+def check_garage(browser, url, width, check_width):
+    def enter(page):
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator("main[data-topic]").wait_for()
+        page.get_by_role("button", name="Learning", exact=True).first.click()
+        page.get_by_role("button", name="The Garage", exact=True).click()
+        return page.get_by_role("region", name="The Garage")
+    for signed_in in (False, True):
+        context = browser.new_context(viewport={"width":width,"height":900}, reduced_motion="reduce")
+        key="solafliy:garage-v1"
+        rows={}
+        user={"id":"00000000-0000-4000-8000-000000000079","email":"garage-fixture@example.test"}
+        claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
+        if signed_in:
+            session={"access_token":"fixture."+claims+".fixture","user":user}
+            context.add_init_script("sessionStorage.setItem('newspaper-session:solafliy',"+json.dumps(json.dumps(session))+")")
+        def mock(route):
+            req=route.request
+            headers={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, prefer"}
+            if req.method=="OPTIONS": route.fulfill(status=204,headers=headers)
+            elif "api.nhtsa.gov/recalls/" in req.url: route.fulfill(json={"results":[{"Component":"Fixture brakes","Summary":"Fixture recall","NHTSACampaignNumber":"00V000000"}]},headers=headers)
+            elif "api.nhtsa.gov/complaints/" in req.url: route.fulfill(json={"results":[{"components":"Fixture engine","summary":"Fixture owner complaint"}]},headers=headers)
+            elif "fueleconomy.gov/ws/rest/vehicle/menu/options" in req.url: route.fulfill(json={"menuItem":[{"text":"Fixture automatic","value":"12345"}]},headers=headers)
+            elif "fueleconomy.gov/ws/rest/vehicle/12345" in req.url: route.fulfill(json={"city08":25,"highway08":32,"comb08":28,"fuelType":"Regular Gasoline"},headers=headers)
+            elif "/rest/v1/rpc/newspaper_account_access" in req.url: route.fulfill(json=True,headers=headers)
+            elif "/auth/v1/user" in req.url: route.fulfill(json=user,headers=headers)
+            elif "/rest/v1/newspaper_desk" in req.url and req.method=="GET": route.fulfill(json=[{"item_key":k,"payload":{"value":v}} for k,v in rows.items()],headers=headers)
+            elif "/rest/v1/newspaper_desk" in req.url and req.method=="POST":
+                for record in req.post_data_json:
+                    assert record["user_id"]==user["id"]
+                    rows[record["item_key"]]=record["payload"]["value"]
+                route.fulfill(status=201,body="",headers=headers)
+            else: route.abort()
+        context.route("https://**/*",mock)
+        page=context.new_page()
+        try:
+            g=enter(page)
+            check_width(page,f"{width}px Garage lookup")
+            g.get_by_label("Symptom, repair, or fault code").fill("P0302")
+            g.get_by_role("button",name="Search resources").click()
+            expect(g.get_by_role("link",name="YouTube repair videos")).to_have_attribute("href","https://www.youtube.com/results?search_query=P0302%20repair%20diagnosis")
+            g.get_by_label("Year",exact=True).fill("2020")
+            g.get_by_label("Make",exact=True).fill("Toyota")
+            g.get_by_label("Model",exact=True).fill("RAV4")
+            g.get_by_role("button",name="Search resources").click()
+            expect(g.get_by_text("Fixture brakes",exact=True)).to_be_visible()
+            expect(g.get_by_text("Fixture engine",exact=True)).to_be_visible()
+            g.get_by_label("EPA configuration").select_option("12345")
+            expect(g.get_by_text("Combined MPG",exact=True)).to_be_visible()
+            check_width(page,f"{width}px Garage results")
+            g.get_by_role("button",name="Engineering lab").click()
+            expect(g.get_by_text("Output: 2.50 V")).to_be_visible()
+            check_width(page,f"{width}px Garage academy")
+            g.get_by_role("button",name="My garage").click()
+            if signed_in:
+                g.get_by_label("Job name / description").fill("Fixture oil change")
+                g.get_by_label("Type of work").select_option("Maintenance")
+                g.get_by_label("Private notes").fill("Private fixture note")
+                g.get_by_role("button",name="Save private record").click()
+                expect(g.get_by_text("Saved privately to your account.")).to_be_visible()
+                assert json.loads(rows[key])["jobs"][0]["notes"]=="Private fixture note"
+                assert page.evaluate("localStorage.getItem('solafliy:garage-v1')") is None
+                check_width(page,f"{width}px Garage private history")
+                g.get_by_role("button",name="Compare & wishlist").click()
+                g.get_by_label("Nickname or listing title").fill("Fixture car")
+                g.get_by_role("button",name="Save private record").click()
+                expect(g.get_by_text("Saved privately to your account.")).to_be_visible()
+                assert json.loads(rows[key])["jobs"][0]["title"]=="Fixture oil change"
+                assert json.loads(rows[key])["wishlist"][0]["title"]=="Fixture car"
+                check_width(page,f"{width}px Garage wishlist")
+                page.reload(wait_until="domcontentloaded")
+                page.locator("main[data-topic]").wait_for()
+                page.get_by_role("button",name="Learning",exact=True).first.click()
+                page.get_by_role("button",name="The Garage",exact=True).click()
+                g.get_by_role("button",name="My garage").click()
+                expect(g.get_by_text("Fixture oil change",exact=True)).to_be_visible()
+            else:
+                expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
+                expect(g.get_by_label("Private notes")).to_have_count(0)
+                g.get_by_role("button",name="Compare & wishlist").click()
+                expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
+                check_width(page,f"{width}px Garage comparison")
+        finally:
+            context.close()
+    print(f"PASS {width}px Garage search, lab, comparison, and private records",flush=True)
