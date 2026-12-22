@@ -579,6 +579,7 @@ def check_toolbelt(browser,url,check_width):
         memory=page.get_by_role("region",name="Months of the year")
         expect(memory).to_have_attribute("data-signed-in","true")
         jan=memory.locator(".month-story li").first
+        jan.get_by_text("Reveal the scene",exact=True).click()
         jan.get_by_role("button",name="Edit mnemonic").click()
         jan.get_by_label("Mnemonic for January",exact=True).fill("A giant moon drives a rocket.")
         jan.get_by_role("button",name="Save mnemonic").click()
@@ -587,11 +588,13 @@ def check_toolbelt(browser,url,check_width):
         assert json.loads(rows["solafliy:month-mnemonics:v1"])["1"]=="A giant moon drives a rocket."
         page.reload(wait_until="domcontentloaded")
         expect(memory).to_have_attribute("data-signed-in","true")
+        jan.get_by_text("Reveal the scene",exact=True).click()
         expect(jan.get_by_text("A giant moon drives a rocket.",exact=True)).to_be_visible()
         memory.get_by_role("button",name="Months in order",exact=True).click()
         memory.get_by_role("button",name="Reveal memory cue").click()
         expect(memory.locator(".month-hint")).to_contain_text("A giant moon drives a rocket.")
         memory.get_by_role("button",name="Memory story",exact=True).click()
+        jan.get_by_text("Reveal the scene",exact=True).click()
         jan.get_by_role("button",name="Use default").click()
         expect(jan.get_by_text("Orion Astronaut",exact=True)).to_be_visible()
         page.goto(url+"?trains=1",wait_until="domcontentloaded")
