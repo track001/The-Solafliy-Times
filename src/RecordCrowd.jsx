@@ -16,15 +16,16 @@ function Spirit({index}){
  </svg>
 }
 
-export default function RecordCrowd({record,close}){
- return <section className="orbit-record" style={{backgroundImage:'linear-gradient(#183e5666,transparent 62%,#486a32aa),var(--orbit-title-art)'}} aria-label="New all-time high score">
+export default function RecordCrowd({record,close,button='See leaderboard'}){
+ const title=record.victory?'Flying fortress defeated':'New all-time high score';
+ return <section className="orbit-record" style={{backgroundImage:'linear-gradient(#183e5666,transparent 62%,#486a32aa),var(--orbit-title-art)'}} aria-label={title}>
    <div className="record-ticket" role="status">
-    <small>New all-time high score</small>
+    <small>{title}</small>
     <h3>Hip hip hooray, {record.alias}!</h3>
     <strong>{record.score.toLocaleString()} points</strong>
    </div>
    <div className="record-cheers"><span>Hip hip!</span><span>What a flight!</span><span>Hooray!</span></div>
    <div className="record-fans" aria-hidden="true">{Array.from({length:24},(_,index)=><Spirit key={index} index={index}/>)}</div>
-   <button autoFocus type="button" className="orbit-primary" onClick={close}>See leaderboard</button>
+   <button autoFocus type="button" className="orbit-primary" onClick={close}>{button}</button>
  </section>;
 }

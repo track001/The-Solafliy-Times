@@ -90,7 +90,7 @@ for(let age=0;age<200;age++){
  assert(drifting.boss.x>=BOSS_HALF_WIDTH+1&&drifting.boss.x<=COLS-2-BOSS_HALF_WIDTH,'enlarged ship stays on-screen');
 }
 g={...g,snake:[{x:g.boss.x,y:10},{x:g.boss.x,y:11},{x:g.boss.x,y:12}],dir:DIRECTIONS.up};
-for(let i=0;i<BOSS_HP;i++)g=firePulse({...g,pulseCooldown:0,meteors:[]});assert.equal(g.status,'running');assert.equal(g.boss,null);assert.equal(g.bossDefeated,true);assert.equal(g.score,BOSS_SCORE+BOSS_BONUS);assert.equal(firePulse(g),g);
+for(let i=0;i<BOSS_HP;i++)g=firePulse({...g,pulseCooldown:0,meteors:[]});assert.equal(g.status,'won');assert.equal(g.boss,null);assert.equal(g.bossDefeated,true);assert.equal(g.score,BOSS_SCORE+BOSS_BONUS);assert.equal(firePulse(g),g);
 g={...base,score:790,meteors:[{id:'trigger',x:11,y:9,warning:0}]};g=firePulse(g);assert.equal(g.boss.hp,BOSS_HP);assert.equal(g.meteors.length,0);
 g={...base,snake:[{x:23,y:5},{x:22,y:5},{x:21,y:5}],food:{x:0,y:5}};g=tickGame(g);assert.equal(g.snake[0].x,0);assert.equal(g.notes,1);assert.equal(interpolateWrapped(23,0,.5,24),23.5);
 g={...base,shields:1,shieldActive:true,snake:[{x:9,y:9},{x:9,y:8},{x:10,y:8},{x:10,y:9},{x:10,y:10}],food:{x:21,y:15}};assert.equal(tickGame(g,DIRECTIONS.right).status,'over','shield does not protect self collision');
@@ -100,6 +100,6 @@ for(const [name,dir] of Object.entries(DIRECTIONS)){
  const shot=firePulse({...base,dir,meteors:[{...ahead,id:'ahead',warning:0},{...side,id:'side',warning:0}]});
  assert.equal(shot.pulse.hit,true,name);assert.deepEqual(shot.pulse.to,ahead);assert.equal(shot.meteors[0].id,'side');
 }
-console.log('PASS: empty/ready/armed shield, manual activation, fresh five-apple recharge, no banking or stacking, exact ten-second shield and five-second cooldown, full-body projectile collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and continued flight, wrapping, self collision.');
+console.log('PASS: empty/ready/armed shield, manual activation, fresh five-apple recharge, no banking or stacking, exact ten-second shield and five-second cooldown, full-body projectile collisions, simultaneous hits, warnings, forward-only alignment and nearest aligned target, cooldown, enlarged boss hull and bounds, boss activation and victory, wrapping, self collision.');
 
 

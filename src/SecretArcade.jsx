@@ -3,6 +3,7 @@ import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {COLS,ROWS,DIRECTIONS,newGame,newBossPractice,scoreEligible,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,BOSS_ROW,BOSS_DRAW_SCALE,firePulse as launchPulse,armShield,findPulseTarget,interpolateWrapped,advanceAbilityTimers} from './snakeOrbit.js';
 import {subscribeAccount,getAccountSnapshot,getArcadeNote} from './accountStorage.js';
+import RecordCrowd from './RecordCrowd.jsx';
 import ArcadeLeaderboard from './ArcadeLeaderboard.jsx';
 import ArcadeCoach from './ArcadeCoach.jsx';
 import {shuffledJojiURL} from './jojiRadio.js';
@@ -243,6 +244,8 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  const [mode,M]=useState(null),[musicURL,U]=useState(null),[game,G]=useState(()=>newGame()),[paused,P]=useState(false),[leaderboard,LB]=useState(initialLeaderboard),[pending,PN]=useState(readPending);
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
  const userId=auth.state==='signed-in'?auth.user?.id:null;
+ const [dismissed,dismissWin]=useState(null);
+ const cheering=game.status==='won'&&game.bossDefeated&&dismissed!==game;
  const music=Boolean(musicURL);
  const gameRef=useRef(game);
  const commitGame=next=>{gameRef.current=next;G(next)};
@@ -252,7 +255,7 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  const closeLeaderboard=()=>{LB(false);requestAnimationFrame(()=>board.current?.focus())};
  const clearPending=()=>{PN(null);try{sessionStorage.removeItem(PENDING_KEY)}catch{}};
  useEffect(()=>{const dialog=modal.current;dialog.showModal();const prev=document.body.style.overflow;document.body.style.overflow='hidden';document.body.classList.add('arcade-open');return()=>{document.body.style.overflow=prev;document.body.classList.remove('arcade-open');dialog.close()}},[]);
- useEffect(()=>{if((game.status==='over'||game.status==='won')&&scoreEligible(game)){const run={score:game.score,apples:game.notes,bossDefeated:game.bossDefeated};PN(old=>{const next=!old||run.score>old.score?run:old;try{sessionStorage.setItem(PENDING_KEY,JSON.stringify(next))}catch{}return next;})}},[game.practice,game.status,game.score,game.notes,game.bossDefeated]);
+ useEffect(()=>{if((game.status==='over'||game.status==='won')&&scoreEligible(game)){const run={score:game.score,apples:game.notes,bossDefeated:game.bossDefeated};PN(old=>{const next=!old||run.score>old.score||run.bossDefeated&&!old.bossDefeated?run:old;try{sessionStorage.setItem(PENDING_KEY,JSON.stringify(next))}catch{}return next;})}},[game.practice,game.status,game.score,game.notes,game.bossDefeated]);
  useEffect(()=>{
    if(mode===null||leaderboard)return;
    if(!isPlaying){draw(canvas.current,gameRef.current);return;}
@@ -322,7 +325,7 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
    </div>
  </div></>:<>
  <div className={'orbit-layout'+(music?' orbit-with-music':'')}>
- <div className="orbit-play">
+ {cheering?<RecordCrowd record={{victory:true,score:game.score,alias:'pilot'}} button={game.practice?'Practice results':'Flight results'} close={()=>dismissWin(game)}/>:<div className="orbit-play">
  <ArcadeCoach game={game} playing={isPlaying}/>
  <div className="orbit-stats"><span>Score <strong>{game.score}</strong></span>{game.practice?<span>Boss practice · Scores off</span>:userId&&<AccountBest key={userId} userId={userId} score={game.score}/>}<span>Apples <strong>{game.notes}</strong></span><span className="orbit-shields">Shield <strong data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} aria-label={game.shieldActive?'Shield active for '+Math.ceil(game.shieldRemainingMs/1000)+' more seconds or one impact':game.shields?'Shield ready; press E to arm':(game.shieldExpired?'Shield expired. ':game.shieldFlash?'Shield spent. ':'')+game.shieldApples+' of '+APPLES_PER_SHIELD+' apples toward a shield'}>{game.shieldActive?'◆ '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'◇ Ready · E':<i>{(game.shieldExpired?'Expired · ':game.shieldFlash?'Spent · ':'◇ ')+game.shieldApples+'/'+APPLES_PER_SHIELD}</i>}</strong></span></div>
  {game.boss&&<div className="orbit-boss-state" role="status" data-arriving={game.boss.age<18}><strong>{game.boss.hp===0?'Fortress defeated':game.boss.age<18?'Flying fortress approaching':'Flying fortress'}</strong><span className="orbit-boss-health" aria-label={game.boss.hp+' of '+BOSS_HP+' boss health'}><span className="orbit-boss-pips" aria-hidden="true">{Array.from({length:BOSS_HP},(_,i)=><i key={i} data-filled={i<game.boss.hp}/>)}</span><span>{game.boss.hp}/{BOSS_HP}</span></span></div>}
@@ -332,7 +335,7 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
  </div>
  <div className="orbit-under"><p>Arrows / WASD or swipe · Space / F: fire (5s recharge) · E: shield (10s) · P: pause.</p><div><button type="button" className="orbit-arm" data-state={game.shieldActive?'armed':game.shields?'ready':'empty'} onClick={activateShield} disabled={!isPlaying||!game.shields||game.shieldActive} aria-label="Arm one-hit shield (E)">{game.shieldActive?'Shield · '+Math.ceil(game.shieldRemainingMs/1000)+'s':game.shields?'Arm shield · E':'Shield · E'}</button><button type="button" className="orbit-pulse" data-locked={targetReady&&game.pulseCooldown===0} onClick={firePulse} disabled={!isPlaying||game.pulseCooldown>0} aria-label="Fire in the direction the head faces">{game.pulseCooldown>0?'Recharging · '+(Math.ceil(game.pulseCooldown/100)/10).toFixed(1)+'s':targetReady?'Fire · target lined up':'Fire · Space / F'}</button><button type="button" onClick={()=>{queuedFire.current=false;P(p=>!p)}} disabled={game.status!=='running'}>{paused?'Resume':'Pause'}</button><button type="button" onClick={restart}>{game.practice?'Retry practice':'Restart'}</button><button type="button" onClick={()=>U(music?null:shuffledJojiURL())} aria-pressed={music}>{music?'Music off':'Music on'}</button>{game.practice?<button type="button" onClick={()=>{nextDir.current=null;queuedFire.current=false;commitGame(newGame());P(false);board.current?.focus()}}>Normal game</button>:<button type="button" onClick={showLeaderboard}>Leaderboard</button>}</div></div>
  <ArrowPad turn={turn}/>
- </div>
+ </div>}
  {music&&<aside className="orbit-music"><div className="orbit-record-art" aria-hidden="true"><span>♪</span></div><h3>Joji radio</h3><p><em>Piss In The Wind</em>, <em>BALLADS 1</em>, and <em>SMITHEREENS</em> · 42 tracks shuffled, starting with one from each album.</p><iframe title="Joji official music playlist" src={musicURL} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/><small>YouTube may include ads. If playback is blocked, press Play.</small><a href="https://open.spotify.com/artist/3MZsBdqDrRTJihTHQrO6Dq" target="_blank" rel="noopener noreferrer">Listen on Spotify</a></aside>}
  </div></>}
  </section></dialog>,document.body);

@@ -7,7 +7,7 @@ const shieldReady=()=>cue('shield-ready','You have a shield! Press E or tap Arm 
 const milestones=[200,400,600,700,750];
 
 export function initialCoachCue(game){
- if(game.status==='won')return cue('won','Victory dance! Nicely done, Cameron.',true);
+ if(game.status==='won')return cue('won','Victory dance! Nicely done, pilot.',true);
  if(game.status==='over')return cue('over','Good flight. Let’s try again.',true);
  if(game.status==='ready')return coachGreeting;
  if(game.shieldActive)return cue('shield-armed','Shield active. One hit of protection!',true);
@@ -34,7 +34,6 @@ export function coachEvent(previous,next){
  if(next.status==='won'&&previous.status!=='won')return initialCoachCue(next);
  if(next.status==='over'&&previous.status!=='over')return initialCoachCue(next);
  if(next.status!=='running')return null;
- if(next.bossDefeated&&!previous.bossDefeated)return cue('fortress-down','Fortress down! +200 points. Keep flying!',true);
  if(next.boss&&!previous.boss)return cue('boss','Final boss approaching! Aim, then fire.',true);
  if(next.boss&&previous.boss&&next.boss.hp<previous.boss.hp)return cue('boss-hit',`Nice hit! ${next.boss.hp} more to go.`,true);
  if(next.shieldFlash>previous.shieldFlash&&!next.shieldActive)return cue('shield-saved','That was close! Your shield absorbed the hit.',true);

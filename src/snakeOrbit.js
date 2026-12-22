@@ -74,7 +74,7 @@ export function firePulse(game){
    const hp=game.boss.hp-1;
    next={...next,boss:{...game.boss,hp}};
    if(hp===0)return {...next,bossDefeated:true,boss:null,hullContact:false,meteors:[],score:game.score+BOSS_BONUS,
-     status:game.practice?'won':'running',reason:game.practice?'Flying fortress defeated! Practice complete.':''};
+     status:'won',reason:game.practice?'Flying fortress defeated! Practice complete.':'Flying fortress defeated! Flight complete.'};
  }else next={...next,meteors:game.meteors.filter(m=>m!==target.meteor),score:game.score+10};
  return activateBoss(next);
 }
@@ -132,7 +132,7 @@ export function tickGame(game,direction=game.dir,rng=Math.random,elapsedMs=tickM
      meteors.push({id:tick+':'+x,x,y:-1,warning:boss?12:14});
    }
  }
- return activateBoss({...next,meteors,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,shieldFlash,status:'running',reason:''});
+ return activateBoss({...next,meteors,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
 }
 
 
