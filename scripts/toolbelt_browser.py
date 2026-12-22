@@ -411,6 +411,16 @@ def check_toolbelt(browser,url,check_width):
         expect(rail.locator(".rail-inline-cue")).to_contain_text("A giant rabbit pilots an airplane.")
         assert not json.loads(rows["solafliy:rail-memory:v1"])["chicago-blue"]["mnemonics"]
         print("PASS private rail stars, route and station notes, reload, and starred reverse practice",flush=True)
+        learning=page.get_by_role("navigation",name="Learning categories")
+        learning.get_by_role("button",name="Saved activities",exact=True).click()
+        saved_stop=page.locator(".saved-rail-stops article").filter(has=page.get_by_role("heading",name="Rosemont",exact=True))
+        expect(saved_stop).to_be_visible()
+        expect(saved_stop).to_contain_text("Chicago")
+        saved_stop.get_by_role("button",name="Review stop").click()
+        expect(rail).to_be_visible()
+        expect(rail.locator(".rail-inline-cue")).to_contain_text("Rosemont")
+        print("PASS starred train stops appear in Saved activities and reopen the stop",flush=True)
+
         page.goto(url+"?jobwatch=1",wait_until="domcontentloaded")
         expect(page.get_by_role("region",name="Toolbelt").get_by_role("heading",name="Job watch",exact=True)).to_be_visible(timeout=20000)
         print("PASS Toolbelt browser file transforms, OCR, QR sharing, online providers, video decoding, stream fallback, and job notification opt-in/deep link",flush=True)
