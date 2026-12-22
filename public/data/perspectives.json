@@ -1,0 +1,26 @@
+{
+  "byUrl": {
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
+      {
+        "author": "App Economy Insights",
+        "published": "2026-12-15T13:02:36+00:00",
+        "source": "App Economy Insights",
+        "subject": "AI agents",
+        "subtitle": "How AI is rewriting the economics of enterprise software",
+        "title": "Who Pays for AI Agents?",
+        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+      }
+    ],
+    "https://www.pcgamer.com/software/ai/yes-we-are-vibe-coding-things-epic-confirms-its-using-ai-tools-to-code-unreal-engine-6-fortnite-and-more/": [
+      {
+        "author": "",
+        "published": "2026-12-19T23:56:01+00:00",
+        "source": "Simon Willison’s Weblog",
+        "subject": "AI coding tools",
+        "subtitle": "",
+        "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+        "url": "https://simonwillison.net/2026/Dec/19/datasette-io/"
+      }
+    ]
+  }
+}
