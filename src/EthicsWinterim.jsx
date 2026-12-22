@@ -1,3 +1,4 @@
+import {createPortal} from 'react-dom'
 import {Placement} from './CompactNavigation.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {BookOpen,CalendarDays,Search,FileText,Heart} from 'lucide-react';
@@ -20,6 +21,19 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:
 const difference=(date,from)=>Math.round((Date.parse(date)-Date.parse(from))/86400000);
 const nice=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 function PdfReader(){
+ const [win,pop]=useState(null),[pane,show]=useState(''),[blocked,warn]=useState(false)
+ const shell=useRef(null)
+ function detach(){
+  const child=window.open('','_blank','popup,width=850,height=940,resizable=yes')
+  if(!child){warn(true);return}
+  warn(false);child.document.title='ENGR 3040 · Reader'
+  for(const el of document.querySelectorAll('link[rel=stylesheet],style'))child.document.head.appendChild(el.cloneNode(true))
+  child.document.body.style.cssText='padding:0;margin:0;overflow:hidden;background:#131f2d'
+  child.addEventListener('pagehide',()=>pop(null),{once:true})
+  pop(child)
+ }
+ useEffect(()=>{if(!win)return;const close=()=>{if(!win.closed)win.close()};window.addEventListener('pagehide',close);return()=>{window.removeEventListener('pagehide',close);close()}},[win])
+
  const [book,Book]=useState(''),[zoom,Zoom]=useState(1)
  const [loading,Loading]=useState(true),[attempt,retry]=useState(0),[count,progress]=useState(0);
  useEffect(()=>{
@@ -59,16 +73,49 @@ function PdfReader(){
  const canvas=useRef(null),docRef=useRef(null),gen=useRef(0),searchGen=useRef(0);
  useEffect(()=>()=>{gen.current++;searchGen.current++;docRef.current?.destroy()},[]);
  async function load(file){if(!file)return;if(file.size>150*1024*1024){M('Choose a PDF under 150 MB.');return;}const g=++gen.current;searchGen.current++;B(true);M('Opening PDF…');H([]);O([]);P(null);await docRef.current?.destroy();docRef.current=null;try{const lib=await import('pdfjs-dist');const worker=await import('pdfjs-dist/build/pdf.worker.min.mjs?url');lib.GlobalWorkerOptions.workerSrc=worker.default;const d=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;if(g!==gen.current){d.destroy();return;}docRef.current=d;P(d);N(file.name);G(1);const list=await d.getOutline();if(g===gen.current)O(list||[]);M('Ready to search.');}catch{if(g===gen.current)M('Unable to open this PDF. Check that it is a valid, unlocked PDF.');}finally{if(g===gen.current)B(false)}}
- useEffect(()=>{if(!pdf||!canvas.current)return;let live=true,task;pdf.getPage(page).then(p=>{if(!live)return;const v=p.getViewport({scale:1.5});const c=canvas.current;c.width=v.width;c.height=v.height;task=p.render({canvasContext:c.getContext('2d'),viewport:v});return task.promise}).catch(()=>{});return()=>{live=false;task?.cancel()}},[pdf,page]);
+ useEffect(()=>{if(!pdf||!canvas.current)return;let live=true,task;pdf.getPage(page).then(p=>{if(!live)return;const v=p.getViewport({scale:1.5});const c=canvas.current;c.width=v.width;c.height=v.height;task=p.render({canvasContext:c.getContext('2d'),viewport:v});return task.promise}).catch(()=>{});return()=>{live=false;task?.cancel()}},[pdf,page,win]);
  async function search(){if(!pdf||!q.trim())return;const s=++searchGen.current,term=q.toLowerCase().trim().replace(/\s+/g,' ');
  const direct=term.match(/^(?:(pdf|printed)\s+)?(?:page\s*|p\.?\s*)?(\d+)$/)
  if(direct){const n=Number(direct[2])+(direct[1]==='printed'&&pdf.numPages===378?14:0);if(n>0&&n<=pdf.numPages){H([]);G(n);M('PDF page '+n)}else M('Page outside this book.');return}
  const chapter=term.match(/^(?:read\s+)?(?:chapter|ch\.?|section)\s*(\d+(?:\.\d+)*)(?:\s*[-–].*)?$/)
  if(chapter){const flatten=items=>items.flatMap(x=>[x,...flatten(x.items||[])]);const item=flatten(outline).find(x=>x.title.trim().startsWith(chapter[1]+' '));if(item){H([]);await jump(item);M(item.title);return}}
- B(true);H([]);let matches=[],textPages=0;try{for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),txt=(await p.getTextContent()).items.map(x=>x.str||'').join(' ').replace(/\s+/g,' ');if(s!==searchGen.current)return;if(txt.trim())textPages++;let idx=txt.toLowerCase().indexOf(term);if(idx>=0){matches.push({page:i,excerpt:txt.slice(Math.max(0,idx-45),idx+term.length+65)});H([...matches]);}}M(textPages?matches.length+' matching pages.':'No selectable text found. A scanned PDF needs OCR first.')}catch{if(s===searchGen.current)M('Search interrupted.')}finally{if(s===searchGen.current)B(false)}}
+ B(true);H([]);let matches=[],textPages=0;try{for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),txt=(await p.getTextContent()).items.map(x=>x.str||'').join(' ').replace(/\s+/g,' ');if(s!==searchGen.current)return;if(txt.trim())textPages++;let idx=txt.toLowerCase().indexOf(term);if(idx>=0){if(!matches.length)show("hits");matches.push({page:i,excerpt:txt.slice(Math.max(0,idx-45),idx+term.length+65)});H([...matches]);}}M(textPages?matches.length+' matching pages.':'No selectable text found. A scanned PDF needs OCR first.')}catch{if(s===searchGen.current)M('Search interrupted.')}finally{if(s===searchGen.current)B(false)}}
  async function jump(item){try{const dest=typeof item.dest==='string'?await pdf.getDestination(item.dest):item.dest;if(dest){const n=typeof dest[0]==='number'?dest[0]:await pdf.getPageIndex(dest[0]);G(n+1)}}catch{M('That chapter destination is unavailable.')}}
  const chapters=(items,depth=0)=>items.flatMap((item,i)=>[<button key={depth+'-'+i+'-'+item.title} onClick={()=>jump(item)} style={{paddingInlineStart:12+depth*12}}>{item.title}</button>,...chapters(item.items||[],depth+1)]);
- return <section className="ethics-card"><h3><BookOpen size={20}/> Textbook reader</h3>{loading&&!pdf&&<p role="status">Opening your course textbook… {count}%</p>}{!pdf&&!loading&&<button onClick={()=>retry(v=>v+1)}>Reload Textbook</button>}{book&&!pdf&&!loading&&<><iframe title="ENGR 3040 textbook" src={book} style={{width:'100%',height:'68dvh',border:0,borderRadius:12}} allowFullScreen/><a href={book.replace('/preview','/view')} target="_blank" rel="noreferrer">Open original in Drive if sign-in is needed</a></>}{pdf&&<small>Search a scenario, chapter 3, section 3.8, PDF page 102, or printed page 88. Printed page numbers apply to the course text.</small>}<details><summary>Other PDF options</summary><label className="ethics-upload">Open another PDF<input type="file" accept="application/pdf,.pdf" onChange={e=>load(e.target.files[0])}/></label></details>{message&&<p role="status">{message}</p>}{pdf&&<><p><strong>{name}</strong> · {pdf.numPages} PDF pages</p>{pdf.numPages===378&&<div className="ethics-reader-controls"><button onClick={()=>G(81)}>Ford Pinto case</button><button onClick={()=>G(102)}>Utilitarian analysis</button><button onClick={()=>G(109)}>Kant’s analysis</button></div>}<div className="ethics-reader-controls"><label>Page<input type="number" min="1" max={pdf.numPages} value={page} onChange={e=>{const v=Number(e.target.value);if(v>=1&&v<=pdf.numPages)G(v)}}/></label><button disabled={page===1} onClick={()=>G(page-1)}>Previous</button><button disabled={page===pdf.numPages} onClick={()=>G(page+1)}>Next</button><button onClick={()=>{gen.current++;searchGen.current++;docRef.current?.destroy();docRef.current=null;P(null);H([]);B(false);M('PDF closed.')}}>Close PDF</button></div><form className="ethics-search" onSubmit={e=>{e.preventDefault();search()}}><input aria-label="Search book" placeholder="Ford Pinto, chapter 3, page 102…" value={q} onChange={e=>Q(e.target.value)}/><button disabled={busy||!q.trim()}><Search size={16}/> Search</button></form>{hits.length>0&&<details open><summary>Search results · {hits.length}</summary><div className="ethics-results">{hits.map(h=><button key={h.page} onClick={()=>G(h.page)}><strong>Page {h.page}</strong> {h.excerpt}</button>)}</div></details>}{outline.length>0&&<details><summary>Chapter bookmarks</summary><div className="ethics-results">{chapters(outline)}</div></details>}<button onClick={()=>Zoom(1)}>Fit page</button> <button onClick={()=>Zoom(v=>Math.min(3,v+.25))}>Zoom in</button> <button onClick={()=>Zoom(v=>Math.max(1,v-.25))}>Zoom out</button><div style={{overflow:'auto',maxHeight:'68dvh'}}><canvas style={{width:'auto',height:'auto',maxWidth:zoom*100+'%',maxHeight:zoom*66+'dvh',margin:'auto',display:'block'}} className="ethics-page" ref={canvas} aria-label={'Textbook page '+page}/></div></>}</section>
+ useEffect(()=>{
+  if(win||!pdf||!shell.current)return
+  const el=shell.current,nav=document.querySelector('.cam-topic-nav')
+  function measure(){el.style.setProperty('--reader-top',((nav?.getBoundingClientRect().height||0)+12)+'px')}
+  measure();const obs=new ResizeObserver(measure);if(nav)obs.observe(nav)
+  const id=requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'instant'}))
+  return()=>{obs.disconnect();cancelAnimationFrame(id)}
+ },[win,pdf])
+ const reader=<section ref={shell} className="book-shell" data-ready={!!pdf} data-window={!!win} aria-label="Textbook Reader">
+ <div className="book-bar">
+ <div className="reader-title"><BookOpen size={16}/><strong>ENGR 3040</strong></div>
+ {pdf&&<><form className="ethics-search" onSubmit={e=>{e.preventDefault();show('');search()}}><input aria-label="Search book" placeholder="Ford Pinto, chapter 3, page 102…" value={q} onChange={e=>Q(e.target.value)}/><button disabled={busy||!q.trim()}>Search</button></form>
+ <div className="reader-turn"><button aria-label="Previous Page" disabled={page<=1} onClick={()=>G(page-1)}>‹</button>
+ <input type="number" key={page} aria-label="Page" min="1" max={pdf.numPages} defaultValue={page} onKeyDown={e=>{if(e.key==='Enter')e.target.blur()}} onBlur={e=>{const n=Number(e.target.value);if(Number.isInteger(n)&&n>0&&n<=pdf.numPages)G(n);else e.target.value=page}}/> / {pdf.numPages}
+ <button aria-label="Next Page" disabled={page>=pdf.numPages} onClick={()=>G(page+1)}>›</button></div>
+ <div className="book-zoom"><button aria-label="Zoom Out" onClick={()=>Zoom(v=>Math.max(1,v-.25))}>−</button><button onClick={()=>Zoom(1)}>{zoom===1?'Fit Page':Math.round(zoom*100)+'%'}</button><button aria-label="Zoom In" onClick={()=>Zoom(v=>Math.min(4,v+.25))}>+</button></div></>}
+ <button onClick={()=>show(pane==='tools'?'':'tools')}>Chapters &amp; Tools</button>
+ {pdf&&<button onClick={()=>win?pop(null):detach()}>{win?'Return to Paper':'Pop Out'}</button>}
+ </div>
+ {blocked&&<small>Allow pop-ups for this site and try again.</small>}
+ {pane==='tools'&&<div className="reader-pane"><button onClick={()=>show('')}>Close Tools</button> <strong>{name}</strong>
+ {pdf?.numPages===378&&<><p>Try a keyword, chapter, section, PDF page, or printed page. My favorite case was the Ford Pinto. Love, Ti.</p>
+ {[[81,'Ford Pinto'],[102,'Utilitarian Analysis'],[109,'Kant’s Analysis']].map(([n,label])=><button key={n} onClick={()=>{G(n);show('')}}>{label}</button>)}</>}
+ <label>Open Another PDF<input type="file" accept="application/pdf,.pdf" onChange={e=>{const f=e.target.files[0];if(f){show('');load(f)}}}/></label>
+ <button onClick={()=>{show('');retry(v=>v+1)}}>Reload Textbook</button>
+ <div className="ethics-results" onClick={()=>show('')}>{chapters(outline)}</div></div>}
+ {loading&&!pdf&&<p role="status">Opening your course textbook… {count}%</p>}
+ {!pdf&&!loading&&<div><button onClick={()=>retry(v=>v+1)}>Reload Textbook</button>{book&&<><a href={book.replace('/preview','/view')} target="_blank" rel="noreferrer">Open in Drive</a><iframe title="ENGR 3040 textbook" src={book} style={{width:'100%',height:'58dvh',border:0}} allowFullScreen/></>}</div>}
+ {pdf&&<div className="page-space"><canvas className="ethics-page" ref={canvas} aria-label={'Textbook page '+page} style={{maxWidth:zoom*100+'%',maxHeight:zoom*100+'%'}}/></div>}
+ <div className="reader-status"><span role="status">{message}</span>{hits.length>0&&<button onClick={()=>show(pane==='hits'?'':'hits')}>Results · {hits.length}</button>}</div>
+ {hits.length>0&&pane==='hits'&&<div className="reader-pane ethics-results"><button onClick={()=>show('')}>Close Results</button>{hits.map(h=><button key={h.page} onClick={()=>{G(h.page);show('')}}><strong>Page {h.page}</strong> {h.excerpt}</button>)}</div>}
+ </section>
+ return win?<><button onClick={()=>pop(null)}>Return Reader to This Tab</button>{createPortal(reader,win.document.body)}</>:reader
+
 }
 export default function EthicsWinterim(){
  const [editorOpen,setEditorOpen]=useState(false);const [day,D]=useState(today),[done,C]=useState(()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}}),[resources,R]=useState(null),[error,E]=useState('');

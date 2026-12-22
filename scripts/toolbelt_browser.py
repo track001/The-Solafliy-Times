@@ -92,8 +92,10 @@ def check_toolbelt(browser,url,check_width):
                 route.fulfill(json=[{'part':i} for i in range(39)],headers=cors)
             else:
                 route.fulfill(json=[{'part':i,'body':base64.b64encode(pdf[i*len(pdf)//39:(i+1)*len(pdf)//39]).decode()} for i in range(start,min(start+3,39))],headers=cors)
+        elif "/rest/v1/rpc/paper_rent_recipient" in r.url:
+            route.fulfill(json=True,headers=cors)
         elif "/rest/v1/paper_home" in r.url:
-            route.fulfill(json=[{"id":"intro","intro":True,"notes":"Household fixture"},{"id":"b","title":"Test power","state":"Due","amount":94,"day":"2027-01-04","changes":[]}],headers=cors)
+            route.fulfill(json=[{"id":"intro","intro":True,"notes":"Household fixture"},{"id":"rent","title":"Rent","amount":111,"state":"Due","day":time.strftime("%Y-%m-%d",time.gmtime(time.time()+86400))},{"id":"b","title":"Test power","state":"Due","amount":94,"day":"2027-01-04","changes":[]}],headers=cors)
         elif "/rest/v1/newspaper_shared_grocery" in r.url:
             if r.method=="PATCH":
                 body=r.post_data_json
@@ -123,10 +125,13 @@ def check_toolbelt(browser,url,check_width):
         page.goto(url,wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         bank=page.get_by_role("button",name="Shared Bills",exact=True)
+        reminder=page.get_by_role("button",name="Dismiss Rent Reminder")
+        reminder.click()
+        expect(reminder).to_have_count(0)
         bank.click()
         dialog=page.get_by_role("dialog",name="Our Shared Bills")
-        dialog.get_by_text("Household · 1",exact=True).click()
-        dialog.get_by_text("Test power",exact=False).first.click()
+        dialog.get_by_role("navigation",name="Bill Categories").get_by_role("button",name="Test power").click()
+        dialog.locator(".home-row").first.click()
         expect(dialog.get_by_label("Date Paid")).to_be_visible()
         expect(dialog.get_by_label("Amount ($)")).to_have_value("94")
         check_width(page,"shared bills dialog")
@@ -384,6 +389,20 @@ def check_toolbelt(browser,url,check_width):
         page.locator(".ethics-search button").click()
         expect(page.locator(".ethics-results button").first).to_be_visible()
         check_width(page,"390px no-import reader")
+        page.get_by_role("button",name="Close Results",exact=True).click()
+        def fits(tab):
+            tab.wait_for_function("""() => {const r=document.querySelector('.book-shell').getBoundingClientRect(), c=document.querySelector('canvas.ethics-page').getBoundingClientRect(); return r.top>=-1&&r.bottom<=innerHeight+1&&c.height>10&&c.top>=r.top&&c.bottom<=r.bottom+1}""",timeout=6000)
+        fits(page)
+        with page.expect_popup() as popup:
+            page.get_by_role("button",name="Pop Out",exact=True).click()
+        child=popup.value
+        child.set_viewport_size({"width":850,"height":720})
+        expect(child.get_by_label("Search book")).to_have_value("Fixture document")
+        fits(child)
+        child.get_by_role("button",name="Return to Paper",exact=True).click()
+        expect(page.locator("canvas.ethics-page")).to_be_visible()
+        fits(page)
+        print("PASS reader page and controls fit, pop-out retains search, and return",flush=True)
         page.get_by_text("Course Dates and Tab Settings",exact=True).click()
         page.get_by_role("button",name="Archive Tab",exact=True).click()
         expect(pin).to_have_count(0)
