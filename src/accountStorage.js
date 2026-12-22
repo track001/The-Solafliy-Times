@@ -274,7 +274,10 @@ export async function signOut(){
  await stopJobWatchOnSignOut(current);
  if(current?.access_token){try{await raw('/auth/v1/logout?scope=local','POST',undefined,current.access_token)}catch{publish('signed-out','Signed out on this tab. Server session revocation could not be confirmed.')}}
 }
+// Only an ordinary, verified sign-in can start the reader tour.
+export let firstVisitOwner=null;
 export async function initializeAccount(){
+ let newReader=null;
  if(callback){stripCallback();clearIntent(PKCE);clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN)}
  if(returningFromArcadeOAuth)clearIntent(ARCADE_RESUME);
  let notice='';
@@ -287,6 +290,7 @@ export async function initializeAccount(){
     if(!user?.id||proof.owner&&proof.owner!==user.id)throw Error('Account mismatch');
     if((sessionStorage.getItem('feedback-open')||(proof.mode==='signin'&&user.app_metadata?.provider==='google'))&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true&&await raw('/rest/v1/rpc/paper_competition_reader','POST',{},next.access_token).catch(()=>false)!==true){
  sessionStorage.setItem(STORE+':help',JSON.stringify({access_token:next.access_token,user:{user_metadata:{given_name:user.user_metadata?.given_name}}}));clearAccount();return}
+ if(proof.mode==='signin'&&!returningFromWhiteboardOAuth&&!sessionStorage.getItem('feedback-open'))newReader=user.id;
  sessionStorage.removeItem(STORE+':help');session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
    }catch{notice='Secure sign-in could not be verified. Please try again with the intended Google account.'}
   }else if(oauthError&&validProof(proof))notice=googleConnectIntent?'Google services connection was cancelled. Your newspaper account is still signed in.':'Google sign-in was not completed. Try again.';
@@ -300,7 +304,9 @@ export async function initializeAccount(){
  const user=await raw('/auth/v1/user','GET',undefined,session.access_token);
  if(generation!==epoch)return;
  if(!user?.id||session.user?.id&&session.user.id!==user.id){clearAccount('Account changed. Sign in again.');return}
- session={...session,user};persist();await hydrate(session,generation);publish('signed-in',notice);schedule();
+ session={...session,user};persist();await hydrate(session,generation);
+ if(generation===epoch && !diningOnly && newReader===user.id)firstVisitOwner=user.id;
+ publish('signed-in',notice);schedule();
  }catch(e){if(generation!==epoch)return;if(e.status===401&&session?.refresh_token){await ensureSession(true);return}if(terminal(e)){clearAccount(e.accountDenied?e.message:'Your session expired or was revoked. Sign in again.');return}throw e}
  }catch(e){if(session){cache.clear();publish('unavailable','Account connection unavailable. Retrying automatically; sign in again if needed.');schedule(15000)}}
 }
