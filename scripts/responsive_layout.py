@@ -118,9 +118,17 @@ def check_month_memory(page, width):
     nav = page.get_by_role("navigation", name="Learning categories")
     expect(nav.get_by_role("button", name="Engineering pathways")).to_have_attribute("aria-pressed", "true")
     expect(page.locator(".month-memory")).to_have_count(0)
+    guide = page.locator(".study-guide-card")
+    guide.get_by_text("Test yourself", exact=True).click()
+    guide.get_by_text("See one answer", exact=True).click()
+    expect(guide.locator("details details p")).to_be_visible()
+    check_width(page, f"{width}px expanded study guide")
     nav.get_by_role("button", name="Months of the year", exact=True).click()
     lesson = page.locator(".month-memory")
     expect(lesson.get_by_role("heading", name="Months of the year")).to_be_visible()
+    lesson.get_by_text("How to build a memory palace in three steps",exact=True).click()
+    lesson.get_by_text("Reveal the scene",exact=True).first.click()
+    expect(lesson.locator(".month-story .month-pao").first).to_be_visible()
     expect(lesson.locator(".month-digit-code strong")).to_have_text(list("OABCDESGHN"))
     codes = ["OA", "OB", "OC", "OD", "OE", "OS", "OG", "OH", "ON", "AO", "AA", "AB"]
     months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
