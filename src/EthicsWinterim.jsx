@@ -4,6 +4,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {BookOpen,CalendarDays,Search,FileText,Heart} from 'lucide-react';
 import {pairRows,sharedLink,accountStorage,requireAccount,getAccountSnapshot,readEthicsResources} from './accountStorage.js';
 import './ethicsWinterim.css';
+import readerStyles from './ethicsWinterim.css?inline';
 import './toolbelt/toolbelt.css';
 import ExportShelf from './toolbelt/ExportShelf.jsx';
 const AssignmentPDFEditor=React.lazy(()=>import('./toolbelt/Documents.jsx').then(m=>({default:m.PDFStudio})));
@@ -27,7 +28,9 @@ function PdfReader(){
   const child=window.open('','_blank','popup,width=850,height=940,resizable=yes')
   if(!child){warn(true);return}
   warn(false);child.document.title='ENGR 3040 · Reader'
-  for(const el of document.querySelectorAll('link[rel=stylesheet],style'))child.document.head.appendChild(el.cloneNode(true))
+  const sheet=child.document.createElement('style')
+  sheet.textContent='*{box-sizing:border-box}button,input{color:inherit}button{cursor:pointer}a{color:#abd9ed}'+readerStyles
+  child.document.head.appendChild(sheet)
   child.document.body.style.cssText='padding:0;margin:0;overflow:hidden;background:#131f2d'
   child.addEventListener('pagehide',()=>pop(null),{once:true})
   pop(child)
