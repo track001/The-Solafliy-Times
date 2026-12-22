@@ -1,6 +1,6 @@
 import React from 'react';
 import initialData from '../public/data/climbing-competitions.json';
-import {FIELD_STATUS,EVENT_STATUS,localCompetitionDay,upcomingCompetitions,eventDateLabel,fieldStatus,fieldValue,registrationLink,safeCompetitionLink,competitionBookmark,competitionResearchRequest} from './climbingCompetitions.js';
+import {FIELD_STATUS,EVENT_STATUS,localCompetitionDay,upcomingCompetitions,eventDateLabel,fieldStatus,fieldValue,registrationLink,safeCompetitionLink,competitionBookmark} from './climbingCompetitions.js';
 import './competitionBoard.css';
 
 function Evidence({field}){
@@ -14,7 +14,7 @@ function FactGroup({title,fields,sources=[]}){
 function CompetitionCard({event,saved,toggle}){
  const id='competition:'+event.id,bookmark=competitionBookmark(event),url=registrationLink(event),status=Object.hasOwn(EVENT_STATUS,event.status)?event.status:'reported';
  const checkins=(event.schedule||[]).filter(f=>/check.in|checkin/i.test(f.label));
- return <article className="comp-card">
+ return <details className="comp-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.title}</strong> · {eventDateLabel(event)} · {event.venue||event.location}</summary>
   <div className="comp-card-heading">
    <div><p className="comp-date">{eventDateLabel(event)}{event.dateStatus!=='confirmed'&&<span className="comp-evidence comp-estimated">Verify date</span>}</p><h3>{event.title}</h3><p className="comp-location">{[event.venue,event.location,event.discipline].filter(Boolean).join(' · ')}</p></div>
    <div className="comp-card-actions"><span className={'comp-event-status comp-event-'+status}>{EVENT_STATUS[status]}</span><button type="button" className="comp-star" onClick={()=>toggle(id,bookmark)} aria-pressed={!!saved[id]} aria-label={(saved[id]?'Remove saved competition: ':'Save competition: ')+event.title}>{saved[id]?'★':'☆'}</button></div>
@@ -35,20 +35,6 @@ function CompetitionCard({event,saved,toggle}){
    {event.notes&&<p className="muted">{event.notes}</p>}{event.registration?.note&&<p className="muted">{event.registration.note}</p>}
    <div className="comp-source-list"><h4>Sources</h4>{(event.sources||[]).map(source=>safeCompetitionLink(source.url)?<a key={source.id} href={safeCompetitionLink(source.url)} target="_blank" rel="noreferrer">{source.label}</a>:null)}</div>
   </details>
- </article>
-}
-function SubmitCompetition(){
- const [lead,setLead]=React.useState(''),[message,setMessage]=React.useState(''),[showPrompt,setShowPrompt]=React.useState(false);
- const request=competitionResearchRequest(lead);
- async function copy(){try{await navigator.clipboard.writeText(request);setMessage('Research request copied. Paste it into the Digital Newspapers ChatGPT project.');setShowPrompt(false)}catch{setShowPrompt(true);setMessage('Clipboard unavailable. Copy the request below manually.');}}
- return <details className="comp-submit">
-  <summary>+ Submit a competition</summary>
-  <p className="muted">Paste an event link or the details you found. For a screenshot, attach the flyer directly in the Digital Newspapers ChatGPT project. ChatGPT researches the event and publishes the reviewed listing; raw submissions are not published.</p>
-  <label htmlFor="competition-lead">Link or event notes</label>
-  <textarea id="competition-lead" rows={3} maxLength={6000} value={lead} onChange={e=>{setLead(e.target.value);setMessage('')}} placeholder="Instagram link, gym name, approximate date, or any details you have…"/>
-  <div className="comp-submit-actions"><button type="button" onClick={copy}>Copy research request</button><a href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT</a><button type="button" onClick={()=>setShowPrompt(v=>!v)}>{showPrompt?'Hide request':'Preview request'}</button></div>
-  {showPrompt&&<textarea aria-label="Competition research request" rows={5} readOnly value={request} onFocus={e=>e.target.select()}/>}
-  {message&&<p className="muted" role="status">{message}</p>}
  </details>
 }
 export default function CompetitionBoard({saved,toggle}){
@@ -57,9 +43,9 @@ export default function CompetitionBoard({saved,toggle}){
  const events=upcomingCompetitions(data,date),[limit,setLimit]=React.useState(6);
  return <section className="comp-board panel" aria-label="Upcoming climbing competitions">
   <div className="comp-heading"><div><h2>Upcoming competitions</h2><p className="muted">Colorado and regional events · reviewed against organizer information.</p></div><small>{events.length} upcoming</small></div>
-  {events.length?<div className="comp-list">{events.slice(0,limit).map(event=><CompetitionCard key={event.id} event={event} saved={saved} toggle={toggle}/>)}</div>:<p className="muted">No upcoming reviewed competitions yet. Submit an event below.</p>}
+  {events.length?<div className="comp-list">{events.slice(0,limit).map(event=><CompetitionCard key={event.id} event={event} saved={saved} toggle={toggle}/>)}</div>:<p className="muted">No upcoming reviewed competitions yet.</p>}
   {events.length>limit&&<button type="button" onClick={()=>setLimit(n=>n+6)}>Show more competitions</button>}
   {fallback&&<p className="muted">Live file unavailable. Showing the last available competition edition.</p>}
-  <SubmitCompetition/>
+  
  </section>
 }
