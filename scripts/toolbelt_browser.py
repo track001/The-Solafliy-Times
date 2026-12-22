@@ -370,6 +370,12 @@ def check_toolbelt(browser,url,check_width):
         page.emulate_media(reduced_motion="no-preference")
         page.wait_for_function("""()=>[...document.querySelectorAll('.trail-foot')].some(f=>f.transform.baseVal.getItem(0).matrix.f<81)""")
         expect(strip.locator("[data-listening=true]")).to_have_count(1,timeout=6500)
+        talk=strip.locator(".trail-talk")
+        expect(talk).to_have_attribute("data-speaker","Ren")
+        amber=talk.evaluate("e=>getComputedStyle(e).backgroundColor")
+        expect(talk).to_have_attribute("data-speaker","Stimpy")
+        assert talk.evaluate("e=>getComputedStyle(e).backgroundColor")!=amber
+        expect(strip.locator(".trail-forest svg")).to_have_count(4)
         strip.get_by_role("button",name="Pause animation").click()
         feet=strip.locator(".trail-foot")
         positions=lambda:feet.evaluate_all("es=>es.map(el=>el.getAttribute('transform'))")

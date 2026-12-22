@@ -30,3 +30,22 @@
 @keyframes chatHop{to{transform:scaleY(1.035) rotate(2deg)}}
 @keyframes puff{to{transform:scale(1.08,.89) rotate(-5deg)}}
 @media(prefers-reduced-motion:reduce){.stream-companion-walk *{animation:none!important;transition:none!important}}
+.trail-forest{position:absolute;inset:0;pointer-events:none;opacity:.56;overflow:hidden}
+.trail-forest svg{position:absolute;bottom:0;width:auto}
+.trail-talk[data-speaker]{--paper:#ffe3a7;--name:#883701;--tip:39px;bottom:116px;font:600 12px/1.22 system-ui;background:var(--paper);color:#2b2020;box-shadow:0 2px 3px #13222277}
+.trail-talk[data-speaker=Stimpy]{--paper:#c3edff;--name:#074a78;--tip:119px}
+.trail-talk b{font-weight:850;color:var(--name)}
+.trail-talk:after{content:'';position:absolute;top:calc(100% - 1px);left:var(--tip);width:17px;height:12px;background:var(--paper);clip-path:polygon(0 0,100% 0,50% 100%);transform:translateX(-50%)}
+[data-reverse=true] .trail-talk:after{left:calc(170px - var(--tip))}
+.stream-ren[data-speaking=true]{filter:drop-shadow(0 0 2px #ffa744)}
+.stream-stimpy[data-speaking=true]{filter:drop-shadow(0 0 2px #72d9ff)}
+[data-gag=hats] .ren-hat{animation:swap-right 2.5s ease-in-out both}
+[data-gag=hats] .stimpy-hat{animation:swap-left 2.5s ease-in-out both}
+@keyframes swap-right{0%,100%{transform:translate(40px,10px)}21%,80%{transform:translate(81px,-17px) rotate(170deg)}39%,62%{transform:translate(118px,11px) rotate(353deg)}}
+@keyframes swap-left{0%,100%{transform:translate(118px,11px)}20%,79%{transform:translate(82px,-3px) rotate(-110deg)}39%,62%{transform:translate(40px,10px) rotate(-350deg)}}
+[data-gag=sneeze] .stream-ren[data-listening=true]{animation:windblown 2.5s both}
+[data-gag=sneeze] .stream-stimpy[data-speaking=true]{animation:big-sneeze 2.5s both}
+.trail-gust{animation:sneeze-puff 2.5s both}
+@keyframes big-sneeze{0%,80%,100%{transform:none}13%{transform:rotate(9deg) scaleY(1.08)}22%{transform:rotate(-13deg) scaleY(.84)}41%{transform:rotate(4deg)}}
+@keyframes windblown{0%,19%,100%{transform:none}28%,49%{transform:translateX(-5px) rotate(-18deg)}65%{transform:rotate(6deg)}}
+@keyframes sneeze-puff{0%,16%{opacity:0;transform:translateX(10px)}23%,35%{opacity:1}52%,100%{opacity:0;transform:translateX(-20px)}}
