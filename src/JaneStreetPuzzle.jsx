@@ -85,7 +85,7 @@ function PuzzleSession({owner,puzzle,archive,loadFailed,rawMaterials,materialsFa
     {(materials||(archived?archiveMaterials:rawMaterials||materialsFailed))?<JaneStreetWorkspace key={'materials:'+selected.month+selected.title} materials={materials||{month:selected.month,title:selected.title,pdf,sheets:[],photos:[]}} initialProgress={saved?.title===selected.title?saved.workspace:null} onProgressChange={onProgressChange}/>:<p className="muted" role="status">Loading puzzle lab…</p>}
     <JaneStreetNotebook key={selected.month} puzzle={selected} items={[puzzle,...items]} owner={owner} progressRef={progressRef} profile={profile}/>
     <JaneStreetArchive items={items} puzzle={puzzle} complete={archive.complete===true} onLoad={switchPuzzle}/>
-    <details className="jsp-guide"><summary>Practice techniques on a separate example</summary><PuzzleAcademy/></details>
+    <PuzzleAcademy/>
     <p className="muted jsp-foot">Checked with the morning and evening editions. Jane Street publishes the puzzle month, not necessarily an exact posting time.</p>
   </section>;
 }
