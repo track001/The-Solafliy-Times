@@ -53,7 +53,7 @@ function ActiveFireflyField(){
     let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
     const red=singerPos.current||{x:width*.82,y:height*.37,phase:Math.random()*6.28};singerPos.current=red;
     function position(){
-      const clamp=(v,max)=>Math.round(Math.max(30,Math.min(max-30,v)));
+      const clamp=(v,max)=>Math.max(30,Math.min(max-30,v));
       red.x=clamp(red.x,width);red.y=clamp(red.y,height);
       const el=singer.current;if(!el)return;
       const interactive='button,a[href],input,textarea,select,summary,label,[role=button],[role=link],[contenteditable=true]';
@@ -69,7 +69,7 @@ function ActiveFireflyField(){
           }
         }
       }
-      el.style.transform='translate3d('+(red.x-24)+'px,'+(red.y-24)+'px,0)';
+      el.style.transform='translate3d('+Math.round(red.x-24)+'px,'+Math.round(red.y-24)+'px,0)';
       el.style.pointerEvents=unsafe?'none':'auto';el.style.opacity=unsafe?'0':'1';if(unsafe)hover.current=false;
     }
     function moveSinger(dt){if(!hover.current){red.phase+=dt*.35;red.x+=(Math.cos(red.phase)*15+(width-28-red.x)*.2)*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;if(red.x<26||red.x>width-26)red.phase=Math.PI-red.phase;if(red.y<26||red.y>height-26)red.phase=-red.phase;}position();}
