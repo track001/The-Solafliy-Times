@@ -55,3 +55,18 @@ dialog.sol-tour button:not(:disabled):is(:hover,:focus-visible){box-shadow:0 0 1
 @media(max-height:540px){.sol-tour .st-art{max-height:105px;object-fit:cover}.sol-tour .st-copy{padding-top:12px}}
 
 .sol-tour[data-page="6"] .st-copy{min-height:0;padding-bottom:7px}
+
+.st-puppy{transform-box:fill-box;transform-origin:center bottom;animation:st-puppy-bob 3.6s ease-in-out infinite}
+@keyframes st-puppy-bob{0%,35%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-4px) rotate(-3deg)}55%{transform:translateY(0) rotate(3deg)}}
+.st-cameo{opacity:0;animation:st-cameo 16s linear infinite}
+@keyframes st-cameo{0%,84%,94%,100%{opacity:0}85%,92%{opacity:.88}}
+.st-cameo-flash{animation:st-cameo-flash 16s linear infinite;opacity:0}
+@keyframes st-cameo-flash{0%,87.1%,88.2%,100%{opacity:0}87.3%,88%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.st-puppy,.st-cameo,.st-cameo-flash{animation:none!important}}
+.st-preview-private{margin:0 20px 17px;text-align:center}
+.st-preview-private .st-letter{width:100%;margin:0 auto 5px}
+.st-portrait-placeholder{display:grid;place-items:center;background:#d8c7a7;color:#7e6c53;font:italic 1.6rem Georgia,serif}
+.st-preview-script{position:absolute;top:55%;left:7%;transform:rotate(-7deg);font:italic clamp(19px,5vw,30px)/1.2 Georgia,serif;color:#201b18;z-index:5}
+.st-preview-heart{position:absolute;top:58%;left:72%;font:italic 1.5rem Georgia,serif;color:#201b18;z-index:5}
+.st-preview-private p{font-size:.78rem;line-height:1.4;color:#c7d0dc;margin:0 0 7px}
+dialog.sol-tour .st-preview-login{color:#ffd993;border:1px solid #ffd99377;min-height:44px}

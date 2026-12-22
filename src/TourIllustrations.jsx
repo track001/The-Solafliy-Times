@@ -3,19 +3,37 @@ import React,{useId} from 'react'
 const stars=Array.from({length:28},(_,i)=>({x:12+i*193%496,y:7+i*47%70,r:i%4===0?1.75:.85}))
 function Stars(){return <g>{stars.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#fff2cf" className="st-twinkle" style={{animationDelay:`${-i*.43}s`}}/>)}</g>}
 function Pine({x,y,s=1,color='#254846'}){return <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-2 0v-40h4V0" fill="#483d39"/><path d="M0-64 21-22H10L27-7H-27L-10-22H-21Z" fill={color}/></g>}
-function Duck({x,y,s=1}){return <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-17-8q-4-6-8-7l3 10Q-22 8-4 9q17 1 22-11l-7-8-7 3Q-6-13-17-8" fill="#91704c"/><path d="M-15-4Q-4-10 7-4 1 6-9 5Z" fill="#b28a5e" stroke="#6b5142" strokeWidth=".8"/><path d="M6-5q0-15 5-18 9-8 15 2 3 6-3 10L17 0" fill="#74523e"/><path d="M11-19q6-3 12 0" stroke="#d6bd8c" strokeWidth="2.5"/><path d="M23-17l11 3-10 3Z" fill="#d8a05e"/><circle cx="22" cy="-19" r="1.2" fill="#171923"/><path d="M-10 9l-2 4m11-4 1 4" stroke="#d0a064" strokeWidth="1.5" strokeLinecap="round"/></g>}
-function Night(){const id=useId();return <svg viewBox="0 0 520 182" className="st-art st-night" role="img" aria-label="Two brown ducks watch a glowing night train cross misty hills under a starry sky.">
+// The two familiar meadow puppies, adapted from the existing original puppet shapes.
+function Puppy({x,y,white=false}){return <g transform={`translate(${x} ${y}) scale(.58)`}><g className="st-puppy" style={{animationDelay:white?'-.7s':'0s'}} stroke="#302b29" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill={white?'#fffaf0':'#e4c796'}>
+ <path d="M22 44Q10 54 14 63Q9 73 14 78Q17 91 44 90Q71 91 74 78Q79 71 74 64Q78 51 66 44Z"/>
+ <path d="M14 73Q12 97 24 98Q34 100 39 92M74 73Q76 97 64 98Q54 100 49 92" fill={white?'#fffaf0':'#e4c796'}/>
+ <path d={white?'M21 55Q8 50 13 37Q8 29 16 24Q3 26 6 16L8 6Q10 1 15 3L25 11Q33 6 39 9Q45 6 55 10L62 3Q66 0 70 4L79 14Q83 22 72 24Q78 31 75 38Q79 50 65 56Q43 62 21 55Z':'M21 55Q9 45 17 26Q2 29 1 15Q0 3 10 3Q18 3 24 16Q40 3 64 16Q72 3 80 5Q91 13 81 26L71 29Q80 45 67 55Q43 62 21 55Z'}/>
+ <path d="M24 58Q43 64 63 58" fill="none" stroke={white?'#8ebdc9':'#c87969'} strokeWidth="4"/>
+ <g fill="#302b29" stroke="none"><circle cx="32" cy="34" r="2.6"/><circle cx="57" cy="34" r="2.6"/><ellipse cx="44.5" cy="39" rx="3.8" ry="2.5"/></g>
+ <path d="M44.5 41v5m-8-1q4 5 8 1 4 4 8-1" fill="none" strokeWidth="2"/>
+ <path d="M14 67q-9 5-5 13m65-13q9 5 5 13" fill="none"/>
+ </g></g>}
+function DesertCameo(){return <g className="st-cameo" aria-hidden="true"><g transform="translate(387 119) scale(.72)" stroke="#332c2c" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+ <path d="M-4-10-6 2-8 8M5-10 7 2 10 8" stroke="#c8a182" strokeWidth="3" fill="none"/>
+ <path d="M-11 8h5m14 0h5" stroke="#262c35" strokeWidth="2.5"/>
+ <path d="M-7-31Q0-34 7-31L8-12H-8Z" fill="#c5a184"/><path d="M-8-15H8L6-7H1L0-10-2-7H-6Z" fill="#f3eddf"/>
+ <ellipse cx="0" cy="-37" rx="6" ry="7" fill="#c9a68a"/><path d="M-5-38h4v3h-4zm6 0h4v3H1zm-2 1h2" fill="none" stroke="#2d3439"/><path d="M-2-32h4" stroke="#7a5440"/>
+ <path d="M-7-29-11-17-8-12M7-30l6-10 2-11" stroke="#c8a182" strokeWidth="3.1" fill="none"/>
+ <path d="M13-52h5v-7h-3v5h-2Z" fill="#30343b" stroke="none"/><path className="st-cameo-flash" d="m16-61-3-5 3 2 2-5 1 5 4-1-4 4Z" fill="#ffe6a4" stroke="none"/>
+ </g></g>}
+function Night(){const id=useId();return <svg viewBox="0 0 520 182" className="st-art st-night" role="img" aria-label="Two familiar puppies watch a glowing night train cross misty hills under a starry sky.">
  <defs><linearGradient id={id+'sky'} x2="0" y2="1"><stop stopColor="#12182f"/><stop offset="1" stopColor="#5b8083"/></linearGradient><radialGradient id={id+'moon'}><stop stopColor="#ffdc97" stopOpacity=".38"/><stop offset="1" stopColor="#ffdc97" stopOpacity="0"/></radialGradient></defs>
  <path fill={`url(#${id}sky)`} d="M0 0h520v182H0z"/><Stars/><circle cx="391" cy="48" r="83" fill={`url(#${id}moon)`}/><circle cx="391" cy="48" r="25" fill="#ffe9be"/>
  <path d="M0 85Q65 31 139 79T278 70Q359 32 520 67V182H0Z" fill="#455c70"/><path d="M0 100Q65 65 139 101T300 92Q401 65 520 91V182H0Z" fill="#304e59"/>
  {[25,66,453,495].map((x,i)=><Pine key={x} x={x} y={116} s={.65+i%2*.23} color="#223d48"/>)}
  <path d="M0 121Q155 98 314 119T520 106V182H0Z" fill="#213642"/>
  <g transform="translate(402 104) scale(.72)" opacity=".73"><rect x="0" y="0" width="47" height="17" rx="2" fill="#c2b494"/><path d="M3 10h42" stroke="#927254" strokeWidth="3"/><rect x="6" y="3" width="9" height="6" fill="#c0d1be"/><rect x="25" y="3" width="9" height="6" fill="#70877f"/><rect x="37" y="2" width="8" height="8" fill="#587478"/><circle cx="10" cy="18" r="3" fill="#1b242d"/><circle cx="36" cy="18" r="3" fill="#1b242d"/><path d="M15 0v-4" stroke="#4b514e" strokeWidth="2"/><g className="st-rv-smoke" fill="#c0d6c9" opacity=".65"><ellipse cx="15" cy="-8" rx="5" ry="3"/><ellipse cx="21" cy="-14" rx="8" ry="4"/><ellipse cx="28" cy="-20" rx="11" ry="4"/></g></g>
+ <DesertCameo/>
  <g className="st-fog"><path d="M-100 95Q20 77 124 96T348 97 630 89" fill="none" stroke="#b1cec9" strokeWidth="15" opacity=".14" strokeLinecap="round"/><path d="M-90 112Q110 100 219 112T620 108" fill="none" stroke="#b6d2ca" strokeWidth="8" opacity=".16" strokeLinecap="round"/></g>
  <path d="M0 130H520M0 135H520" stroke="#adac94" strokeWidth="1.4"/>{Array.from({length:42},(_,i)=><path key={i} d={`M${i*13} 128v9`} stroke="#6f6859" strokeWidth="2"/>)}
  {[65,225,450].map(x=><g key={x} stroke="#142a35" strokeWidth="2"><path d={`M${x} 130v-64m-6 5h12`}/></g>)}<path d="M0 76Q35 76 65 70Q145 89 225 70Q340 92 450 70Q488 79 520 76" stroke="#182c3b" fill="none"/>
  <g className="st-train">{[0,1,2].map(i=><g key={i} transform={`translate(${i*91},101)`}><rect width="89" height="27" rx="5" fill="#a85441"/><rect y="3" width="89" height="16" fill="#d6ae7d"/>{[6,19,32,45,58,71].map(x=><rect key={x} x={x} y="5" width="10" height="11" rx="1" fill="#ffefb3" stroke="#764e45"/>)}</g>)}<path d="M273 110q8-10 16 0v18h-16Z" fill="#a85441"/><circle cx="286" cy="117" r="2.8" fill="#fff8c7"/></g>
- <path d="M0 153Q130 126 251 152T520 141V182H0Z" fill="#152a33"/><path d="M0 171Q150 150 308 171T520 161V182H0Z" fill="#28434a"/><Duck x={174} y={154} s={.8}/><Duck x={215} y={154} s={1}/><path d="M139 167h71m9 4h44" stroke="#8da29a" opacity=".52" strokeLinecap="round"/>
+ <path d="M0 153Q130 126 251 152T520 141V182H0Z" fill="#152a33"/><path d="M0 171Q150 150 308 171T520 161V182H0Z" fill="#28434a"/><Puppy x={162} y={112} white/><Puppy x={214} y={111}/><path d="M139 167h71m9 4h44" stroke="#8da29a" opacity=".52" strokeLinecap="round"/>
  </svg>}
 function Leaf({x,y,s=1}){return <g transform={`translate(${x} ${y}) scale(${s})`} fill="#6e997e"><path d="M0 0Q-19-15-12-29 5-27 0 0M0 0Q20-14 17-29 2-25 0 0M0 0Q4-33-3-43-9-31 0 0" stroke="#345d50" strokeWidth=".8"/></g>}
 function Book({x=0,y=0,fill='#ebdbc0'}){return <g transform={`translate(${x} ${y})`}><path d="M0 4q35-14 64 0 29-14 64 0v70q-35-10-64 2Q29 64 0 74Z" fill={fill} stroke="#a28c6d" strokeWidth="2"/><path d="M64 5v69" stroke="#a28c6d"/>{[18,29,40,51].map(v=><path key={v} d={`M12 ${v}q22-7 42 0m22 0q22-7 42 0`} stroke="#b6a88e" strokeWidth="2" fill="none"/>)}</g>}
