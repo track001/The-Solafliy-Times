@@ -366,10 +366,10 @@ body:has(.briefing-companion.companion-lit) .companion-lantern{
 /* An occasional tiny electrical fault is the only visual clue. */
 .engineering-footer .christmas-circuit-spark{position:relative;overflow:visible}
 .circuit-sparks{position:absolute;inset:0;pointer-events:none}
-.circuit-sparks i{position:absolute;top:47%;left:65%;width:2px;height:7px;border-radius:2px;background:#fff0b2;box-shadow:0 0 5px #fbd57e;opacity:0;transform-origin:center;animation:circuit-fault-spark 10s linear infinite}
+.circuit-sparks i{position:absolute;top:47%;left:65%;width:2px;height:7px;border-radius:2px;background:currentColor;box-shadow:0 0 5px var(--circuit-spark-glow);opacity:0;transform-origin:center;animation:circuit-fault-spark 10s linear infinite}
 .circuit-sparks i:nth-child(1){--spark-x:13px;--spark-y:-13px;--spark-r:45deg}
 .circuit-sparks i:nth-child(2){--spark-x:7px;--spark-y:-20px;--spark-r:14deg;animation-delay:.05s}
-.circuit-sparks i:nth-child(3){--spark-x:18px;--spark-y:5px;--spark-r:95deg;animation-delay:.11s;background:#b6e8ff}
+.circuit-sparks i:nth-child(3){--spark-x:18px;--spark-y:5px;--spark-r:95deg;animation-delay:.11s}
 .circuit-sparks i:nth-child(4){--spark-x:-6px;--spark-y:-12px;--spark-r:-35deg;animation-delay:.14s}
 @keyframes circuit-fault-spark{0%,89%,100%{opacity:0;transform:translate(0,0) scale(.3)}91%,94%{opacity:1;transform:translate(1px,-1px) rotate(var(--spark-r)) scale(.9)}97%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.35)}}
 @media(prefers-reduced-motion:reduce){.circuit-sparks i{animation:none}}
@@ -492,10 +492,10 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .circuit-symbol:is(:hover,:focus) .circuit-label{display:block}
 .circuit-symbol:first-child .circuit-label{left:0}
 .circuit-symbol:last-child .circuit-label{right:0}
-.engineering-footer .christmas-circuit-spark{opacity:1;color:#ffec9b;filter:drop-shadow(0 0 5px #ffb747)}
-.engineering-footer .circuit-sparks svg{position:absolute;inset:-6px -9px;width:60px;height:48px;color:#bcefff;filter:drop-shadow(0 0 3px #55caff)}
+.engineering-footer .christmas-circuit-spark{--circuit-spark-glow:#ffb747;opacity:1;color:#ffec9b;filter:drop-shadow(0 0 5px var(--circuit-spark-glow))}
+.engineering-footer .circuit-sparks svg{position:absolute;inset:-6px -9px;width:60px;height:48px;color:inherit;filter:drop-shadow(0 0 3px var(--circuit-spark-glow))}
 @media(prefers-reduced-motion:no-preference){
- .engineering-footer .circuit-sparks i{animation-duration:2.7s;width:3px;height:10px;box-shadow:0 0 7px #ffe979}
+ .engineering-footer .circuit-sparks i{animation-duration:2.7s;width:3px;height:10px;box-shadow:0 0 7px var(--circuit-spark-glow)}
  .engineering-footer .circuit-sparks svg{animation:arc-light 3.1s ease-out infinite}
  @keyframes arc-light{0%,34%,65%,100%{opacity:0;stroke-dasharray:1 44}40%,54%{opacity:1;stroke-dasharray:44 1}47%{opacity:.38;stroke-dasharray:12 3}}
 }
