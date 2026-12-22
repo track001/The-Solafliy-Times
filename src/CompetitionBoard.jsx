@@ -1,3 +1,4 @@
+import {competitionCountdown} from './sharedCompetitions.js';
 import React from 'react';
 import initialData from '../public/data/climbing-competitions.json';
 import {FIELD_STATUS,EVENT_STATUS,localCompetitionDay,upcomingCompetitions,eventDateLabel,fieldStatus,fieldValue,registrationLink,safeCompetitionLink,competitionBookmark} from './climbingCompetitions.js';
@@ -14,7 +15,7 @@ function FactGroup({title,fields,sources=[]}){
 function CompetitionCard({event,saved,toggle}){
  const id='competition:'+event.id,bookmark=competitionBookmark(event),url=registrationLink(event),status=Object.hasOwn(EVENT_STATUS,event.status)?event.status:'reported';
  const checkins=(event.schedule||[]).filter(f=>/check.in|checkin/i.test(f.label));
- return <details className="comp-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.title}</strong> · {eventDateLabel(event)} · {event.venue||event.location}</summary>
+ return <details className="comp-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.title}</strong> · {eventDateLabel(event)} · {event.venue||event.location}<small style={{display:"block",color:"#f4d89b",fontWeight:700}}>{competitionCountdown(event.date,event.endDate)}</small><small style={{display:"block",opacity:.8}}>Expand / collapse details</small></summary>
   <div className="comp-card-heading">
    <div><p className="comp-date">{eventDateLabel(event)}{event.dateStatus!=='confirmed'&&<span className="comp-evidence comp-estimated">Verify date</span>}</p><h3>{event.title}</h3><p className="comp-location">{[event.venue,event.location,event.discipline].filter(Boolean).join(' · ')}</p></div>
    <div className="comp-card-actions"><span className={'comp-event-status comp-event-'+status}>{EVENT_STATUS[status]}</span><button type="button" className="comp-star" onClick={()=>toggle(id,bookmark)} aria-pressed={!!saved[id]} aria-label={(saved[id]?'Remove saved competition: ':'Save competition: ')+event.title}>{saved[id]?'★':'☆'}</button></div>
