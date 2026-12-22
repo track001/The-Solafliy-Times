@@ -1,12 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {ChevronLeft, ChevronRight, X} from 'lucide-react'
 import Illustration from './TourIllustrations.jsx'
-import {boardCall,accountStorage,getAccountSnapshot,firstVisitOwner,signIn} from './accountStorage.js'
+import {boardCall,accountStorage,getAccountSnapshot,firstVisitOwner,signIn,returningTour,returningFromOAuth} from './accountStorage.js'
 import './ReaderTour.css'
 
 const key='solafliy:reader-tour-v1'
-const previewIntent='solafliy:tour-preview-intent'
-function pendingPreview(){try{const at=Number(sessionStorage.getItem(previewIntent));return at>0&&Date.now()-at<15*60*1000}catch{return false}}
 const steps=[
  ['#ffd993','The Solafliy Times','A paper for you!','I made this for the things you love and the little things we keep track of together. Pick a story, try a puzzle, or just see what’s new.','A quick look around · 7 stops'],
  ['#a9dfca','Your shortcuts','Customize tabs','Open Customize tabs, choose up to six favorites, then press Save favorites. Use More to find sections you left off the bar.','Try keeping Chess and Speedcubing up front.'],
@@ -16,48 +14,83 @@ const steps=[
  ['#a9dfca','Whiteboard','Leave each other a sketch','We can leave each other drawings on either newspaper. Open Whiteboard, draw something, and choose Post to gallery. Add a note if you like.','Anyone signed in can see posted sketches. Use Save to gallery to keep a sketch private.'],
  ['#ffd993','Help','Tell me what you think','Open Help to send me a bug, an idea, or a question. When you see a new reply, open Help and tap the message to read it.','After the tour, open Explore the newspaper on Feed or Explore features in Help to find The Garage, Jane Street, Learning, and Toolbelt. Replay this tour anytime from Help.']
 ]
+const general=[...steps]
+general[0]=['#ffd993','The Solafliy Times','Welcome to the newspaper','Start on Feed for today’s stories. Use the tabs to explore topics, practice a skill, or find a tool.','A quick look around · 7 stops']
+general[4]=['#ffd49d','My Desk','Find your saved stories','Sign in and star an article. Open My Desk to find it again, even after the front page changes.','Use the search box in My Desk to narrow the list.']
+general[5]=['#a9dfca','Whiteboard','Save a sketch','Open Whiteboard and draw. Choose Save to gallery to keep your sketch private.','Post to gallery makes a drawing visible to signed-in readers.']
+general[6]=['#ffd993','Help','Find your way back','Open Help to send a question, report a bug, or read a reply.','Choose Replay newspaper tour in Help to walk through these steps again.']
+
 export default function ReaderTour({replay,onEnd}){
- const owner=getAccountSnapshot().user?.id
+ const user=getAccountSnapshot().user
+ const owner=user?.id
  const [mode,setMode]=useState(()=>{
-  if(new URLSearchParams(window.location.search).get('tour')==='preview'||pendingPreview())return 'preview'
-  return owner && firstVisitOwner===owner && !accountStorage.getItem(key) ? 'first' : ''
+  const entry=returningTour||new URLSearchParams(location.search).get('tour')
+  if(entry==='preview'||entry==='gift')return entry
+  return owner&&firstVisitOwner===owner&&!accountStorage.getItem(key)?'first':''
  })
  const [page,setPage]=useState(0)
  const modal=useRef(null)
- const [marks,setMarks]=useState(null)
- const active=mode==='preview'?'preview':replay?'replay':mode
- const [signoffState,setSignoffState]=useState('loading')
- useEffect(()=>{if(mode==='preview'){try{sessionStorage.removeItem(previewIntent)}catch{}}},[mode])
- function previewSignIn(){try{sessionStorage.setItem(previewIntent,String(Date.now()))}catch{return}void signIn()}
+ const active=mode||(replay?'replay':'')
+ const entry=mode==='preview'||mode==='gift'
+ const [started,start]=useState(!!(owner&&returningTour&&returningFromOAuth))
+ const [busy,setBusy]=useState(false)
+ const [failed,fail]=useState(!!returningTour&&!started)
+ const [result,setResult]=useState(null)
+ const [attempt,retry]=useState(0)
+ const welcome=entry&&!started
+ const loading=owner&&!welcome&&!result
+ const blocked=entry&&result?.error
+ const cover=welcome||loading||blocked
+ const marks=result?.marks
  useEffect(()=>{
-  setMarks(null);setSignoffState(owner?'loading':'signed-out')
-  if(!active||!owner)return
+  if(!active||welcome||!owner)return
   let live=true
-  boardCall('signoff').then(r=>{if(live&&getAccountSnapshot().user?.id===owner){if(r?.avatar&&r?.signature_ink&&r?.heart_ink){setMarks(r);setSignoffState('ready')}else setSignoffState('unavailable')}}).catch(()=>{if(live)setSignoffState('unavailable')})
+  boardCall('signoff').then(r=>{
+   if(!live||getAccountSnapshot().user?.id!==owner)return
+   const personal=r?.avatar&&r?.signature_ink&&r?.heart_ink
+   setResult(personal?{marks:r}:r?.avatar?{error:true}:{})
+  }).catch(()=>{if(live)setResult({error:true})})
   return()=>{live=false}
- },[active,owner])
- const [color,section,title,body,hint]=steps[page]
+ },[active,owner,welcome,attempt])
+ const [color,section,title,body,hint]=(marks?steps:general)[page]
  useEffect(()=>{
   if(!active)return
   const dialog=modal.current
   dialog.showModal()
   return ()=>dialog.close()
  },[active])
+ useEffect(()=>{if(active)modal.current?.querySelector(cover?'.st-begin':'.st-next')?.focus({preventScroll:true})},[active,cover,blocked])
  if(!active)return null
+ async function begin(){
+  if(owner){start(true);return}
+  setBusy(true)
+  if(await signIn(false,{tour:mode})===false){setBusy(false);fail(true)}
+ }
  function dismiss(){
-  if(active==='first'&&owner&&getAccountSnapshot().user?.id===owner)void accountStorage.setItem(key,'seen')
-  if(mode==='preview'){
+  if((active==='first'||active==='gift')&&!cover&&!result?.error&&owner&&getAccountSnapshot().user?.id===owner)void accountStorage.setItem(key,'seen')
+  if(entry){
    const url=new URL(location.href)
    url.searchParams.delete('tour')
    history.replaceState(history.state,'',url)
   }
-  try{sessionStorage.removeItem(previewIntent)}catch{}
-  setPage(0);setMode('');onEnd()
+  setResult(null);setPage(0);setMode('');onEnd()
  }
  function step(delta){if(page===1&&delta===-1)modal.current?.querySelector(".st-next")?.focus();setPage(i=>Math.max(0,Math.min(i+delta,steps.length-1)))}
- return <dialog className="sol-tour" data-page={page} ref={modal} aria-label="Newspaper tour" style={{'--tour-color':color}}
+ return <dialog className={cover?'sol-tour st-welcome':'sol-tour'} data-page={page} ref={modal} aria-label="Newspaper tour" style={{'--tour-color':color}}
   onCancel={e=>{e.preventDefault();dismiss()}}
-  onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>
+  onKeyDown={e=>{if(cover)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>
+  {cover?<><Illustration page={0}/>
+   <div className="st-intro">
+    {mode==='preview'&&<small>Private preview</small>}
+    <h1>The Solafliy Times</h1>
+    {loading?<p role="status">Opening your tour…</p>:blocked?<><p role="alert">We couldn’t load your tour. Your place is safe.</p><button className="st-begin" onClick={()=>{setResult(null);retry(n=>n+1)}}>Try again</button></>:<>
+     <p>A little something I made for you.</p>
+     {failed&&<p role="alert">Sign-in didn’t finish. Try again with your invited Google account.</p>}
+     <button className="st-begin" disabled={busy} onClick={begin}>{owner?'Continue as '+user.email:busy?'Opening Google…':'Sign in with Google'}</button>
+     <p className="st-detail">{mode==='preview'?'Previewing won’t count as a first visit.':owner?'Your tour starts here.':'Sign in to begin your tour.'}</p>
+    </>}
+    <button className="st-pass" onClick={dismiss}>Continue to newspaper</button>
+   </div></>:<>
   <div className="st-top"><span>{active==='preview'?'Preview · ':''}{section}</span><button type="button" onClick={dismiss}>Skip tour <X size={15}/></button></div>
   <Illustration page={page} sketch={marks?.sketch}/>
   <div className="st-copy" aria-live="polite" aria-atomic="true"><small>{page+1} of {steps.length}</small><h2>{title}</h2><p>{body}</p><p className="st-hint">{hint}</p>{page===5&&marks?.sketch&&<p className="st-sketch-caption">The first sketch I saved to my gallery.</p>}</div>
@@ -67,15 +100,12 @@ export default function ReaderTour({replay,onEnd}){
   <div className="st-signature"><img src={marks.signature_ink} alt="Tiana Schwarz"/></div>
   <div className="st-heart"><img src={marks.heart_ink} alt="Hand-drawn heart"/></div>
 
- </div>:active==='preview'?<div className="st-preview-private">
-   <div className="st-letter st-letter-placeholder" aria-label="Handwritten letter layout, private artwork hidden"><div className="st-stationery"/><div className="st-portrait st-portrait-placeholder">Ti</div><div className="st-vellum"/><div className="st-preview-script">With love, Ti</div><span className="st-preview-heart">♡</span></div>
-   <p>{signoffState==='loading'?'Loading your private handwritten letter…':owner?'The personal letter is only available to authorized partners.':'Sign in with your own authorized account to see the original photo, signature, heart, and sketch.'}</p>
-   {!owner&&<button type="button" className="st-preview-login" onClick={previewSignIn}>Sign in for private preview</button>}
-  </div>:<p className="st-by">Made for you by Ti</p>)}
+ </div>:null)}
   <div className="st-controls"><button type="button" disabled={!page} onClick={()=>step(-1)}><ChevronLeft size={16}/>Back</button>
    <div className="st-dots" aria-hidden="true">{steps.map((s,i)=><i key={s[1]} data-current={i===page}/>)}</div>
    <button type="button" className="st-next" onClick={()=>page===steps.length-1?dismiss():step(1)}>{page===steps.length-1?(active==='preview'?'Close preview':'Finish'):'Next'}<ChevronRight size={16}/></button>
   </div>
+ </>}
  </dialog>
 }
 

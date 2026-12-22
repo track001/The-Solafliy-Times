@@ -79,3 +79,15 @@ dialog.sol-tour .st-preview-login{color:#ffd993;border:1px solid #ffd99377;min-h
 @keyframes st-paw-white{0%,10%,82%,100%{transform:rotate(-28deg)}23%,45%,65%{transform:rotate(12deg)}}
 @keyframes st-paw-gold{0%,10%,82%,100%{transform:rotate(-12deg)}38%,53%{transform:rotate(28deg)}}
 @media(prefers-reduced-motion:reduce){.st-toss-duck,.st-arm-white,.st-arm-gold{animation:none!important}}
+
+dialog.sol-tour.st-welcome::backdrop{background:radial-gradient(ellipse at center,#192c43,#070d17 78%)}
+.sol-tour.st-welcome .st-intro{text-align:center;padding:22px 18px 17px;background:linear-gradient(#142339,#101a25)}
+.sol-tour.st-welcome .st-intro *{text-transform:none!important;letter-spacing:normal}
+.sol-tour.st-welcome .st-intro small{color:#ffd993;font:600 13px system-ui}
+.sol-tour.st-welcome .st-intro h1{font:normal clamp(25px,7vw,39px)/1.2 Georgia,serif;color:#fff1d8;margin:6px auto 10px}
+.sol-tour.st-welcome .st-intro p{font:normal 16px/1.45 system-ui;color:#e4e9ef;margin:0 auto 20px}
+.sol-tour.st-welcome .st-intro button{cursor:pointer;min-height:44px;max-width:100%;overflow-wrap:anywhere;border:0;border-radius:28px;padding:12px 22px;font:600 16px/1.4 system-ui}
+.sol-tour.st-welcome .st-intro .st-begin{color:#192131;background:#ffd993;box-shadow:0 0 25px #ffcd7320}
+.sol-tour.st-welcome .st-intro .st-begin:hover{background:#ffe7bb}
+.sol-tour.st-welcome .st-intro .st-detail{font-size:13px;margin:12px auto;color:#bed0df}
+.sol-tour.st-welcome .st-intro .st-pass{background:transparent;color:#d5e2f0;font:normal 14px system-ui;text-decoration:underline;text-underline-offset:4px}

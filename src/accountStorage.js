@@ -30,6 +30,7 @@ const callback=!!(oauthCode||oauthError||legacy);
 const proof=callback?readIntent(PKCE):null;
 const validProof=p=>!!p&&/^[A-Za-z0-9_-]{43}$/.test(p.verifier)&&['signin','connect','arcade','popup'].includes(p.mode);
 export const returningFromOAuth=!!oauthCode&&validProof(proof)&&!legacy;
+export const returningTour=validProof(proof)&&proof.mode==='signin'&&['preview','gift'].includes(proof.tour)?proof.tour:null;
 const googleConnectIntent=proof?.mode==='connect'&&validProof(proof)?proof:null;
 export const returningInvitationOAuth=returningFromOAuth&&!oauthError&&googleConnectIntent?.calendarWrite===true;
 export const returningAccountTab=returningFromOAuth||oauthError&&validProof(proof)?readIntent(ACCOUNT_RETURN)?.tab:null;
@@ -93,11 +94,12 @@ async function adoptArcadeSession(next,owner,priorGeneration){
  if(generation!==epoch)throw Error('Session changed');
  session=verified;persist();publish('signed-in');schedule();
 }
-export async function signIn(connect=false,{returnToTab=false,travelDocs=false,calendarWrite=false}={}){
+export async function signIn(connect=false,{returnToTab=false,travelDocs=false,calendarWrite=false,tour=null}={}){
  clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN);clearIntent(PKCE);
  try{
   const optional=connect===true&&snapshot.state==='signed-in'&&!!snapshot.user?.id;
   const p=await createProof(optional?'connect':'signin',optional?snapshot.user.id:null);if(optional&&travelDocs)p.travelDocs=true;if(optional&&calendarWrite)p.calendarWrite=true;
+  if(!optional&&(tour==='preview'||tour==='gift'))p.tour=tour;
   sessionStorage.setItem(PKCE,JSON.stringify(p));
   if(returnToTab)sessionStorage.setItem(ACCOUNT_RETURN,JSON.stringify({at:Date.now(),tab:sessionStorage.getItem(ARCADE_TAB)||'Overview'}));
   location.assign(authURL(p,optional));
@@ -304,7 +306,7 @@ export async function initializeAccount(){
     if(!user?.id||proof.owner&&proof.owner!==user.id)throw Error('Account mismatch');
     if((sessionStorage.getItem('feedback-open')||(proof.mode==='signin'&&user.app_metadata?.provider==='google'))&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true&&!await hasHouseholdSetupOrTravel(next.access_token)){
  sessionStorage.setItem(STORE+':help',JSON.stringify({access_token:next.access_token,user:{user_metadata:{given_name:user.user_metadata?.given_name}}}));clearAccount();return}
- if(proof.mode==='signin'&&!returningFromWhiteboardOAuth&&!sessionStorage.getItem('feedback-open'))newReader=user.id;
+ if(proof.mode==='signin'&&proof.tour!=='preview'&&!returningFromWhiteboardOAuth&&!sessionStorage.getItem('feedback-open'))newReader=user.id;
  sessionStorage.removeItem(STORE+':help');session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
    }catch{notice='Secure sign-in could not be verified. Please try again with the intended Google account.'}
   }else if(oauthError&&validProof(proof))notice=googleConnectIntent?'Google services connection was cancelled. Your newspaper account is still signed in.':'Google sign-in was not completed. Try again.';
