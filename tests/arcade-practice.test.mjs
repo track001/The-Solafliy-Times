@@ -25,3 +25,34 @@ test('even the victory bonus cannot qualify a practice run',()=>{
  assert.equal(scoreEligible(game),false);
  assert.equal(scoreEligible({...newGame(),status:'over',score:10}),true);
 });
+
+test('fortress contact requires a live shield and only consumes one hit per crossing',()=>{
+ const g=newBossPractice(),x=g.boss.x;
+ const approach={...g,snake:[4,5,6].map(y=>({x,y})),food:{x:0,y:0}};
+ for(const shield of [{shields:0,shieldActive:false},{shieldActive:false},{shieldRemainingMs:1}]){
+   assert.equal(tickGame({...approach,...shield}).status,'over');
+ }
+ const safe=tickGame(approach);
+ assert.equal(safe.status,'running');
+ assert.equal(safe.shields,0);
+ assert.equal(safe.shieldActive,false);
+ assert.equal(tickGame(safe).status,'running');
+ const clear=tickGame({...safe,snake:[{x:1,y:10}]});
+ assert.equal(clear.hullContact,false);
+ assert.equal(tickGame({...clear,snake:approach.snake}).status,'over');
+ const wing={...approach,shieldActive:false,snake:[{x:x+2,y:3}]};
+ assert.equal(tickGame(wing).status,'over');
+ const body={...wing,snake:[{x:x+3,y:1},{x:x+3,y:2},{x:x+2,y:2},{x:x+1,y:2}]};
+ assert.equal(tickGame(body).status,'over');
+});
+
+import {isNewRecord} from '../src/arcadeRecord.js';
+test('record celebration requires a confirmed new outright lead',()=>{
+ const own={is_you:true,rank:1,score:120};
+ assert.ok(isNewRecord([], [own],120));
+ assert.ok(isNewRecord([{score:110}], [own],120));
+ assert.ok(!isNewRecord([own],[own],120));
+ assert.ok(!isNewRecord([],[own,{score:120}],120));
+ assert.ok(!isNewRecord([],[{...own,rank:2}],120));
+ assert.ok(!isNewRecord([],undefined,120));
+});

@@ -1,13 +1,17 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {subscribeAccount,getAccountSnapshot,signInForArcade,loadArcadeLeaderboard,submitArcadeScore,removeArcadeScore} from './accountStorage.js';
 
+import RecordCrowd from './RecordCrowd.jsx';
+import {isNewRecord} from './arcadeRecord.js';
+
 export default function ArcadeLeaderboard({pending,onSaved,onBack}){
+ const [record,celebrate]=useState(null);
  const auth=useSyncExternalStore(subscribeAccount,getAccountSnapshot);
  const [rows,R]=useState([]),[alias,A]=useState(''),[busy,B]=useState(false),[message,M]=useState(''),[loading,L]=useState(false),[signing,S]=useState(false);
  const userId=auth.user?.id,signInAttempt=useRef(null);
  useEffect(()=>()=>signInAttempt.current?.abort(),[]);
  useEffect(()=>{
-   let alive=true;R([]);A('');M('');L(false);
+   let alive=true;celebrate(null);R([]);A('');M('');L(false);
    if(auth.state!=='signed-in'||!userId)return;
    L(true);loadArcadeLeaderboard().then(result=>{
      if(!alive)return;const data=Array.isArray(result)?result:[];R(data);A(data.find(x=>x.is_you)?.alias||'');
@@ -22,15 +26,19 @@ export default function ArcadeLeaderboard({pending,onSaved,onBack}){
  async function refresh(){
    const result=await loadArcadeLeaderboard();
    if(getAccountSnapshot().user?.id!==userId)return;
-   R(Array.isArray(result)?result:[]);
+   R(Array.isArray(result)?result:[]);return result;
  }
  function save(e){
    e.preventDefault();const nick=alias.trim();
    if(!pending||!(/^[A-Za-z0-9 _.-]{2,20}$/.test(nick)))return;
    run(async()=>{
+     const before=await loadArcadeLeaderboard();
+     if(getAccountSnapshot().user?.id!==userId)return;
      const saved=await submitArcadeScore(nick,pending);
      if(getAccountSnapshot().user?.id!==userId)return;
-     onSaved();M(Number(saved)>pending.score?'Your higher account record was retained.':'Score saved to your Google account.');await refresh();
+     onSaved();M(Number(saved)>pending.score?'Your higher account record was retained.':'Score saved to your Google account.');
+     const after=await refresh();
+     if(isNewRecord(before,after,pending.score))celebrate({userId,alias:nick,score:pending.score});
    });
  }
  async function connect(){
@@ -38,6 +46,7 @@ export default function ArcadeLeaderboard({pending,onSaved,onBack}){
    const controller=new AbortController();signInAttempt.current=controller;
    try{await signInForArcade({signal:controller.signal})}catch(e){M(e.message||'Unable to sign in. Your score is still here.')}finally{if(signInAttempt.current===controller){signInAttempt.current=null;S(false)}}
  }
+ if(userId&&record?.userId===userId)return <RecordCrowd record={record} close={()=>celebrate(null)}/>;
  const own=rows.find(x=>x.is_you);
  return <section className="orbit-leaderboard" aria-label="Arcade leaderboard">
    <div className="orbit-rank-heading"><h3>Leaderboard</h3><button type="button" onClick={onBack}>Back</button></div>

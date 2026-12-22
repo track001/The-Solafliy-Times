@@ -73,7 +73,8 @@ export function firePulse(game){
  if(target.boss){
    const hp=game.boss.hp-1;
    next={...next,boss:{...game.boss,hp}};
-   if(hp===0)return {...next,bossDefeated:true,meteors:[],score:game.score+BOSS_BONUS,status:'won',reason:'Flying fortress defeated! Flight complete.'};
+   if(hp===0)return {...next,bossDefeated:true,boss:null,hullContact:false,meteors:[],score:game.score+BOSS_BONUS,
+     status:game.practice?'won':'running',reason:game.practice?'Flying fortress defeated! Practice complete.':''};
  }else next={...next,meteors:game.meteors.filter(m=>m!==target.meteor),score:game.score+10};
  return activateBoss(next);
 }
@@ -100,10 +101,19 @@ export function tickGame(game,direction=game.dir,rng=Math.random,elapsedMs=tickM
    const margin=BOSS_HALF_WIDTH+1,center=(COLS-1)/2,amplitude=center-margin;
    boss={...boss,age:boss.age+1,x:Math.round(center+Math.sin((boss.age+1)*.035)*amplitude)};
  }
- const food=eating?pickFood(snake,meteors,rng):game.food;
- const next={...game,snake,dir,food,meteors,tick,notes,score,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,pulseCooldown,pulse,flash,shieldFlash,boss};
- // Only an explicitly armed shield can absorb a projectile, once.
- if(strikes.length){
+ // Check both positions when a wing and the caterpillar cross in one tick.
+ // One shield absorbs one continuous contact, including the trailing segments.
+ const hull=bossHullCells(boss);
+ const overlaps=cells=>cells.some(cell=>snake.some(part=>equal(part,cell)));
+ const touching=overlaps(hull);
+ const impact=!game.hullContact&&(touching||overlaps(bossHullCells(game.boss)));
+ const food=eating?pickFood(snake,[...meteors,...hull],rng):game.food;
+ const next={...game,snake,dir,food,meteors,tick,notes,score,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,pulseCooldown,pulse,flash,shieldFlash,boss,hullContact:touching};
+ if(impact&&(!shieldActive||strikes.length)){
+   return {...next,status:'over',shields:0,shieldActive:false,shieldRemainingMs:0,shieldApples:0,
+     reason:shieldActive?'Your shield stopped one hit, but the fortress and a shot struck together.':'You touched the flying fortress. Arm a shield before making contact.'};
+ }
+ if(impact||strikes.length){
    if(!shieldActive||strikes.length>1){
      return {...next,shields:0,shieldActive:false,shieldRemainingMs:0,shieldApples:0,shieldFlash:shieldActive?8:0,status:'over',reason:shieldActive?'Two shots hit at once. Your shield absorbed only one.':shields?'Enemy fire hit before you armed your shield. Press E to arm a ready shield.':'Enemy fire hit your caterpillar. Collect five apples, then press E to arm a ten-second, one-hit shield.'};
    }
@@ -122,7 +132,7 @@ export function tickGame(game,direction=game.dir,rng=Math.random,elapsedMs=tickM
      meteors.push({id:tick+':'+x,x,y:-1,warning:boss?12:14});
    }
  }
- return activateBoss({...next,meteors,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,shieldFlash,status:food?'running':'won',reason:food?'':'You ate every apple!'});
+ return activateBoss({...next,meteors,shields,shieldActive,shieldRemainingMs,shieldExpired,shieldApples,shieldFlash,status:'running',reason:''});
 }
 
 

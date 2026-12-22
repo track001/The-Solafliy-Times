@@ -34,6 +34,7 @@ export function coachEvent(previous,next){
  if(next.status==='won'&&previous.status!=='won')return initialCoachCue(next);
  if(next.status==='over'&&previous.status!=='over')return initialCoachCue(next);
  if(next.status!=='running')return null;
+ if(next.bossDefeated&&!previous.bossDefeated)return cue('fortress-down','Fortress down! +200 points. Keep flying!',true);
  if(next.boss&&!previous.boss)return cue('boss','Final boss approaching! Aim, then fire.',true);
  if(next.boss&&previous.boss&&next.boss.hp<previous.boss.hp)return cue('boss-hit',`Nice hit! ${next.boss.hp} more to go.`,true);
  if(next.shieldFlash>previous.shieldFlash&&!next.shieldActive)return cue('shield-saved','That was close! Your shield absorbed the hit.',true);
