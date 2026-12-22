@@ -299,8 +299,8 @@ function SpeedcubingLab({articles=[], saved, toggle, savedIdFor}){
  </section>
 }
 function ChessHub({calendar,saved,toggle}){
- const [section,setSection]=React.useState('calendar');
- return <section aria-label="Chess hub"><nav className="learning-subnav" aria-label="Chess categories">{[['calendar','Calendar & news'],['lab','Chess lab & game review']].map(([id,label])=><button key={id} type="button" aria-pressed={section===id} onClick={()=>setSection(id)}>{label}</button>)}</nav>{section==='calendar'?<><ChessEvents calendar={calendar}/><PracticeResources topic="Chess" saved={saved} toggle={toggle}/></>:<React.Suspense fallback={<p role="status">Loading chess lab…</p>}><ChessLab/></React.Suspense>}</section>
+ const [section,setSection]=React.useState('calendar');const chessAccount=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);
+ return <section aria-label="Chess hub">{chessAccount.state==="signed-in"&&!chessAccount.diningOnly&&<p className="muted" style={{fontSize:".83rem",margin:".4rem 0"}}>You don’t have to use this instead of Chess.com or your favorite resources. I made it as a backup for when a site is unavailable.</p>}<nav className="learning-subnav" aria-label="Chess categories">{[['calendar','Calendar & news'],['lab','Chess lab & game review']].map(([id,label])=><button key={id} type="button" aria-pressed={section===id} onClick={()=>setSection(id)}>{label}</button>)}</nav>{section==='calendar'?<><ChessEvents calendar={calendar}/><PracticeResources topic="Chess" saved={saved} toggle={toggle}/></>:<React.Suspense fallback={<p role="status">Loading chess lab…</p>}><ChessLab/></React.Suspense>}</section>
 }
 function PracticeResources({topic,saved,toggle}){
  const resources={'Digital Signal Processing':[['Filter design practice','https://www.mathworks.com/help/signal/','Design a low-pass filter and compare its frequency response.']],'Chess':[['Tactical practice','https://lichess.org/training','Solve puzzles and review missed tactics.'],['Chessreps','https://www.chessreps.com/','Practice opening lines and spaced repetition. Free introductory lines; full access is paid.']]};
