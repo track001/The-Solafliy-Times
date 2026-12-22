@@ -29,8 +29,8 @@ function TimmyQuilt({waking}){
  },[waking]);
  return <svg ref={svgRef} className="timmy-blanket" viewBox="0 0 98 48" aria-hidden="true">
  <defs><linearGradient id="timmy-cloth-tone" x1="0" x2=".2" y1="0" y2="1"><stop stopColor="#c9e0cd"/><stop offset=".43" stopColor="#92b6a2"/><stop offset="1" stopColor="#527f77"/></linearGradient><clipPath id="timmy-cloth-clip"><path className="timmy-quilt-clip-path" d={waking?drape:folded}/></clipPath></defs>
- <path className="timmy-quilt-silhouette" d={waking?drape:folded} fill="url(#timmy-cloth-tone)" stroke="#365c56" strokeWidth="1.2" strokeLinejoin="round"/>
- <g clipPath="url(#timmy-cloth-clip)"><path d="M17 7 Q32 18 20 40 M40 9 Q51 23 37 43 M62 7 Q70 21 56 43 M82 10 Q88 26 76 43" fill="none" stroke="#456e65" strokeWidth="6" opacity=".43"/><path d="M20 8 Q34 19 23 38 M43 10 Q54 23 40 42 M65 8 Q73 20 59 42 M84 11 Q91 25 79 41" fill="none" stroke="#e0eed6" strokeWidth="2" opacity=".72"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#e5efd9" strokeWidth=".9" strokeDasharray="2 3" opacity=".65"/></g>
+ <path className="timmy-quilt-silhouette" d={waking?drape:folded} fill="#9baca0" stroke="#536d60" strokeWidth="1.2" strokeLinejoin="round"/>
+ <g clipPath="url(#timmy-cloth-clip)"><path d="M17 7 Q32 18 20 40 M40 9 Q51 23 37 43 M62 7 Q70 21 56 43 M82 10 Q88 26 76 43" fill="none" stroke="#456e65" strokeWidth="6" opacity=".18"/><path d="M20 8 Q34 19 23 38 M43 10 Q54 23 40 42 M65 8 Q73 20 59 42 M84 11 Q91 25 79 41" fill="none" stroke="#c2cbb9" strokeWidth="2" opacity=".20"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#637e70" strokeWidth=".9" strokeDasharray="2 3" opacity=".35"/></g>
  <path className="timmy-quilt-hem" d={waking?hemFull:hemFold} fill="none" stroke="#dcead4" strokeWidth="3.5" strokeLinecap="round"/>
  </svg>
 }
