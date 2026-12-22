@@ -1,5 +1,6 @@
 import {competitionCountdown} from './sharedCompetitions.js';
 import React from 'react';
+import SharedCompetitions from './SharedCompetitions.jsx';
 import initialData from '../public/data/climbing-competitions.json';
 import {FIELD_STATUS,EVENT_STATUS,localCompetitionDay,upcomingCompetitions,eventDateLabel,fieldStatus,fieldValue,registrationLink,safeCompetitionLink,competitionBookmark} from './climbingCompetitions.js';
 import './competitionBoard.css';
@@ -15,9 +16,9 @@ function FactGroup({title,fields,sources=[]}){
 function CompetitionCard({event,saved,toggle}){
  const id='competition:'+event.id,bookmark=competitionBookmark(event),url=registrationLink(event),status=Object.hasOwn(EVENT_STATUS,event.status)?event.status:'reported';
  const checkins=(event.schedule||[]).filter(f=>/check.in|checkin/i.test(f.label));
- return <details className="comp-card"><summary style={{cursor:"pointer",padding:"8px 0"}}><strong>{event.title}</strong> · {eventDateLabel(event)} · {event.venue||event.location}<small style={{display:"block",color:"#f4d89b",fontWeight:700}}>{competitionCountdown(event.date,event.endDate)}</small><small style={{display:"block",opacity:.8}}>Expand / collapse details</small></summary>
+ return <div className="comp-card comp-embedded">
   <div className="comp-card-heading">
-   <div><p className="comp-date">{eventDateLabel(event)}{event.dateStatus!=='confirmed'&&<span className="comp-evidence comp-estimated">Verify date</span>}</p><h3>{event.title}</h3><p className="comp-location">{[event.venue,event.location,event.discipline].filter(Boolean).join(' · ')}</p></div>
+   <div><p className="comp-location">{event.discipline}{event.dateStatus!=='confirmed'&&<span className="comp-evidence comp-estimated">Verify date</span>}</p></div>
    <div className="comp-card-actions"><span className={'comp-event-status comp-event-'+status}>{EVENT_STATUS[status]}</span><button type="button" className="comp-star" onClick={()=>toggle(id,bookmark)} aria-pressed={!!saved[id]} aria-label={(saved[id]?'Remove saved competition: ':'Save competition: ')+event.title}>{saved[id]?'★':'☆'}</button></div>
   </div>
   {event.overview&&<p className="comp-overview">{event.overview}</p>}
@@ -36,17 +37,11 @@ function CompetitionCard({event,saved,toggle}){
    {event.notes&&<p className="muted">{event.notes}</p>}{event.registration?.note&&<p className="muted">{event.registration.note}</p>}
    <div className="comp-source-list"><h4>Sources</h4>{(event.sources||[]).map(source=>safeCompetitionLink(source.url)?<a key={source.id} href={safeCompetitionLink(source.url)} target="_blank" rel="noreferrer">{source.label}</a>:null)}</div>
   </details>
- </details>
+ </div>
 }
 export default function CompetitionBoard({saved,toggle}){
  const [data,setData]=React.useState(initialData),[date,setDate]=React.useState(()=>localCompetitionDay()),[fallback,setFallback]=React.useState(false);
  React.useEffect(()=>{let alive=true;const refresh=()=>{setDate(localCompetitionDay());fetch(import.meta.env.BASE_URL+'data/climbing-competitions.json',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(next=>{if(!Array.isArray(next?.events))throw Error();if(alive){setData(next);setFallback(false)}}).catch(()=>{if(alive)setFallback(true)})};refresh();const t=setInterval(refresh,300000);const visible=()=>{if(document.visibilityState==='visible')refresh()};document.addEventListener('visibilitychange',visible);return()=>{alive=false;clearInterval(t);document.removeEventListener('visibilitychange',visible)}},[]);
- const events=upcomingCompetitions(data,date),[limit,setLimit]=React.useState(6);
- return <section className="comp-board panel" aria-label="Upcoming climbing competitions">
-  <div className="comp-heading"><div><h2>Upcoming competitions</h2><p className="muted">Colorado and regional events · reviewed against organizer information.</p></div><small>{events.length} upcoming</small></div>
-  {events.length?<div className="comp-list">{events.slice(0,limit).map(event=><CompetitionCard key={event.id} event={event} saved={saved} toggle={toggle}/>)}</div>:<p className="muted">No upcoming reviewed competitions yet.</p>}
-  {events.length>limit&&<button type="button" onClick={()=>setLimit(n=>n+6)}>Show more competitions</button>}
-  {fallback&&<p className="muted">Live file unavailable. Showing the last available competition edition.</p>}
-  
- </section>
+ const events=upcomingCompetitions(data,'0000-01-01');
+ return <SharedCompetitions reviewed={events.map(event=>({id:event.id,title:event.title,venue:event.venue,location:event.location,date:event.date,endDate:event.endDate,dateHint:event.dateHint,registration:registrationLink(event),original:event}))} renderReviewed={event=><CompetitionCard event={event} saved={saved} toggle={toggle}/>} fallback={fallback}/>;
 }
