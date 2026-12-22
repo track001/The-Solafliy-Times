@@ -14,3 +14,15 @@
 .book-shell .reader-pane button{text-align:left;white-space:normal}
 @media(max-width:720px){.book-shell .reader-title{display:none}.book-shell .ethics-search{flex-basis:100%}.book-shell :is(input,button){font-size:12px;padding:4px 6px}.book-shell .ethics-search input{font-size:16px}.book-shell .reader-turn input{width:48px}.book-bar{justify-content:center}}
 @media(max-height:500px){.book-shell[data-ready=true]{padding:3px;gap:2px}.book-shell .reader-title{display:none}.book-shell :is(input,button){min-height:26px;font-size:12px}}
+.ethics-desk{grid-template-columns:minmax(0,1fr);gap:10px}
+.winter-plan{display:grid;grid-template-columns:1fr minmax(316px,1fr);gap:18px;align-items:center}
+.winter-plan .ethics-note,.ethics-desk>details.ethics-card,.ethics-agenda details{padding:0;background:none;border:0}
+.winter-plan .ethics-calendar{margin:0}
+.winter-plan .ethics-calendar button{display:grid;place-items:center;gap:1px;min-height:36px;min-width:0;padding:2px;border:1px solid transparent;border-radius:10px;background:#12233180;color:#cbd6e5;font-size:13px}
+.winter-plan .ethics-calendar button:disabled{opacity:.8}
+.winter-plan .ethics-calendar [data-due=true],.winter-plan .go-read{background:#235451cc;color:#cbffe8}
+.winter-plan .ethics-calendar [data-spring=true]{background:#664232;color:#ffe6bc}
+.winter-plan .ethics-calendar [aria-pressed=true]{border-color:#fff2c4;box-shadow:0 0 10px #8ddbc074}
+.ethics-desk summary{cursor:pointer;color:#eed5a4}.ethics-agenda label{cursor:pointer}.ethics-agenda input{accent-color:#91d6be}
+.ethics-desk>details{font-size:14px}.ethics-desk>details button{margin:4px}
+@media(max-width:720px){.winter-plan{grid-template-columns:minmax(0,1fr);gap:10px}.winter-plan p{font-size:14px}.winter-plan .ethics-calendar{gap:3px}}

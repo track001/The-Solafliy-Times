@@ -385,6 +385,8 @@ def check_toolbelt(browser,url,check_width):
         pin.click()
         expect(page.locator("canvas.ethics-page")).to_be_visible(timeout=25000)
         expect(page.locator("canvas.ethics-page")).to_have_attribute("width",re.compile("[1-9][0-9]+"))
+        assert page.evaluate("() => document.querySelector('.ethics-calendar').getBoundingClientRect().bottom < document.querySelector('.book-shell').getBoundingClientRect().top")
+        page.get_by_role("button",name="Read Textbook",exact=True).click()
         page.get_by_label("Search book").fill("Fixture document")
         page.locator(".ethics-search button").click()
         expect(page.locator(".ethics-results button").first).to_be_visible()
