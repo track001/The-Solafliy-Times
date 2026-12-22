@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-22T04:11:45.087636+00:00",
+  "checkedAt": "2026-12-22T04:15:30.285402+00:00",
   "liveCheckedAt": null,
   "sources": {
     "Tension Climbing": "unavailable; previous metadata retained",
-    "World Climbing": "ok",
+    "World Climbing": "unavailable; previous metadata retained",
     "BetaBreakerz": "unavailable; previous metadata retained"
   },
   "videos": [
@@ -60,7 +60,8 @@
       "title": "@ErinMcNeiceClimbing tops the IMPOSSIBLE boulder! 💪",
       "channel": "World Climbing",
       "published": "2026-12-11T10:12:07+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "fodsI6Vun_k",
@@ -91,21 +92,24 @@
       "title": "Day two | World Climbing Summit 2026",
       "channel": "World Climbing",
       "published": "2026-12-06T10:32:55+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "zxaDfgcCx1A",
       "title": "Day one | World Climbing Summit 2026",
       "channel": "World Climbing",
       "published": "2026-12-05T11:08:38+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "-FV3B4SEo-s",
       "title": "Welcome to the World Climbing House! 🏠",
       "channel": "World Climbing",
       "published": "2026-12-05T10:47:31+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "Xxq3SlD8NP4",
@@ -120,7 +124,8 @@
       "title": "Pavitra Vandenhoven 🇧🇪 with some EXTRA MOTIVATION from the crowd! 🔥",
       "channel": "World Climbing",
       "published": "2026-11-24T09:40:11+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "X3S4aLnfduk",
@@ -159,21 +164,24 @@
       "title": "SEASON FINALE! 🎉 Japan takes another win as the 2026 season comes to a close 🇯🇵",
       "channel": "World Climbing",
       "published": "2026-11-09T02:10:21+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "-Cn3nfEqow0",
       "title": "Lead Mixed Team final | Fukuoka 2026",
       "channel": "World Climbing",
       "published": "2026-11-08T11:27:49+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "MfZlpdqzljo",
       "title": "EVERYONE LOVES the Boulder Mixed Team event! 🥰🔥",
       "channel": "World Climbing",
       "published": "2026-11-08T09:41:11+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "Alm-wgGUL8k",
