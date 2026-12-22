@@ -36,7 +36,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def navigate(page, route):
     nav = page.get_by_role("navigation", name="Newspaper sections")
-    labels = [route] if TI else LABELS.get(route, [route])
+    labels = ["Cooking & Dining", "Dining"] if route == "Restaurants of the Week" else ([route] if TI else LABELS.get(route, [route]))
     for label in labels:
         button = nav.get_by_role("button", name=label, exact=True)
         if button.count() and button.first.is_visible():
@@ -1101,7 +1101,11 @@ def main():
                                     lab.get_by_label("Enter one move").fill("e4")
                                     lab.get_by_role("button",name="Save move & next").click()
                                     expect(lab.get_by_role("button",name="e4 white pawn",exact=True)).to_be_visible()
+                                    lab.get_by_label("Editable game notation").fill("1. e4 e5 2. Qz9")
+                                    expect(lab.get_by_role("button",name="Import notation")).to_be_disabled()
+                                    expect(lab.get_by_label("Editable game notation")).to_have_attribute("aria-invalid","true")
                                     lab.get_by_label("Editable game notation").fill("1. e4 e5 2. Nf3 Nc6")
+                                    expect(lab.get_by_label("Editable game notation")).to_have_attribute("aria-invalid","false")
                                     lab.get_by_role("button",name="Import notation").click()
                                     expect(lab.get_by_role("button",name="Next",exact=True)).to_be_enabled()
                                     check_width(page,f"{width}px game entry")
