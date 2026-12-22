@@ -85,3 +85,27 @@ test('travel-only access never hydrates a desk or permits household requests',as
  assert.equal(calls.some(url=>url.includes('newspaper_desk?')||url.includes('newspaper_shared_grocery?')||url.includes('newspaper_saved_dining_lists?')),false)
  await app.signOut()
 })
+
+test('Google callback distinguishes travel access, pending seats and public visitors',async()=>{
+ for(const mode of ['travel','pending','visitor']){
+  setup();memberAllowed=false
+  const base=globalThis.fetch
+  window.confirm=()=>true
+  globalThis.fetch=async(url,opts)=>{
+   if(url.endsWith('/user'))return new Response(JSON.stringify({id:'test-user',app_metadata:{provider:'google'}}))
+   if(url.endsWith('/rpc/manage_households')){
+    if(JSON.parse(opts.body).op==='accept'){memberAllowed=true;return new Response('true')}
+    return new Response(mode==='pending'?'{"id":2,"revision":2,"label":"Test pair"}':'null')
+   }
+   if(url.endsWith('/rpc/family_travel_document'))return new Response(mode==='travel'?'"https://docs.google.com/document/d/fixture/edit"':'null')
+   return base(url,opts)
+  }
+  const start=await load('start-'+mode);await start.signIn(false,{returnToTab:true})
+  location.search='?code=test'
+  const app=await load('callback-'+mode);await app.initializeAccount()
+  const account=app.getAccountSnapshot()
+  assert.equal(account.state,mode==='visitor'?'signed-out':'signed-in')
+  if(mode!=='visitor')assert.equal(account.diningOnly,mode==='travel')
+  await app.signOut()
+ }
+})

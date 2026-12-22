@@ -110,6 +110,12 @@ async function raw(path,method='GET',body,token){
 }
 const terminal=e=>[400,401,403,422].includes(e?.status);
 let diningOnly=false;
+async function hasHouseholdSetupOrTravel(token){
+ const pending=await raw('/rest/v1/rpc/manage_households','POST',{op:'pending',args:{}},token).catch(()=>null)
+ if(pending?.id&&pending.label)return true
+ const link=await raw('/rest/v1/rpc/family_travel_document','POST',{},token).catch(()=>'')
+ return typeof link==='string'&&link.startsWith('https://')
+}
 async function verifyAccountMember(token){
  diningOnly=false;
  if(await raw('/rest/v1/rpc/newspaper_account_access','POST',{},token)!==true){
@@ -296,7 +302,7 @@ export async function initializeAccount(){
     const next=await exchangeCode(oauthCode,proof);
     const user=await raw('/auth/v1/user','GET',undefined,next.access_token);
     if(!user?.id||proof.owner&&proof.owner!==user.id)throw Error('Account mismatch');
-    if((sessionStorage.getItem('feedback-open')||(proof.mode==='signin'&&user.app_metadata?.provider==='google'))&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true&&await raw('/rest/v1/rpc/paper_competition_reader','POST',{},next.access_token).catch(()=>false)!==true){
+    if((sessionStorage.getItem('feedback-open')||(proof.mode==='signin'&&user.app_metadata?.provider==='google'))&&await raw('/rest/v1/rpc/newspaper_account_access','POST',{},next.access_token)!==true&&!await hasHouseholdSetupOrTravel(next.access_token)){
  sessionStorage.setItem(STORE+':help',JSON.stringify({access_token:next.access_token,user:{user_metadata:{given_name:user.user_metadata?.given_name}}}));clearAccount();return}
  if(proof.mode==='signin'&&!returningFromWhiteboardOAuth&&!sessionStorage.getItem('feedback-open'))newReader=user.id;
  sessionStorage.removeItem(STORE+':help');session={...next,user};persist();if(proof.mode!=='connect')void raw('/rest/v1/rpc/newspaper_record_signin','POST',{p_newspaper:SITE},next.access_token).catch(()=>{});
