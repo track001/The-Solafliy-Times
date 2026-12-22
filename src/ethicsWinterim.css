@@ -38,3 +38,19 @@
 .reader-files input[hidden]{display:none!important}
 .reader-index{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
 .book-shell .reader-index button{border-color:transparent;border-radius:6px;margin:0;white-space:normal;line-height:1.4}
+
+/* Navigation controls share the course tab's sea-glass accent in both documents. */
+button.reader-glow,.book-shell .book-bar button.reader-glow,.book-shell .reader-pane button.reader-glow{
+  color:#d4fff3;background:linear-gradient(145deg,#24524f,#163339);
+  border:1px solid #96e5cc;border-radius:12px;font-weight:750;
+  box-shadow:inset 0 0 9px #91ffdf20,0 0 10px #77efc655;
+  transition:box-shadow .18s,background-color .18s
+}
+.book-shell .reader-pane button.reader-glow kbd{
+  color:#d4fff3;border:1px solid #96e5cc;background:#173c3d;
+  border-radius:6px;font:700 12px system-ui;box-shadow:0 0 7px #77efc655
+}
+button.reader-glow:is(:hover,:focus-visible),.book-shell :is(.reader-pane,.book-bar) button.reader-glow:is(:hover,:focus-visible){
+  color:white;background:#26564f;box-shadow:inset 0 0 12px #7deacc32,0 0 15px #7cebc480
+}
+button.reader-glow:focus-visible{outline:2px solid #fff5ca;outline-offset:2px}

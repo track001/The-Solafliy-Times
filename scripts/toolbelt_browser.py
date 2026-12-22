@@ -414,6 +414,10 @@ def check_toolbelt(browser,url,check_width):
               return [hash,ink]
             }""")
         fits(page)
+        def glow(btn):
+            return btn.evaluate("el=>getComputedStyle(el).boxShadow")
+        accent=glow(page.get_by_role("button",name="Pop Out",exact=True))
+        assert accent!="none"
         original=pixels(page)
         assert original[1]>20
         with page.expect_popup() as popup:
@@ -427,6 +431,9 @@ def check_toolbelt(browser,url,check_width):
         tools.click()
         close=child.get_by_role("button",name="Close Tools",exact=True)
         expect(close).to_be_visible()
+        assert glow(child.get_by_role("button",name="Return to Main Tab",exact=True))==accent
+        assert glow(close)==accent
+        assert glow(close.locator("kbd"))!="none"
         expect(child.get_by_role("button",name="Choose Another PDF")).to_be_visible()
         expect(child.locator(".reader-files input")).to_be_hidden()
         child.keyboard.press("Escape")

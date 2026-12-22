@@ -139,10 +139,10 @@ function PdfReader(){
  <button aria-label="Next Page" disabled={page>=pdf.numPages} onClick={()=>G(page+1)}>›</button></div>
  <div className="book-zoom"><button aria-label="Zoom Out" onClick={()=>Zoom(v=>Math.max(1,v-.25))}>−</button><button onClick={()=>Zoom(1)}>{zoom===1?'Fit Page':Math.round(zoom*100)+'%'}</button><button aria-label="Zoom In" onClick={()=>Zoom(v=>Math.min(4,v+.25))}>+</button></div></>}
  <button ref={toolToggle} aria-expanded={pane==='tools'} onClick={()=>show(pane==='tools'?'':'tools')}>Chapters &amp; Tools</button>
- {pdf&&<button onClick={()=>win?(window.focus(),pop(null)):detach()}>{win?'Return to Main Tab':'Pop Out'}</button>}
+ {pdf&&<button className="reader-glow" onClick={()=>win?(window.focus(),pop(null)):detach()}>{win?'Return to Main Tab':'Pop Out'}</button>}
  </div>
  {blocked&&<small>Allow pop-ups for this site and try again.</small>}
- {pane==='tools'&&<div className="reader-pane tools-list"><button className="leave-tools" aria-label="Close Tools" onClick={closePane}>Close Tools <kbd>Esc</kbd></button> <strong>{name}</strong>
+ {pane==='tools'&&<div className="reader-pane tools-list"><button className="leave-tools reader-glow" aria-label="Close Tools" onClick={closePane}>Close Tools <kbd>Esc</kbd></button> <strong>{name}</strong>
  {pdf?.numPages===378&&<><p>Try a keyword, chapter, section, PDF page, or printed page. </p>
  {[[81,'Ford Pinto'],[102,'Utilitarian Analysis'],[109,'Kant’s Analysis']].map(([n,label])=><button key={n} onClick={()=>{G(n);show('')}}>{label}</button>)}</>}
  <div className="reader-files"><button onClick={()=>filePicker.current?.click()}>Choose Another PDF</button><input hidden ref={filePicker} type="file" accept="application/pdf,.pdf" onChange={e=>{const f=e.target.files[0];if(f){show('');load(f)}}}/>
@@ -152,9 +152,9 @@ function PdfReader(){
  {!pdf&&!loading&&<div><button onClick={()=>retry(v=>v+1)}>Reload Textbook</button>{book&&<><a href={book.replace('/preview','/view')} target="_blank" rel="noreferrer">Open in Drive</a><iframe title="ENGR 3040 textbook" src={book} style={{width:'100%',height:'58dvh',border:0}} allowFullScreen/></>}</div>}
  {pdf&&<div className="page-space"><canvas className="ethics-page" ref={canvas} aria-label={'Textbook page '+page} style={{maxWidth:zoom*100+'%',maxHeight:zoom*100+'%'}}/></div>}
  <div className="reader-status"><span role="status">{message}</span>{hits.length>0&&<button onClick={()=>show(pane==='hits'?'':'hits')}>Results · {hits.length}</button>}</div>
- {hits.length>0&&pane==='hits'&&<div className="reader-pane ethics-results"><button onClick={()=>show('')}>Close Results</button>{hits.map(h=><button key={h.page} onClick={()=>{G(h.page);show('')}}><strong>Page {h.page}</strong> {h.excerpt}</button>)}</div>}
+ {hits.length>0&&pane==='hits'&&<div className="reader-pane ethics-results"><button className="reader-glow" onClick={()=>show('')}>Close Results</button>{hits.map(h=><button key={h.page} onClick={()=>{G(h.page);show('')}}><strong>Page {h.page}</strong> {h.excerpt}</button>)}</div>}
  </section>
- return win?<><button onClick={()=>pop(null)}>Return Reader to This Tab</button>{createPortal(reader,win.document.body)}</>:reader
+ return win?<><button className="reader-glow" onClick={()=>pop(null)}>Return Reader to This Tab</button>{createPortal(reader,win.document.body)}</>:reader
 
 }
 export default function EthicsWinterim(){
