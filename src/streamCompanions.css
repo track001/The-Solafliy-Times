@@ -1,2 +1,32 @@
-.stream-companion-walk{height:106px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#23202d55,#251c28aa);border:1px solid #b6a08a33}.stream-companion-walk:before{content:'';position:absolute;bottom:10px;left:0;right:0;border-bottom:1px solid #e0be7950}.stream-companion-pair{position:absolute;bottom:10px;left:0;animation:streamWalk 24s ease-in-out infinite alternate;filter:drop-shadow(0 4px 3px #0006)}.stream-companion-pair svg{display:block;overflow:visible;animation:streamBob .5s ease-in-out infinite alternate}.stream-companion-legs{transform-box:fill-box;transform-origin:center top;animation:streamLegs .4s ease-in-out infinite alternate}.stream-stimpy .stream-companion-legs{animation-delay:-.2s}.stream-companion-walk button{position:absolute;right:8px;top:6px;font-size:.7rem;padding:4px 8px;background:#211923de;border-radius:8px}.stream-companion-walk.is-paused *{animation-play-state:paused!important}@keyframes streamWalk{0%{left:0}100%{left:calc(100% - 170px)}}@keyframes streamBob{to{transform:translateY(-3px)}}@keyframes streamLegs{from{transform:skewX(-9deg)}to{transform:skewX(9deg)}}@media(prefers-reduced-motion:reduce){.stream-companion-walk *{animation:none!important}}
-.stream-companion-walk{background:transparent;border:none;height:186px;isolation:isolate}.stream-companion-walk:before{border:0;background:linear-gradient(transparent,#50877b22);height:40px;border-bottom:1px solid #82bf9a60}.stream-companion-pair{left:10px;animation:stroll 11s linear infinite alternate}.stream-companion-walk[data-rest=true] :is(.stream-companion-pair,.stream-companion-legs,.stream-companion-pair svg){animation-play-state:paused}.trail-title{position:absolute;left:7px;top:3px;transform:rotate(-4deg);color:#ffbc4e;font:italic 900 23px/1.3 Georgia;text-shadow:1px 2px #753e23,2px 3px #14232a}.trail-title em{color:#f58949;font-size:.75em}.trail-talk{position:absolute;bottom:128px;left:0;width:164px;padding:5px 3px;border-radius:13px;background:#fff5d7;color:#342319;text-align:center;font:bold 13px/1.1 Georgia;box-shadow:1px 2px #342319}.trail-bat{transform-origin:53px 58px;animation:batSwing .5s ease-in both}.trail-stars{animation:dizzy .75s linear infinite}.stream-companion-pair [data-speaking=true]{transform-origin:center bottom;transform-box:fill-box;animation:chatHop .32s ease-in-out infinite alternate}.stream-companion-pair [data-dazed=true]{transform-origin:center bottom;transform-box:fill-box;animation:puff .42s ease-out infinite alternate}@keyframes stroll{to{left:calc(100% - 182px)}}@keyframes batSwing{0%{transform:rotate(-75deg)}75%{transform:rotate(23deg)}100%{transform:rotate(8deg)}}@keyframes dizzy{to{transform:rotate(360deg)}}@keyframes chatHop{to{transform:translateY(-4px) rotate(4deg)}}@keyframes puff{to{transform:scale(1.08,.89) rotate(-5deg)}}
+.stream-companion-walk{height:224px;position:relative;overflow:hidden;isolation:isolate}
+.stream-companion-walk:before{content:'';position:absolute;bottom:10px;left:0;right:0;background:linear-gradient(transparent,#50877b22);height:40px;border-bottom:1px solid #82bf9a60}
+.stream-companion-pair{position:absolute;bottom:10px;left:2px;filter:drop-shadow(0 4px 3px #0006)}
+.stream-companion-pair svg{display:block;overflow:visible}
+.stream-companion-pair[data-reverse=true] svg{transform:scaleX(-1)}
+.stream-companion-walk button{position:absolute;right:6px;top:8px;font-size:.7rem;padding:5px 8px;background:#211923de;border-radius:8px;max-width:46%}
+.stream-companion-walk.is-paused *{animation-play-state:paused!important}
+.stream-companion-walk .trail-title{position:absolute;left:6px;top:2px;width:min(145px,47%);height:auto;filter:drop-shadow(0 2px 2px #16121a)}
+.trail-talk{position:absolute;bottom:116px;left:0;width:166px;box-sizing:border-box;padding:5px 3px;border-radius:13px;background:#fff5d7;color:#342319;text-align:center;font:bold 13px/1.1 Georgia;box-shadow:1px 2px #342319}
+.trail-bat{transform-origin:53px 58px;animation:batSwing .5s ease-in both}
+.trail-stars{animation:dizzy .75s linear infinite}
+.trail-eyes,.trail-mouth,.trail-torso{transform-box:fill-box;transform-origin:center}
+.trail-eyes{animation:trailBlink 4.1s infinite}
+.stream-stimpy .trail-eyes{animation-duration:5.3s;animation-delay:-2s}
+.trail-gaze{transition:transform .28s}
+.stream-ren[data-listening=true] .trail-gaze{transform:translate(1.7px,1px)}
+.stream-stimpy[data-listening=true] .trail-gaze{transform:translate(-2.2px,-1px)}
+.stream-companion-pair :is([data-speaking=true],[data-listening=true],[data-dazed=true]){transform-box:fill-box;transform-origin:center bottom}
+.stream-companion-pair [data-speaking=true]{animation:chatHop .38s ease-in-out infinite alternate}
+.stream-companion-pair [data-listening=true]{animation:trailNod 1.8s ease-in-out both}
+.stream-stimpy[data-listening=true]{--lean:-5deg}
+.stream-companion-pair [data-speaking=true] .trail-mouth{fill:#763b39;animation:trailTalk .22s ease-in-out infinite alternate}
+.stream-companion-pair [data-dazed=true]{animation:puff .42s ease-out infinite alternate}
+.stream-companion-pair [data-dazed=true] .trail-gaze{animation:dizzy .8s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes trailBlink{0%,50%,54%,100%{transform:scaleY(1)}52%{transform:scaleY(.08)}}
+@keyframes trailTalk{from{transform:scaleY(.4)}to{transform:scaleY(1.35)}}
+@keyframes trailNod{0%,100%{transform:none}38%,77%{transform:rotate(var(--lean,6deg))}56%{transform:rotate(var(--lean,6deg)) scaleY(.96)}}
+@keyframes batSwing{0%{transform:rotate(-75deg)}75%{transform:rotate(23deg)}100%{transform:rotate(8deg)}}
+@keyframes dizzy{to{transform:rotate(360deg)}}
+@keyframes chatHop{to{transform:scaleY(1.035) rotate(2deg)}}
+@keyframes puff{to{transform:scale(1.08,.89) rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.stream-companion-walk *{animation:none!important;transition:none!important}}
