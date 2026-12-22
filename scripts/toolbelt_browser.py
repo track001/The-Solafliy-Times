@@ -95,7 +95,7 @@ def check_toolbelt(browser,url,check_width):
         elif "/rest/v1/rpc/paper_rent_recipient" in r.url:
             route.fulfill(json=True,headers=cors)
         elif "/rest/v1/paper_home" in r.url:
-            route.fulfill(json=[{"id":"intro","intro":True,"notes":"Household fixture"},{"id":"rent","title":"Rent","amount":111,"state":"Due","day":time.strftime("%Y-%m-%d",time.gmtime(time.time()+86400))},{"id":"b","title":"Test power","state":"Due","amount":94,"day":"2027-01-04","changes":[]}],headers=cors)
+            route.fulfill(json=[{"id":"intro","intro":True,"notes":"Household fixture"},{"id":"rent","title":"Rent","amount":111,"state":"Due","day":time.strftime("%Y-%m-%d",time.gmtime(time.time()+86400))},{"id":"b","title":"Test power","state":"Due","amount":94,"day":"2027-01-04","changes":[]},{"id":"util","title":"CSU Utilities","amount":27,"state":"Statement","usage_detail":[["Electricity",22,100,"kWh",700,"Access fee"],["Water",5,10,"ft³",1100,"Service fee"]]}],headers=cors)
         elif "/rest/v1/newspaper_shared_grocery" in r.url:
             if r.method=="PATCH":
                 body=r.post_data_json
@@ -135,6 +135,16 @@ def check_toolbelt(browser,url,check_width):
         expect(dialog.get_by_label("Date Paid")).to_be_visible()
         expect(dialog.get_by_label("Amount ($)")).to_have_value("94")
         check_width(page,"shared bills dialog")
+        assert dialog.get_by_label("Amount ($)").bounding_box()["width"]>100
+        assert dialog.get_by_role("button",name="Save Together").bounding_box()["width"]>75
+        dialog.get_by_role("button",name="Cancel",exact=True).click()
+        dialog.locator(".bill-tabs").get_by_text("CSU Utilities",exact=True).click()
+        dialog.locator(".home-row").first.click()
+        expect(dialog.locator(".bill-usage")).to_contain_text("100 kWh")
+        dialog.get_by_role("button",name="Water",exact=True).click()
+        expect(dialog.locator(".bill-usage")).to_contain_text("75 gallons")
+        dialog.get_by_role("button",name="Bill Details",exact=True).click()
+        expect(dialog.get_by_label("Amount ($)")).to_have_value("27")
         dialog.get_by_role("button",name="Close Bills").click()
         print("PASS compact household bills and edit controls",flush=True)
         page.get_by_role("button",name=re.compile("^My Desk")).first.click()
@@ -396,13 +406,23 @@ def check_toolbelt(browser,url,check_width):
             tab.wait_for_timeout(350)
             print("Reader bounds",tab.evaluate("""() => [innerHeight,...['.book-shell','.book-bar','.page-space','canvas.ethics-page'].map(s=>document.querySelector(s).getBoundingClientRect().toJSON())]"""),flush=True)
             tab.wait_for_function("""() => {const r=document.querySelector('.book-shell').getBoundingClientRect(), c=document.querySelector('canvas.ethics-page').getBoundingClientRect(); return r.top>=-1&&r.bottom<=innerHeight+1&&c.height>10&&c.top>=r.top&&c.bottom<=r.bottom+1}""",timeout=6000)
+        def pixels(tab):
+            return tab.locator("canvas.ethics-page[data-rendered]").evaluate("""c=>{
+              const data=c.getContext('2d').getImageData(0,0,c.width,c.height).data
+              let hash=0,ink=0
+              for(let i=0;i<data.length;i+=4){hash=(Math.imul(hash,31)+data[i])|0;if(data[i]<160&&data[i+3])ink++}
+              return [hash,ink]
+            }""")
         fits(page)
+        original=pixels(page)
+        assert original[1]>20
         with page.expect_popup() as popup:
             page.get_by_role("button",name="Pop Out",exact=True).click()
         child=popup.value
         child.set_viewport_size({"width":850,"height":720})
         expect(child.get_by_label("Search book")).to_have_value("Fixture document")
         fits(child)
+        assert pixels(child)==original
         tools=child.get_by_role("button",name="Chapters & Tools",exact=True)
         tools.click()
         close=child.get_by_role("button",name="Close Tools",exact=True)
@@ -416,6 +436,7 @@ def check_toolbelt(browser,url,check_width):
         child.get_by_role("button",name="Return to Main Tab",exact=True).click()
         expect(page.locator("canvas.ethics-page")).to_be_visible()
         fits(page)
+        assert pixels(page)==original
         print("PASS reader page and controls fit, pop-out retains search, and return",flush=True)
         page.get_by_text("Course Dates and Tab Settings",exact=True).click()
         page.get_by_role("button",name="Archive Tab",exact=True).click()

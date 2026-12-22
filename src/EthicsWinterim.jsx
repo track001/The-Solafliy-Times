@@ -84,7 +84,29 @@ function PdfReader(){
  const canvas=useRef(null),docRef=useRef(null),gen=useRef(0),searchGen=useRef(0);
  useEffect(()=>()=>{gen.current++;searchGen.current++;docRef.current?.destroy()},[]);
  async function load(file){if(!file)return;if(file.size>150*1024*1024){M('Choose a PDF under 150 MB.');return;}const g=++gen.current;searchGen.current++;B(true);M('Opening PDF…');H([]);O([]);P(null);await docRef.current?.destroy();docRef.current=null;try{const lib=await import('pdfjs-dist');const worker=await import('pdfjs-dist/build/pdf.worker.min.mjs?url');lib.GlobalWorkerOptions.workerSrc=worker.default;const d=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;if(g!==gen.current){d.destroy();return;}docRef.current=d;P(d);N(file.name);G(1);const list=await d.getOutline();if(g===gen.current)O(list||[]);M('Ready to search.');}catch{if(g===gen.current)M('Unable to open this PDF. Check that it is a valid, unlocked PDF.');}finally{if(g===gen.current)B(false)}}
- useEffect(()=>{if(!pdf||!canvas.current)return;let live=true,task;pdf.getPage(page).then(p=>{if(!live)return;const v=p.getViewport({scale:1.5});const c=canvas.current;c.width=v.width;c.height=v.height;task=p.render({canvasContext:c.getContext('2d'),viewport:v});return task.promise}).catch(()=>{});return()=>{live=false;task?.cancel()}},[pdf,page,win]);
+ // PDF.js registers embedded fonts in the opener. Paint there even for a portal.
+ useEffect(()=>{
+   const target=canvas.current
+   if(!pdf||!target)return
+   delete target.dataset.rendered
+   let live=true,task
+   pdf.getPage(page).then(async p=>{
+     if(!live)return
+     const size=p.getViewport({scale:1})
+     const viewport=p.getViewport({scale:Math.min(2.4,Math.sqrt(8000000/(size.width*size.height)))})
+     const buffer=document.createElement('canvas')
+     buffer.width=Math.ceil(viewport.width)
+     buffer.height=Math.ceil(viewport.height)
+     task=p.render({canvasContext:buffer.getContext('2d'),viewport})
+     await task.promise
+     if(!live||canvas.current!==target)return
+     target.width=buffer.width
+     target.height=buffer.height
+     target.getContext('2d').drawImage(buffer,0,0)
+     target.dataset.rendered=String(page)
+   }).catch(()=>{if(live)M('This page could not be drawn. Try reloading the textbook.')})
+   return()=>{live=false;task?.cancel()}
+ },[pdf,page,win])
  async function search(){if(!pdf||!q.trim())return;const s=++searchGen.current,term=q.toLowerCase().trim().replace(/\s+/g,' ');
  const direct=term.match(/^(?:(pdf|printed)\s+)?(?:page\s*|p\.?\s*)?(\d+)$/)
  if(direct){const n=Number(direct[2])+(direct[1]==='printed'&&pdf.numPages===378?14:0);if(n>0&&n<=pdf.numPages){H([]);G(n);M('PDF page '+n)}else M('Page outside this book.');return}
