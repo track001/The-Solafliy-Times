@@ -16,7 +16,7 @@ export const TOPICS={
  Learning:{label:'Learning',color:'#83b58b',icon:'book'},
  'Career Opportunities':{label:'Career',color:'#d59a72',icon:'briefcase'},
  'The Human Element':{label:'The Human Element',short:'Human Element',color:'#cf9290',icon:'heart'},
- 'Restaurants of the Week':{label:'Restaurants of the Week',short:'Restaurants',color:'#cf9290',icon:'restaurant'},
+ 'Restaurants of the Week':{label:'Cooking & Dining',short:'Dining',color:'#cf9290',icon:'restaurant'},
  Weather:{label:'Weather',color:'#a9c9ee',icon:'weather'},
  'Flight Tracker':{label:'Flight Tracker',color:'#a9c9ee',icon:'plane'},
  'Technical Overview':{label:'Technical Overview',short:'Tech Overview',color:'#a9c9ee',icon:'chip'}

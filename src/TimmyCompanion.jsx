@@ -1,5 +1,6 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
+import {subscribeAccount,getAccountSnapshot,canEditListeningPicks} from './accountStorage.js';
 import {TIMMY_ACTIONS,timmyTargets,clampTimmy,timmyTravelDuration,timmyFacing,timmyGait,timmyReadFocus,timmyReadingSpot,timmyLook,timmySpeechOffset,TIMMY_GREETING,TIMMY_CELEBRATION} from './timmyCompanion.js';
 import './timmyCompanion.css';
 
@@ -8,10 +9,10 @@ import './timmyCompanion.css';
 function TimmyQuilt({waking}){
  const svgRef=React.useRef(null);
  const folded="M82 21 C85 19 89 20 91 24 C94 26 95 31 94 34 C94 39 89 42 85 41 C82 42 78 40 78 38 C76 34 78 30 79 27 C79 24 80 22 82 21 C82 21 82 21 82 21 Z";
- const drape="M4 12 C15 4 28 3 40 9 C51 15 65 2 79 10 C90 16 94 27 91 36 C84 43 73 39 63 43 C48 37 41 46 29 40 C18 43 5 36 3 28 C1 22 2 17 4 12 Z";
+ const drape="M2 15 C9 11 21 11 34 10 C43 5 62 5 73 10 C85 11 94 12 96 17 C97 25 97 37 95 43 C80 45 68 44 52 44 C36 44 20 45 3 43 C1 38 1 22 2 15 Z";
  const toss="M24 9 C40 0 47 12 56 15 C69 25 71 4 83 13 C93 19 98 26 94 34 C90 42 81 42 73 38 C65 45 53 37 45 37 C34 33 22 35 22 26 C20 20 22 13 24 9 Z";
- const breath="M4 12 C15 2 28 1 40 7 C51 12 65 0 79 9 C90 15 94 27 91 36 C84 43 73 39 63 43 C48 37 41 46 29 40 C18 43 5 36 3 28 C1 22 2 17 4 12 Z";
- const hemFull="M5 13 C17 5 29 5 40 10 C54 15 66 4 79 11 C85 14 88 19 90 24";
+ const breath="M2 15 C9 11 21 11 34 9 C43 4 62 4 73 9 C85 11 94 12 96 17 C97 25 97 37 95 43 C80 45 68 44 52 44 C36 44 20 45 3 43 C1 38 1 22 2 15 Z";
+ const hemFull="M3 16 C14 11 24 12 34 11 C45 6 62 6 73 11 C85 12 93 13 95 17";
  const hemFold="M82 22 C85 20 88 22 90 24 C92 26 93 28 93 30 C94 31 94 32 94 33";
  const hemToss="M25 11 C39 3 46 13 56 17 C67 24 73 7 83 14 C89 18 94 22 95 28";
  const blend=(a,b,t)=>{const nums=b.match(/-?\d+(?:\.\d+)?/g).map(Number);let i=0;return a.replace(/-?\d+(?:\.\d+)?/g,n=>String(Math.round((Number(n)+(nums[i++]-Number(n))*t)*100)/100))};
@@ -29,8 +30,8 @@ function TimmyQuilt({waking}){
  },[waking]);
  return <svg ref={svgRef} className="timmy-blanket" viewBox="0 0 98 48" aria-hidden="true">
  <defs><linearGradient id="timmy-cloth-tone" x1="0" x2=".2" y1="0" y2="1"><stop stopColor="#c9e0cd"/><stop offset=".43" stopColor="#92b6a2"/><stop offset="1" stopColor="#527f77"/></linearGradient><clipPath id="timmy-cloth-clip"><path className="timmy-quilt-clip-path" d={waking?drape:folded}/></clipPath></defs>
- <path className="timmy-quilt-silhouette" d={waking?drape:folded} fill="#9baca0" stroke="#536d60" strokeWidth="1.2" strokeLinejoin="round"/>
- <g clipPath="url(#timmy-cloth-clip)"><path d="M17 7 Q32 18 20 40 M40 9 Q51 23 37 43 M62 7 Q70 21 56 43 M82 10 Q88 26 76 43" fill="none" stroke="#456e65" strokeWidth="6" opacity=".18"/><path d="M20 8 Q34 19 23 38 M43 10 Q54 23 40 42 M65 8 Q73 20 59 42 M84 11 Q91 25 79 41" fill="none" stroke="#c2cbb9" strokeWidth="2" opacity=".20"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#637e70" strokeWidth=".9" strokeDasharray="2 3" opacity=".35"/></g>
+ <path className="timmy-quilt-silhouette" d={waking?drape:folded} fill="url(#timmy-cloth-tone)" stroke="#536d60" strokeWidth="1.2" strokeLinejoin="round"/>
+ <g clipPath="url(#timmy-cloth-clip)"><path d="M17 11 Q21 25 17 44 M34 10 Q40 28 36 44 M73 10 Q68 27 72 44 M88 12 Q86 29 88 44" fill="none" stroke="#456e65" strokeWidth="6" opacity=".18"/><path d="M20 12 Q23 25 20 42 M37 11 Q43 27 40 43 M70 11 Q65 27 69 43 M90 12 Q88 27 90 43" fill="none" stroke="#c2cbb9" strokeWidth="2" opacity=".20"/><path d="M3 26 Q22 20 42 28 T94 26 M5 35 Q22 29 43 37 T94 35" fill="none" stroke="#637e70" strokeWidth=".9" strokeDasharray="2 3" opacity=".35"/></g>
  <path className="timmy-quilt-hem" d={waking?hemFull:hemFold} fill="none" stroke="#dcead4" strokeWidth="3.5" strokeLinecap="round"/>
  </svg>
 }
@@ -80,6 +81,7 @@ function TimmyFigure(){
 }
 
 export default function TimmyCompanion({celebration}){
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot),[nameOwner,setNameOwner]=React.useState(null);React.useEffect(()=>{let active=true;setNameOwner(null);if(auth.state==='signed-in'&&!auth.diningOnly)canEditListeningPicks().then(ok=>{if(active&&ok===true)setNameOwner(auth.user.id)}).catch(()=>{});return()=>{active=false}},[auth.state,auth.user?.id,auth.diningOnly]);const allowName=!!auth.user?.id&&nameOwner===auth.user.id;const privateSpeech=value=>allowName?value:String(value||'').replace(/,\s*Cameron\b/g,'').replace(/\bwith Cameron\b/g,'with you').replace(/\bHi Cameron\b/g,'Hi there').replace(/\bCameron\b/g,'friend');
  const anchor=React.useRef(null),stage=React.useRef(null),controller=React.useRef(null);
  const [paused,setPaused]=React.useState(false);
  const [speech,setSpeech]=React.useState(true);
@@ -341,9 +343,9 @@ export default function TimmyCompanion({celebration}){
   else publish({...actor.current,message:TIMMY_CELEBRATION.message,action:'idle',duration:0});
  },[celebration]);
  return <div className="timmy-companion" ref={anchor} aria-label="Soup Timmy, Speedcubing companion">
-  <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':speech?(utterance||'Keeping you company.'):'Speech muted'}</small></div>
+  <div className="timmy-caption"><div className="timmy-copy"><strong>Soup Timmy</strong><small>{paused?'Taking a soup break.':speech?(privateSpeech(utterance)||'Keeping you company.'):'Speech muted'}</small></div>
   <button type="button" className="timmy-pause timmy-speech-toggle" aria-pressed={!speech} aria-label={speech?'Mute Soup Timmy speech':'Unmute Soup Timmy speech'} onClick={()=>{setSpeech(v=>!v);setUtterance('');clearTimeout(speechTimer.current)}}>{speech?'Voice':'Muted'}</button>{!reduced&&<button type="button" className="timmy-pause" aria-pressed={paused} aria-label={paused?'Resume Soup Timmy':'Pause Soup Timmy'} onClick={()=>setPaused(p=>!p)}>{paused?'▶':'Ⅱ'}</button>}</div>
   {(paused||reduced)&&<div className="timmy-stage" data-action="idle"><TimmyFigure/></div>}
-  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} data-speech-vertical={pose.y>metrics().height-135?'up':'level'} data-speech-side={pose.x+metrics().size+152<metrics().width?'right':'left'} style={{'--timmy-bubble-space':Math.max(70,pose.x+metrics().size+152<metrics().width?metrics().width-pose.x-metrics().size*.73-8:pose.x+metrics().size*.26-8)+'px','--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}>{['sleep','wake'].includes(pose.action)&&<div className="timmy-bed"><i/><b/></div>}<div className="timmy-facing" onPointerDown={e=>{if(e.button!==0||!controller.current)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);controller.current.startDrag(e)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))controller.current?.drag(e)}} onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)){e.currentTarget.releasePointerCapture(e.pointerId);controller.current?.endDrag()}}} onPointerCancel={()=>controller.current?.endDrag()} onLostPointerCapture={()=>controller.current?.endDrag()}><TimmyFigure/></div>{['sleep','wake'].includes(pose.action)&&<TimmyQuilt waking={pose.action==='wake'}/>}{pose.action==='sleep'&&<span className="timmy-sleep-zs"><i>z</i><i>z</i><i>z</i></span>}{speech&&pose.action!=='sleep'&&(pose.action==='wake'||utterance)&&<span className="timmy-speech">{pose.action==='wake'?'*yawn*':utterance}</span>}</div></div>,document.body)}
+  {active&&createPortal(<div className="timmy-roaming-layer" aria-hidden="true"><div ref={stage} className="timmy-stage timmy-roamer" data-action={pose.action} data-focus-kind={pose.focusKind} data-reading-x={pose.readingX} data-reading-y={pose.readingY} data-speech-placement={pose.y<170?'below':'above'} data-speech-vertical={pose.y>metrics().height-135?'up':'level'} data-speech-side={pose.x+metrics().size+152<metrics().width?'right':'left'} style={{'--timmy-bubble-space':Math.max(70,pose.x+metrics().size+152<metrics().width?metrics().width-pose.x-metrics().size*.73-8:pose.x+metrics().size*.26-8)+'px','--timmy-x':pose.x+'px','--timmy-y':pose.y+'px','--timmy-duration':pose.duration+'ms','--timmy-face':pose.face,'--timmy-gaze-x':(pose.gazeX||0)+'px','--timmy-gaze-y':(pose.gazeY||0)+'px','--speech-offset':timmySpeechOffset(pose,metrics().width,metrics().size)+'px'}}>{['sleep','wake'].includes(pose.action)&&<div className="timmy-bed"><i/><b/></div>}<div className="timmy-facing" onPointerDown={e=>{if(e.button!==0||!controller.current)return;e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);controller.current.startDrag(e)}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))controller.current?.drag(e)}} onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)){e.currentTarget.releasePointerCapture(e.pointerId);controller.current?.endDrag()}}} onPointerCancel={()=>controller.current?.endDrag()} onLostPointerCapture={()=>controller.current?.endDrag()}><TimmyFigure/></div>{['sleep','wake'].includes(pose.action)&&<TimmyQuilt waking={pose.action==='wake'}/>}{pose.action==='sleep'&&<span className="timmy-sleep-zs"><i>z</i><i>z</i><i>z</i></span>}{speech&&pose.action!=='sleep'&&(pose.action==='wake'||utterance)&&<span className="timmy-speech">{pose.action==='wake'?'*yawn*':privateSpeech(utterance)}</span>}</div></div>,document.body)}
  </div>;
 }
