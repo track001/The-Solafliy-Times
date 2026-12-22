@@ -556,3 +556,20 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .circuit-fact>div{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#ffec9b;font-size:13px}
 .circuit-fact p{font-size:14px;line-height:1.5;margin:5px 0}
 .edition-app .circuit-fact button{background:transparent;color:#ffec9b;border:0;font-size:22px;min-width:44px;min-height:44px;padding:0}
+
+/* Place the companion beside both controls, rather than dangling below a button. */
+.edition-app .compact-masthead {margin-top:2px;margin-bottom:8px;padding:4px 0 8px;gap:8px 12px}
+.edition-app .compact-masthead .masthead-left {display:grid;grid-template-columns:minmax(0,350px) 78px;grid-template-rows:auto auto;align-items:center;gap:4px 8px;width:100%;max-width:436px}
+.edition-app .compact-masthead .masthead-left:not(:has(.briefing-companion)) {grid-template-columns:minmax(0,350px);max-width:350px}
+.edition-app .compact-masthead .masthead-primary-nav {grid-column:1;grid-row:1;width:100%}
+.edition-app .compact-masthead .masthead-account-row {display:contents}
+.edition-app .compact-masthead .masthead-account {grid-column:1;grid-row:2;align-items:center;justify-content:space-between;flex-wrap:nowrap;width:100%;gap:6px}
+.edition-app .compact-masthead .masthead-email {flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.edition-app .compact-masthead .masthead-account > button {flex:none;white-space:nowrap}
+.edition-app .compact-masthead .masthead-companion-row {grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:center;min-width:0;width:78px;max-width:100%;height:auto}
+.edition-app .compact-masthead .masthead-primary-nav button {min-height:46px;padding-block:9px}
+.edition-app .compact-masthead .masthead-account > .google-signin-button {margin-right:auto}
+.edition-app .compact-masthead .masthead-appearance-button {transition:background .18s,border-color .18s,box-shadow .18s,color .18s}
+.edition-app .compact-masthead .masthead-appearance-button:is(:hover,:focus-visible,[aria-expanded=true]) {background:#e7bc6933;border-color:#e7bc69;color:#ffecbf;box-shadow:0 0 11px #e7bc6955}
+@media(max-width:719px){.edition-app .compact-masthead .masthead-left {max-width:none;grid-template-columns:minmax(0,1fr) 64px;gap:3px 5px}.edition-app .compact-masthead .masthead-left:not(:has(.briefing-companion)){max-width:none;grid-template-columns:minmax(0,1fr)}.edition-app .compact-masthead .masthead-companion-row{width:64px}.edition-app .compact-masthead .masthead-primary-nav button {padding:8px 5px;min-height:44px}.edition-app .compact-masthead .masthead-account > button:not(.google-signin-button){min-height:44px}}
+@media(prefers-reduced-motion:reduce){.edition-app .compact-masthead .masthead-appearance-button{transition:none}}
