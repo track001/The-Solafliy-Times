@@ -293,8 +293,8 @@ function check(){if(session&&(snapshot.state==='unavailable'||expiry(session.acc
 window.addEventListener('focus',check);window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
 
 // Arcade RPCs use the existing verified session; no email or user ID is published.
-export const loadArcadeLeaderboard=()=>request('/rest/v1/rpc/solafliy_arcade_leaderboard','POST',{});
-export const submitArcadeScore=(alias,run)=>request('/rest/v1/rpc/solafliy_arcade_save','POST',{p_alias:alias,p_score:run.score,p_apples:run.apples,p_boss_defeated:run.bossDefeated});
+export const loadArcadeLeaderboard=()=>request('/rest/v1/rpc/solafliy_arcade_leaderboard_v2','POST',{});
+export const submitArcadeScore=(alias,run,mode='alias')=>request('/rest/v1/rpc/solafliy_arcade_save_v2','POST',{p_mode:mode,p_alias:alias,p_score:run.score,p_apples:run.apples,p_boss_defeated:run.bossDefeated});
 export const removeArcadeScore=()=>request('/rest/v1/rpc/solafliy_arcade_remove','POST',{});
 
 // Signed-in commercial flight telemetry; the edge function verifies ownership and the scheduled window.
