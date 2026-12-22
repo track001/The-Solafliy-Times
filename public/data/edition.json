@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T15:56:49.268650+00:00",
+  "updated": "2026-12-22T16:04:00.999903+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "ChessBase for Mac: Why it took so long",
+        "url": "https://en.chessbase.com/post/chessbase-for-mac-why-it-took-so-long",
+        "source": "ChessBase",
+        "date": "Tue, 22 Dec 2026 17:00:00 GMT",
+        "lane": "",
+        "description": "For years, Mac users had been asking for a native version of ChessBase. Now it is finally here. But how do you adapt a program with roughly one million lines of code to a different operating system? In an interview with IM Grayson Rorrer for American Chess Magazine, ChessBase developer Jeroen van den Belt talks about the technical challenges, the benefits and pitfalls of AI, and why he deliberately left out some of the features of the Windows version.",
+        "summary": "For years, Mac users had been asking for a native version of ChessBase. Now it is finally here. But how do you adapt a program…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Review: Practical Tips for the Tournament Player Vol. 1 by GM Ján Markoš",
         "url": "https://en.chessbase.com/post/review-practical-tips-for-the-tournament-player-vol-1-by-gm-jn-marko",
@@ -2213,10 +2226,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T15:56:50.242922+00:00",
+    "updated": "2026-12-22T16:04:02.216761+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T15:56:19.662155+00:00",
+  "chessNewsUpdated": "2026-12-22T16:03:33.459564+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
