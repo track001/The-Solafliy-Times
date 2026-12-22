@@ -1,6 +1,7 @@
-.star-entry{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.listening-now .star-entry button{font-size:13px;border-radius:16px;color:#f5e9a1;background:#182336;border:1px solid #dace844d;padding:5px 11px}
-.star-entry button span{color:#fcf591;font-size:17px;text-shadow:0 0 7px #f2ea6e}
+.listening-now .star-entry{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin:2px 0}
+.listening-now .star-entry button[aria-label="Ichiko Aoba"]{display:inline-flex;width:auto;min-height:28px;gap:5px;padding:2px 7px;border:1px solid transparent;border-radius:14px;background:transparent;color:#ded4ae;font:500 11px/1.35 system-ui;letter-spacing:.025em;box-shadow:none}
+.listening-now .star-entry button[aria-label="Ichiko Aoba"]:is(:hover,:focus-visible,[aria-expanded=true]){color:#fff1af;border-color:#f4dc803d;background:#fee1a009;box-shadow:0 0 10px #f6e99817}
+.star-entry button span{color:#f5e697;font-size:14px;text-shadow:0 0 6px #f2ea6e80}
 .aoba-card{position:fixed;z-index:1600;right:12px;bottom:66px;width:min(334px,calc(100vw - 24px));max-height:calc(100dvh - 86px);overflow:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:13px;border-radius:20px;background:linear-gradient(160deg,#202a3cf7,#111b2bf7);backdrop-filter:blur(16px);border:1px solid #dfd28a69;color:#f0f3ec;font:14px/1.45 system-ui;box-shadow:0 8px 35px #0006}
 .aoba-card header,.aoba-row,.aoba-card label{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}
 .aoba-card header{position:static;color:#f8efb2;font:17px Georgia,serif;background:none;padding:0;margin:0}
@@ -34,4 +35,15 @@ body.aoba-window iframe{height:auto;aspect-ratio:16/9}
  @keyframes float-print{0%,100%{transform:translate(-2px,2px) rotate(-1deg)}50%{transform:translate(3px,-3px) rotate(1.6deg)}}
  @keyframes plankton-rise{0%,100%{opacity:0}40%{opacity:.7}100%{translate:4px -17px}}
  @keyframes wave-roll{from{translate:-32px 1px}to{translate:35px -1px}}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .aoba-print .aoba-spark{animation:aoba-sheen var(--spark) ease-in-out var(--delay) infinite}
+ .aoba-print .aoba-arc{transform-origin:221px 148px;animation:aoba-arc 13s ease-in-out infinite alternate}
+ @keyframes aoba-arc{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+ .aoba-print .aoba-script{animation:aoba-sway var(--sway) ease-in-out var(--delay) infinite alternate}
+ .aoba-print .aoba-bob{animation:aoba-bob var(--sway) ease-in-out var(--delay) infinite alternate}
+ @keyframes aoba-sheen{0%,100%{opacity:.73}37%{opacity:.96}48%{opacity:1;filter:brightness(1.28) drop-shadow(0 0 1.2px #fff288)}62%{opacity:.86;filter:none}}
+ @keyframes aoba-sway{from{transform:translate(-1px,0)}to{transform:translate(1px,var(--lean))}}
+ @keyframes aoba-bob{from{transform:translate(-5px,-1px)}to{transform:translate(5px,-6px)}}
 }
