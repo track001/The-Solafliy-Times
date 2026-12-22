@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T10:18:04.329794+00:00",
+  "updated": "2026-12-22T10:27:27.423180+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -668,6 +668,24 @@
     ],
     "Quantitative Finance": [
       {
+        "title": "Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals",
+        "url": "https://arxiv.org/abs/2612.34649",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-22T00:00:00-05:00",
+        "lane": "",
+        "category": "Quantitative Finance",
+        "summary": "Using 7.36 million trades in yen, euro, and gold perpetuals that share one reference architecture on one venue, we compare execution prices with…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Research design",
+          "evidence": "Using 7.36 million trades in yen, euro, and gold perpetuals that share one reference architecture on one venue, we compare execution prices with…",
+          "context": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
+          "question": "What data would you keep untouched until the final test?"
+        }
+      },
+      {
         "title": "The Verified Limit Order Book: Formal Proofs, New-Zero Extraction Tax, and Asynchronous Shells for Market Simulation",
         "url": "https://arxiv.org/abs/2612.29770",
         "source": "arXiv · Preprint",
@@ -683,24 +701,6 @@
           "evidence": "On a full-depth AAPL trace of 5.58 million messages, the extracted tree engine produced bit-for-bit identical books and used 0.98 times the CPU…",
           "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
           "question": "How would you model an order that is only partially filled?"
-        }
-      },
-      {
-        "title": "KTD-FIN: A Memory-Controlled Benchmark for LLM Trading Agents on Stock Markets",
-        "url": "https://arxiv.org/abs/2605.28359",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-18T00:00:00-05:00",
-        "lane": "",
-        "category": "Quantitative Finance",
-        "summary": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Research design",
-          "evidence": "Evaluating whether large language model (LLM) agents can profit in capital markets is increasingly framed as end-to-end trading: place an agent in a…",
-          "context": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
-          "question": "What data would you keep untouched until the final test?"
         }
       },
       {
@@ -766,55 +766,37 @@
     ],
     "Digital Signal Processing": [
       {
-        "title": "On early warning for epileptic seizures via patient-specific parsimonious implicit piece-wise polynomial normality characterization of single EEG channels",
-        "url": "https://arxiv.org/abs/2612.29488",
+        "title": "Precoded Modulo Sampling",
+        "url": "https://arxiv.org/abs/2612.31731",
         "source": "arXiv · Preprint",
-        "date": "2026-12-21T00:00:00-05:00",
+        "date": "2026-12-22T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "An appealing feature of the proposed solution lies in the fact that personalized initial setting of the algorithm can be computed based only…",
+        "summary": "The recovery uses only the modulo measurements taken at the same sampling instant and does not assume any additional signal structure, such as…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Sampling and conversion",
+          "evidence": "The recovery uses only the modulo measurements taken at the same sampling instant and does not assume any additional signal structure, such as…",
+          "context": "Signals above half the sample rate can fold into the measured band. Conversion noise and analog filtering matter before the digital processing begins.",
+          "question": "What would an anti-alias filter need to reject?"
+        }
+      },
+      {
+        "title": "mmGhost: Geometry-Guided Statistical Inference for Ghost Suppression and Reflector Mapping via Collaborative mmWave Radar",
+        "url": "https://arxiv.org/abs/2612.32015",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-22T00:00:00-05:00",
+        "lane": "Research",
+        "category": "Digital Signal Processing",
+        "summary": "Experiments at two indoor sites illustrate cleaner target trajectories after cross-view association and the utility of collaboration in exploiting incomplete multipath observations: in…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "evidence": "An appealing feature of the proposed solution lies in the fact that personalized initial setting of the algorithm can be computed based only…",
-          "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
-          "question": "What assumption about timing or phase is most important here?"
-        }
-      },
-      {
-        "title": "Queueing-Physics Aided Wavelet Denoising of Wireless Network Traffic Under Class-A Interference",
-        "url": "https://arxiv.org/abs/2612.29839",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-21T00:00:00-05:00",
-        "lane": "Research",
-        "category": "Digital Signal Processing",
-        "summary": "In this letter, we derive a tractable expression for this MAD under Class-A interference for 1) sparse interference, where it lies up to…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Filter design",
-          "evidence": "In this letter, we derive a tractable expression for this MAD under Class-A interference for 1) sparse interference, where it lies up to…",
-          "context": "Compare attenuation, phase response, latency, and arithmetic cost before deciding which filter is suitable for real-time use.",
-          "question": "Would you trade a sharper transition band for more delay?"
-        }
-      },
-      {
-        "title": "Implementing FM De-modulators with DSP",
-        "url": "https://www.dsprelated.com/showarticle/1824.php",
-        "source": "DSPRelated",
-        "date": "2026-12-19T18:27:25+00:00",
-        "lane": "Applied DSP",
-        "summary": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
-        "category": "Digital Signal Processing",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Signals and systems",
-          "evidence": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
+          "evidence": "Experiments at two indoor sites illustrate cleaner target trajectories after cross-view association and the utility of collaboration in exploiting incomplete multipath observations: in…",
           "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
           "question": "What assumption about timing or phase is most important here?"
         }
@@ -863,77 +845,56 @@
           "takeaway": "Sampling at a finite rate makes some continuous-time frequencies indistinguishable. An analog anti-alias filter reduces unwanted energy before the ADC.",
           "question": "If an ADC samples at 10 kHz, where does a 7 kHz tone appear?"
         }
+      },
+      {
+        "title": "The Butterworth filter tradeoff",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.butter.html",
+        "source": "SciPy",
+        "category": "Digital Signal Processing",
+        "lane": "Applied DSP",
+        "summary": "A Butterworth design has a maximally flat passband. Increasing order steepens its transition, but numerical stability and implementation cost also matter.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Filter design",
+          "takeaway": "A Butterworth design has a maximally flat passband. Increasing order steepens its transition, but numerical stability and implementation cost also matter.",
+          "question": "Compare the frequency response of a second-order and sixth-order low-pass filter."
+        }
       }
     ],
     "Electrical Engineering": [
       {
-        "title": "Energy--reliability tradeoffs at the limits of CMOS voltage scaling",
-        "url": "https://arxiv.org/abs/2612.29625",
+        "title": "Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack",
+        "url": "https://arxiv.org/abs/2612.32492",
         "source": "arXiv · Preprint",
-        "date": "2026-12-21T00:00:00-05:00",
+        "date": "2026-12-22T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "Our analysis shows that a CMOS multiply-accumulate circuit could operate efficiently at voltages as low as $\\sim 120$\\, mV, using $\\sim 40\\times$ less…",
+        "summary": "We propose Verti-Channel (VC) HBM, which realizes each HBM4 channel as a vertical column with a local TSV array above its CU.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Hardware tradeoffs",
-          "evidence": "Our analysis shows that a CMOS multiply-accumulate circuit could operate efficiently at voltages as low as $\\sim 120$\\, mV, using $\\sim 40\\times$ less…",
-          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
-        }
-      },
-      {
-        "title": "DAxSyn: Dependable Approximate Circuit Synthesis by Circuits and Input Co-Evolution",
-        "url": "https://arxiv.org/abs/2612.29771",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-21T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "We further release a WCE-bound approximate computing library of 3076 approximate circuits across 16 different types of functional units.",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Analog and mixed signal",
-          "evidence": "We further release a WCE-bound approximate computing library of 3076 approximate circuits across 16 different types of functional units.",
-          "context": "Noise, bandwidth, linearity, and input range all influence how much useful information reaches the digital system.",
-          "question": "Which nonideality would be most visible on an oscilloscope?"
-        }
-      },
-      {
-        "title": "Mikroe Adds Integrated Firmware Trace Tool to NECTO Studio",
-        "url": "https://www.embedded.com/mikroe-adds-integrated-firmware-trace-tool-to-necto-studio/",
-        "source": "Embedded",
-        "date": "2026-12-15T14:00:00+00:00",
-        "lane": "",
-        "summary": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
-        "category": "Electrical Engineering",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
           "concept": "Embedded systems",
-          "evidence": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
+          "evidence": "We propose Verti-Channel (VC) HBM, which realizes each HBM4 channel as a vertical column with a local TSV array above its CU.",
           "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
           "question": "Which interrupt or interface could become the bottleneck?"
         }
       },
       {
-        "title": "How Memory Protection Units Work and Where They Fall Short",
-        "url": "https://www.embedded.com/how-memory-protection-units-work-and-where-they-fall-short/",
-        "source": "Embedded",
-        "date": "2026-12-16T19:30:18+00:00",
+        "title": "Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs",
+        "url": "https://arxiv.org/abs/2612.32631",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-22T00:00:00-05:00",
         "lane": "",
-        "summary": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
         "category": "Electrical Engineering",
+        "summary": "STEP outperforms vendor compilers by 2.1x, 1.4x, and 1.3x geomean, exceeds NKI-ported academic baselines by 1.2x to 2.5x, and on full-model Qwen-8B serving…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
-          "kind": "article",
+          "kind": "preprint",
           "concept": "Hardware tradeoffs",
-          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
+          "evidence": "STEP outperforms vendor compilers by 2.1x, 1.4x, and 1.3x geomean, exceeds NKI-ported academic baselines by 1.2x to 2.5x, and on full-model Qwen-8B serving…",
           "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
           "question": "What measurement would distinguish a design limit from a layout problem?"
         }
@@ -966,6 +927,36 @@
           "concept": "Mixed signal",
           "takeaway": "The smallest ideal quantization step depends on input range and bit depth. Higher resolution cannot compensate for excess analog noise or an overdriven input.",
           "question": "What voltage is one LSB for a 12-bit converter with a 4.096 V range?"
+        }
+      },
+      {
+        "title": "The analog front end before digital processing",
+        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
+        "source": "Analog Devices",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Data acquisition",
+          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
+          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
+        }
+      },
+      {
+        "title": "Reading an FPGA timing path",
+        "url": "https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Timing-Path-Details",
+        "source": "AMD Vivado documentation",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Timing closure",
+          "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
+          "question": "How could inserting a pipeline stage improve setup timing?"
         }
       }
     ],
@@ -2203,10 +2194,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T10:18:05.046620+00:00",
+    "updated": "2026-12-22T10:27:28.197401+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T10:17:33.558726+00:00",
+  "chessNewsUpdated": "2026-12-22T10:27:00.805233+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
