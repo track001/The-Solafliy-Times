@@ -47,3 +47,49 @@ body.aoba-window iframe{height:auto;aspect-ratio:16/9}
  @keyframes aoba-sway{from{transform:translate(-1px,0)}to{transform:translate(1px,var(--lean))}}
  @keyframes aoba-bob{from{transform:translate(-5px,-1px)}to{transform:translate(5px,-6px)}}
 }
+
+/* Moonlit listening miniature */
+.aoba-card,body.aoba-window{--ink:#f6e7c6;--lagoon:#a8dbd1;background:radial-gradient(ellipse at 66% 25%,#244451,#131f30 57%,#101726);color:var(--ink)}
+.aoba-card{width:min(286px,calc(100vw - 20px));right:10px;bottom:62px;gap:5px;padding:11px 14px 12px;border:1px solid #fce9ad38;border-radius:23px;box-shadow:0 16px 40px #070e1885,0 0 24px #90daca10;font:12px/1.38 system-ui;scrollbar-width:thin;overscroll-behavior:contain}
+body.aoba-window{min-height:100dvh;display:grid;align-items:center}
+body.aoba-window .aoba-card{width:min(100%,316px);background:none;padding:12px 16px;border-radius:0}
+.aoba-card header{display:flex;gap:5px;flex-wrap:nowrap;font-size:15px;color:var(--ink);box-shadow:none;border:none;min-height:0}
+.aoba-card header strong{font:400 15px Georgia,serif;letter-spacing:.08em;margin-right:auto}
+.aoba-card header strong span{font:italic 12px Georgia,serif;color:#e1cead;letter-spacing:.01em}
+.aoba-card button,.aoba-card .aoba-pop,.aoba-card a{padding:3px 5px;background:none;border:0;box-shadow:none;margin:0;min-height:26px;color:var(--lagoon);font:500 12px system-ui;cursor:pointer;text-decoration:none}
+.aoba-card header button:last-child{font-size:19px;color:var(--ink)}
+.aoba-card button:hover,.aoba-card a:hover{color:#fff3c4;text-shadow:0 0 8px #ffd28560}
+.aoba-card :focus-visible{outline:1px solid #ffe9bc;outline-offset:2px}
+.aoba-card .whale-scene{display:block;width:100%;padding:0;line-height:0}
+.aoba-card .aoba-print{height:clamp(114px,21dvh,147px);width:100%;background:transparent}
+body.aoba-window .aoba-print{height:clamp(112px,37dvh,155px)}
+.aoba-card .aoba-note{max-width:28ch;margin:0 auto 5px;text-align:center;font:italic 14px/1.4 Georgia,serif;color:#f4e3c5;text-wrap:balance}
+.aoba-card .whale-letter{text-align:center}
+.aoba-card .whale-letter button{font:italic 13px Georgia,serif;color:#edd095}
+.aoba-card .aoba-row{gap:4px;min-height:27px}
+.aoba-card .aoba-row:has(span){border-top:1px solid #c4d5da22;padding-top:6px}
+.aoba-card .aoba-row span{font:15px Georgia,serif;overflow-wrap:anywhere}
+.aoba-card .aoba-row label{cursor:pointer;font-size:12px;color:#c8e0dc;padding:5px}
+.aoba-card iframe,body.aoba-window iframe{height:200px;min-height:200px;border-radius:14px}
+.aoba-card:has(iframe) .aoba-print{height:102px}
+.whale-mist{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .moon-whale{transform-origin:220px 166px;animation:aoba-swim 11.6s ease-in-out infinite}
+ .whale-breath{transform-origin:225px 172px;animation:aoba-breathe 5.8s ease-in-out infinite}
+ .near-fin{transform-origin:203px 171px;animation:aoba-paddle 5.8s ease-in-out infinite}
+ .far-fin{transform-origin:211px 163px;animation:aoba-paddle 5.8s ease-in-out -2s infinite reverse}
+ .whale-eye{transform-origin:180px 165px;animation:aoba-blink 9s infinite}
+ .whale-mist{animation:aoba-spray 11.6s ease-out infinite}
+ @keyframes aoba-swim{
+  0%,100%{transform:translate(5px,1px) rotate(1deg)}
+  22%{transform:translate(-2px,-4px) rotate(4deg)}
+  47%{transform:translate(-9px,-8px) rotate(1deg)}
+  71%{transform:translate(-3px,5px) rotate(-6deg)}
+  88%{transform:translate(4px,6px) rotate(-2deg)}
+ }
+ @keyframes aoba-paddle{0%,100%{transform:rotate(-14deg)}45%{transform:rotate(19deg) scaleY(.9)}}
+ @keyframes aoba-breathe{0%,100%{transform:scaleY(.98)}48%{transform:scaleY(1.06)}}
+ @keyframes aoba-blink{0%,67%,71%,100%{transform:scaleY(1)}69%{transform:scaleY(.06)}}
+ @keyframes aoba-spray{0%,39%,62%,100%{opacity:0}40%{opacity:.8;transform:translate(0,0)}49%{opacity:.9;transform:translate(var(--spray),-14px)}61%{transform:translate(calc(1.6 * var(--spray)),-6px);opacity:0}}
+}
+@media(max-width:350px){.aoba-card header strong span{display:none}}

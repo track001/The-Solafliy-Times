@@ -42,6 +42,15 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
                     writes.append(req.post_data_json)
                     grocery.update(req.post_data_json)
                 route.fulfill(json=[grocery] if signed_in else [],headers=headers)
+            elif "/rest/v1/paper_listening_" in req.url:
+                assert signed_in
+                if "paper_listening_art" in req.url:
+                    data=[{"print_webp":"UklGRg=="}]
+                elif "paper_listening_pair_note" in req.url:
+                    data=[{"note":"Shared example"}]
+                else:
+                    data=[{"note":"Recipient example"}] if width==1440 else []
+                route.fulfill(json=data,headers=headers)
             elif "/rest/v1/newspaper_shared_recipes" in req.url:
                 requests.append(req.url)
                 route.fulfill(json=recipes if signed_in else [],headers=headers)
@@ -62,6 +71,33 @@ def check_shared_recipes(browser, url, width, site, navigate, check_width):
             page.locator("main[data-topic]").wait_for()
             if signed_in:
                 expect(page.get_by_text(user["email"],exact=False).first).to_be_visible()
+            if site=="solafliy":
+                rotation=page.locator(".listening-now")
+                rotation.locator(".listening-toggle").click()
+                star=rotation.get_by_role("button", name="Ichiko Aoba",exact=True)
+                if signed_in:
+                    star.click()
+                    card=page.locator(".aoba-card")
+                    expect(card.locator(".moon-whale")).to_be_visible()
+                    expect(card.locator(".aoba-note")).to_have_text("Shared example")
+                    expect(card.locator(".whale-letter")).to_have_count(1 if width==1440 else 0)
+                    expect(card.locator("iframe")).to_have_count(0)
+                    assert card.bounding_box()["width"]<=290
+                    card.locator(".whale-scene").click()
+                    expect(card.locator(".moon-whale")).to_have_count(0)
+                    card.locator(".whale-scene").click()
+                    with page.expect_popup() as popup:
+                        card.locator(".aoba-pop").click()
+                    child=popup.value
+                    expect(child.locator(".moon-whale")).to_be_visible()
+                    child.locator(".aoba-pop").click()
+                    expect(card.locator(".moon-whale")).to_be_visible()
+                    card.get_by_role("button",name="Close Listening Card").click()
+                    expect(card).to_have_count(0)
+                else:
+                    expect(star).to_have_count(0)
+                rotation.locator(".listening-toggle").click()
+                print(f"PASS {width}px listening miniature, {signed_in=}",flush=True)
             navigate(page,"Restaurants of the Week")
             pick=page.locator(".michelin-card")
             expect(pick).to_be_visible()

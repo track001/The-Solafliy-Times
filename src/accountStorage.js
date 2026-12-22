@@ -453,12 +453,13 @@ export async function loadListeningCard(){
  const generation=epoch
  const token=snapshot.user?(await ensureSession())?.access_token:limited()?.access_token
  if(!token)throw Error('Sign in first')
- const [art,notes]=await Promise.all([
+ const [art,notes,pairNotes]=await Promise.all([
    raw('/rest/v1/paper_listening_art?select=print_webp&id=eq.1','GET',undefined,token),
-   raw('/rest/v1/paper_listening_note?select=note&id=eq.1','GET',undefined,token).catch(()=>[])
+   raw('/rest/v1/paper_listening_note?select=note&id=eq.1','GET',undefined,token).catch(()=>[]),
+   raw('/rest/v1/paper_listening_pair_note?select=note&id=eq.1','GET',undefined,token).catch(()=>[])
  ])
  if(generation!==epoch||!helpUser())throw Error('Session changed')
- return {print_webp:art?.[0]?.print_webp,note:notes?.[0]?.note}
+ return {print_webp:art?.[0]?.print_webp,note:notes?.[0]?.note,pairNote:pairNotes?.[0]?.note}
 }
 
 // The server limits this singleton to the two verified household Google sessions.
