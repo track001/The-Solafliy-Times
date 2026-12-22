@@ -37,3 +37,23 @@ class Perspectives(unittest.TestCase):
         <link rel="self" href="https://example.org/feed"/>
         <link href="https://www.oneusefulthing.org/p/essay"/></entry></feed>"""
         self.assertEqual(self.read(xml)[0]["author"], "A Writer")
+
+    def test_specialist_matches(self):
+        for title, related, unrelated in [
+            ("Sindarov vs Firouzja", "Gukesh and Sindarov on game one", "Chess finals"),
+            ("62 cubes blindfolded", "3×3 blindfolded world record", "Blindfolded chess"),
+            ("New mixed route in Slovakia", "Mixed climbing in the Alps", "Mixed results"),
+            ("ADC resolution and noise", "Companding in PCM", "Photo resolution"),
+            ("When a signal aliases", "Understanding Nyquist", "Street aliases"),
+            ("Avoid look-ahead bias", "Building a backtesting pipeline", "Looking ahead"),
+            ("Measuring generalization", "Preventing overfitting", "Generalization of Fermat’s theorem"),
+        ]:
+            with self.subTest(title=title):
+                base = p.features(title, "")
+                self.assertTrue(base.keys() & p.features(related, "").keys())
+                self.assertFalse(base.keys() & p.features(unrelated, "").keys())
+
+    def test_dublin_core_date(self):
+        xml = self.xml.replace(b"<rss>", b'<rss xmlns:dc="http://purl.org/dc/elements/1.1/">')
+        xml = xml.replace(b"pubDate", b"dc:date")
+        self.assertEqual(len(self.read(xml)), 1)

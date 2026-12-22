@@ -38,6 +38,25 @@ FEEDS = {
     "Techdirt": "https://www.techdirt.com/feed/",
     "App Economy Insights": "https://www.appeconomyinsights.com/feed",
     "Big Technology": "https://www.bigtechnology.com/feed",
+    "New In Chess": "https://www.newinchess.com/blog/rss",
+    "Speedcubing.org": "https://speedcubing.org/blogs/news.atom",
+    "Cubelelo": "https://www.cubelelo.com/blogs/cubing.atom",
+    "ExplorersWeb": "https://explorersweb.com/feed/",
+    "Fanatic Climbing": "https://fanatic-climbing.com/feed/",
+    "Quantpedia": "https://quantpedia.com/feed/",
+    "Alpha Architect": "https://alphaarchitect.com/feed/",
+    "Quantitativo": "https://www.quantitativo.com/feed",
+    "QuantSeeker": "https://www.quantseeker.com/feed",
+    "All About Circuits": "https://www.allaboutcircuits.com/rss/technical-articles/",
+    "RTL-SDR Blog": "https://www.rtl-sdr.com/feed/",
+    "EarLevel Engineering": "https://www.earlevel.com/main/feed/",
+    "Climbing": "https://www.climbing.com/feed/?scope=anon",
+    "The Chess Drum": "https://thechessdrum.net/blog/feed/",
+    "Chess-Network on Lichess": "https://lichess.org/@/Chess-Network/blog.atom",
+    "Quant Beckman": "https://www.quantbeckman.com/feed",
+    "AlgoSeek": "https://algoseek.com/feed/",
+    "EDN": "https://www.edn.com/feed/",
+    "Daniel Estévez": "https://destevez.net/feed/",
 }
 LIMIT = 4_000_000
 WINDOW = timedelta(days=30)
@@ -87,7 +106,7 @@ def parse(name, raw, now):
     posts = []
     for item in (root.findall("./channel/item") or root.findall("entry"))[:50]:
         try:
-            date = timestamp(item.findtext("pubDate") or item.findtext("published") or item.findtext("updated") or "")
+            date = timestamp(item.findtext("pubDate") or item.findtext("published") or item.findtext("date") or item.findtext("updated") or "")
             url = next((n.get("href") or n.text or "" for n in item.findall("link")
                         if n.get("rel", "alternate") == "alternate"), "").strip()
             if not timedelta() <= now - date <= WINDOW or domain(url) != domain(FEEDS[name]):
@@ -96,15 +115,19 @@ def parse(name, raw, now):
                 continue
             title = re.sub(r"^[^\w\"“‘(]+ ", "", plain(item.findtext("title") or ""))
             if not title or re.search(
-                r"^(Quoting |Reading List|Latest open artifacts|WCC \d{4} Round|\[AINews\])"
+                r"^(Quoting |Reading List|Latest open artifacts|Weekly Research Recap|\[AINews\])"
                 r"|\s\d+\.\d+(\.\d+|[ab]\d+)?$|round[- ]?up:|top articles of", title, re.I
             ):
                 continue
             author = plain(item.findtext("creator") or item.findtext("author/name") or "")
             summary = plain(item.findtext("description") or item.findtext("summary") or "")
+            # Some Atom blogs only supply full content. Index the opening locally.
+            opening = summary
+            if not opening and name in {"Cubelelo", "Speedcubing.org", "Chess-Network on Lichess"}:
+                opening = plain((item.findtext("content") or "")[:3000])
             posts.append(dict(source=name, title=title[:240], url=url.split("#")[0],
                               author=author[:80] if "@" not in author else "",
-                              published=date.isoformat(), intro=summary[:320],
+                              published=date.isoformat(), intro=opening[:320],
                               subtitle=summary if 0 < len(summary) <= 175 and summary != title
                               and not re.search(r"https?://|@|subscribe|read more|\.\.\.|…", summary, re.I) else ""))
         except (TypeError, ValueError, OverflowError):
@@ -114,6 +137,52 @@ def parse(name, raw, now):
 
 # A specific shared subject must be explicit in both headlines or opening text.
 TOPICS = {
+    # Chess events and skills
+    "Speed Chess Championship": r"speed chess championship",
+    "World rapid and blitz": r"world (?:rapid|blitz)|world.{0,24}rapid and blitz",
+    "Freestyle chess": r"freestyle chess|chess960|fischer random",
+    "Chess training": r"chess(?:\.com)? (?:improvement|training)|chess coach|training.{0,16}chess",
+    "Chess openings": r"opening repertoire|opening preparation|opening theory",
+    "Chess middlegames": r"middlegames?",
+    "Bullet chess": r"bullet chess|in bullet|bullet bash",
+    # Cubing
+    "Speedcubing regulations": r"wca (?:rules|regulations)|timer stop|wca (?:timer|delegate)",
+    "Speedcubing records": r"(?:cubing|cube|[2-7][x×][2-7]).{0,20}world record",
+    "Smart cubes": r"smart ?cubes?|smartcubing",
+    "CFOP": r"cfop|cross and f2l|f2l",
+    "Cubing practice": r"speedcubing (?:practice|training)|improve your speedcubing|advanced speedcuber",
+    # Climbing
+    "Mixed climbing": r"mixed (?:climb\w*|route\w*)|m[6-9][+ -]? (?:pitch|alpine|route)|m10 pitch",
+    "Ice climbing": r"ice climbing|ice climbers?",
+    "Climbing falls": r"(?:alpinist|climber|mountaineer).{0,42}fall|(?:meter|metre|foot) fall",
+    "Climbing gyms": r"(?:bouldering|climbing) gyms?",
+    "Climbing grades": r"(?:climb\w*|bouldering).{0,26}(?:above your grade|grading|grade debate)",
+    "V15 bouldering": r"v15|8c boulder",
+    "Trad climbing": r"trad (?:climb\w*|route\w*)|5\.14[a-d] trad|traditional climbing",
+    "Climbing coaching": r"climbing coaches|climbing coach|climbingcoaches|climbing coaching",
+    "Red River Gorge": r"red river gorge|rrg",
+    # Signal processing
+    "Signal quantization": r"quantization|quantisation|adc resolution|companding|quantization noise",
+    "Analog-to-digital conversion": r"adcs?|analog.to.digital converters?",
+    "Aliasing": r"signal aliases|aliasing|anti-alias|nyquist|undersampling",
+    "Digital filters": r"butterworth|zero.phase filter\w*|digital filter\w*|(?:fir|iir) filters?|forward.backward filtering",
+    "Fourier analysis": r"fourier (?:transform|analysis)|dft|fft",
+    "Radar ranging": r"radar ranging|fmcw|mmwave radar",
+    "Signal sampling": r"sampling (?:rate|frequency|theorem|instant)|modulo sampling|sample rate",
+    "Software-defined radio": r"software.defined radio|rtl.sdr|gnuradio|gnu radio",
+    # Quant research
+    "Backtesting": r"backtest\w*|look.ahead bias",
+    "Tail risk": r"tail risk|fat tails?|tail hedg\w*|extreme value theory",
+    "Order books": r"order books?|order flow imbalance|limit orders?",
+    "Market microstructure": r"market microstructure|bid.ask spread|tick data",
+    "Model generalization": r"overfit\w*|out.of.sample|cross.validation|model generalization|measuring generalization|generalization error",
+    "Normal distribution": r"normal distribution|gaussian distribution|normally distributed",
+    "Mean reversion": r"mean.rever\w*",
+    "Volatility trading": r"short volatility|volatility trading|volatility timing",
+    "Factor investing": r"factor investing|factor portfolios?",
+    "Momentum strategies": r"momentum (?:strategy|strategies|factor|investing|crashes)",
+    "Perpetual futures": r"perpetuals|perpetual futures|perpetual swaps",
+
     "AI agents": r"ai agents?|agentic|agent[- ](?:mediated|generated|harness|written)|coding agents?|agent[- ]mode",
     "AI in games": r"fortnite ai|ai (?:in|for) (?:video )?games|ai[- ]generated (?:skins|game assets)",
     "AI coding tools": r"vibe[ -]coding|coding agents?|claude code|codex|ai coding|ai[- ]assisted coding",
@@ -134,13 +203,17 @@ TOPICS = {
     "Chess ratings": r"(?:chess|fide|elo).{0,30}rating|rating.{0,30}(?:chess|fide|elo)",
     "Chess endgames": r"endgames?",
     "World Chess Championship": r"world chess championship|world championship match",
-    "Blindfolded cubing": r"3bld|multibld|blindfolded solving",
+    "Blindfolded cubing": r"[345]bld|multi.?bld|blindfolded (?:solving|world record|national record)|cubes blindfolded|[345][×x][345] blindfolded",
 }
 ENTITIES = ("OpenAI", "Anthropic", "Nvidia", "Claude", "ChatGPT", "Gemini", "Qwen", "DeepSeek",
                 "Starliner", "SpaceX", "Fortnite", "Roblox", "VMware", "Barracuda", "Carlsen",
-                "Gukesh", "Sindarov", "Nakamura", "Praggnanandhaa", "Yiheng Wang", "Max Park")
+                "Gukesh", "Sindarov", "Nakamura", "Praggnanandhaa", "Yiheng Wang", "Max Park", "Niemann", "Firouzja", "Abdusattorov",
+            "Goryachkina", "Caruana", "Erigaisi", "Keymer", "GothamChess", "Kasparov", "Karpov",
+            "Connor Herson", "Jakob Schubert", "Janja Garnbret", "Aidan Roberts", "Adam Ondra",
+            "Michaela Kiersch", "Will Bosi", "Alex Megos", "Teodor Zajder", "Ezra Hirschi")
 for subject in ENTITIES:
     TOPICS[subject] = re.escape(subject) + (r"\d*" if subject == "Qwen" else "")
+HEADLINE_ONLY = set(ENTITIES) | {"Climbing gyms", "Order books", "Climbing falls", "Market microstructure"}
 RULES = {key: re.compile(r"\b(?:" + pattern + r")\b", re.I) for key, pattern in TOPICS.items()}
 
 
@@ -153,7 +226,8 @@ def key(value):
     return " ".join(re.findall(r"\w+", value.casefold()))
 
 
-def match(story, posts):
+def match(story, posts, usage=None):
+    usage = usage or {}
     title = story.get("title") or ""
     topics = features(title, (story.get("summary") or story.get("description") or "")[:320])
     url = story.get("url", "")
@@ -166,14 +240,16 @@ def match(story, posts):
         if key(title) in key(post["title"]) or key(post["title"]) in key(title):
             continue
         shared = [k for k in topics if k in post["topics"] and topics[k]+post["topics"][k] >= 3
-                  and (k not in ENTITIES or topics[k] == post["topics"][k] == 2)]
+                  and (k not in HEADLINE_ONLY or topics[k] == post["topics"][k] == 2)]
         if shared:
             shared.sort(key=lambda k: topics[k]+post["topics"][k], reverse=True)
             score = sum(topics[k]+post["topics"][k] for k in shared)
             candidates.append((score, post["published"], shared[0], post))
     picks = []
-    for _, _, subject, post in sorted(candidates, key=lambda c: c[:2], reverse=True):
-        if any(p["source"] == post["source"] or key(p["title"]) == key(post["title"]) for p in picks):
+    # Spread equally strong matches across different writers in the same edition.
+    ranked = sorted(candidates, key=lambda c: (c[0], -usage.get(c[3]["url"], 0), c[1]), reverse=True)
+    for _, _, subject, post in ranked:
+        if any(domain(p["url"]) == domain(post["url"]) or key(p["title"]) == key(post["title"]) for p in picks):
             continue
         picks.append(dict(subject=subject, **{k: post[k] for k in ("title","url","author","source","published","subtitle")}))
         if len(picks) == 2:
@@ -203,7 +279,7 @@ def collect(data=DATA, fetch=download):
                 post["topics"] = features(post["title"], post.pop("intro"))
                 posts.append(post)
 
-    results = {}
+    results, usage = {}, {}
     for filename in ("feed", "edition", "current-events", "research", "gaming"):
         path = data / (filename + ".json")
         if not path.exists():
@@ -221,14 +297,19 @@ def collect(data=DATA, fetch=download):
                 if not isinstance(story, dict) or not story.get("url") or not story.get("title"):
                     continue
                 url = story["url"]
-                picks = match(story, posts)
+                if url in results:
+                    continue
+                picks = match(story, posts, usage)
                 for old in previous.get(url, []):
                     if (len(picks) < 2 and old["source"] in failed
                             and timedelta() <= now - timestamp(old["published"]) <= WINDOW
-                            and domain(old["url"]) == domain(FEEDS[old["source"]])):
+                            and domain(old["url"]) == domain(FEEDS[old["source"]])
+                            and not any(domain(p["url"]) == domain(old["url"]) for p in picks)):
                         picks.append(old)
                 if picks:
                     results[url] = picks
+                    for pick in picks:
+                        usage[pick["url"]] = usage.get(pick["url"], 0) + 1
     print(f"{len(posts)} recent posts, {len(failed)} unavailable feeds, {len(results)} matched articles")
     output.write_text(json.dumps({"byUrl": results}, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
 
