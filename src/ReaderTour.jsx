@@ -25,8 +25,10 @@ export default function ReaderTour({replay,onEnd}){
  const owner=user?.id
  const [mode,setMode]=useState(()=>{
   const entry=returningTour||new URLSearchParams(location.search).get('tour')
-  if(entry==='preview'||entry==='gift')return entry
-  return owner&&firstVisitOwner===owner&&!accountStorage.getItem(key)?'first':''
+  if(entry==='preview')return entry
+  if(owner&&accountStorage.getItem(key))return ''
+  if(entry==='gift')return entry
+  return owner&&firstVisitOwner===owner?'first':''
  })
  const [page,setPage]=useState(0)
  const modal=useRef(null)
@@ -42,6 +44,18 @@ export default function ReaderTour({replay,onEnd}){
  const blocked=entry&&result?.error
  const cover=welcome||loading||blocked
  const marks=result?.marks
+ useEffect(()=>{
+  // A bookmarked gift becomes an ordinary newspaper visit after the first successful opening.
+  if(!mode&&owner&&accountStorage.getItem(key)&&new URLSearchParams(location.search).get('tour')==='gift'){
+   const url=new URL(location.href)
+   url.searchParams.delete('tour')
+   history.replaceState(history.state,'',url)
+  }
+ },[mode,owner])
+ useEffect(()=>{
+  if((active==='first'||active==='gift')&&owner&&!cover&&!result?.error&&getAccountSnapshot().user?.id===owner)
+   void accountStorage.setItem(key,'seen')
+ },[active,owner,cover,result])
  useEffect(()=>{
   if(!active||welcome||!owner)return
   let live=true
