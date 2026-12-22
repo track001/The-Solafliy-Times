@@ -18,3 +18,20 @@
 @keyframes glimmer{0%,100%,64%{opacity:.05;transform:scale(.35)}32%{opacity:.92;transform:scale(1.15)}}
 @keyframes surface{0%{opacity:0}32%{opacity:.8;transform:translate(-1px,-6px)}100%{opacity:0;transform:translate(3px,-22px)}}
 @media(prefers-reduced-motion:reduce){.aoba-print g,.aoba-print path,.aoba-print circle{animation:none}}
+
+.aoba-card{background:#102a46;backdrop-filter:none}
+.aoba-print{background:#102a46;overflow:hidden}
+.aoba-card .aoba-pop{justify-self:start;margin-top:-4px;background:#163853;color:#bfe8f5;border-color:#74bbcc66}
+body.aoba-window{margin:0;padding:0;display:block;background:#102a46;min-width:0}
+body.aoba-window .aoba-card{position:static;width:min(100%,540px);margin:auto;max-height:none;box-shadow:none;border:none}
+body.aoba-window iframe{height:auto;aspect-ratio:16/9}
+.aoba-dust{opacity:.45}
+.aoba-wave{opacity:.25}
+@media(prefers-reduced-motion:no-preference){
+ .aoba-drift{transform-origin:224px 160px;animation:float-print 10s ease-in-out infinite}
+ .aoba-dust{animation:plankton-rise 12s linear infinite}
+ .aoba-wave{animation:wave-roll 11s ease-in-out infinite alternate}
+ @keyframes float-print{0%,100%{transform:translate(-2px,2px) rotate(-1deg)}50%{transform:translate(3px,-3px) rotate(1.6deg)}}
+ @keyframes plankton-rise{0%,100%{opacity:0}40%{opacity:.7}100%{translate:4px -17px}}
+ @keyframes wave-roll{from{translate:-32px 1px}to{translate:35px -1px}}
+}

@@ -227,7 +227,16 @@ function CircuitSymbol({type}){
  return <svg viewBox="0 0 40 28" width="36" height="26" aria-hidden="true" {...line}>{type==='resistor'?<path d="M2 14h6l3-6 4 12 4-12 4 12 4-12 4 6h7"/>:type==='capacitor'?<path d="M2 14h15m0-8v16m6-16v16m0-8h15"/>:type==='inductor'?<path d="M2 14h5a4 4 0 0 1 8 0 4 4 0 0 1 8 0 4 4 0 0 1 8 0h7"/>:type==='nand'?<><path d="M2 9h9m-9 10h9m0-15h9a10 10 0 0 1 0 20h-9z"/><circle cx="32" cy="14" r="2"/><path d="M34 14h4"/></>:type==='flipflop'?<><rect x="9" y="3" width="22" height="22" rx="1"/><path d="M2 9h7m-7 11h7l4-3-4-3m22-5h7m-7 11h7"/><g fill="currentColor" stroke="none" fontSize="8" fontFamily="monospace"><text x="12" y="11">D</text><text x="23" y="11">Q</text></g></>:type==='clock'?<path d="M2 21h7V7h8v14h8V7h8v14h5"/>:<><rect x="11" y="5" width="18" height="18" rx="2"/><path d="M3 9h8M3 14h8M3 19h8M29 9h8m-8 5h8m-8 5h8M15 1v4m5-4v4m5-4v4M15 23v4m5-4v4m5-4v4"/><path d="M16 10h8v8h-8z"/></>}</svg>
 }
 function EngineeringFooter({onSecret}){
- return <div className="engineering-footer" aria-label="Circuit symbols">{['resistor','capacitor','inductor','nand','flipflop','clock','fpga'].map(type=>type==='flipflop'?<button type="button" className="circuit-symbol christmas-circuit-spark" key={type} aria-label="D flip-flop" title="D flip-flop" onClick={onSecret}><CircuitSymbol type={type}/><span className="circuit-sparks" aria-hidden="true"><i/><i/><i/><i/></span></button>:<span className="circuit-symbol" aria-hidden="true" key={type}><CircuitSymbol type={type}/></span>)}</div>
+ const names={resistor:'Resistor',capacitor:'Capacitor',inductor:'Inductor',nand:'NAND Gate',flipflop:'D Flip-Flop',clock:'Clock Signal',fpga:'FPGA'}
+ return <div className="engineering-footer" aria-label="Circuit symbols">{Object.entries(names).map(([type,name])=>{
+   const secret=type==='flipflop', Tag=secret?'button':'span'
+   return <Tag key={type} className={'circuit-symbol'+(secret?' christmas-circuit-spark':'')} aria-label={secret?'D flip-flop':name} {...(secret?{type:'button',onClick:onSecret}:{role:'img',tabIndex:0})}>
+     <CircuitSymbol type={type}/><span className="circuit-label" aria-hidden="true">{name}</span>
+     {secret&&<span className="circuit-sparks" aria-hidden="true"><i/><i/><i/><i/>
+       <svg viewBox="0 0 60 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M16 19L4 13 12 12 3 5M39 13L47 3 46 11 57 7M43 30L54 34 48 36 57 43"/></svg>
+     </span>}
+   </Tag>
+ })}</div>
 }
 
 const ceremonies={'Spring 2027':'2027-05-14','Summer 2027':'2027-12-17','Fall 2027':'2027-12-17'};
