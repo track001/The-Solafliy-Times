@@ -50,3 +50,5 @@
 @media(max-width:600px){.edition-app .christmas-overlay .christmas-card.gift-compact{padding:15px;max-height:calc(100dvh - 20px)}.gift-mast{gap:8px;padding-right:21px}.gift-dog{width:64px;margin-right:0}.gift-body{grid-template-columns:1fr;gap:10px;margin:12px 0}.gift-message p{font-size:14px}.gift-star-label{font-size:12px}.gift-footer{justify-content:center;text-align:center;gap:10px}.gift-accept{min-height:44px;width:100%}.gift-compact .gift-date{font-size:12px}.edition-app .christmas-overlay .christmas-card.gift-compact>.gift-close{width:32px;height:32px;right:7px;top:7px}}
 @media(min-width:601px) and (max-height:620px){.edition-app .christmas-overlay .christmas-card.gift-compact{padding:15px 22px}.gift-mast{padding-bottom:9px}.gift-dog{width:82px}.gift-body{margin:10px 0;gap:12px}.gift-footer{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){.michelin-chevron{transition:none}}
+
+.michelin-star-caption{color:#f2cf8a;font-size:.86rem;font-weight:600;margin-top:5px}.michelin-heading h3{font-size:clamp(1.15rem,2.4vw,1.45rem);font-family:Georgia,serif}.michelin-spotlight{margin:12px 0 18px}

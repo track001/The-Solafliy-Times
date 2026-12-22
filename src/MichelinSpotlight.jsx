@@ -7,10 +7,10 @@ export default function MichelinSpotlight(){
  const now=new Date(),p=monthlyMichelinPick(now),month=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'America/Denver'}).format(now);
  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.city+' Colorado');
  return <section className="michelin-spotlight">
-  <div className="michelin-heading"><h3>Michelin spotlight</h3><span>{month}</span></div>
+  <div className="michelin-heading"><h3>Monthly Michelin pick</h3><span>{month}</span></div>
   <details className="dining-card michelin-card">
    <summary className="dining-summary">
-    <div className="michelin-preview-head"><span className="michelin-star" aria-label={p.stars+' Michelin '+(p.stars===1?'star':'stars')}>{'✦'.repeat(p.stars)}</span><div><h3>{p.name}</h3><div className="dining-meta">{p.cuisine} · {p.city}</div></div><span className="michelin-chevron" aria-hidden="true">⌄</span></div>
+    <div className="michelin-preview-head"><span className="michelin-star" aria-label={p.stars+' Michelin '+(p.stars===1?'star':'stars')}>{'✦'.repeat(p.stars)}</span><div><h3>{p.name}</h3><div className="dining-meta">{p.cuisine} · {p.city}</div><div className="michelin-star-caption">{p.stars} Michelin {p.stars===1?'star':'stars'}</div></div><span className="michelin-chevron" aria-hidden="true">⌄</span></div>
     <p className="dining-vibe">{p.why}</p>
     <div className="michelin-highlight-preview"><span className="michelin-preview-label">Inspector highlights</span><div className="dining-preview">{p.highlights.map(([dish])=><span key={dish}>{dish}</span>)}</div></div>
    </summary>

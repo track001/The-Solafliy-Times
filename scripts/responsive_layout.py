@@ -376,6 +376,8 @@ def check_hidden_features(page, width):
     navigate(page, "Restaurants of the Week")
     spotlight = page.locator(".michelin-card")
     expect(spotlight).to_be_visible()
+    expect(page.get_by_role("heading",name="Monthly Michelin pick")).to_be_visible()
+    assert page.locator(".michelin-spotlight").evaluate("e => e.compareDocumentPosition(document.querySelector('.dining-region')) & Node.DOCUMENT_POSITION_FOLLOWING"), 'Monthly pick must precede weekly picks'
     expect(spotlight.locator(".dining-preview span")).to_have_count(3)
     spotlight.locator("summary.dining-summary").click()
     expect(spotlight.locator(".michelin-dishes .dining-dish")).to_have_count(3)
@@ -1512,6 +1514,14 @@ def main():
                     import traceback
                     failures.append(f"Toolbelt: {exc}\n{traceback.format_exc()}")
                     print(f"FAIL {failures[-1]}", flush=True)
+                for width in (390,1440):
+                    try:
+                        from recipe_browser import check_shared_recipes
+                        check_shared_recipes(browser,url,width,"ti" if TI else "solafliy",navigate,check_width)
+                    except Exception as exc:
+                        import traceback
+                        failures.append(f"{width}px recipes and learning: {exc}\n{traceback.format_exc()}")
+                        print(f"FAIL {failures[-1]}",flush=True)
                 browser.close()
                 if failures:
                     raise AssertionError("\n".join(failures))
