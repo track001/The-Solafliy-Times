@@ -339,7 +339,7 @@ function PuppyScene({m,personal}){
  return <div className="ti-puppy-meadow" data-tea={tea&&treat==="eat"} data-transfer={transfer} data-feeder={feeder} data-mate={solved&&current.name==="chess"} data-solved={solved&&current.name==='readcube'} data-snack={treat==='eat'?kind:-1} data-season={m.season} data-light={m.light} data-weather={m.condition} data-frozen={m.frozen} data-scene={current.name} style={{'--twilight-depth':m.twilightDepth}} role="region" aria-label="Animated Maltese meadow">
   {solved&&current.name==='chess'&&<span className="mate-heart" aria-hidden="true">♥</span>}
   {current.name==='ice'&&<IceSky/>}
-  <MeadowBackdrop transfer={transfer} m={m} scene={current.name}/>
+  <MeadowBackdrop transfer={transfer} m={m} scene={current.name} personal={personal}/>
   <Howie personal={personal} puddle={<RainPlay active={!reduced} little/>} onCleanup={setCleaning} snack={snack} frozen={m.frozen} reduced={reduced||tucked} weather={m.condition} season={m.season} scene={current.name} spill={treat==='eat'&&(kind===2||kind===3)} sandwich={kind===2}/>
   {tucked?<TuckedIn nap={nap}/>:<div className="meadow-actors" aria-label={status}>{['snow','honey'].map((variant,i)=><MaltesePuppet key={variant} frozen={m.frozen} winter={m.frozen||m.season==='winter'} fall={m.season==='fall'} summer={m.season==='summer'} rain={rain} variant={variant} scene={['chess','readcube'].includes(current.name)?'bench':current.name} x={current.x[i]} walk={current.walk}/>)}</div>}
   {['chess','readcube'].includes(current.name)&&<Bench onFinish={finish} key={current.name} chess={current.name==='chess'}/>}
