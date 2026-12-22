@@ -87,9 +87,16 @@ function PdfReader(){
   const el=shell.current,nav=document.querySelector('.cam-topic-nav')
   function measure(){el.style.setProperty('--reader-top',((nav?.getBoundingClientRect().height||0)+12)+'px')}
   measure();const obs=new ResizeObserver(measure);if(nav)obs.observe(nav)
-  const id=requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'instant'}))
+  function align(){
+   const top=el.getBoundingClientRect().top
+   const target=(nav?.getBoundingClientRect().height||0)+12
+   window.scrollBy({top:top-target,behavior:'instant'})
+   const offset=Math.max(target,Math.ceil(el.getBoundingClientRect().top))
+   el.style.setProperty('--reader-top',offset+'px')
+  }
+  const id=requestAnimationFrame(align)
   return()=>{obs.disconnect();cancelAnimationFrame(id)}
- },[win,pdf])
+ },[win,pdf,pane])
  const reader=<section ref={shell} className="book-shell" data-ready={!!pdf} data-window={!!win} aria-label="Textbook Reader">
  <div className="book-bar">
  <div className="reader-title"><BookOpen size={16}/><strong>ENGR 3040</strong></div>

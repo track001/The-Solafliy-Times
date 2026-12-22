@@ -391,6 +391,8 @@ def check_toolbelt(browser,url,check_width):
         check_width(page,"390px no-import reader")
         page.get_by_role("button",name="Close Results",exact=True).click()
         def fits(tab):
+            tab.wait_for_timeout(350)
+            print("Reader bounds",tab.evaluate("""() => [innerHeight,...['.book-shell','.book-bar','.page-space','canvas.ethics-page'].map(s=>document.querySelector(s).getBoundingClientRect().toJSON())]"""),flush=True)
             tab.wait_for_function("""() => {const r=document.querySelector('.book-shell').getBoundingClientRect(), c=document.querySelector('canvas.ethics-page').getBoundingClientRect(); return r.top>=-1&&r.bottom<=innerHeight+1&&c.height>10&&c.top>=r.top&&c.bottom<=r.bottom+1}""",timeout=6000)
         fits(page)
         with page.expect_popup() as popup:
