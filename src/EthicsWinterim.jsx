@@ -1,7 +1,7 @@
 import {createPortal} from 'react-dom'
 import {Placement} from './CompactNavigation.jsx';
 import React,{useEffect,useRef,useState} from 'react';
-import {BookOpen,CalendarDays,Search,FileText,Heart} from 'lucide-react';
+import {BookOpen,CalendarDays,Search,FileText,Heart,LayoutGrid,List,RefreshCw} from 'lucide-react';
 import {pairRows,sharedLink,accountStorage,requireAccount,getAccountSnapshot,subscribeAccount,readEthicsResources} from './accountStorage.js';
 import './ethicsWinterim.css';
 import readerStyles from './ethicsWinterim.css?inline';
@@ -158,10 +158,22 @@ function PdfReader(){
 
 }
 function CourseArchive({folder,note}){
- const [show,setShow]=useState(false),[reload,setReload]=useState(0);
+ const [show,setShow]=useState(false),[reload,setReload]=useState(0),[view,setView]=useState('list');
  let url,id;try{url=new URL(folder);if(url.origin!=='https://drive.google.com')return null;id=/^\/drive\/folders\/([A-Za-z0-9_-]+)\/?$/.exec(url.pathname)?.[1];if(!id)return null}catch{return null}
- const preview='https://drive.google.com/embeddedfolderview?id='+encodeURIComponent(id)+'#list';
- return <section className="ethics-course-archive" aria-label="Ti's course archive"><h3><FileText size={17} aria-hidden="true"/> My ENGR 3040 archive</h3><p>{note}</p><div className="ethics-archive-actions"><a href={url.href} target="_blank" rel="noreferrer">Open Google Drive / request access</a><button type="button" aria-expanded={show} onClick={()=>setShow(v=>!v)}>{show?'Hide folder preview':'Browse folder preview'}</button>{show&&<button type="button" onClick={()=>setReload(v=>v+1)}>Refresh preview</button>}</div><p className="ethics-archive-help">If Google asks for access, request it using your Google account. Once approved, open the folder or refresh the preview. Google controls file permissions; nested folders and files can also be opened in Drive.</p>{show&&<iframe key={reload} className="ethics-archive-frame" title="Google Drive course archive folder" src={preview} loading="lazy" referrerPolicy="no-referrer"/>}</section>;
+ const preview='https://drive.google.com/embeddedfolderview?id='+encodeURIComponent(id)+'#'+view;
+ return <section className="ethics-course-archive" aria-label="Ti's course archive">
+  <h3><FileText size={17} aria-hidden="true"/> My ENGR 3040 archive</h3>
+  <p>{note}</p>
+  <p className="ethics-archive-reflection">I read through some of my old work, and seeing so many familiar titles reminded me how much I've learned since then. If I could go back and submit better deliverables now, I would. I hope these materials help you build on what I learned and make the work your own. ♡ ti</p>
+  <div className="ethics-archive-actions"><a href={url.href} target="_blank" rel="noreferrer">Open Google Drive / request access</a><button type="button" aria-expanded={show} onClick={()=>setShow(v=>!v)}>{show?'Hide folder preview':'Browse folder preview'}</button></div>
+  <p className="ethics-archive-help">Request access using your Google account if needed. The preview uses Google's own folder viewer. If it cannot display the private folder, open it directly in Drive.</p>
+  {show&&<><div className="ethics-archive-toolbar">
+   <div className="ethics-archive-views" role="group" aria-label="Folder layout"><button type="button" aria-pressed={view==='grid'} onClick={()=>setView('grid')}><LayoutGrid size={16} aria-hidden="true"/> Icons</button><button type="button" aria-pressed={view==='list'} onClick={()=>setView('list')}><List size={16} aria-hidden="true"/> Details / list</button></div>
+   <button type="button" onClick={()=>setReload(v=>v+1)}><RefreshCw size={15} aria-hidden="true"/> Refresh</button></div>
+   <p className="ethics-archive-help">{view==='list'?'Details view shows the names and date column provided by Drive. Open Drive to see exact last-modified dates if they are not shown here.':'Icons view shows folder and file thumbnails. Switch to Details / list to review dates.'}</p>
+   <iframe key={view+':'+reload} className="ethics-archive-frame" title={'Google Drive course archive '+(view==='list'?'details':'icons')} src={preview} loading="lazy" referrerPolicy="no-referrer"/>
+  </>}
+ </section>;
 }
 export default function EthicsWinterim(){
  const [selected,pick]=useState(null);const [editorOpen,setEditorOpen]=useState(false);const [day,D]=useState(today),[done,C]=useState(()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}}),[resourceState,R]=useState(null),[error,E]=useState('');
