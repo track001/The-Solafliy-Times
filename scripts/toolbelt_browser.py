@@ -85,6 +85,8 @@ def check_toolbelt(browser,url,check_width):
             route.fulfill(json=True,headers=cors)
         elif "/auth/v1/user" in r.url:
             route.fulfill(json=user,headers=cors)
+        elif "/rest/v1/paper_course_parts" in r.url:
+            route.fulfill(json=[{"part":0,"body":base64.b64encode(pdf).decode()}],headers=cors)
         elif "/rest/v1/newspaper_shared_grocery" in r.url:
             if r.method=="PATCH":
                 body=r.post_data_json
@@ -355,6 +357,16 @@ def check_toolbelt(browser,url,check_width):
         tb.get_by_role("button",name="Close player").click()
         expect(tb.locator("video")).to_have_count(0)
         check_width(page,"390px TV tool")
+        page.goto(url,wait_until="domcontentloaded")
+        pin=page.locator(".cam-nav-primary").get_by_role("button",name="ENGR 3040")
+        pin.click()
+        expect(page.locator("canvas.ethics-page")).to_be_visible(timeout=25000)
+        expect(page.locator("canvas.ethics-page")).to_have_attribute("width",re.compile("[1-9][0-9]+"))
+        page.get_by_label("Search book").fill("Fixture document")
+        page.locator(".ethics-search button").click()
+        expect(page.locator(".ethics-results button").first).to_be_visible()
+        check_width(page,"390px no-import reader")
+        print("PASS pinned ENGR 3040 automatic PDF, in-page canvas and keyword search",flush=True)
         page.goto(url+"?months=1",wait_until="domcontentloaded")
         memory=page.get_by_role("region",name="Months of the year")
         expect(memory.get_by_role("heading",name="Months of the year")).to_be_visible()
