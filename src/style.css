@@ -584,7 +584,6 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
  display:grid;grid-template-columns:76px minmax(0,292px);grid-template-rows:auto auto;align-items:center;
  gap:4px 8px!important;width:100%;max-width:376px
 }
-.edition-app .compact-masthead .masthead-left:has(.masthead-companion-row:empty){grid-template-columns:0 minmax(0,292px);column-gap:0!important}
 .edition-app .compact-masthead .masthead-companion-row{grid-column:1;grid-row:1 / span 2;align-self:center;justify-self:center;width:76px;min-width:0;margin:0;max-width:100%}
 .edition-app .compact-masthead .masthead-primary-nav{
  grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:3px;
@@ -615,7 +614,6 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 @media(max-width:719px){
  .edition-app .compact-masthead{grid-template-columns:minmax(0,1fr);gap:7px;padding-bottom:8px}
  .edition-app .compact-masthead .masthead-left{max-width:none;grid-template-columns:64px minmax(0,1fr);gap:3px 6px!important}
- .edition-app .compact-masthead .masthead-left:has(.masthead-companion-row:empty){grid-template-columns:0 minmax(0,1fr);column-gap:0!important}
  .edition-app .compact-masthead .masthead-left .masthead-companion-row{grid-row:1;width:64px}
  .edition-app .compact-masthead .masthead-primary-nav button{min-height:44px;padding:5px 4px;font-size:12px}
  .edition-app .compact-masthead .masthead-account{grid-column:1/-1;padding-left:1px}
