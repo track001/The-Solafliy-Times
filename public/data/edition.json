@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T21:35:00.409629+00:00",
+  "updated": "2026-12-22T22:18:31.976333+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1736,6 +1736,15 @@
     ],
     "Gaming": [
       {
+        "title": "The Broker Arrives for the Holidays...",
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753014",
+        "source": "Steam · Official announcements",
+        "game": "Deadlock",
+        "date": "2026-12-22T21:54:34+00:00",
+        "summary": "[p] [/p][p] THE BROKER ARRIVES At long last The Broker has returned to NYC, just in time for some last-minute shopping. This time, he's bringing…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "FTC sues Roblox over 'empty promises' about child safety",
         "url": "https://www.pcgamer.com/software/platforms/ftc-sues-roblox-over-empty-promises-about-child-safety/",
         "source": "PC Gamer",
@@ -1959,15 +1968,6 @@
         "game": "Deadlock",
         "date": "2026-11-28T02:33:46+00:00",
         "summary": "[p]- Apollo: Riposte - Now procs on melee hits[/p][p]- Apollo: Riposte - Cooldown reduced from 22s to 20s[/p][p]- Apollo: Riposte - T2 debuff duration increased…",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Minor Update - 11-26-2026",
-        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852986472",
-        "source": "Steam · Official announcements",
-        "game": "Deadlock",
-        "date": "2026-11-26T17:21:48+00:00",
-        "summary": "[p]- For one day a year, the people of New York gather beneath their floating idols to give thanks at Crowley’s Thanksgiving Day Parade.[/p][p][/p][p] \\[…",
         "summaryType": "Publisher description"
       },
       {
@@ -2403,10 +2403,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T21:35:01.310174+00:00",
+    "updated": "2026-12-22T22:18:32.751793+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T21:34:28.965771+00:00",
+  "chessNewsUpdated": "2026-12-22T22:17:59.967954+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
