@@ -76,7 +76,7 @@ def check_garage(browser, url, width, check_width, navigate):
                 check_width(page,f"{width}px Garage wishlist")
                 page.reload(wait_until="domcontentloaded")
                 page.locator("main[data-topic]").wait_for()
-                page.get_by_role("button",name="Learning",exact=True).first.click()
+                navigate(page, "Learning")
                 page.get_by_role("button",name="The Garage",exact=True).click()
                 g.get_by_role("button",name="My garage").click()
                 expect(g.get_by_text("Fixture oil change",exact=True)).to_be_visible()
