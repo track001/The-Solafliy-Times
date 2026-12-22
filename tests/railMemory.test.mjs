@@ -32,16 +32,14 @@ test('private payload validates station IDs and preserves both note types and st
  assert.deepEqual(parseRailRecord('invalid',route),{stars:[],note:'',stationNotes:{},mnemonics:{}});
 });
 
-test('airport routes are ordered, sectional, and reversible including transfers',()=>{
- const [chicago,singapore,seattle,catania]=ROUTES;
- assert.deepEqual(ROUTES.map(r=>r.stops.length),[33,32,27,3]);
+test('airport routes are ordered, sectional, and reversible including Denver and transfers',()=>{
+ const [chicago,singapore,seattle,...denver]=ROUTES;
+ assert.deepEqual(ROUTES.slice(0,3).map(r=>r.stops.length),[33,32,27]);assert.equal(denver.length,9);assert.deepEqual(denver.map(r=>r.id),['denver-a','denver-b','denver-c','denver-e','denver-g','denver-n','denver-r','denver-t','denver-w']);assert.equal(denver[0].stops.at(-1).name,'Denver Airport');assert.ok(!ROUTES.some(r=>r.id==='catania-airport'));
  assert.deepEqual(singapore.stops.slice(0,3).map(s=>s.id),['changi','expo','tanah-merah']);
  assert.equal(singapore.stops.at(-1).name,'Tuas Link');
  assert.match(singapore.note,/Change trains at Tanah Merah/);
  assert.equal(seattle.stops[22].id,'seatac');
  assert.equal(seattle.stops[4].name,'Pinehurst');
- assert.deepEqual(catania.stops.map(s=>s.id),['terminal','fontanarossa','centrale']);
- assert.match(catania.note,/not a metro line or a complete list/);
  for(const r of ROUTES){
   assert.equal(new Set(r.stops.map(s=>s.id)).size,r.stops.length);
   assert.deepEqual(r.sections.flatMap(s=>r.stops.slice(s.start,s.end).map(stop=>stop.id)),r.stops.map(s=>s.id));
