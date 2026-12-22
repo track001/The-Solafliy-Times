@@ -1296,7 +1296,12 @@ def main():
                         expect(page.locator(".dash-cube")).to_have_count(1)
                         expect(page.locator(".gt-car")).to_have_count(0)
                         singer = page.get_by_role("button", name="Singing firefly")
-                        assert page.locator(".circuit-sparks i").first.evaluate("el=>getComputedStyle(el).animationDuration")=="10s"
+                        assert page.locator(".circuit-sparks i").first.evaluate("el=>getComputedStyle(el).animationDuration")=="2.7s", "Invitation spark cadence"
+                        assert page.locator(".circuit-sparks svg").first.evaluate("el=>getComputedStyle(el).animationName")=="arc-light", "Electrical arc missing"
+                        for symbol in page.locator(".engineering-footer .circuit-symbol").all():
+                            symbol.hover()
+                            expect(symbol.locator(".circuit-label")).to_be_visible()
+                        page.evaluate("window.scrollTo(0,0)")
                         page.get_by_role("button",name="Appearance",exact=True).click()
                         page.get_by_role("checkbox",name="Fireflies",exact=True).uncheck()
                         page.get_by_role("button",name="Close appearance",exact=True).click()
