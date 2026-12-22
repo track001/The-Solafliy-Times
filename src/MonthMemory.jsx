@@ -41,7 +41,7 @@ function MonthLab({auth}){
   <header><h3 id="month-memory-title">Months of the year</h3><p className="muted">Learn the month numbers with the Dominic System, Person–Action–Object (PAO) cues, and a memory palace.</p></header>
   <div className="month-mode" aria-label="Month practice mode">{modes.map(([id,label])=><button type="button" key={id} aria-pressed={mode===id} onClick={()=>begin(id)}>{label}</button>)}</div>
   {mode==='story'?<>
-   <div className="month-method">
+   <details className="study-fold"><summary>How to build a memory palace in three steps</summary><div className="month-method">
     <h4>1. Turn digits into initials</h4>
     <div className="month-digit-code" aria-label="Dominic number to letter key">{DOMINIC_LETTERS.map((letter,digit)=><div key={digit}><span>{digit}</span><strong>{letter}</strong></div>)}</div>
     <p>Write each month as two digits. For example, 01 becomes OA, the initials of Orion Astronaut.</p>
@@ -50,8 +50,8 @@ function MonthLab({auth}){
     <h4>3. Walk through a memory palace</h4>
     <p>Imagine twelve stops in a familiar home. At each stop, picture its scene, say the month and number, and mentally move to the next location. Recall the route in order or jump to a particular code.</p>
     <a href={METHOD_SOURCE} target="_blank" rel="noreferrer">Read Jonne’s original method at The Unlazy Way</a>
-   </div>
-   <ol className="month-story">{MONTHS.map(m=><li key={m.number}><div className="month-card-index"><span className="month-number" aria-label={'Month '+m.number}>{String(m.number).padStart(2,'0')}</span><span className="month-code">{m.code}</span></div><div><strong>{m.name}</strong><span className="month-peg">{m.locus}</span>{!cues[m.number]&&<div className="month-pao"><strong>{m.person}</strong><span>{m.action} {m.object}</span></div>}<p>{monthCue(m,cues)}</p>{editorFor(m)}</div></li>)}</ol>
+   </div></details>
+   <ol className="month-story">{MONTHS.map(m=><li key={m.number}><div className="month-card-index"><span className="month-number" aria-label={'Month '+m.number}>{String(m.number).padStart(2,'0')}</span><span className="month-code">{m.code}</span></div><div><strong>{m.name}</strong><span className="month-peg">{m.locus}</span><details className="study-fold"><summary>Reveal the scene</summary>{!cues[m.number]&&<div className="month-pao"><strong>{m.person}</strong><span>{m.action} {m.object}</span></div>}<p>{monthCue(m,cues)}</p>{editorFor(m)}</details></div></li>)}</ol>
    <p className="muted">Your custom mnemonics are private and require sign-in to save. {saveStatus&&<span role="status">{saveStatus}</span>}</p>
    <button type="button" className="month-start" onClick={()=>begin('order')}>Practice the sequence</button>
   </>:complete?<div className="month-complete" role="status"><h4>All twelve months recalled.</h4><p>Try another round without looking at the story. Practice again tomorrow to make the sequence stick.</p><button type="button" onClick={()=>begin(mode)}>Practice again</button><button type="button" onClick={()=>begin('story')}>Review the story</button></div>:<>
