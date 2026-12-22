@@ -29,6 +29,7 @@ function pose(pair,distance,time,walking){
   const phase=distance/(i?42:34)*Math.PI*2+(i?1:0)
   const breath=Math.sin(time*(i?2.2:2.85)+i)
   g.setAttribute('transform',`translate(0 ${(walking*1.3*Math.cos(2*phase))-breath}) scale(1 ${1+.012*breath})`)
+  if(i===0)g.querySelector('.ren-tail').setAttribute('transform',`rotate(${walking*8*Math.sin(phase-.55)+breath*1.5} 31 60)`)
   g.querySelector('.trail-arms').setAttribute('transform',`rotate(${walking*Math.sin(phase)*10+breath*3} ${i?119:36} ${i?57:45})`)
  })
 }
@@ -45,7 +46,7 @@ function Trail(){
 }
 export default function StreamCompanions(){
  const [paused,setPaused]=React.useState(false),[tick,T]=React.useState(0)
- const pair=React.useRef(null),clock=React.useRef({time:0,distance:0,x:0,dir:1})
+ const pair=React.useRef(null),clock=React.useRef({time:0,story:0,played:0,distance:0,x:0,dir:1})
  React.useEffect(()=>{
   const el=pair.current,c=clock.current,motion=matchMedia('(prefers-reduced-motion: reduce)')
   let frame,last
@@ -54,14 +55,20 @@ export default function StreamCompanions(){
    last=t
    if(!document.hidden){
     c.time+=dt
-    const next=Math.floor(c.time*2)%80,beat=next%20,walking=beat<5||beat>=18
+    // Finish each gag once, then keep walking until the path turns.
+    if(c.played<4||c.tick%20!==0)c.story+=dt
+    const next=Math.floor(c.story*2)%80,beat=next%20,walking=beat<5||beat>=18
+    if(beat===5&&c.tick!==next)c.played++
     if(c.tick!==next){c.tick=next;T(next)}
     const limit=Math.max(0,el.parentElement.clientWidth-174)
     if(walking){
      const step=dt*46
      c.distance+=step
      c.x+=step*c.dir
-     if(c.x>=limit||c.x<0)c.dir=c.x>=limit?-1:1
+     if(limit>0&&(c.x>=limit||c.x<0)){
+      c.dir=c.x>=limit?-1:1
+      c.played=0
+     }
     }
     c.x=Math.min(limit,Math.max(0,c.x))
     el.style.transform='translateX('+c.x+'px)'
@@ -82,11 +89,11 @@ export default function StreamCompanions(){
   return()=>{cancelAnimationFrame(frame);motion.removeEventListener('change',sync)}
  },[paused])
  const beat=tick%20,round=Math.floor(tick/20),flip=round===2
- const gag=['bat','sneeze','bat','hats'][round]
+ const gag=['bat','sneeze','plank','hats'][round]
  const lines=[
   ['My plan is flawless!','Even the falling part?','Huff… puff…'],
   ['Don’t you dare…','Ah… ah…','ACHOO!'],
-  ['I found a shortcut!','That’s our footprint.','Huff… puff…'],
+  ['Watch your step!','This one?','Down here!'],
   ['Hold on to your hat!','Which one?','Hey! That’s mine!']
  ][round]
  const speaker=beat>=5&&beat<9?'Ren':beat>=9&&beat<13?'Stimpy':
@@ -96,18 +103,28 @@ export default function StreamCompanions(){
 
  return <div className={'stream-companion-walk'+(paused?' is-paused':'')} data-rest={!walk} aria-label="Ren and Stimpy walking along the streaming shelf">
  <Trail/>
- <svg className="trail-title" viewBox="193 35 363 163" role="img" aria-label="Ren and Stimpy">
+ <svg className="trail-title" viewBox="193 28 363 170" role="img" aria-label="Ren and Stimpy">
  <defs>
  <filter id="title-ink" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  4 0 -4 0 -0.15"/></filter>
  <clipPath id="title-window"><path d="M193 35H556V198H468V155L433 157L409 155L390 164L360 156L353 132L327 132L318 150L271 157L263 177L248 187L235 159L220 183H193Z"/></clipPath>
+ <g id="title-print"><image href={titleArt} width="738" height="414" clipPath="url(#title-window)" filter="url(#title-ink)"/></g>
+ {[193,317,360,474].map((x,i)=><clipPath key={x} id={'title-cut-'+i}><rect x={x} y="28" width={[124,43,114,82][i]} height="174"/></clipPath>)}
  </defs>
- <image href={titleArt} width="738" height="414" clipPath="url(#title-window)" filter="url(#title-ink)"/>
+ <g className="trail-tethers" strokeLinecap="round" strokeLinejoin="round">
+  <path d="M225 299L346 315M225 348L346 364" fill="none" stroke="#5d4330" strokeWidth="15"/>
+  <path d="M225 297L346 313M225 346L346 362" fill="none" stroke="#b28a5b" strokeWidth="8"/>
+  <path d="M241 375V271L255 260L267 271V375M319 385V287L331 276L343 287V385" fill="#996e49" stroke="#5d4330" strokeWidth="4"/>
+  <path d="M248 294V366M326 308V379" stroke="#d6ab74" strokeWidth="4"/>
+  <path d="M211 172Q207 239 255 288Q319 235 338 123M395 148Q392 231 255 288Q442 278 507 184M240 286L268 291M241 294L267 285" stroke="#eee2bb" strokeWidth="1.9" fill="none"/>
+ </g>
+ {[0,1,2,3].map(i=><g key={i} className={'balloon-letter group-'+i}><use href="#title-print" clipPath={'url(#title-cut-'+i+')'}/></g>)}
  </svg>
  <div ref={pair} data-gag={beat>=13&&beat<18?gag:''} className="stream-companion-pair" aria-hidden="true">
  {speaker&&<span className="trail-talk" data-speaker={speaker}><b>{speaker}</b> {speech}</span>}<svg viewBox="0 0 170 88" width="170" height="88" xmlns="http://www.w3.org/2000/svg">
+  {gag==='plank'&&beat>=13&&beat<18&&<g className="trail-plank" stroke="#513b29" strokeWidth="1.6"><path d="M66 88L76 78L86 88Z" fill="#b79361"/><path className="trail-see-saw" d="M18 79H141V84H18Z" fill="#dfad69"/></g>}
   <g stroke="#55373c" strokeWidth="2" strokeLinejoin="round" className="stream-ren" data-dazed={hit&&flip} data-speaking={speaker==='Ren'} data-listening={speaker==='Stimpy'&&!hit}>
    <Legs cat={false}/><g className="trail-torso"><path d="M39 40 Q23 47 25 65 L38 71 47 63 47 42" fill="#eaa46e"/>
-   <path d="M31 60 Q14 59 10 47" fill="none" stroke="#eaa46e" strokeWidth="4" strokeLinecap="round"/>
+   <path className="ren-tail" d="M31 60 Q14 59 10 47" fill="none" stroke="#eaa46e" strokeWidth="4" strokeLinecap="round"/>
    <g className="trail-arms"><path d="M23 42 L10 60 19 59 29 49 M41 43 L59 55 51 60 43 52" fill="#eaa46e"/></g>
    
    <path d="M23 45L37 42 49 49 46 66 26 65Z" fill="#62854a"/><path d="M29 45L37 57 44 46M37 57V65" fill="none"/>

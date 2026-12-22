@@ -49,3 +49,17 @@
 @keyframes big-sneeze{0%,80%,100%{transform:none}13%{transform:rotate(9deg) scaleY(1.08)}22%{transform:rotate(-13deg) scaleY(.84)}41%{transform:rotate(4deg)}}
 @keyframes windblown{0%,19%,100%{transform:none}28%,49%{transform:translateX(-5px) rotate(-18deg)}65%{transform:rotate(6deg)}}
 @keyframes sneeze-puff{0%,16%{opacity:0;transform:translateX(10px)}23%,35%{opacity:1}52%,100%{opacity:0;transform:translateX(-20px)}}
+.stream-companion-walk .trail-title{overflow:visible;pointer-events:none}
+.trail-tethers{opacity:.8}
+.balloon-letter{animation:trail-drift 4.7s ease-in-out infinite}
+.balloon-letter.group-1{animation-delay:-1.3s;animation-duration:5.4s}
+.balloon-letter.group-2{animation-delay:-2.1s;animation-duration:5.1s}
+.balloon-letter.group-3{animation-delay:-2.7s;animation-duration:4.9s}
+@keyframes trail-drift{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+[data-gag=plank] .stream-ren{animation:plank-pop 2.5s ease both;transform-origin:36px 84px;transform-box:view-box}
+[data-gag=plank] .stream-stimpy{animation:plank-stomp 2.5s ease both;transform-origin:118px 84px;transform-box:view-box}
+.trail-see-saw{transform-origin:76px 81px;animation:plank-tip 2.5s ease both}
+@keyframes plank-pop{0%,30%,85%,100%{transform:none}46%{transform:translateY(-22px) rotate(-8deg)}64%{transform:scale(1.08,.84)}74%{transform:translateY(-4px)}}
+@keyframes plank-stomp{0%,34%,55%,100%{transform:none}22%{transform:translateY(-13px)}38%{transform:scale(1.08,.87)}}
+@keyframes plank-tip{0%,26%{transform:rotate(-4deg)}35%,50%{transform:rotate(6deg)}64%{transform:rotate(-3deg)}85%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.stream-companion-walk .balloon-letter{animation:none}}
