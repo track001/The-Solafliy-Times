@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T00:41:09.444833+00:00",
+  "updated": "2026-12-22T00:52:49.610346+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Hans Niemann Niemann lives up to his billing at the Gashimov Memorial",
+        "url": "https://en.chessbase.com/post/gashimov-memorial-2026-final",
+        "source": "ChessBase",
+        "date": "Tue, 22 Dec 2026 01:20:00 GMT",
+        "lane": "",
+        "description": "Hans Niemann won the 12th Vugar Gashimov Memorial in Shusha, Azerbaijan, finishing 1½ points ahead of Yagiz Kaan Erdogmus and 3½ points ahead of third-placed Raunak Sadhwani. Niemann went undefeated in the rapid section, taking a two-point lead into Monday's blitz tournament. The 15-year-old Erdogmus managed to beat the eventual winner with both colours in blitz, but fell short of catching up with his US colleague. | Photo: Devansh Singh / ChessBase India",
+        "summary": "Hans Niemann won the 12th Vugar Gashimov Memorial in Shusha, Azerbaijan, finishing 1½ points ahead of Yagiz Kaan Erdogmus and 3½ points ahead of third-placed…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Speed Chess Championship live: Sindarov vs Firouzja",
         "url": "https://en.chessbase.com/post/speed-chess-championship-live-sindarov-vs-firouzja",
@@ -2164,10 +2177,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T00:41:10.347530+00:00",
+    "updated": "2026-12-22T00:52:50.629521+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T00:40:44.587786+00:00",
+  "chessNewsUpdated": "2026-12-22T00:52:19.532796+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
