@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T18:19:37.684592+00:00",
+  "updated": "2026-12-22T18:24:29.604333+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1008,6 +1008,19 @@
     "The Human Element": [],
     "Competition Climbing": [
       {
+        "title": "This Is Pepa Šindel’s Hardest First Ascent",
+        "url": "https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/",
+        "source": "Gripped",
+        "date": "Tue, 22 Dec 2026 18:24:05 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia</p>\n<p>The post <a href=\"https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/\">This Is Pepa Šindel&#8217;s Hardest First Ascent</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia The post This Is Pepa Šindel’s Hardest First Ascent appeared first on Gripped Magazine .",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Old Slovakia Mixed Route Freed with M9 Pitch",
         "url": "https://gripped.com/news/old-slovakia-mixed-route-freed-with-m9-pitch/",
         "source": "Gripped",
@@ -1107,19 +1120,6 @@
         "description": "<p>Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon</p>\n<p>The post <a href=\"https://gripped.com/news/new-hardest-move-ive-done-zach-galla-opens-v15-in-utah/\">New Utah V15 Has One of the Hardest Moves in the World</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Zach Galla FAs and Ben Hanna repeats Life After Death V15 in Little Cottonwood Canyon The post New Utah V15 Has One of the Hardest…",
         "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
-        "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
-        "source": "Gripped",
-        "date": "Thu, 17 Dec 2026 18:56:47 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world</p>\n<p>The post <a href=\"https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/\">Mountain Author Ed Douglas Talks Writing and Climbing</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Douglas touched base with David Smart this fall to talk writing, books, climbing and more, listen below.",
-        "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
@@ -1251,6 +1251,19 @@
         "summaryType": "Technical source excerpt",
         "summaryStatus": "Source text retrieved",
         "excerptVersion": 2
+      },
+      {
+        "title": "Mountain Author Ed Douglas Talks Writing and Climbing",
+        "url": "https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/",
+        "source": "Gripped",
+        "date": "Thu, 17 Dec 2026 18:56:47 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Ed Douglas is an award-winning British mountaineer and writer whose acclaimed books and journalism explore the people, cultures, history and landscapes of the Himalaya and the wider mountain world</p>\n<p>The post <a href=\"https://gripped.com/books-podcast/mountain-author-ed-douglas-talks-writing-and-climbing/\">Mountain Author Ed Douglas Talks Writing and Climbing</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Douglas touched base with David Smart this fall to talk writing, books, climbing and more, listen below.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
       },
       {
         "title": "New 300-metre M6 Up Snowy North Face in Italy",
@@ -2265,10 +2278,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T18:19:38.776910+00:00",
+    "updated": "2026-12-22T18:24:30.774962+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T18:19:08.807298+00:00",
+  "chessNewsUpdated": "2026-12-22T18:24:02.542464+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
