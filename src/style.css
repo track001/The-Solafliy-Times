@@ -384,7 +384,7 @@ body:has(.briefing-companion.companion-lit) .companion-lantern{
    Keep it distinct, discoverable, and keyboard/touch accessible. */
 body .secret-singer {
   position: fixed; top: 0; left: 0; z-index: 25;
-  box-sizing: border-box; width: 44px; height: 44px;
+  box-sizing: border-box; width: 48px; height: 48px; min-width:48px; min-height:48px;
   display: grid; place-items: center; padding: 0; margin: 0;
   border: 0; border-radius: 50%; background: transparent; color: #ffd5d0;
   box-shadow: none; cursor: pointer; pointer-events: auto;
