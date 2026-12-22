@@ -161,7 +161,7 @@ def test_lab(browser,width,height,mobile):
         workspace=page.locator(".jsp-materials")
         expect(workspace).to_be_visible(timeout=15000)
         workspace.locator('input[type="file"]').set_input_files({"name":"local-sheet.png","mimeType":"image/png","buffer":base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAIElEQVR4nGP8//8/AzbAhFUUIcHIyIhdAtNAQkZRQwIAti4GDXEEWegAAAAASUVORK5CYII=")})
-        expect(workspace.get_by_text("local-sheet",exact=False).first).to_be_visible(timeout=15000)
+        expect(workspace.locator(".jsp-stack-list").get_by_role("button",name=re.compile("local-sheet"))).to_be_visible(timeout=15000)
         canvas=workspace.locator("canvas")
         expect(canvas).to_be_visible()
         workspace.get_by_role("button",name="Ink blue").click()
@@ -177,6 +177,7 @@ def test_lab(browser,width,height,mobile):
         assert os.path.getsize(download.value.path())>0
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
         workspace.locator('input[type="file"]').set_input_files({"name":"sample-material.pdf","mimeType":"application/pdf","buffer":sample_pdf()})
+        workspace.locator(".jsp-sheet-library > summary").click()
         for number in (1,2):
             sheet=workspace.locator(".jsp-sheet").filter(has_text=f"sample-material.pdf · page {number}")
             expect(sheet).to_be_visible(timeout=20000)
@@ -184,6 +185,7 @@ def test_lab(browser,width,height,mobile):
             expect(image).to_be_visible()
             image.evaluate("e=>e.decode()")
             assert image.evaluate("""e=>{const c=document.createElement('canvas');c.width=e.naturalWidth;c.height=e.naturalHeight;const x=c.getContext('2d');x.drawImage(e,0,0);const d=x.getImageData(0,0,c.width,c.height).data;return d.some((v,i)=>i%4===0&&v<100)}"""), "PDF page rendered blank"
+        workspace.locator(".jsp-sheet-library > summary").click()
         expect(workspace.get_by_role("button",name="Save Layered PNG")).to_be_enabled(timeout=15000)
         with page.expect_download() as download:
             workspace.get_by_role("button",name="Save Layered PNG").click()
