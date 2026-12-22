@@ -24,4 +24,10 @@ class SpeedcubingNewsTests(unittest.TestCase):
         self.assertEqual([a['title'] for a in result],['Current','Weekend','Prior'])
         self.assertEqual(len(select_cubing_updates([],previous,now=NOW)),2)
 
+    def test_additional_recent_publisher_gets_a_slot(self):
+        first=[row('First','2026-12-18',source='Digest'),row('Second','2026-12-17',source='Digest'),row('Third','2026-12-16',source='Digest')]
+        result=select_cubing_updates(first+[row('Official competition','2026-12-12',source='WCA')],now=NOW)
+        self.assertEqual(len(result),3)
+        self.assertIn('WCA',{a['source'] for a in result})
+
 if __name__=='__main__': unittest.main()

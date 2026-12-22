@@ -14,7 +14,7 @@ const steps=[
  ['#dec5ff','Practice','A backup for Chess.com','If Chess.com is down, open Chess, then Chess lab & game review. Import a game from Chess.com or enter the moves by hand to review a position.','PGN (Portable Game Notation) is the text record of a chess game. Copy it from Chess.com and paste it into the lab.'],
  ['#ffd49d','My Desk','Yours and ours','Your saved stories are private. Our grocery list and shared meal plans are part of partner sharing, a limited-edition feature just for us.','Choose Save to both desks when planning a meal together.'],
  ['#a9dfca','Whiteboard','Leave each other a sketch','We can leave each other drawings on either newspaper. Open Whiteboard, draw something, and choose Post to gallery. Add a note if you like.','Anyone signed in can see posted sketches. Use Save to gallery to keep a sketch private.'],
- ['#ffd993','Help','Tell me what you think','Open Help to send me a bug, an idea, or a question. When you see a new reply, open Help and tap the message to read it.','You can take this tour again from Help anytime.']
+ ['#ffd993','Help','Tell me what you think','Open Help to send me a bug, an idea, or a question. When you see a new reply, open Help and tap the message to read it.','After the tour, open Explore the newspaper on Feed or Explore features in Help to find The Garage, Jane Street, Learning, and Toolbelt. Replay this tour anytime from Help.']
 ]
 export default function ReaderTour({replay,onEnd}){
  const owner=getAccountSnapshot().user?.id

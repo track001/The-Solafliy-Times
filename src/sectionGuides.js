@@ -3,13 +3,23 @@
 export const SECTION_GUIDES={
  'Overview':[
   'A quick daily briefing connecting engineering, career opportunities, news, and personal interests without needing to search multiple sites.',
-  'Scan the edition summary, priority applications, research, and interest picks. Open a topic for deeper reading or sign in to save an item to My Desk.',
+  'Scan the edition summary, priority applications, research, and interest picks. Open Explore the newspaper to search for a feature, or sign in to save an item to My Desk.',
   'The collected edition publishes morning and evening; curated project spotlights and service links are maintained separately.'
  ],
  'Learning':[
   'Develop practical engineering skills and train active recall. The memory exercises turn familiar numbers and public transit routes into memorable pictures, so practice can carry over into everyday travel.',
   'Choose Engineering pathways, Months of the year, Airport train lines, or Saved activities. Study the Dominic number code and memory palace, or practice Chicago, Singapore, Seattle, and Catania routes in either direction. Edit a mnemonic, star difficult stops, or save route and station notes with an approved account.',
   'Practice is available on demand. Saved mnemonics and notes are account-scoped; reference routes and learning links are curated, not live schedules. Check the linked transit operator before a trip.'
+ ],
+ 'The Garage':[
+  'Learn automotive systems and find trustworthy, vehicle-specific research before beginning a repair.',
+  'Enter only the vehicle details you know. Choose a type of work, follow source links, or explore the Engineering lab with explanatory quiz feedback. My garage stores profiles and notes only for permitted signed-in accounts.',
+  'Catalogs, recalls, and reference links depend on their providers. Check the exact vehicle configuration and service information before acting on a repair.'
+ ],
+ 'Toolbelt':[
+  'Carry out everyday writing, document, image, and developer tasks without a paid editing subscription.',
+  'Find a tool by name or category. Import your own file, preview changes, and export a new copy. Local tools keep the file in your browser; separately labeled sharing or external services require explicit action.',
+  'Browser tools run on demand. External lookup and sharing services depend on permissions and availability.'
  ],
  'Weather':[
   'Compare local weather and world clocks for home, Washington, and travel destinations.',
@@ -34,7 +44,7 @@ export const SECTION_GUIDES={
  'The Human Element':[
   'Make space for emotional awareness, communication, relationships, and human behavior alongside technical interests.',
   'Read source-linked articles, explore their practical takeaways, and use the optional check-in. Choose what to share rather than assuming a reflection is public. Save reading for later with an approved account. This is not a diagnostic tool.',
-  'Reading is collected with the morning and evening editions; personal check-ins are updated when submitted. Content availability depends on publishers.'
+  'Recent public readings are collected with morning and evening editions when publishers respond. The curated library remains available during an outage. Personal check-ins are separate and update when submitted.'
  ],
  'Speedcubing':[
   'Practice pattern recognition and algorithm fluency while keeping up with competition results, records, and cubing research.',
@@ -53,7 +63,7 @@ export const SECTION_GUIDES={
  ],
  'Quantitative Finance':[
   'Explore the overlap of probability, mathematical reasoning, hardware, low-latency systems, and quantitative research.',
-  'Try the Jane Street puzzle, experiment with latency and RTL scenarios, explore quantitative hardware roles, and read the source-linked learning material. Simulations are educational, not investment recommendations.',
+  'Try the current Jane Street puzzle or choose a past month from the archive. Reviewed recent puzzles offer tailored study workspaces without solutions. Experiment with latency and RTL scenarios, explore quantitative hardware roles, and read the source-linked learning material.',
   'Collected reading refreshes morning and evening. Puzzle availability follows the publisher; lab examples and career pathways are curated.'
  ],
  'AI & Emerging Technology':[
@@ -93,7 +103,7 @@ export const SECTION_GUIDES={
  ],
  'Whiteboard':[
   'Make room for visual thinking, engineering diagrams, calculations, and puzzle-solving.',
-  'Use the canvas tools to sketch, write, and organize ideas. Sign in when saving private whiteboard work to an account; do not include sensitive information in public drawings or exports.',
+  'Use the canvas tools to sketch, write, and organize ideas. Save to gallery keeps a private sketch; Post to gallery intentionally shares a copy with signed-in gallery readers. Only the author edits its note. Do not share sensitive information in a posted drawing.',
   'The canvas is interactive on demand. Account saves depend on successful sign-in and connection.'
  ],
  'Technical Overview':[

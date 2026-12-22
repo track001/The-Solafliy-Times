@@ -59,4 +59,11 @@ def select_cubing_updates(fresh, previous=(), reviewed=(), now=None):
         result.append(row)
         if len(result) == 3:
             break
-    return result
+    # Where a similarly recent independent source exists, reserve one slot for it.
+    if len(result)==3 and len({r['source'] for r in result})==1:
+        source=result[0]['source']
+        for row in sorted(rows.values(),key=stamp,reverse=True):
+            if row['source']!=source and now-stamp(row)<=dt.timedelta(days=14) and re.sub(r'[^a-z0-9]', '', row['title'].lower().removesuffix(' - '+row['source'].lower())) not in seen:
+                result[-1]=row
+                break
+    return sorted(result,key=stamp,reverse=True)

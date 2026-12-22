@@ -12,7 +12,7 @@ def period(value, weekly=False):
 from career_feed import VERSION as CAREER_VERSION, collect_careers
 career_due=old.get('careerFeed',{}).get('version')!=CAREER_VERSION or period(old.get('careerFeed',{}).get('updated'))!=today
 dining_due=period(old.get('diningUpdated'),True)!=tuple(today.isocalendar()[:2])
-queries={'Chess':'chess tournament grandmaster chess.com','Quantitative Finance':'Jane Street quantitative finance probability research','Speedcubing':'WCA speedcubing Rubiks cube records algorithms','Digital Signal Processing':'digital signal processing research filters FPGA','Electrical Engineering':'electrical engineering embedded hardware IEEE','Career Opportunities':'entry level electrical engineer signal processing Colorado Seattle jobs','The Human Element':'psychology emotional intelligence communication Greater Good Psyche Substack','Competition Climbing':'competition climbing USA Climbing Colorado events','Restaurant of the Week':'omakase Japanese restaurant Denver Colorado Springs'}
+queries={'Chess':'chess tournament grandmaster chess.com','Quantitative Finance':'Jane Street quantitative finance probability research','Speedcubing':'WCA speedcubing Rubiks cube records algorithms','Digital Signal Processing':'digital signal processing research filters FPGA','Electrical Engineering':'electrical engineering embedded hardware IEEE','Career Opportunities':'entry level electrical engineer signal processing Colorado Seattle jobs','The Human Element':'(site:greatergood.berkeley.edu OR site:psyche.co OR site:theconversation.com OR site:apa.org) (relationships OR empathy OR communication OR psychology)','Competition Climbing':'competition climbing USA Climbing Colorado events','Restaurant of the Week':'omakase Japanese restaurant Denver Colorado Springs'}
 chess_news_refresh = {}
 def collect(pair):
     name,q=pair
@@ -43,6 +43,8 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     sections=dict(pool.map(collect,queries.items()))
     dining=list(pool.map(regional,[('Colorado Springs','"Colorado Springs" (Japanese OR Korean OR Vietnamese OR Taiwanese OR omakase) restaurant'),('Denver metro','Denver (omakase OR Japanese OR Korean OR Taiwanese OR Asian) restaurant')])) if dining_due else []
 sections={'Career Opportunities':[],'Restaurants of the Week':[dict(a,summary='Dining discovery lead; cuisine, menu and standout details require verification.') for group in dining for a in group[:1]] or old.get('sections',{}).get('Restaurants of the Week',[]),**sections}
+from human_element_news import collect_human
+sections['The Human Element']=collect_human(sections.get('The Human Element',[]),old.get('sections',{}).get('The Human Element',[]))
 if not any(sections.values()): raise SystemExit('No feeds available; retaining previous edition')
 
 # Official statewide tournament calendar; retain last successful snapshot on failure.
@@ -95,14 +97,11 @@ def cubing_news():
     previous=old.get('sections',{}).get('Speedcubing',[])
     reviewed_path=Path('public/data/speedcubing-reviewed.json')
     reviewed=json.loads(reviewed_path.read_text()) if reviewed_path.exists() else []
-    direct=select_cubing_updates(found)
-    # The dedicated publisher is preferred to broad headline search when current.
-    now=datetime.datetime.now(datetime.timezone.utc)
-    if len(direct)==3 and all(now-datetime.datetime.fromisoformat(a['date'])<=datetime.timedelta(days=14) for a in direct):
-        return direct
-    for q in topics:
-        _,articles=collect(('Speedcubing',q))
-        found.extend(a for a in articles if re.search(r'cubing|cuber|rubik|cube association|cube world record',a.get('title',''),re.I))
+    # Always look across other sources, even when the dedicated publisher is current.
+    topics.append('site:worldcubeassociation.org (announcement OR championship OR competition OR regulation)')
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for _,articles in pool.map(collect,[('Speedcubing',q) for q in topics]):
+            found.extend(a for a in articles if re.search(r'cubing|cuber|rubik|cube association|cube world record|\bWCA\b',a.get('title','')+' '+a.get('source',''),re.I))
     return select_cubing_updates(found,previous,reviewed)
 sections['Speedcubing']=cubing_news()
 

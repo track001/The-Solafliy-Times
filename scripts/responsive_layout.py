@@ -785,6 +785,7 @@ def check_auth_navigation(browser, url):
         check_width(page, "390px after simulated secure sign-in")
         if not TI:
             navigate(page,"Overview")
+            check_feature_discovery(page,390,member=True)
             term=page.get_by_label("Graduation term")
             expect(page.locator(".overview-metrics")).to_contain_text("News Sections")
             expect(term).to_have_count(0)
@@ -816,6 +817,34 @@ def check_auth_navigation(browser, url):
 
     finally:
         context.close()
+
+
+def check_feature_discovery(page, width, member=False):
+    directory=page.locator(".feature-discovery")
+    directory.locator("summary").click()
+    field=directory.get_by_role("searchbox",name="Find a feature")
+    expect(field).to_be_visible()
+    field.fill("Jane Street")
+    expect(directory.get_by_role("button",name=re.compile("Quantitative Finance"))).to_be_visible()
+    field.fill("vehicle repair")
+    expect(directory.get_by_role("button",name=re.compile("The Garage"))).to_be_visible()
+    field.fill("My Desk")
+    expect(directory.get_by_role("button",name=re.compile("My Desk"))).to_have_count(1 if member else 0)
+    field.fill("PDF")
+    expect(directory.get_by_role("button",name=re.compile("Toolbelt"))).to_have_count(1 if member else 0)
+    field.fill("unmatched xyz")
+    expect(directory.get_by_text("No matching features.",exact=False)).to_be_visible()
+    check_width(page,f"{width}px feature discovery")
+    directory.locator("summary").click()
+    page.get_by_role("button",name=re.compile("^Help")).click()
+    help_dialog=page.get_by_role("dialog",name="Help and feedback")
+    help_dialog.get_by_text("Explore features",exact=True).click()
+    help_dialog.get_by_role("searchbox",name="Find a feature").fill("car repair")
+    help_dialog.get_by_role("button",name=re.compile("The Garage")).click()
+    expect(page.locator("main[data-topic]")).to_have_attribute("data-topic","The Garage")
+    expect(help_dialog).not_to_be_visible()
+    check_width(page,f"{width}px directory navigation")
+    navigate(page,"Overview")
 
 
 def check_nav_disclosure(page):
@@ -1214,6 +1243,8 @@ def main():
                             expect(page.locator(".overview-metrics")).not_to_contain_text("commencement")
                             expect(page.get_by_label("Graduation term")).to_have_count(0)
                             check_uat_navigation(page,width)
+                            navigate(page,"Overview")
+                            check_feature_discovery(page,width)
                         print(f"PASS {width}px intuitive navigation disclosure", flush=True)
                     except Exception as exc:
                         failures.append(f"{width}px navigation disclosure: {exc}")

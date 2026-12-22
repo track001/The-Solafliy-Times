@@ -10,7 +10,7 @@
 - Signed-in collections: saved reading, jobs, competitions, learning progress, drawings, reflections, and other private desk records.
 - TRON Telemetry is a separate Rainmeter desktop widget project linked from the newspaper.
 
-Both newspapers offer Current Events with at most three distinct reports, a US policy slot when available, and calm Why it matters context. Flight Tracker supports selected trips and flights, route visualization, official status information, international travel checklists, and a copyable flight summary. The whiteboard has adjustable drawing tools and a private dated gallery. A collapsible shared grocery panel links to Google Keep and shows a dated, read-only snapshot.
+Both newspapers offer Current Events with at most three distinct reports, a US policy slot when available, and calm Why it matters context. Flight Tracker supports selected trips and flights, route visualization, official status information, international travel checklists, and a copyable flight summary. The whiteboard has adjustable drawing tools, private dated sketches, and a separate gallery for drawings explicitly posted to signed-in readers. Author notes are editable only by the artist. A collapsible shared grocery panel links to Google Keep and shows a dated, read-only snapshot.
 
 | Component | Implementation |
 | --- | --- |
@@ -23,7 +23,13 @@ Both newspapers offer Current Events with at most three distinct reports, a US p
 | Account data | PostgreSQL, PostgREST, row-level ownership policies |
 | Personal workspace | Optional Calendar read, Tasks, and read-only travel Docs access. Creating an event through an invitation requires separate event write consent. |
 | Flight services | Authenticated Supabase Edge Functions, public flight/airport sources |
-| Whiteboard | Canvas and owner-scoped gallery records |
+| Whiteboard | Canvas, owner-scoped private sketches, and explicitly published member-gallery copies |
+
+### Discover and learn
+
+The Feed and Help include a searchable feature directory using stable navigation routes. The seven-stop tour can be replayed without changing first-login completion, and preview mode does not mark the tour as seen. The Garage includes vehicle research, official catalogs and reference links, account-restricted profiles, and interactive automotive learning labs. Jane Street includes its historical archive and reviewed, spoiler-free labs for recent solved months. Career supports local résumé parsing and account-specific preferences. Shared climbing watch alerts keep personal notes separate from public titles and links.
+
+The Human Element keeps evergreen curated readings separate from the dated publisher digest. Public RSS from Greater Good Science Center and Psyche supplements targeted queries; fresh and retained articles are bounded by date and deduplicated. Speedcubing checks additional sources alongside its dedicated publisher rather than stopping at three items from one source. Source failures may leave a dated or empty digest, not invented stories.
 
 ## Account privacy
 
