@@ -12,7 +12,7 @@ const steps=[
  ['#a9dfca','Your shortcuts','Customize tabs','Open Customize tabs, choose up to six favorites, then press Save favorites. Use More to find sections you left off the bar.','Try keeping Chess and Speedcubing up front.'],
  ['#bcd6ff','Reading','Keep the good ones','Star a story to find it later in My Desk. Open Think it through and take a guess before revealing the answer.','Why it matters gives you the context behind the headline.'],
  ['#dec5ff','Practice','A backup for Chess.com','If Chess.com is down, open Chess, then Chess lab & game review. Import a game from Chess.com or enter the moves by hand to review a position.','PGN (Portable Game Notation) is the text record of a chess game. Copy it from Chess.com and paste it into the lab.'],
- ['#ffd49d','My Desk','Yours and ours','Your saved stories are private. Our grocery list and shared meal plans are part of partner sharing, a limited-edition feature just for us.','Choose Save to both desks when planning a meal together.'],
+ ['#ffd49d','My Desk','Yours and ours','Your saved stories are private. Our grocery list and shared meal plans are part of partner sharing, a limited feature.','Choose Save to both desks when planning a meal together.'],
  ['#a9dfca','Whiteboard','Leave each other a sketch','We can leave each other drawings on either newspaper. Open Whiteboard, draw something, and choose Post to gallery. Add a note if you like.','Anyone signed in can see posted sketches. Use Save to gallery to keep a sketch private.'],
  ['#ffd993','Help','Tell me what you think','Open Help to send me a bug, an idea, or a question. When you see a new reply, open Help and tap the message to read it.','After the tour, open Explore the newspaper on Feed or Explore features in Help to find The Garage, Jane Street, Learning, and Toolbelt. Replay this tour anytime from Help.']
 ]
@@ -33,7 +33,7 @@ export default function ReaderTour({replay,onEnd}){
   setMarks(null);setSignoffState(owner?'loading':'signed-out')
   if(!active||!owner)return
   let live=true
-  boardCall('signoff').then(r=>{if(live&&getAccountSnapshot().user?.id===owner){if(r?.avatar&&r?.signature&&r?.heart){setMarks(r);setSignoffState('ready')}else setSignoffState('unavailable')}}).catch(()=>{if(live)setSignoffState('unavailable')})
+  boardCall('signoff').then(r=>{if(live&&getAccountSnapshot().user?.id===owner){if(r?.avatar&&r?.signature_ink&&r?.heart_ink){setMarks(r);setSignoffState('ready')}else setSignoffState('unavailable')}}).catch(()=>{if(live)setSignoffState('unavailable')})
   return()=>{live=false}
  },[active,owner])
  const [color,section,title,body,hint]=steps[page]
@@ -64,9 +64,9 @@ export default function ReaderTour({replay,onEnd}){
   {page===6&&(marks?<div className="st-letter" aria-label="A handwritten love note from Ti">
   <div className="st-stationery"/><img className="st-portrait" src={marks.avatar} alt="Ti"/>
   <div className="st-vellum"/>
-  <div className="st-signature"><img src={marks.signature} alt="Tiana Schwarz"/></div>
-  <div className="st-heart"><img src={marks.heart} alt="Hand-drawn heart"/></div>
-  <svg className="st-ink-filter" width="0" height="0" aria-hidden="true"><filter id="st-ink-only" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.333 -.333 -.334 0 1"/></filter></svg>
+  <div className="st-signature"><img src={marks.signature_ink} alt="Tiana Schwarz"/></div>
+  <div className="st-heart"><img src={marks.heart_ink} alt="Hand-drawn heart"/></div>
+
  </div>:active==='preview'?<div className="st-preview-private">
    <div className="st-letter st-letter-placeholder" aria-label="Handwritten letter layout, private artwork hidden"><div className="st-stationery"/><div className="st-portrait st-portrait-placeholder">Ti</div><div className="st-vellum"/><div className="st-preview-script">With love, Ti</div><span className="st-preview-heart">♡</span></div>
    <p>{signoffState==='loading'?'Loading your private handwritten letter…':owner?'The personal letter is only available to authorized partners.':'Sign in with your own authorized account to see the original photo, signature, heart, and sketch.'}</p>
@@ -78,3 +78,4 @@ export default function ReaderTour({replay,onEnd}){
   </div>
  </dialog>
 }
+

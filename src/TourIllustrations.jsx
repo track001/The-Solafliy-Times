@@ -11,29 +11,33 @@ function Puppy({x,y,white=false}){return <g transform={`translate(${x} ${y}) sca
  <path d="M24 58Q43 64 63 58" fill="none" stroke={white?'#8ebdc9':'#c87969'} strokeWidth="4"/>
  <g fill="#302b29" stroke="none"><circle cx="32" cy="34" r="2.6"/><circle cx="57" cy="34" r="2.6"/><ellipse cx="44.5" cy="39" rx="3.8" ry="2.5"/></g>
  <path d="M44.5 41v5m-8-1q4 5 8 1 4 4 8-1" fill="none" strokeWidth="2"/>
- <path d="M14 67q-9 5-5 13m65-13q9 5 5 13" fill="none"/>
+ <g className={white?'st-arm st-arm-outer':'st-arm st-arm-inward st-arm-gold'}><path d="M19 60Q7 58 3 69Q0 78 10 80Q18 79 24 70Z"/></g>
+ <g className={white?'st-arm st-arm-inward st-arm-white':'st-arm st-arm-outer'}><path d="M68 60Q81 58 85 69Q88 78 78 80Q70 79 64 70Z"/></g>
  </g></g>}
-function DesertCameo(){return <g className="st-cameo" aria-hidden="true"><g transform="translate(387 119) scale(.72)" stroke="#332c2c" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
- <path d="M-4-10-6 2-8 8M5-10 7 2 10 8" stroke="#c8a182" strokeWidth="3" fill="none"/>
- <path d="M-11 8h5m14 0h5" stroke="#262c35" strokeWidth="2.5"/>
- <path d="M-7-31Q0-34 7-31L8-12H-8Z" fill="#c5a184"/><path d="M-8-15H8L6-7H1L0-10-2-7H-6Z" fill="#f3eddf"/>
- <ellipse cx="0" cy="-37" rx="6" ry="7" fill="#c9a68a"/><path d="M-5-38h4v3h-4zm6 0h4v3H1zm-2 1h2" fill="none" stroke="#2d3439"/><path d="M-2-32h4" stroke="#7a5440"/>
- <path d="M-7-29-11-17-8-12M7-30l6-10 2-11" stroke="#c8a182" strokeWidth="3.1" fill="none"/>
- <path d="M13-52h5v-7h-3v5h-2Z" fill="#30343b" stroke="none"/><path className="st-cameo-flash" d="m16-61-3-5 3 2 2-5 1 5 4-1-4 4Z" fill="#ffe6a4" stroke="none"/>
+function SquishyDuck(){return <g transform="translate(198 148)"><g className="st-toss-duck" stroke="#302b29" strokeWidth="1" strokeLinejoin="round"><ellipse cx="0" cy="3" rx="6" ry="4.6" fill="#efafbc"/><circle cx="2.8" cy="-2.4" r="4.2" fill="#f4b8c4"/><path d="m6-2 4 1-4 1.4Z" fill="#f1a55e"/><path d="M-2-5q3-4 8-1l1 1-9 1Z" fill="#85bfcf"/><circle cx="4" cy="-3" r=".65" fill="#302b29" stroke="none"/><path d="M-5 3Q0 7 5 3L4 7H-4Z" fill="#8cbac6"/><path d="M-3 8v1m6-1v1" stroke="#e2a16a" strokeWidth="1.5"/></g></g>}
+function DesertCameo(){return <g className="st-cameo" aria-hidden="true"><g transform="translate(389 116) scale(.46)" stroke="#332c2c" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+ <path d="M-5-10-5-1-7 6M5-10 5-1 7 6" stroke="#d8b89e" strokeWidth="4" fill="none"/>
+ <ellipse cx="-7" cy="7" rx="4" ry="1.6" fill="#292e35"/><ellipse cx="7" cy="7" rx="4" ry="1.6" fill="#292e35"/>
+ <path d="M-7-26Q0-29 7-26L9-11H-9Z" fill="#d2b094"/><path d="M-9-14H9L6-7H2L0-10-2-7H-6Z" fill="#fffdf0"/>
+ <circle cy="-35" r="11.2" fill="#dfbfa7"/>
+ <g fill="#fffdf0" stroke="#3a3430" strokeWidth="1"><ellipse cx="-4" cy="-36" rx="4" ry="4.5"/><ellipse cx="4" cy="-36" rx="4" ry="4.5"/><path d="M0-36h.6" fill="none"/></g><g fill="#24252d" stroke="none"><circle cx="-3.5" cy="-36" r="1.1"/><circle cx="3.5" cy="-36" r="1.1"/></g>
+ <path d="M-4-29q4-3 8 0l-1 3h-6Z" fill="#865841" stroke="none"/>
+ <path d="M-8-24-13-16-10-11M8-25l6-10 1-8" stroke="#d8b89e" strokeWidth="4" fill="none"/>
+ <circle cx="15" cy="-44" r="2.6" fill="#dfbfa7"/><path d="M13-47h5v-7h-3v5h-2Z" fill="#30343b" stroke="none"/><path className="st-cameo-flash" d="m16-55-3-5 3 2 2-5 1 5 4-1-4 4Z" fill="#ffe6a4" stroke="none"/>
  </g></g>}
-function Night(){const id=useId();return <svg viewBox="0 0 520 182" className="st-art st-night" role="img" aria-label="Two familiar puppies watch a glowing night train cross misty hills under a starry sky.">
+function Night(){const id=useId();return <svg viewBox="0 0 520 182" className="st-art st-night" role="img" aria-label="Two familiar puppies toss their pink squishy duck as a glowing night train crosses misty hills.">
  <defs><linearGradient id={id+'sky'} x2="0" y2="1"><stop stopColor="#12182f"/><stop offset="1" stopColor="#5b8083"/></linearGradient><radialGradient id={id+'moon'}><stop stopColor="#ffdc97" stopOpacity=".38"/><stop offset="1" stopColor="#ffdc97" stopOpacity="0"/></radialGradient></defs>
  <path fill={`url(#${id}sky)`} d="M0 0h520v182H0z"/><Stars/><circle cx="391" cy="48" r="83" fill={`url(#${id}moon)`}/><circle cx="391" cy="48" r="25" fill="#ffe9be"/>
  <path d="M0 85Q65 31 139 79T278 70Q359 32 520 67V182H0Z" fill="#455c70"/><path d="M0 100Q65 65 139 101T300 92Q401 65 520 91V182H0Z" fill="#304e59"/>
  {[25,66,453,495].map((x,i)=><Pine key={x} x={x} y={116} s={.65+i%2*.23} color="#223d48"/>)}
  <path d="M0 121Q155 98 314 119T520 106V182H0Z" fill="#213642"/>
- <g transform="translate(402 104) scale(.72)" opacity=".73"><rect x="0" y="0" width="47" height="17" rx="2" fill="#c2b494"/><path d="M3 10h42" stroke="#927254" strokeWidth="3"/><rect x="6" y="3" width="9" height="6" fill="#c0d1be"/><rect x="25" y="3" width="9" height="6" fill="#70877f"/><rect x="37" y="2" width="8" height="8" fill="#587478"/><circle cx="10" cy="18" r="3" fill="#1b242d"/><circle cx="36" cy="18" r="3" fill="#1b242d"/><path d="M15 0v-4" stroke="#4b514e" strokeWidth="2"/><g className="st-rv-smoke" fill="#c0d6c9" opacity=".65"><ellipse cx="15" cy="-8" rx="5" ry="3"/><ellipse cx="21" cy="-14" rx="8" ry="4"/><ellipse cx="28" cy="-20" rx="11" ry="4"/></g></g>
+ <g transform="translate(402 97) scale(1.05)" opacity=".73"><rect x="0" y="0" width="47" height="17" rx="2" fill="#c2b494"/><path d="M3 10h42" stroke="#927254" strokeWidth="3"/><rect x="6" y="3" width="9" height="6" fill="#c0d1be"/><rect x="25" y="3" width="9" height="6" fill="#70877f"/><rect x="37" y="2" width="8" height="8" fill="#587478"/><circle cx="10" cy="18" r="3" fill="#1b242d"/><circle cx="36" cy="18" r="3" fill="#1b242d"/><path d="M15 0v-4" stroke="#4b514e" strokeWidth="2"/><g className="st-rv-smoke" fill="#c0d6c9" opacity=".65"><ellipse cx="15" cy="-8" rx="5" ry="3"/><ellipse cx="21" cy="-14" rx="8" ry="4"/><ellipse cx="28" cy="-20" rx="11" ry="4"/></g></g>
  <DesertCameo/>
  <g className="st-fog"><path d="M-100 95Q20 77 124 96T348 97 630 89" fill="none" stroke="#b1cec9" strokeWidth="15" opacity=".14" strokeLinecap="round"/><path d="M-90 112Q110 100 219 112T620 108" fill="none" stroke="#b6d2ca" strokeWidth="8" opacity=".16" strokeLinecap="round"/></g>
  <path d="M0 130H520M0 135H520" stroke="#adac94" strokeWidth="1.4"/>{Array.from({length:42},(_,i)=><path key={i} d={`M${i*13} 128v9`} stroke="#6f6859" strokeWidth="2"/>)}
  {[65,225,450].map(x=><g key={x} stroke="#142a35" strokeWidth="2"><path d={`M${x} 130v-64m-6 5h12`}/></g>)}<path d="M0 76Q35 76 65 70Q145 89 225 70Q340 92 450 70Q488 79 520 76" stroke="#182c3b" fill="none"/>
  <g className="st-train">{[0,1,2].map(i=><g key={i} transform={`translate(${i*91},101)`}><rect width="89" height="27" rx="5" fill="#a85441"/><rect y="3" width="89" height="16" fill="#d6ae7d"/>{[6,19,32,45,58,71].map(x=><rect key={x} x={x} y="5" width="10" height="11" rx="1" fill="#ffefb3" stroke="#764e45"/>)}</g>)}<path d="M273 110q8-10 16 0v18h-16Z" fill="#a85441"/><circle cx="286" cy="117" r="2.8" fill="#fff8c7"/></g>
- <path d="M0 153Q130 126 251 152T520 141V182H0Z" fill="#152a33"/><path d="M0 171Q150 150 308 171T520 161V182H0Z" fill="#28434a"/><Puppy x={162} y={112} white/><Puppy x={214} y={111}/><path d="M139 167h71m9 4h44" stroke="#8da29a" opacity=".52" strokeLinecap="round"/>
+ <path d="M0 153Q130 126 251 152T520 141V182H0Z" fill="#152a33"/><path d="M0 171Q150 150 308 171T520 161V182H0Z" fill="#28434a"/><Puppy x={150} y={112} white/><Puppy x={228} y={111}/><SquishyDuck/><path d="M139 167h71m9 4h44" stroke="#8da29a" opacity=".52" strokeLinecap="round"/>
  </svg>}
 function Leaf({x,y,s=1}){return <g transform={`translate(${x} ${y}) scale(${s})`} fill="#6e997e"><path d="M0 0Q-19-15-12-29 5-27 0 0M0 0Q20-14 17-29 2-25 0 0M0 0Q4-33-3-43-9-31 0 0" stroke="#345d50" strokeWidth=".8"/></g>}
 function Book({x=0,y=0,fill='#ebdbc0'}){return <g transform={`translate(${x} ${y})`}><path d="M0 4q35-14 64 0 29-14 64 0v70q-35-10-64 2Q29 64 0 74Z" fill={fill} stroke="#a28c6d" strokeWidth="2"/><path d="M64 5v69" stroke="#a28c6d"/>{[18,29,40,51].map(v=><path key={v} d={`M12 ${v}q22-7 42 0m22 0q22-7 42 0`} stroke="#b6a88e" strokeWidth="2" fill="none"/>)}</g>}
@@ -50,3 +54,4 @@ function Landscape({page,sketch}){const id=useId();const palette=[null,['#719e9b
  {page===6&&<g><circle cx="142" cy="79" r="70" fill={`url(#${id}glow)`}/><path d="M127 46q15-20 30 0" stroke="#d0b082" fill="none" strokeWidth="3"/><rect x="121" y="52" width="42" height="84" rx="7" fill="#c0a275" stroke="#6e645a" strokeWidth="2"/><rect x="127" y="62" width="30" height="59" rx="3" fill="#ffe4ad"/><path d="M142 62v59" stroke="#ac865b" strokeWidth="2"/><g transform="translate(202 65) rotate(-7)"><rect width="147" height="85" rx="4" fill="#f3e1bf" stroke="#bda276" strokeWidth="2"/><path d="m1 1 73 46 72-46M1 84l53-43m91 43-52-43" stroke="#bda276" fill="none" strokeWidth="2"/><circle cx="74" cy="47" r="12" fill="#ae6452"/><path d="M74 44q-7-8-9-2-2 5 9 12 11-7 9-12-2-6-9 2" fill="#e5bd99"/></g><path d="m351 130 84-36 2 5-84 36-9 1Z" fill="#3c5658"/><Leaf x={452} y={151} s={1.4}/></g>}
  </svg>}
 export default function Illustration({page,sketch}){return page===0?<Night/>:<Landscape page={page} sketch={sketch}/>}
+
