@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T16:04:00.999903+00:00",
+  "updated": "2026-12-22T16:11:27.501313+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1227,19 +1227,6 @@
         "excerptVersion": 2
       },
       {
-        "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
-        "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
-        "source": "Gripped",
-        "date": "Fri, 18 Dec 2026 01:19:26 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé</p>\n<p>The post <a href=\"https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/\">Mélissa Le Nevé Climbs Greenspit 5.14a Trad</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Mélissa Le Nevé recently climbed Didier Berthod’s Greenspit 5.14a trad.",
-        "summaryType": "Technical source excerpt",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
         "title": "Climbing Fighting for a Place at 2032 Olympics",
         "url": "https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/",
         "source": "Gripped",
@@ -1247,6 +1234,19 @@
         "lane": "Culture & industry",
         "description": "<p>Climbing remains a candidate sport for Brisbane 2032, with a final IOC decision expected in April 2027 following further evaluation</p>\n<p>The post <a href=\"https://gripped.com/indoor-climbing/climbing-fighting-for-a-place-at-2032-olympics/\">Climbing Fighting for a Place at 2032 Olympics</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Climbing has not yet been confirmed for the Brisbane 2032 Olympic Games, but it remains in the running.",
+        "summaryType": "Technical source excerpt",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Mélissa Le Nevé Climbs Greenspit 5.14a Trad",
+        "url": "https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/",
+        "source": "Gripped",
+        "date": "Fri, 18 Dec 2026 01:19:26 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>\"Learning to place my gear while climbing in this crack roof was a pretty good adventure!\" – Le Nevé</p>\n<p>The post <a href=\"https://gripped.com/news/melissa-le-neve-climbs-greenspit-5-14a-trad/\">Mélissa Le Nevé Climbs Greenspit 5.14a Trad</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Mélissa Le Nevé recently climbed Didier Berthod’s Greenspit 5.14a trad.",
         "summaryType": "Technical source excerpt",
         "bullets": [],
         "excerptVersion": 2,
@@ -2226,10 +2226,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T16:04:02.216761+00:00",
+    "updated": "2026-12-22T16:11:28.440913+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T16:03:33.459564+00:00",
+  "chessNewsUpdated": "2026-12-22T16:10:56.758816+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
