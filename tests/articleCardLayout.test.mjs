@@ -14,7 +14,11 @@ test('article pairs stretch while disclosure controls sit at the bottom and mobi
 test('Chess has one canonical calendar and reading route, not a second Learning digest',()=>{
  const s=read('src/main.jsx'),hub=s.slice(s.indexOf('function LearningHub('),s.indexOf('const ghibliGallery='));
  assert.equal((s.match(/<ChessEvents\b/g)||[]).length,1);
- assert.match(s,/tab==='Chess'&&<>.*?<ChessLab\b.*?<ChessEvents calendar=/s);
+ const chess=s.slice(s.indexOf('function ChessHub('),s.indexOf('function PracticeResources('));
+ assert.match(s,/tab==='Chess'&&<ChessHub\b/);
+ assert.match(chess,/useState\('calendar'\)/);
+ assert.match(chess,/section==='calendar'\?<><ChessEvents calendar=.*?:<React\.Suspense.*?<ChessLab\b/s);
+ assert.equal((s.match(/<ChessLab\b/g)||[]).length,1);
  assert.doesNotMatch(hub,/<LearningDigest|<ChessEvents|topics\.map\(/);
  assert.equal((s.match(/<LearningDigest\b/g)||[]).length,1);
 });
