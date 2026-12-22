@@ -534,7 +534,7 @@ def check_toolbelt(browser,url,check_width):
         page.get_by_text("Course Resources",exact=True).click()
         archive=page.locator(".ethics-course-archive")
         expect(archive).to_contain_text("Fixture: same textbook and professor.")
-        expect(archive.get_by_role("link",name=re.compile("Google Drive / request access",re.I))).to_have_attribute("href","https://drive.google.com/drive/folders/fixture-course-folder")
+        expect(archive.get_by_role("link",name="Open Google Drive / request access",exact=True)).to_have_attribute("href","https://drive.google.com/drive/folders/fixture-course-folder")
         expect(archive.locator("iframe")).to_have_count(0)
         for width in (390,1440):
             page.set_viewport_size({"width":width,"height":900})
