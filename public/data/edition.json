@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T21:00:16.416729+00:00",
+  "updated": "2026-12-22T21:10:50.945984+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1211,6 +1211,19 @@
         "summaryStatus": "Source text retrieved"
       },
       {
+        "title": "Movement Gym Harlem workers strike for a fifth day",
+        "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
+        "source": "Climbing Business Journal",
+        "date": "Tue, 22 Dec 2026 21:09:00 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Workers at Harlem, NY climbing gym plan unfair labor practice strike following employee firing that workers allege was racially motivated Movement Gyms workers say firing was also another example of union-busting by largest climbing gym company in US Days before Christmas, Movement allegedly has fired one of its Harlem location’s only Black employees – an [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/\">Movement Gym Harlem workers strike for a fifth day</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Workers at Harlem, NY climbing gym plan unfair labor practice strike following employee firing that workers allege was racially motivated Movement Gyms workers say firing…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO",
         "url": "https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/",
         "source": "Climbing Business Journal",
@@ -2390,10 +2403,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T21:00:17.158162+00:00",
+    "updated": "2026-12-22T21:10:51.743410+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T20:59:48.559874+00:00",
+  "chessNewsUpdated": "2026-12-22T21:10:22.404923+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
