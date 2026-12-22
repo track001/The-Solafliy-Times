@@ -488,8 +488,8 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 
 .engineering-footer .circuit-symbol{position:relative;overflow:visible}
 .engineering-footer .circuit-symbol:is(:hover,:focus){z-index:5;opacity:1}
-.circuit-symbol .circuit-label{position:absolute;bottom:calc(100% + 6px);border-radius:10px;padding:4px 9px;font:600 12px/1.4 system-ui;color:#fff4cc;white-space:nowrap;background:#111a2b;border:1px solid #eacb8277;pointer-events:none;visibility:hidden}
-.circuit-symbol:is(:hover,:focus) .circuit-label{visibility:visible}
+.circuit-symbol .circuit-label{position:absolute;bottom:calc(100% + 6px);border-radius:10px;padding:4px 9px;font:600 12px/1.4 system-ui;color:#fff4cc;white-space:nowrap;background:#111a2b;border:1px solid #eacb8277;pointer-events:none;display:none}
+.circuit-symbol:is(:hover,:focus) .circuit-label{display:block}
 .circuit-symbol:first-child .circuit-label{left:0}
 .circuit-symbol:last-child .circuit-label{right:0}
 .engineering-footer button.christmas-circuit-spark{opacity:1;color:#ffec9b;filter:drop-shadow(0 0 5px #ffb747)}
@@ -498,4 +498,11 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
  .engineering-footer .circuit-sparks i{animation-duration:2.7s;width:3px;height:10px;box-shadow:0 0 7px #ffe979}
  .engineering-footer .circuit-sparks svg{animation:arc-light 3.1s ease-out infinite}
  @keyframes arc-light{0%,34%,65%,100%{opacity:0;stroke-dasharray:1 44}40%,54%{opacity:1;stroke-dasharray:44 1}47%{opacity:.38;stroke-dasharray:12 3}}
+}
+@media(max-width:480px){
+ .engineering-footer{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;max-width:100%}
+ .engineering-footer .circuit-symbol{width:100%;min-width:0;padding:1px;box-sizing:border-box}
+ .engineering-footer .circuit-symbol>svg{width:100%;max-width:36px}
+ .circuit-symbol:nth-child(2) .circuit-label{left:-12px}
+ .circuit-symbol:nth-last-child(2) .circuit-label{right:-12px}
 }
