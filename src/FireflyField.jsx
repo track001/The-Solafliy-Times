@@ -52,33 +52,46 @@ function ActiveFireflyField(){
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
     const red=singerPos.current||{x:width*.82,y:height*.37,phase:Math.random()*6.28};singerPos.current=red;
-    function position(){
-      const clamp=(v,max)=>Math.max(30,Math.min(max-30,v));
-      red.x=clamp(red.x,width);red.y=clamp(red.y,height);
-      const el=singer.current;if(!el)return;
-      const interactive='button,a[href],input,textarea,select,summary,label,[role=button],[role=link],[contenteditable=true]';
-      const blocked=(x,y)=>[[-24,-24],[24,-24],[-24,24],[24,24],[0,0],[0,-24],[0,24],[-24,0],[24,0]].some(([dx,dy])=>document.elementsFromPoint(Math.max(0,Math.min(width-1,x+dx)),Math.max(0,Math.min(height-1,y+dy))).some(node=>node!==el&&!el.contains(node)&&node.closest(interactive)));
-      let unsafe=blocked(red.x,red.y);
-      if(unsafe&&!document.body.classList.contains('arcade-open')){
-        // Move to the nearest safe spot instead of leaving an unclickable target over a control.
-        const origin={x:red.x,y:red.y};
-        outer:for(let radius=28;radius<=Math.max(width,height);radius+=28){
-          for(let step=0;step<12;step++){
-            const theta=step*Math.PI/6,x=clamp(origin.x+radius*Math.cos(theta),width),y=clamp(origin.y+radius*Math.sin(theta),height);
-            if(!blocked(x,y)){red.x=x;red.y=y;unsafe=false;break outer;}
-          }
-        }
-      }
-      el.style.transform='translate3d('+Math.round(red.x-24)+'px,'+Math.round(red.y-24)+'px,0)';
-      el.style.pointerEvents=unsafe?'none':'auto';el.style.opacity=unsafe?'0':'1';if(unsafe)hover.current=false;
+    let destination=null, obstacles=[], measuredAt=0;
+    const interactive='button,a[href],input,textarea,select,summary,label,[role=button],[role=link],[contenteditable=true]';
+    const clamp=(v,max)=>Math.max(30,Math.min(max-30,v));
+    function measure(force=false){
+      const now=performance.now();if(!force&&now-measuredAt<220)return;measuredAt=now;
+      obstacles=Array.from(document.querySelectorAll(interactive)).filter(el=>el!==singer.current&&!singer.current?.contains(el)).map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height&&r.right>0&&r.left<width&&r.bottom>0&&r.top<height);
     }
-    function moveSinger(dt){if(!hover.current){red.phase+=dt*.35;red.x+=(Math.cos(red.phase)*15+(width-28-red.x)*.2)*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;if(red.x<26||red.x>width-26)red.phase=Math.PI-red.phase;if(red.y<26||red.y>height-26)red.phase=-red.phase;}position();}
+    const blocked=(x,y)=>obstacles.some(r=>x+25>r.left&&x-25<r.right&&y+25>r.top&&y-25<r.bottom);
+    function safeTarget(){
+      for(let radius=30;radius<=Math.max(width,height);radius+=30){for(let step=0;step<12;step++){
+        const a=step*Math.PI/6,x=clamp(red.x+radius*Math.cos(a),width),y=clamp(red.y+radius*Math.sin(a),height);
+        if(!blocked(x,y))return {x,y};
+      }}return null;
+    }
+    function position(force=false){
+      measure(force);red.x=clamp(red.x,width);red.y=clamp(red.y,height);
+      const el=singer.current;if(!el)return;
+      let unsafe=blocked(red.x,red.y);
+      if(destination&&blocked(destination.x,destination.y))destination=null;
+      if(unsafe&&!destination&&!document.body.classList.contains('arcade-open'))destination=safeTarget();
+      // Reduced-motion readers get a stationary safe location instead of a glide.
+      if(motion.matches&&destination){red.x=destination.x;red.y=destination.y;destination=null;unsafe=blocked(red.x,red.y);}
+      el.style.transform='translate3d('+(red.x-24).toFixed(2)+'px,'+(red.y-24).toFixed(2)+'px,0)';
+      el.style.pointerEvents=unsafe?'none':'auto';el.style.opacity=unsafe?'.55':'1';if(unsafe)hover.current=false;
+    }
+    function moveSinger(dt){
+      if(destination){
+        const dx=destination.x-red.x,dy=destination.y-red.y,d=Math.hypot(dx,dy),step=Math.min(d,80*dt);
+        if(d>0){red.x+=dx/d*step;red.y+=dy/d*step;}if(d<2)destination=null;
+      }else if(!hover.current){
+        red.phase+=dt*.35;red.x+=(Math.cos(red.phase)*15+(width-28-red.x)*.13)*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;
+        if(red.x<30||red.x>width-30)red.phase=Math.PI-red.phase;if(red.y<30||red.y>height-30)red.phase=-red.phase;
+      }position();
+    }
     function proximity(e){if(!singer.current)return;const near=Math.hypot(e.clientX-red.x,e.clientY-red.y)<52;singer.current.dataset.near=String(near);}
     const resize=()=>{
       width=window.innerWidth;height=window.innerHeight;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
       if(canvas&&ctx){canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);world.resize(width,height);}
-      position();
+      position(true);
     };
     function frame(now){
       if(motion.matches||document.hidden)return;
@@ -93,7 +106,7 @@ function ActiveFireflyField(){
       cancelAnimationFrame(raf);last=0;ctx?.clearRect(0,0,width,height);
       if(!motion.matches&&!document.hidden)raf=requestAnimationFrame(frame);
     }
-    let relocation=0;const observer=new MutationObserver(()=>{if(!relocation)relocation=requestAnimationFrame(()=>{relocation=0;position();});});
+    let relocation=0;const observer=new MutationObserver(()=>{if(!relocation)relocation=requestAnimationFrame(()=>{relocation=0;position(true);});});
     observer.observe(document.body,{childList:true,subtree:true});
     resize();refresh();
     window.addEventListener('resize',resize);window.addEventListener('scroll',position,{passive:true,capture:true});window.addEventListener('pointermove',proximity,{passive:true});
@@ -103,3 +116,4 @@ function ActiveFireflyField(){
   },[]);
   return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>{createPortal(<button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
 }
+
