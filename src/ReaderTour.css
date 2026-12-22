@@ -28,3 +28,30 @@ dialog.sol-tour button:not(:disabled):is(:hover,:focus-visible){box-shadow:0 0 1
 .st-sign span:last-child img{width:290%;transform:translate(-25%,-15%);mix-blend-mode:multiply;filter:invert(1) contrast(1.45)}
 .sol-tour .st-by{color:#ffe0ac;text-align:center;font:italic 1.25rem Georgia,serif}
 @media(max-width:365px){.sol-tour .st-dots{display:none}.sol-tour .st-copy p{font-size:.9rem}}
+
+/* Illustrated travelogue headers and a stationery-style sign-off. */
+.sol-tour .st-art{display:block;width:100%;height:auto;aspect-ratio:520/182;overflow:hidden}
+.st-twinkle{animation:st-twinkle 3.8s ease-in-out infinite alternate}
+@keyframes st-twinkle{from{opacity:.23}to{opacity:1}}
+.st-train{animation:st-train 16s linear infinite}
+@keyframes st-train{from{transform:translateX(-285px)}to{transform:translateX(525px)}}
+.st-fog{animation:st-fog 13s ease-in-out infinite alternate}
+@keyframes st-fog{from{transform:translateX(-32px);opacity:.5}to{transform:translateX(40px);opacity:1}}
+.st-rv-smoke{animation:st-smoke 4s ease-in-out infinite alternate;transform-origin:15px 0}
+@keyframes st-smoke{from{transform:translateY(1px) scale(.85);opacity:.35}to{transform:translateY(-3px) scale(1.1);opacity:.7}}
+.sol-tour .st-sketch-caption{font-size:.77rem;font-style:italic;color:#a9dfca;margin:0 0 10px}
+.sol-tour .st-letter{width:calc(100% - 44px);max-width:365px;position:relative;aspect-ratio:1.82;margin:0 auto 20px;isolation:isolate;container-type:inline-size}
+.st-stationery{position:absolute;inset:8% 3% 9%;background:linear-gradient(140deg,#fff8e8,#e6d6b8);border:1px solid #bca57e;border-radius:4px;transform:rotate(-2deg);box-shadow:0 8px 19px #0004}
+.st-stationery:after{content:'';position:absolute;inset:4%;border:1px solid #b6915c40;border-radius:2px}
+.st-portrait{position:absolute;width:45%;aspect-ratio:1;object-fit:cover;right:4%;top:4%;border-radius:50%;border:3px solid #f8ecd7;box-shadow:0 5px 13px #49332166}
+.st-vellum{position:absolute;left:7%;top:59%;width:77%;height:27%;border-radius:3px;background:linear-gradient(90deg,#fff9ec9c,#fff9eccc);transform:rotate(-7deg);z-index:3}
+.st-signature,.st-heart{position:absolute;overflow:hidden;z-index:5;pointer-events:none}
+.st-signature{width:66%;aspect-ratio:2.14;left:4%;top:37%;transform:rotate(-7deg) scale(.92)}
+.st-signature img{position:absolute;width:169%;max-width:none;left:-32.5%;top:-143%;filter:url(#st-ink-only)}
+.st-heart{width:14%;aspect-ratio:.95;left:69%;top:56%;transform:rotate(12deg) scale(.9)}
+.st-heart img{position:absolute;width:293%;max-width:none;left:-75%;top:-29%;filter:url(#st-ink-only)}
+.st-ink-filter{position:absolute;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.st-train,.st-twinkle,.st-fog,.st-rv-smoke{animation:none!important}.st-train{transform:translateX(110px)}}
+@media(max-height:540px){.sol-tour .st-art{max-height:105px;object-fit:cover}.sol-tour .st-copy{padding-top:12px}}
+
+.sol-tour[data-page="6"] .st-copy{min-height:0;padding-bottom:7px}
