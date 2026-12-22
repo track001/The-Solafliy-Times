@@ -406,7 +406,7 @@ function EngineeringPaths({saved,toggle}){
  'Hardware test':{color:'#d8a9c6',role:'Validation & instrumentation',learn:'Oscilloscope measurements, test automation, and uncertainty.',project:'Automate a bench test with pass/fail limits and reproducible results.',proof:'Test procedure, measured data, plots, and a failure investigation.',links:[4,5]},
  'Power & controls':{color:'#eed591',role:'Power electronics & controls',learn:'Feedback, converters, and system stability.',project:'Model a simple closed-loop system; compare response to disturbances.',proof:'Simulation, stability analysis, and documented assumptions.',links:[2,3]}
  };const active=tracks[focus];
- return <section className="panel" style={{padding:'clamp(14px,2.5vw,28px)',borderColor:'#87adce55'}}><h2>From degree to industry</h2><p>Choose a direction to see what to learn, what to build, and how to demonstrate it in a portfolio or interview. Graduate school is optional for many entry-level roles.</p><nav className="learning-subnav" aria-label="Engineering career focus">{Object.entries(tracks).map(([name,t])=><button key={name} aria-pressed={focus===name} onClick={()=>setFocus(name)} style={focus===name?{borderColor:t.color,color:t.color}:undefined}>{name}</button>)}</nav><div style={{background:'#18232f',border:'1px solid '+active.color+'66',borderRadius:14,padding:'clamp(14px,2.2vw,24px)',margin:'12px 0'}}><h3 style={{color:active.color,marginTop:0}}>{active.role}</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,200px),1fr))',gap:18}}>{[['Learn',active.learn],['Build',active.project],['Show your work',active.proof]].map(([label,copy])=><div key={label}><strong style={{color:active.color}}>{label}</strong><p>{copy}</p></div>)}</div><p><strong>Relevant pathways:</strong> {active.links.map(i=><a key={i} href={resources[i].url} target="_blank" rel="noreferrer" style={{display:'inline-block',margin:'4px 12px 4px 0'}}>{resources[i].title}</a>)}</p></div><h3>{focus} · Learning resources & relevant pathways</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,270px),1fr))',gap:12}}>{[...specialtyResources[focus],...active.links.map(i=>resources[i])].map(a=>{const id='article:ee:'+a.url;return <article key={id} style={{padding:16,border:'1px solid #87adce38',borderRadius:12,background:'#20232ccc',display:'flex',flexDirection:'column',gap:8}}><small style={{color:'#a7c7d8'}}>{a.source}</small><h4 style={{margin:0}}><a href={a.url} target="_blank" rel="noreferrer">{displayTitle(a.title)}</a></h4><p style={{margin:0}}>{displayProse(a.summary)}</p>{a.extra&&<details><summary>Deadline & details</summary><p>{displayProse(a.extra)}</p></details>}<button style={{alignSelf:'flex-start',marginTop:'auto'}} onClick={()=>toggle(id,{...a,kind:'learning',topic:'Learning',source:focus+' · '+a.source})}>{saved[id]?'★ Saved':'☆ Save'}</button></article>})}</div><p className="muted">Treat these as practical study suggestions, not universal hiring requirements. Verify prerequisites and deadlines with the linked programs.</p></section>
+ return <section className="panel" style={{padding:'clamp(14px,2.5vw,28px)',borderColor:'#87adce55'}}><h2>From degree to industry</h2><p>Choose a direction to see what to learn, what to build, and how to demonstrate it in a portfolio or interview. Graduate school is optional for many entry-level roles.</p><nav className="learning-subnav" aria-label="Engineering career focus">{Object.entries(tracks).map(([name,t])=><button key={name} aria-pressed={focus===name} onClick={()=>setFocus(name)} style={focus===name?{borderColor:t.color,color:t.color}:undefined}>{name}</button>)}</nav><div style={{background:'#18232f',border:'1px solid '+active.color+'66',borderRadius:14,padding:'clamp(14px,2.2vw,24px)',margin:'12px 0'}}><h3 style={{color:active.color,marginTop:0}}>{active.role}</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,200px),1fr))',gap:18}}>{[['Learn',active.learn],['Build',active.project],['Show your work',active.proof]].map(([label,copy])=><details key={focus+label} className="study-fold" open={label==="Learn"} style={{"--ink":active.color}}><summary>{label}</summary><p>{copy}</p></details>)}</div><p><strong>Relevant pathways:</strong> {active.links.map(i=><a key={i} href={resources[i].url} target="_blank" rel="noreferrer" style={{display:'inline-block',margin:'4px 12px 4px 0'}}>{resources[i].title}</a>)}</p></div><h3>{focus} · Learning resources & relevant pathways</h3><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,270px),1fr))',gap:12}}>{[...specialtyResources[focus],...active.links.map(i=>resources[i])].map(a=>{const id='article:ee:'+a.url;return <article key={id} style={{padding:16,border:'1px solid #87adce38',borderRadius:12,background:'#20232ccc',display:'flex',flexDirection:'column',gap:8}}><small style={{color:'#a7c7d8'}}>{a.source}</small><h4 style={{margin:0}}><a href={a.url} target="_blank" rel="noreferrer">{displayTitle(a.title)}</a></h4><details className="study-fold"><summary>What you’ll practice</summary><p>{displayProse(a.summary)}</p></details>{a.extra&&<details><summary>Deadline & details</summary><p>{displayProse(a.extra)}</p></details>}<button style={{alignSelf:'flex-start',marginTop:'auto'}} onClick={()=>toggle(id,{...a,kind:'learning',topic:'Learning',source:focus+' · '+a.source})}>{saved[id]?'★ Saved':'☆ Save'}</button></article>})}</div><p className="muted">Treat these as practical study suggestions, not universal hiring requirements. Verify prerequisites and deadlines with the linked programs.</p></section>
 }
 function Priorities({feed,open,saved,toggle}){
  const [moreTechnical,setMoreTechnical]=React.useState(false),[moreOther,setMoreOther]=React.useState(false);
@@ -465,15 +465,77 @@ function PracticeResources({topic,saved,toggle}){
  const resources={'Digital Signal Processing':[['Filter design practice','https://www.mathworks.com/help/signal/','Design a low-pass filter and compare its frequency response.']],'Chess':[['Tactical practice','https://lichess.org/training','Solve puzzles and review missed tactics.'],['Chessreps','https://www.chessreps.com/','Practice opening lines and spaced repetition. Free introductory lines; full access is paid.']]};
  return <details className="panel learning-activities"><summary>Practice resources</summary>{(resources[topic]||[]).map(([title,url,summary])=>{const id='learning:'+title;return <article className="panel" key={id}><h3>{title}</h3><p>{summary}</p><a href={url} target="_blank" rel="noreferrer">Open activity</a> <button aria-pressed={!!saved[id]} onClick={()=>toggle(id,{kind:'learning',topic,title,url,summary})}>{saved[id]?'★ Saved':'☆ Save'}</button></article>})}</details>
 }
+const studyPrompts={
+  "engineering": [
+    "#f3c684",
+    "Turn a skill into a project",
+    "Pick a role, choose a small build, then decide what result would show it works. A plot or a test report can make an interview answer concrete.",
+    "How would you show that an audio filter works?",
+    "Compare the same signal before and after filtering. Mark the unwanted frequency and show how much it fell while the useful signal remained."
+  ],
+  "months": [
+    "#bdb2fa",
+    "Give each month a place",
+    "Think of January as the front door and February as the hallway. Place one memorable action at each stop, then walk the same route in your head.",
+    "Why give every month a different location?",
+    "A location gives you another way to retrieve a month if you forget its number. Practice the route backward to check that you know each stop."
+  ],
+  "trains": [
+    "#94dccc",
+    "Learn the route in short stretches",
+    "Choose a direction and three neighboring stops. Picture a distinct scene at each one. Select a stop to see its memory cue.",
+    "Can you recall the middle stop from either end?",
+    "Name the first and last stops, then fill in the gap. Practice in reverse before adding the next stop."
+  ],
+  "saved": [
+    "#f5b9be",
+    "Check what you remember",
+    "Pick one saved title and explain the idea aloud before opening the notes. Compare your answer with the original.",
+    "What should you revisit next?",
+    "Choose one detail you missed. Turn it into a question and try answering it again tomorrow."
+  ]
+}
+function StudyGuide({topic}){
+ const [color,title,idea,question,answer]=studyPrompts[topic]
+ return <aside key={topic} className="study-guide-card" style={{'--ink':color}}>
+ <strong>{title}</strong>
+ <details><summary>Explain the idea</summary><p>{idea}</p></details>
+ <details><summary>Test yourself</summary><p>{question}</p><details><summary>See one answer</summary><p>{answer}</p></details></details>
+ </aside>
+}
+function LearningStyles(){
+ return <style>{`
+.study-room{min-width:0;overflow-wrap:anywhere;--ink:#accff0}
+.study-room .study-guide-card{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:12px;align-items:start;padding:16px;margin:16px 0 22px;background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--ink) 14%,transparent),transparent 75%),#191e29;color:#f3f5fc;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:18px}
+.study-room .study-guide-card>strong{font-size:1.14rem;line-height:1.35;padding:9px 4px;color:var(--ink)}
+.study-room :is(.study-guide-card,.study-fold) p{line-height:1.65;max-width:68ch;margin:10px 4px}
+.study-room .study-fold{margin:10px 0;min-width:0}
+.study-room :is(.study-guide-card,.study-fold)>summary,.study-room .study-guide-card summary{padding:12px 14px;background:color-mix(in srgb,var(--ink) 10%,#171c26);color:var(--ink);border-radius:12px;font-weight:600;line-height:1.4}
+.study-room summary{cursor:pointer;min-height:36px}
+.study-room :is(summary,button,a,select):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.study-room :is(summary,button:not(:disabled)):hover{box-shadow:0 0 14px color-mix(in srgb,var(--ink) 22%,transparent);filter:brightness(1.14)}
+.study-room a:hover{text-decoration:underline;text-underline-offset:4px}
+.study-room :is(.study-navigation,.learning-subnav){display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.study-room :is(.study-navigation,.learning-subnav) button{flex:1 1 135px;min-height:46px;white-space:normal;justify-content:center}
+.study-room :is(.study-navigation,.learning-subnav) [aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}
+.study-room .lab-block[hidden]{display:none!important}
+.study-room .guided-lab .lab-study-grid:has([hidden]){grid-template-columns:minmax(0,1fr)}
+.study-room :is(select,svg){max-width:100%}
+.study-room .study-fold>summary+*{margin-top:12px}
+.study-room .study-guide-card:has(details[open]){grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.study-room .study-guide-card,.study-room .lab-study-grid{grid-template-columns:minmax(0,1fr)}.study-room .study-guide-card{padding:12px;gap:8px}.study-room :is(.study-navigation,.learning-subnav) button{flex-basis:42%;font-size:.88rem}.study-room .lesson-controls{flex-wrap:wrap}}
+`}</style>
+}
 function LearningHub({saved,toggle,open}){
  const [section,setSection]=React.useState(()=>{const query=new URLSearchParams(window.location.search);if(query.get('months')==='1')return 'months';if(query.get('trains')==='1')return 'trains';try{const savedSection=sessionStorage.getItem('solafliy-learning-section');if(returningAccountTab==='Learning'&&['engineering','months','trains','saved'].includes(savedSection))return savedSection}catch{}return 'engineering'});
  const sections=[['engineering','Engineering pathways'],['months','Months of the year'],['trains','Train lines'],['saved','Saved activities']];
  const [railTarget,setRailTarget]=React.useState(null);const railSaved=MEMORY_ROUTES.flatMap(route=>{const record=parseRailRecord(accountStorage.getItem(RAIL_STORAGE_KEY),route);return route.stops.filter(stop=>record.stars.includes(stop.id)).map(stop=>({route,stop}))});const entries=Object.entries(saved).filter(([id,a])=>a.kind==='learning'||id.includes('algorithm')||/Speedcubing ·/.test(a.source||''));
  React.useEffect(()=>{try{sessionStorage.setItem('solafliy-learning-section',section)}catch{}},[section]);
  function choose(id){setRailTarget(null);setSection(id)}
- return <section className="learning-hub"><div className="topic-heading"><h2>Learning</h2><p className="muted">Graduate education, engineering pathways, and memory practice.</p></div>
+ return <section className="learning-hub study-room"><LearningStyles/><div className="topic-heading"><h2>Learning</h2><p className="muted">Graduate education, engineering pathways, and memory practice.</p></div>
  <nav className="learning-subnav" aria-label="Learning categories">{sections.map(([id,label])=><button type="button" key={id} aria-pressed={section===id} onClick={()=>choose(id)}>{label}</button>)}</nav>
- {section==='months'?<MonthMemory/>:section==='trains'?<RailMemory initialRouteId={railTarget?.route} initialStopId={railTarget?.stop}/>:section==='saved'?<details className="panel learning-activities" open><summary>Saved activities · {entries.length+railSaved.length}</summary>{railSaved.length>0&&<div className="saved-rail-stops"><h3>Starred train stops</h3>{railSaved.map(({route,stop})=><article className="saved-study-activity" key={route.id+':'+stop.id}><small>{route.name}</small><h3>{memoryStopName(stop)}</h3><button onClick={()=>{setRailTarget({route:route.id,stop:stop.id});setSection('trains')}}>Review stop</button></article>)}</div>}{entries.length===0&&railSaved.length===0&&<p className="muted">Star an activity to return to it later.</p>}{entries.map(([id,a])=>{const destination=TOPICS[a.topic]?a.topic:/Speedcubing/.test(a.source||'')?'Speedcubing':null;return <article key={id} className="saved-study-activity"><small>{a.topic||a.source}</small><h3>{displayTitle(a.title)}</h3><p>{displayProse(a.summary)}</p>{a.extra&&<p>{displayProse(a.extra)}</p>}{a.url&&<a href={a.url} target="_blank" rel="noreferrer">Open resource</a>} {destination&&destination!=='Learning'&&<button onClick={()=>open(destination)}>Return to topic</button>} <button aria-label="Remove saved activity" onClick={()=>toggle(id,a)}>★</button></article>})}</details>:<EngineeringPaths saved={saved} toggle={toggle}/>}
+ <StudyGuide topic={section}/>
+ {section==='months'?<MonthMemory/>:section==='trains'?<RailMemory initialRouteId={railTarget?.route} initialStopId={railTarget?.stop}/>:section==='saved'?<details className="panel learning-activities" open><summary>Saved activities · {entries.length+railSaved.length}</summary>{railSaved.length>0&&<div className="saved-rail-stops"><h3>Starred train stops</h3>{railSaved.map(({route,stop})=><article className="saved-study-activity" key={route.id+':'+stop.id}><small>{route.name}</small><h3>{memoryStopName(stop)}</h3><button onClick={()=>{setRailTarget({route:route.id,stop:stop.id});setSection('trains')}}>Review stop</button></article>)}</div>}{entries.length===0&&railSaved.length===0&&<p className="muted">Star an activity to return to it later.</p>}{entries.map(([id,a])=>{const destination=TOPICS[a.topic]?a.topic:/Speedcubing/.test(a.source||'')?'Speedcubing':null;return <article key={id} className="saved-study-activity"><small>{a.topic||a.source}</small><h3>{displayTitle(a.title)}</h3><details className="study-fold"><summary>Review this activity</summary><p>{displayProse(a.summary)}</p>{a.extra&&<p>{displayProse(a.extra)}</p>}</details>{a.url&&<a href={a.url} target="_blank" rel="noreferrer">Open resource</a>} {destination&&destination!=='Learning'&&<button onClick={()=>open(destination)}>Return to topic</button>} <button aria-label="Remove saved activity" onClick={()=>toggle(id,a)}>★</button></article>})}</details>:<EngineeringPaths saved={saved} toggle={toggle}/>}
  </section>
 }
 const ghibliGallery=[
