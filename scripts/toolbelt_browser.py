@@ -89,6 +89,11 @@ def check_toolbelt(browser,url,check_width):
             route.fulfill(json=[{"print_webp":"UklGRg=="}],headers=cors)
         elif "/rest/v1/paper_listening_note" in r.url:
             route.fulfill(json=[],headers=cors)
+        elif "/rest/v1/rpc/newspaper_ethics_resources" in r.url:
+            route.fulfill(json={"archive_folder":"https://drive.google.com/drive/folders/fixture-course-folder","archive_note":"Fixture: same textbook and professor."},headers=cors)
+        elif r.url.startswith("https://drive.google.com/embeddedfolderview?"):
+            assert "id=fixture-course-folder" in r.url
+            route.fulfill(status=200,body="<html><body>Fixture Drive folder preview</body></html>",content_type="text/html")
         elif "/rest/v1/paper_course_parts" in r.url:
             query=parse_qs(urlparse(r.url).query)
             start=int(query.get('offset',['0'])[0])
@@ -526,6 +531,24 @@ def check_toolbelt(browser,url,check_width):
         expect(pin).to_be_visible()
         print("PASS saved preset, 39 textbook chunks, archive and restore",flush=True)
         print("PASS pinned ENGR 3040 automatic PDF, in-page canvas and keyword search",flush=True)
+        page.get_by_text("Course Resources",exact=True).click()
+        archive=page.locator(".ethics-course-archive")
+        expect(archive).to_contain_text("Fixture: same textbook and professor.")
+        expect(archive.get_by_role("link",name=re.compile("Google Drive / request access",re.I))).to_have_attribute("href","https://drive.google.com/drive/folders/fixture-course-folder")
+        expect(archive.locator("iframe")).to_have_count(0)
+        for width in (390,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            archive.get_by_role("button",name=re.compile("Browse folder preview",re.I)).click()
+            expect(archive.locator("iframe")).to_be_visible()
+            expect(archive.locator("iframe")).to_have_attribute("src","https://drive.google.com/embeddedfolderview?id=fixture-course-folder#list")
+            expect(archive.frame_locator("iframe").get_by_text("Fixture Drive folder preview")).to_be_visible()
+            archive.get_by_role("button",name=re.compile("Refresh preview",re.I)).click()
+            expect(archive.frame_locator("iframe").get_by_text("Fixture Drive folder preview")).to_be_visible()
+            check_width(page,f"{width}px private course archive")
+            archive.get_by_role("button",name=re.compile("Hide folder preview",re.I)).click()
+            expect(archive.locator("iframe")).to_have_count(0)
+        page.set_viewport_size({"width":390,"height":900})
+        print("PASS private Drive course archive, optional embed, refresh and responsive layout",flush=True)
         page.goto(url+"?months=1",wait_until="domcontentloaded")
         memory=page.get_by_role("region",name="Months of the year")
         expect(memory.get_by_role("heading",name="Months of the year")).to_be_visible()

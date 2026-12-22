@@ -54,3 +54,6 @@ button.reader-glow:is(:hover,:focus-visible),.book-shell :is(.reader-pane,.book-
   color:white;background:#26564f;box-shadow:inset 0 0 12px #7deacc32,0 0 15px #7cebc480
 }
 button.reader-glow:focus-visible{outline:2px solid #fff5ca;outline-offset:2px}
+
+/* Private, opt-in Google Drive archive preview. */
+.ethics-course-archive{margin:14px 0 6px;padding:12px;border:1px solid #e4c58b55;border-radius:10px;background:#101b2870;min-width:0}.ethics-course-archive h3{font-size:15px;gap:7px}.ethics-archive-actions{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}.ethics-archive-actions a{overflow-wrap:anywhere}.ethics-course-archive .ethics-archive-help{font-size:13px;line-height:1.5;color:#c6c8c7;margin:8px 0}.ethics-archive-frame{display:block;width:100%;height:clamp(280px,55vh,520px);border:1px solid #aec9ce40;border-radius:8px;background:#fff;box-sizing:border-box}.ethics-archive-actions button{min-height:44px}
