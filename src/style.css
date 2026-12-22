@@ -520,3 +520,39 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .edition-app details.section-guide :is(h3,h4){margin:8px 0 3px!important;font-weight:650}
 .edition-app details.section-guide p{margin:3px 0 8px!important}
 .edition-app details.section-guide details{padding:6px 8px!important;margin:6px 0 2px!important}
+
+/* Compact masthead: primary navigation and account share the left column. */
+.compact-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;margin:4px 0 12px;padding:6px 0 10px}
+.compact-masthead .masthead-left{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;width:auto;max-width:100%}
+.compact-masthead .masthead-primary-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,350px)}
+.compact-masthead .masthead-account{justify-content:flex-start;gap:6px}
+.compact-masthead .masthead-email{text-align:left;font-size:11px}
+.compact-masthead .masthead-email small{display:inline;margin-right:4px;font-size:10px}
+.compact-masthead .masthead-account>button:not(.google-signin-button){padding:6px 9px;min-height:36px}
+.compact-masthead .masthead-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0;max-width:100%;width:auto}
+.compact-masthead .masthead-right>div{max-width:100%}
+@media(max-width:719px){
+ .compact-masthead{grid-template-columns:minmax(0,1fr);gap:8px}
+ .compact-masthead .masthead-left,.compact-masthead .masthead-right{width:100%;min-width:0}
+ .compact-masthead .masthead-primary-nav{width:100%}
+ .compact-masthead .masthead-right{align-items:stretch}
+ .compact-masthead .masthead-account>button:not(.google-signin-button){min-height:44px}
+}
+
+/* Keep the companion beside account controls, not in a reserved full row. */
+.compact-masthead .masthead-account-row{display:flex;align-items:center;gap:8px;min-width:0;width:min(100%,410px)}
+.compact-masthead .masthead-account-row .masthead-account{flex:0 1 auto}
+.compact-masthead .masthead-companion-row{flex:1 0 80px;min-width:80px;height:auto;max-width:130px}
+.compact-masthead .masthead-companion-row:empty{display:none}
+.compact-masthead .masthead-appearance{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;position:relative}
+@media(max-width:719px){.compact-masthead .masthead-appearance{justify-content:flex-start}.compact-masthead .masthead-account-row{width:100%}.compact-masthead .masthead-appearance-popover{left:0;right:auto}}
+/* One warm, static glow on every circuit; only the D flip-flop has animated arcs. */
+.engineering-footer{--circuit-spark-glow:#ffb747;color:#ffec9b}
+.engineering-footer .circuit-symbol,.engineering-footer .circuit-symbol:is(:hover,:focus,:focus-visible){color:#ffec9b;opacity:1;filter:none}
+.engineering-footer .circuit-symbol>svg{filter:drop-shadow(0 0 5px var(--circuit-spark-glow))}
+.engineering-footer .circuit-sparks svg{color:#ffd29a}
+.circuit-fact-hint{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.circuit-fact{max-width:540px;margin:12px auto 8px;padding:12px 14px;border:1px solid #d9b66b77;border-radius:12px;background:#20252df2;color:#f4e8d0;text-align:left}
+.circuit-fact>div{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#ffec9b;font-size:13px}
+.circuit-fact p{font-size:14px;line-height:1.5;margin:5px 0}
+.edition-app .circuit-fact button{background:transparent;color:#ffec9b;border:0;font-size:22px;min-width:44px;min-height:44px;padding:0}
