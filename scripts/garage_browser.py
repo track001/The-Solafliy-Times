@@ -15,6 +15,7 @@ def check_garage(browser, url, width, check_width, navigate):
         key="solafliy:garage-v1"
         rows={}
         seed_requests=[]
+        access="editor"
         user={"id":"00000000-0000-4000-8000-000000000079","email":"garage-fixture@example.test"}
         claims=base64.urlsafe_b64encode(json.dumps({"exp":int(time.time())+3600}).encode()).decode()
         if signed_in:
@@ -33,10 +34,13 @@ def check_garage(browser, url, width, check_width, navigate):
             elif "fueleconomy.gov/ws/rest/vehicle/12345" in req.url: route.fulfill(json={"city08":25,"highway08":32,"comb08":28,"fuelType":"Regular Gasoline"},headers=headers)
             elif "/rest/v1/rpc/newspaper_account_access" in req.url: route.fulfill(json=True,headers=headers)
             elif "/auth/v1/user" in req.url: route.fulfill(json=user,headers=headers)
-            elif "/rest/v1/solafliy_garage_vehicle_seeds" in req.url:
+            elif "/rest/v1/rpc/solafliy_garage_view" in req.url:
                 seed_requests.append(req.url)
                 assert signed_in and req.headers.get("authorization","").startswith("Bearer fixture.")
-                route.fulfill(json=[{"payload":[{"id":"fixture-car-a","title":"Fixture personal car","year":"2020","make":"Toyota","model":"RAV4","trim":"Fixture AWD"},{"id":"fixture-car-b","title":"Fixture second car","year":"2019","make":"Honda","model":"Civic","trim":""}]}],headers=headers)
+                if access=="unrelated":
+                    route.fulfill(body="null",content_type="application/json",headers=headers)
+                    return
+                route.fulfill(json={"editable":access=="editor","profiles":json.loads(rows.get("solafliy:garage-vehicles-v1","[]")),"jobs":json.loads(rows.get(key,"{}")).get("jobs",[]),"vehicles":[{"id":"fixture-car-a","title":"Fixture personal car","year":"2020","make":"Toyota","model":"RAV4","trim":"Fixture AWD"},{"id":"fixture-car-b","title":"Fixture second car","year":"2019","make":"Honda","model":"Civic","trim":""}]},headers=headers)
             elif "/rest/v1/newspaper_desk" in req.url and req.method=="GET": route.fulfill(json=[{"item_key":k,"payload":{"value":v}} for k,v in rows.items()],headers=headers)
             elif "/rest/v1/newspaper_desk" in req.url and req.method=="POST":
                 for record in req.post_data_json:
@@ -80,12 +84,27 @@ def check_garage(browser, url, width, check_width, navigate):
             check_width(page,f"{width}px Garage results")
             g.get_by_role("button",name="Engineering lab").click()
             expect(g.get_by_text("Output: 2.50 V")).to_be_visible()
+            g.get_by_role("button",name="Wheel Speed & Aliasing").click()
+            expect(g.get_by_text("224.00 Hz",exact=True)).to_be_visible()
+            g.get_by_label("Sampling rate",exact=True).fill("1600")
+            expect(g.get_by_text("576.00 Hz",exact=True)).to_have_count(2)
             check_width(page,f"{width}px Garage academy")
+            g.get_by_role("button",name="Quick Diagnosis").click()
+            g.get_by_role("button",name="Reveal Next Clue").click()
+            g.get_by_role("button",name="Limited battery charge acceptance").click()
+            expect(g.get_by_role("status").filter(has_text="You Got It")).to_be_visible()
+            g.get_by_role("button",name="Next Case").click()
+            expect(g.get_by_text("The Fading Fan",exact=True)).to_be_visible()
             g.get_by_role("button",name="My garage").click()
             if signed_in:
                 shelf=g.get_by_role("region",name="Saved vehicles")
                 expect(shelf.get_by_text("Fixture personal car",exact=True)).to_be_visible()
                 expect(shelf.get_by_text("Fixture second car",exact=True)).to_be_visible()
+                shelf.get_by_role("button",name="Visualize Garage").click()
+                expect(shelf.locator(".bay")).to_have_count(3)
+                expect(shelf.get_by_text("Porsche 911 GT3 RS",exact=True)).to_be_visible()
+                check_width(page,f"{width}px illustrated garage")
+                shelf.get_by_role("button",name="Close Garage View").click()
                 shelf.get_by_role("button",name="Edit vehicle").first.click()
                 shelf.get_by_label("Owner (optional)").fill("Fixture owner")
                 shelf.get_by_label("Relation (optional)").fill("Partner")
@@ -149,6 +168,17 @@ def check_garage(browser, url, width, check_width, navigate):
                 expect(card.get_by_text("Friend",exact=True)).to_be_visible()
                 card.get_by_text("Vehicle notes",exact=True).click()
                 expect(card.get_by_text("QA note revised",exact=True)).to_be_visible()
+                for access in ("reader","unrelated"):
+                    g.get_by_role("button",name="Quick Diagnosis").click()
+                    g.get_by_role("button",name="My garage").click()
+                    if access=="reader":
+                        expect(g.get_by_text("QA new vehicle",exact=True)).to_be_visible()
+                        expect(g.get_by_text("Fixture oil change",exact=True)).to_be_visible()
+                        expect(g.get_by_role("button",name="Edit vehicle")).to_have_count(0)
+                        expect(g.get_by_role("button",name="Save private record")).to_have_count(0)
+                    else:
+                        expect(g.get_by_text("This garage is private.",exact=False).first).to_be_visible()
+                        expect(g.get_by_role("region",name="Saved vehicles")).to_have_count(0)
                 page.get_by_role("button",name="Sign out",exact=True).first.click()
                 expect(page.get_by_role("button",name="Sign in with Google",exact=True)).to_be_visible()
                 navigate(page, "The Garage")

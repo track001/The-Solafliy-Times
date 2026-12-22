@@ -192,13 +192,13 @@ export async function getPrivateInvitation(){
  if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())throw Error('Session changed');
  return Array.isArray(rows)&&rows.length===1?rows[0].payload:null;
 }
-// Recipient-only garage starters. Server RLS checks the verified account email.
-export async function getGarageVehicleSeeds(){
- if(!accountReady()||diningOnly)throw Error('Sign in with an approved Google account.');
- const owner=snapshot.user?.id,generation=epoch;
- const rows=await request('/rest/v1/solafliy_garage_vehicle_seeds?select=payload');
- if(generation!==epoch||owner!==snapshot.user?.id||!accountReady()||diningOnly)throw Error('Session changed');
- return Array.isArray(rows)&&rows.length===1&&Array.isArray(rows[0].payload)?rows[0].payload:[];
+// The server resolves the two household roles and excludes the personal wishlist.
+export async function getGarageView(){
+ if(!accountReady()||diningOnly)return null
+ const owner=snapshot.user?.id,generation=epoch
+ const view=await request('/rest/v1/rpc/solafliy_garage_view','POST',{})
+ if(generation!==epoch||owner!==snapshot.user?.id||!accountReady()||diningOnly)return null
+ return Array.isArray(view?.vehicles)&&typeof view.editable==='boolean'?view:null
 }
 // Fetch only the recipient-specific reminder field; never retrieve the surprise invitation from My Desk.
 export async function getDeskReminder(){
