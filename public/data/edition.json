@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-22T20:41:18.508739+00:00",
+  "updated": "2026-12-22T20:51:02.957772+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1211,6 +1211,19 @@
         "summaryStatus": "Source text retrieved"
       },
       {
+        "title": "Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO",
+        "url": "https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/",
+        "source": "Climbing Business Journal",
+        "date": "Tue, 22 Dec 2026 20:50:20 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will retire from day-to-day operations on December 31, 2026. Jeffery Bowling, a 30-year Touchstone veteran and most recently Senior Director, becomes CEO. Melvin will remain on the board of directors. Mark [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/\">Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "For Sale: The Jug Rock Gym & Full Assets in Redmond, Oregon",
         "url": "https://climbingbusinessjournal.com/for-sale-the-jug-rock-gym-in-redmond-oregon/",
         "source": "Climbing Business Journal",
@@ -1983,19 +1996,19 @@
     ],
     "AI & Emerging Technology": [
       {
-        "title": "Bringing real-time security oversight to AI agents",
-        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-        "source": "Google DeepMind",
-        "date": "2026-12-22T14:02:46+00:00",
+        "title": "An update on OpenAI’s approach to safety cases",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "source": "OpenAI",
+        "date": "2026-12-22T12:00:00+00:00",
         "lane": "",
-        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
+        "summary": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
         "category": "AI & Emerging Technology",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "article",
           "concept": "Reliability and safety",
-          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
+          "evidence": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
           "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
           "question": "What failure case would you intentionally include in a test suite?"
         }
@@ -2377,10 +2390,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-22T20:41:20.339344+00:00",
+    "updated": "2026-12-22T20:51:04.086743+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-22T20:40:47.561751+00:00",
+  "chessNewsUpdated": "2026-12-22T20:50:35.022024+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
