@@ -4,27 +4,41 @@ export const blankVehicle={year:'',make:'',model:'',trim:'',category:'',issue:''
 export const vehicleName=v=>[v.year,v.make,v.model,v.trim].filter(Boolean).join(' ');
 export const queryFor=v=>[vehicleName(v),v.category,v.issue].filter(Boolean).join(' ').trim();
 const enc=encodeURIComponent;
-const google=(q)=>'https://www.google.com/search?q='+enc(q);
+// Reviewed direct destinations, not links to search engines. Unknown vehicles
+// receive clearly labelled official portals and live NHTSA/EPA data.
+const reviewedModels={
+ 'toyota|4runner|2008':[
+ ['2008 4Runner owner and maintenance manuals','https://www.toyota.com/owners/warranty-owners-manuals/vehicle/4runner/2008','Factory owner manuals and scheduled maintenance, free'],
+ ['Kelley Blue Book: 2008 4Runner','https://www.kbb.com/toyota/4runner/2008/','Model-specific market value and reviews'],
+ ['Edmunds: 2008 4Runner specifications','https://www.edmunds.com/toyota/4runner/2008/features-specs/','Model specifications; select the exact trim']
+ ],
+ 'tesla|model y|2021':[
+ ['Kelley Blue Book: 2021 Model Y','https://www.kbb.com/tesla/model-y/2021/','Model-specific market value and reviews'],
+ ['Edmunds: 2021 Model Y specifications','https://www.edmunds.com/tesla/model-y/2021/features-specs/','Model specifications; select the exact trim']
+ ]
+};
+const codePages={
+ P0302:['Cylinder 2 misfire (P0302)','https://repairpal.com/obd-ii-code-p0302','Code meaning and potential causes, not a diagnosis']
+};
 export function researchLinks(v){
- const name=vehicleName(v),q=queryFor(v);
- if(!q)return [];
- const tesla=catalogKey(v.make)==='tesla';
- const modelY=tesla&&catalogKey(v.model)==='model y';
- const modelY2020= modelY&&Number(v.year)>=2020&&Number(v.year)<=2024;
- return [
+ if(!queryFor(v))return [];
+ const make=catalogKey(v.make),model=catalogKey(v.model),year=Number(v.year),tesla=make==='tesla',toyota=make==='toyota',modelY=tesla&&model==='model y',modelY2020=modelY&&year>=2020&&year<=2024;
+ const exact=reviewedModels[[make,model,v.year].join('|')]||[];
+ const code=String(v.issue||'').toUpperCase().match(/\b[PCBU][0-9A-F]{4}\b/g)||[];
+ const links=[...code.filter(c=>codePages[c]).map(c=>codePages[c]),...exact,
+ ...(toyota?[['Toyota Technical Information System','https://techinfo.toyota.com/','Factory repair manuals, wiring diagrams, and service bulletins; subscription may apply']]:[]),
+ ...(toyota&&model==='4runner'&&year>=2003&&year<=2009?[['4th-generation 4Runner common problems','https://www.youtube.com/watch?v=84I2Cq3ziR4','Toyota master diagnostic technician overview, 2003–2009'],...(/brake/i.test(queryFor(v))?[['4Runner front brake demonstration','https://www.youtube.com/watch?v=6i1yoRsGF5g','TRQ 2003–2009 demonstration; verify factory instructions and specifications']]:[])]:[]),
  ...(tesla?[['Tesla service information','https://service.tesla.com/','Official manufacturer service manuals and repair information'],['Tesla owner manuals','https://www.tesla.com/ownersmanual/','Official manuals by model and generation']]:[]),
- ...(modelY2020?[['Tesla Model Y 2020–2024 service manual','https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html','Factory service information for qualified technicians'],['Tesla Model Y 2020–2024 owner manual','https://www.tesla.com/ownersmanual/index-model-y-2024.html','Official owner instructions and vehicle care']]:[]),
- ['Repair manuals & specifications',google(q+' factory service manual specifications'),'Manufacturer or reference; verify exact configuration'],
- ['Manufacturer service bulletins',google(name+' '+(v.issue||v.category||'')+' manufacturer technical service bulletin'),'Manufacturer documents; confirm applicability'],
- ['Diagrams & component locations',google(q+' OEM repair diagram component location'),'Confirm source and model before use'],
- ['YouTube repair videos','https://www.youtube.com/results?search_query='+enc(q+' repair diagnosis'),'Community instruction; cross-check with manual'],
- ['Reddit owner discussions','https://www.reddit.com/search/?q='+enc(q),'Anecdotal reports, not verified diagnoses'],
+ ...(modelY2020?[['Tesla Model Y 2020–2024 service manual','https://service.tesla.com/docs/ModelY/ServiceManual/en-us/index.html','Factory service information for qualified technicians'],['Tesla Model Y 2020–2024 owner manual','https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/','Official owner instructions and vehicle care']]:[]),
+ ['PPLD Auto Repair Source','https://research.ppld.org/automotiveresources/home','Free with eligible library access; repair procedures, specifications, and wiring diagrams'],
+ ['ALLDATA at PPLD','https://research.ppld.org/automotiveresources/alldata','Factory manuals, diagrams, and service information at participating branches'],
+ ['OEM1Stop manufacturer service portals','https://oem1stop.com/','Choose the manufacturer; some factory service information requires payment'],
+ ['NHTSA recalls and manufacturer communications','https://www.nhtsa.gov/recalls','Official vehicle lookup and safety information'],
  ['RepairPal estimates','https://repairpal.com/estimator','Estimate by vehicle and location'],
- ['Kelley Blue Book',google('site:kbb.com '+name+' value'),'Market guide, external search'],
- ['Edmunds',google('site:edmunds.com '+name+' specs reviews'),'Vehicle research, external search'],
- ['NHTSA recalls','https://www.nhtsa.gov/recalls','Official safety recalls and VIN lookup'],
- ['EPA fuel economy',google('site:fueleconomy.gov '+name+' mpg'),'Official fuel economy database']
- ];
+ ...(!exact.some(([n])=>n.includes('Kelley'))?[['Kelley Blue Book vehicle values','https://www.kbb.com/','Choose the year, make, and model on the valuation site']]:[]),
+ ...(!exact.some(([n])=>n.includes('Edmunds'))?[['Edmunds vehicle research','https://www.edmunds.com/car-reviews/','Review and specification directory']]:[]),
+ ['EPA fuel economy','https://www.fueleconomy.gov/feg/findacar.shtml','Official EPA vehicle comparison and configuration database']];
+ return [...new Map(links.map(x=>[x[1],x])).values()];
 }
 export const completeVehicle=v=>/^\d{4}$/.test(v.year||'')&&Number(v.year)>=1900&&Number(v.year)<=2100&&!!v.make?.trim()&&!!v.model?.trim();
 export function vehicleEndpoints(v){
@@ -52,7 +66,7 @@ const VPIC='https://vpic.nhtsa.dot.gov/api/vehicles/';
 export const STARTER_MAKES=[['Tesla',441],['Toyota',448],['Honda',474],['Ford',460],['Chevrolet',467],['BMW',452],['Porsche',584],['Nissan',478],['Subaru',523],['Mazda',473],['Hyundai',498],['Kia',499],['Volkswagen',482],['Audi',582],['Mercedes-Benz',449],['GMC',472],['Dodge',476],['Lexus',515],['Volvo',485],['Acura',475],['Jeep',0],['Ram',0],['Rivian',0]].map(([name,id])=>({name,id}));
 export const STARTER_MODELS={tesla:['Model 3','Model Y','Model S','Model X','Cybertruck','Roadster','Semi','Cybercab']};
 export const catalogKey=s=>String(s||'').trim().toLowerCase();
-export const yearOptions=()=>Array.from({length:new Date().getFullYear()+2-1981},(_,i)=>String(new Date().getFullYear()+1-i));
+export const yearOptions=()=>Array.from({length:new Date().getFullYear()-1995+1},(_,i)=>String(new Date().getFullYear()-i));
 export function suggestionMatches(values,input,limit=8){
  const q=catalogKey(input);const unique=[...new Map(values.filter(Boolean).map(v=>[catalogKey(v),v])).values()];
  return [...unique.filter(v=>catalogKey(v).startsWith(q)),...unique.filter(v=>!catalogKey(v).startsWith(q)&&catalogKey(v).includes(q))].slice(0,limit);
@@ -101,7 +115,19 @@ export function epaSpecRows(spec){const electric=String(spec.atvType||spec.atvty
 export const GARAGE_VEHICLES_KEY='solafliy:garage-vehicles-v1';
 export function parseVehicleList(input){
  try{const a=typeof input==='string'?JSON.parse(input):input;if(!Array.isArray(a))return [];
- return a.filter(x=>x&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=100).map(x=>({...Object.fromEntries(['id','title','year','make','model','trim'].map(k=>[k,typeof x[k]==='string'?x[k].slice(0,160):''])),...Object.fromEntries(['owner','relation','notes','color'].filter(k=>typeof x[k]==='string').map(k=>[k,x[k].slice(0,k==='notes'?4000:160)]))}));
+ return a.filter(x=>x&&typeof x.id==='string'&&x.id.length>0&&x.id.length<=100).map(x=>({...Object.fromEntries(['id','title','year','make','model','trim'].map(k=>[k,typeof x[k]==='string'?x[k].slice(0,160):''])),...Object.fromEntries(['owner','relation','notes','color','body','powertrain','transmission','drivetrain'].filter(k=>typeof x[k]==='string').map(k=>[k,x[k].slice(0,k==='notes'?4000:160)]))}));
  }catch{return []}
 }
 export function mergeVehicles(seeds,saved){const map=new Map();for(const x of [...parseVehicleList(seeds),...parseVehicleList(saved)])map.set(x.id,{...map.get(x.id),...x});return [...map.values()]}
+
+export const BODY_TYPES=['Compact car','Sedan','Hatchback','Coupe / sports car','Wagon','SUV','Pickup truck','Cybertruck','Van','Other'];
+export const POWER_TYPES=['Gasoline','Diesel','Hybrid','Plug-in hybrid','Battery electric','Other'];
+export const TRANSMISSIONS=['Automatic','Manual / stick shift','CVT','Single-speed electric','Dual-clutch','Other'];
+export const DRIVE_TYPES=['FWD','RWD','AWD','4WD','Other'];
+// Only infer known models/configurations; leave unknown specifications unset.
+export function vehicleProfile(v){
+ const make=catalogKey(v.make),model=catalogKey(v.model),trim=catalogKey(v.trim);
+ const tesla=make==='tesla',cyber=tesla&&model==='cybertruck',y=tesla&&model==='model y',four=make==='toyota'&&model==='4runner',rs=make==='porsche'&&model.includes('911');
+ const derived={body:cyber?'Cybertruck':y||four?'SUV':rs?'Coupe / sports car':'',powertrain:tesla?'Battery electric':four&&Number(v.year)<=2024?'Gasoline':'',transmission:tesla?'Single-speed electric':four&&Number(v.year)>=2003&&Number(v.year)<=2009?'Automatic':'',drivetrain:/4wd/.test(trim)?'4WD':/awd|dual motor/.test(trim)?'AWD':''};
+ return {...derived,...Object.fromEntries(Object.keys(derived).filter(k=>v[k]!==undefined).map(k=>[k,v[k]]))};
+}
