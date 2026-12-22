@@ -560,7 +560,7 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 /* Place the companion beside both controls, rather than dangling below a button. */
 .edition-app .compact-masthead {margin-top:2px;margin-bottom:8px;padding:4px 0 8px;gap:8px 12px}
 .edition-app .compact-masthead .masthead-left {display:grid;grid-template-columns:minmax(0,350px) 78px;grid-template-rows:auto auto;align-items:center;gap:4px 8px;width:100%;max-width:436px}
-.edition-app .compact-masthead .masthead-left:not(:has(.briefing-companion)) {grid-template-columns:minmax(0,350px);max-width:350px}
+
 .edition-app .compact-masthead .masthead-primary-nav {grid-column:1;grid-row:1;width:100%}
 .edition-app .compact-masthead .masthead-account-row {display:contents}
 .edition-app .compact-masthead .masthead-account {grid-column:1;grid-row:2;align-items:center;justify-content:space-between;flex-wrap:nowrap;width:100%;gap:6px}
@@ -571,5 +571,5 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .edition-app .compact-masthead .masthead-account > .google-signin-button {margin-right:auto}
 .edition-app .compact-masthead .masthead-appearance-button {transition:background .18s,border-color .18s,box-shadow .18s,color .18s}
 .edition-app .compact-masthead .masthead-appearance-button:is(:hover,:focus-visible,[aria-expanded=true]) {background:#e7bc6933;border-color:#e7bc69;color:#ffecbf;box-shadow:0 0 11px #e7bc6955}
-@media(max-width:719px){.edition-app .compact-masthead .masthead-left {max-width:none;grid-template-columns:minmax(0,1fr) 64px;gap:3px 5px}.edition-app .compact-masthead .masthead-left:not(:has(.briefing-companion)){max-width:none;grid-template-columns:minmax(0,1fr)}.edition-app .compact-masthead .masthead-companion-row{width:64px}.edition-app .compact-masthead .masthead-primary-nav button {padding:8px 5px;min-height:44px}.edition-app .compact-masthead .masthead-account > button:not(.google-signin-button){min-height:44px}}
+@media(max-width:719px){.edition-app .compact-masthead .masthead-left {max-width:none;grid-template-columns:minmax(0,1fr) 64px;gap:3px 5px}.edition-app .compact-masthead .masthead-companion-row{width:64px}.edition-app .compact-masthead .masthead-primary-nav button {padding:8px 5px;min-height:44px}.edition-app .compact-masthead .masthead-account > button:not(.google-signin-button){min-height:44px}}
 @media(prefers-reduced-motion:reduce){.edition-app .compact-masthead .masthead-appearance-button{transition:none}}
