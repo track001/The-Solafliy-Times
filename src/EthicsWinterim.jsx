@@ -23,7 +23,15 @@ const difference=(date,from)=>Math.round((Date.parse(date)-Date.parse(from))/864
 const nice=date=>new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
 function PdfReader(){
  const [win,pop]=useState(null),[pane,show]=useState(''),[blocked,warn]=useState(false)
- const shell=useRef(null),reading=useRef(false)
+ const filePicker=useRef(null),toolToggle=useRef(null),shell=useRef(null),reading=useRef(false)
+ function closePane(){show('');toolToggle.current?.focus({preventScroll:true})}
+ useEffect(()=>{
+   if(!pane)return
+   const host=win||window
+   function esc(e){if(e.key==='Escape'){e.preventDefault();closePane()}}
+   host.addEventListener('keydown',esc)
+   return()=>host.removeEventListener('keydown',esc)
+ },[win,pane])
  function detach(){
   const child=window.open('','_blank','popup,width=850,height=940,resizable=yes')
   if(!child){warn(true);return}
@@ -84,7 +92,7 @@ function PdfReader(){
  if(chapter){const flatten=items=>items.flatMap(x=>[x,...flatten(x.items||[])]);const item=flatten(outline).find(x=>x.title.trim().startsWith(chapter[1]+' '));if(item){H([]);await jump(item);M(item.title);return}}
  B(true);H([]);let matches=[],textPages=0;try{for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),txt=(await p.getTextContent()).items.map(x=>x.str||'').join(' ').replace(/\s+/g,' ');if(s!==searchGen.current)return;if(txt.trim())textPages++;let idx=txt.toLowerCase().indexOf(term);if(idx>=0){if(!matches.length)show("hits");matches.push({page:i,excerpt:txt.slice(Math.max(0,idx-45),idx+term.length+65)});H([...matches]);}}M(textPages?matches.length+' matching pages.':'No selectable text found. A scanned PDF needs OCR first.')}catch{if(s===searchGen.current)M('Search interrupted.')}finally{if(s===searchGen.current)B(false)}}
  async function jump(item){try{const dest=typeof item.dest==='string'?await pdf.getDestination(item.dest):item.dest;if(dest){const n=typeof dest[0]==='number'?dest[0]:await pdf.getPageIndex(dest[0]);G(n+1)}}catch{M('That chapter destination is unavailable.')}}
- const chapters=(items,depth=0)=>items.flatMap((item,i)=>[<button key={depth+'-'+i+'-'+item.title} onClick={()=>jump(item)} style={{paddingInlineStart:12+depth*12}}>{item.title}</button>,...chapters(item.items||[],depth+1)]);
+ const chapters=(items,depth=0)=>items.flatMap((item,i)=>[<button key={depth+'-'+i+'-'+item.title} onClick={()=>jump(item)}>{item.title.trim().replace(/\s+/g,' ')}</button>,...chapters(item.items||[],depth+1)]);
  useEffect(()=>{
   if(win||!pdf||!shell.current)return
   const el=shell.current,nav=document.querySelector('.cam-topic-nav')
@@ -108,16 +116,16 @@ function PdfReader(){
  <input type="number" key={page} aria-label="Page" min="1" max={pdf.numPages} defaultValue={page} onKeyDown={e=>{if(e.key==='Enter')e.target.blur()}} onBlur={e=>{const n=Number(e.target.value);if(Number.isInteger(n)&&n>0&&n<=pdf.numPages)G(n);else e.target.value=page}}/> / {pdf.numPages}
  <button aria-label="Next Page" disabled={page>=pdf.numPages} onClick={()=>G(page+1)}>›</button></div>
  <div className="book-zoom"><button aria-label="Zoom Out" onClick={()=>Zoom(v=>Math.max(1,v-.25))}>−</button><button onClick={()=>Zoom(1)}>{zoom===1?'Fit Page':Math.round(zoom*100)+'%'}</button><button aria-label="Zoom In" onClick={()=>Zoom(v=>Math.min(4,v+.25))}>+</button></div></>}
- <button onClick={()=>show(pane==='tools'?'':'tools')}>Chapters &amp; Tools</button>
- {pdf&&<button onClick={()=>win?pop(null):detach()}>{win?'Return to Paper':'Pop Out'}</button>}
+ <button ref={toolToggle} aria-expanded={pane==='tools'} onClick={()=>show(pane==='tools'?'':'tools')}>Chapters &amp; Tools</button>
+ {pdf&&<button onClick={()=>win?(window.focus(),pop(null)):detach()}>{win?'Return to Main Tab':'Pop Out'}</button>}
  </div>
  {blocked&&<small>Allow pop-ups for this site and try again.</small>}
- {pane==='tools'&&<div className="reader-pane"><button onClick={()=>show('')}>Close Tools</button> <strong>{name}</strong>
- {pdf?.numPages===378&&<><p>Try a keyword, chapter, section, PDF page, or printed page. My favorite case was the Ford Pinto. Love, Ti.</p>
+ {pane==='tools'&&<div className="reader-pane tools-list"><button className="leave-tools" aria-label="Close Tools" onClick={closePane}>Close Tools <kbd>Esc</kbd></button> <strong>{name}</strong>
+ {pdf?.numPages===378&&<><p>Try a keyword, chapter, section, PDF page, or printed page. </p>
  {[[81,'Ford Pinto'],[102,'Utilitarian Analysis'],[109,'Kant’s Analysis']].map(([n,label])=><button key={n} onClick={()=>{G(n);show('')}}>{label}</button>)}</>}
- <label>Open Another PDF<input type="file" accept="application/pdf,.pdf" onChange={e=>{const f=e.target.files[0];if(f){show('');load(f)}}}/></label>
- <button onClick={()=>{show('');retry(v=>v+1)}}>Reload Textbook</button>
- <div className="ethics-results" onClick={()=>show('')}>{chapters(outline)}</div></div>}
+ <div className="reader-files"><button onClick={()=>filePicker.current?.click()}>Choose Another PDF</button><input hidden ref={filePicker} type="file" accept="application/pdf,.pdf" onChange={e=>{const f=e.target.files[0];if(f){show('');load(f)}}}/>
+ <button onClick={()=>{show('');retry(v=>v+1)}}>Reload Textbook</button></div>
+ <div className="reader-index" onClick={()=>show('')}>{chapters(outline)}</div></div>}
  {loading&&!pdf&&<p role="status">Opening your course textbook… {count}%</p>}
  {!pdf&&!loading&&<div><button onClick={()=>retry(v=>v+1)}>Reload Textbook</button>{book&&<><a href={book.replace('/preview','/view')} target="_blank" rel="noreferrer">Open in Drive</a><iframe title="ENGR 3040 textbook" src={book} style={{width:'100%',height:'58dvh',border:0}} allowFullScreen/></>}</div>}
  {pdf&&<div className="page-space"><canvas className="ethics-page" ref={canvas} aria-label={'Textbook page '+page} style={{maxWidth:zoom*100+'%',maxHeight:zoom*100+'%'}}/></div>}

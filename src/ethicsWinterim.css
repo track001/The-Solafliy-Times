@@ -26,3 +26,15 @@
 .ethics-desk summary{cursor:pointer;color:#eed5a4}.ethics-agenda label{cursor:pointer}.ethics-agenda input{accent-color:#91d6be}
 .ethics-desk>details{font-size:14px}.ethics-desk>details button{margin:4px}
 @media(max-width:720px){.winter-plan{grid-template-columns:minmax(0,1fr);gap:10px}.winter-plan p{font-size:14px}.winter-plan .ethics-calendar{gap:3px}}
+.book-shell .tools-list{grid-template-columns:minmax(0,1fr);text-align:left;gap:6px;padding-top:0;scrollbar-gutter:stable;overscroll-behavior:contain;scroll-padding-top:50px}
+.book-shell .tools-list :is(p,strong){margin:0;padding:3px 9px;overflow-wrap:anywhere;text-align:left}
+.book-shell .tools-list p{font-size:13px;color:#bdd6d7}
+.book-shell .tools-list button{padding-inline:9px;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.book-shell .tools-list .leave-tools{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;color:#341b25;background:#ffbfad;border:0;font-weight:800;box-shadow:0 3px 8px #0f1e28}
+.book-shell .tools-list .leave-tools:hover{background:#ffdcca}
+.leave-tools kbd{border:1px solid currentColor;border-radius:5px;padding:1px 5px;font-size:11px}
+.reader-files{display:grid;grid-template-columns:1.2fr 1fr;gap:5px}
+.book-shell .reader-files button{color:#afe6d9;background:#204544}
+.reader-files input[hidden]{display:none!important}
+.reader-index{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+.book-shell .reader-index button{border-color:transparent;border-radius:6px;margin:0;white-space:normal;line-height:1.4}
