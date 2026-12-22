@@ -36,8 +36,8 @@ SKILLS={'DSP':r'\bdsp\b|signal processing','RF':r'\brf\b|radio frequency','FPGA'
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|architect|executive|head of|engineer iii|engineer iv|level [345])\b'
 EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad(?:uate)?|graduate engineer|graduate hardware|graduate fpga|engineer i(?!i)|level 1|university graduate|intern(?:ship)?|co.op)\b'
 YEAR=r'\b(\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)\b'
-BOARDS=[('andurilindustries','Anduril'),('spacex','SpaceX'),('rocketlab','Rocket Lab'),('vast','Vast'),('astranis','Astranis'),('sierraware','Sierra Space'),('shieldai','Shield AI'),('impulsespace','Impulse Space'),('redwire','Redwire'),('trueanomaly','True Anomaly'),('k2space','K2 Space'),('lunaroutpost','Lunar Outpost'),('ursa-major','Ursa Major'),('ursamajor','Ursa Major'),('helionenergy','Helion'),('stokespace','Stoke Space'),('ionq','IonQ'),('quantinuum','Quantinuum'),('boom','Boom Supersonic'),('dlrgroup','DLR Group'),('imc','IMC Trading'),('drweng','DRW'),('hudsonrivertrading','Hudson River Trading'),('agilityrobotics','Agility Robotics')]
-LEVER=[('loftorbital','Loft Orbital'),('cesiumastro','CesiumAstro'),('orbitfab','Orbit Fab'),('ispace','ispace'),('capellaspace','Capella Space'),('shieldai','Shield AI'),('lunaroutpost','Lunar Outpost'),('quantinuum','Quantinuum')]
+BOARDS=[('andurilindustries','Anduril'),('spacex','SpaceX'),('rocketlab','Rocket Lab'),('vast','Vast'),('astranis','Astranis'),('impulsespace','Impulse Space'),('trueanomalyinc','True Anomaly'),('k2space','K2 Space'),('ursa-major','Ursa Major'),('ursamajor','Ursa Major'),('helionenergy','Helion'),('stokespace','Stoke Space'),('ionq','IonQ'),('quantinuum','Quantinuum'),('boom','Boom Supersonic'),('dlrgroup','DLR Group'),('imc','IMC Trading'),('drweng','DRW'),('hudsonrivertrading','Hudson River Trading'),('agilityrobotics','Agility Robotics')]
+LEVER=[('loftorbital','Loft Orbital'),('cesiumastro','CesiumAstro'),('orbitfab','Orbit Fab'),('ispace','ispace'),('capellaspace','Capella Space'),('quantinuum','Quantinuum')]
 ASHBY=[('helion','Helion'),('crusoe','Crusoe'),('stoke-space','Stoke Space'),('apex-technology-inc','Apex'),('katalyst-space-technologies','Katalyst Space Technologies'),('leolabs','LeoLabs')]
 WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris'),('leidos','wd5','External','Leidos'),('motorolasolutions','wd5','Careers','Motorola Solutions')]
 CITIES=['Colorado Springs','Denver','Boulder','Seattle','Bellevue','Redmond','Chicago']
@@ -379,6 +379,30 @@ def usajobs(spec):
                 if pay.get('MinimumRange') and pay.get('MaximumRange'):item['salary']=str(pay['MinimumRange'])+' – '+str(pay['MaximumRange'])+' '+str(pay.get('RateIntervalCode',''))
             out.append(item)
     return out
+LEVER.append(('palantir','Palantir'))
+ASHBY.append(('shield','Shield AI'))
+WORKDAY += [('crowdstrike','wd5','crowdstrikecareers','CrowdStrike'),
+            ('sierraspace','wd1','Sierra_Space_External_Career_Site','Sierra Space')]
+
+def employer_directory(spec):
+    if __package__:
+        from .direct_careers import collect
+    else:
+        from direct_careers import collect
+    company=spec[0]
+    status,rows=collect(company)
+    if status['status']=='unavailable':raise ValueError(company)
+    for row in rows:
+        title,loc,url=row['title'],row['location'],row['url']
+        if not region(loc) or not track(title):continue
+        try:
+            if company=='Lunar Outpost':
+                description=get(url+'/detail').get('description','')
+            else:
+                description=job_schema(get(url,as_json=False)).get('description','')
+            yield make(title,company,loc,url,description,'Employer careers')
+        except (ValueError,AttributeError,OSError):continue
+
 def collect_task(task):
     fn,spec=task
     try:return True,[j for j in fn(spec) if j]
@@ -437,7 +461,7 @@ def collect_careers(old):
     pages += [('Leidos','https://careers.leidos.com/search/cfm15/'+city+'/jobs') for city in ('colorado-springs','denver','seattle','bellevue','chicago')]
     pages += LOCAL_PAGES
     pages += [('BAE Systems','https://jobs.baesystems.com/global/en/search-results'),('Optiver','https://optiver.com/working-at-optiver/'),('General Dynamics Mission Systems','https://careers-gdms.icims.com/jobs/search')]
-    tasks=[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in CITIES]+[(employer_page,b) for b in pages]
+    tasks=[(employer_directory,(company,)) for company in ('Redwire','Lunar Outpost')]+[(greenhouse,b) for b in BOARDS]+[(lever,b) for b in LEVER]+[(ashby,b) for b in ASHBY]+[(workday,(*b,city)) for b in WORKDAY for city in (CITIES+['Louisville','Centennial','Remote'] if b[0]=='sierraspace' else CITIES)]+[(employer_page,b) for b in pages]
     seed=Path('public/data/career-leads.json')
     seeds=json.loads(seed.read_text()).get('jobs',[]) if seed.exists() else []
     tasks += [(refresh_local_seed,(j['company'],j['url'],j['title'])) for j in seeds if j.get('localSource') and j.get('employerPage') and j.get('checked','')<today.isoformat()]
