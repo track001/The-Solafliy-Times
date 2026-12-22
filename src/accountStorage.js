@@ -201,6 +201,13 @@ export async function getGarageView(){
  return Array.isArray(view?.vehicles)&&typeof view.editable==='boolean'?view:null
 }
 // Fetch only the recipient-specific reminder field; never retrieve the surprise invitation from My Desk.
+export async function getArcadeNote(){
+ if(!accountReady()||diningOnly)return '';
+ const owner=snapshot.user.id,generation=epoch;
+ const rows=await request('/rest/v1/solafliy_private_invitation?select=note:payload->>arcade_note');
+ if(generation!==epoch||owner!==snapshot.user?.id||!accountReady())return '';
+ return rows?.length===1&&typeof rows[0].note==='string'?rows[0].note:'';
+}
 export async function getDeskReminder(){
  if(!accountReady())return null;
  const rows=await request('/rest/v1/solafliy_private_invitation?select=reminder:payload->desk_reminder');

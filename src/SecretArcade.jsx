@@ -2,7 +2,7 @@ import DirectionIcon from './DirectionIcon.jsx';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
 import {COLS,ROWS,DIRECTIONS,newGame,newBossPractice,scoreEligible,tickGame,tickMs,steer,APPLES_PER_SHIELD,BOSS_HP,BOSS_ROW,BOSS_DRAW_SCALE,firePulse as launchPulse,armShield,findPulseTarget,interpolateWrapped,advanceAbilityTimers} from './snakeOrbit.js';
-import {subscribeAccount,getAccountSnapshot} from './accountStorage.js';
+import {subscribeAccount,getAccountSnapshot,getArcadeNote} from './accountStorage.js';
 import ArcadeLeaderboard from './ArcadeLeaderboard.jsx';
 import ArcadeCoach from './ArcadeCoach.jsx';
 import {shuffledJojiURL} from './jojiRadio.js';
@@ -214,6 +214,16 @@ function draw(canvas,g,previous=g,alpha=1,now=0){
  }
 
 }
+function PrivateArcadeNote(){
+ const [note,setNote]=useState('');
+ useEffect(()=>{
+   let active=true;
+   getArcadeNote().then(value=>{if(active)setNote(value)}).catch(()=>{});
+   return ()=>{active=false};
+ },[]);
+ return note?<small className="orbit-dedication">{note}</small>:null;
+}
+
 function AccountBest({userId,score}){
  const key='solafliy-orbit-best-v3:'+userId;
  const [best,setBest]=useState(()=>{try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch{return 0}});
@@ -307,7 +317,8 @@ export default function SecretArcade({onClose,initialLeaderboard=false}){
    </button>
    <div id="orbit-quote" role="tooltip"><strong>To unleash ultimate power</strong>
      “Back, back, hold, forward, back, forward, down, hold, quarter, circle forward, triple punch!”
-     <small>Dipper, <i>Fight Fighters</i> · Boss practice · Scores off</small>
+     <small>Dipper · <i>Gravity Falls</i> · “Fight Fighters”<br/>Boss practice · Scores off</small>
+     {userId&&<PrivateArcadeNote key={userId}/>}
    </div>
  </div></>:<>
  <div className={'orbit-layout'+(music?' orbit-with-music':'')}>
