@@ -120,7 +120,7 @@ export function parseVehicleList(input){
 }
 export function mergeVehicles(seeds,saved){const map=new Map();for(const x of [...parseVehicleList(seeds),...parseVehicleList(saved)])map.set(x.id,{...map.get(x.id),...x});return [...map.values()]}
 
-export const BODY_TYPES=['Compact car','Sedan','Hatchback','Coupe / sports car','Wagon','SUV','Pickup truck','Cybertruck','Van','Other'];
+export const BODY_TYPES=['Compact car','Sedan','Hatchback','Coupe / sports car','Wagon','Compact SUV','SUV','Pickup truck','Cybertruck','Van','Other'];
 export const POWER_TYPES=['Gasoline','Diesel','Hybrid','Plug-in hybrid','Battery electric','Other'];
 export const TRANSMISSIONS=['Automatic','Manual / stick shift','CVT','Single-speed electric','Dual-clutch','Other'];
 export const DRIVE_TYPES=['FWD','RWD','AWD','4WD','Other'];
@@ -128,6 +128,9 @@ export const DRIVE_TYPES=['FWD','RWD','AWD','4WD','Other'];
 export function vehicleProfile(v){
  const make=catalogKey(v.make),model=catalogKey(v.model),trim=catalogKey(v.trim);
  const tesla=make==='tesla',cyber=tesla&&model==='cybertruck',y=tesla&&model==='model y',four=make==='toyota'&&model==='4runner',rs=make==='porsche'&&model.includes('911');
- const derived={body:cyber?'Cybertruck':y||four?'SUV':rs?'Coupe / sports car':'',powertrain:tesla?'Battery electric':four&&Number(v.year)<=2024?'Gasoline':'',transmission:tesla?'Single-speed electric':four&&Number(v.year)>=2003&&Number(v.year)<=2009?'Automatic':'',drivetrain:/4wd/.test(trim)?'4WD':/awd|dual motor/.test(trim)?'AWD':''};
- return {...derived,...Object.fromEntries(Object.keys(derived).filter(k=>v[k]!==undefined).map(k=>[k,v[k]]))};
+ const derived={body:cyber?'Cybertruck':y?'Compact SUV':four?'SUV':rs?'Coupe / sports car':'',powertrain:tesla?'Battery electric':four&&Number(v.year)<=2024?'Gasoline':'',transmission:tesla?'Single-speed electric':four&&Number(v.year)>=2003&&Number(v.year)<=2009?'Automatic':'',drivetrain:/4wd/.test(trim)?'4WD':/awd|dual motor/.test(trim)?'AWD':''};
+ const profile={...derived,...Object.fromEntries(Object.keys(derived).filter(k=>v[k]!==undefined).map(k=>[k,v[k]]))};
+ // Correct legacy generic SUV classifications for Model Y without rewriting saved records.
+ if(y&&(!profile.body||profile.body==='SUV'))profile.body='Compact SUV';
+ return profile;
 }

@@ -9,7 +9,7 @@ const sampling='https://www.analog.com/en/resources/glossary/aliasing.html'
 const paint={black:'#080a0d',silver:'#ced6db',red:'#cb4745',blue:'#438bce',white:'#f8f3e5',green:'#488674',gray:'#858b94',grey:'#858b94',yellow:'#edbc49',orange:'#cb782f',brown:'#795540',beige:'#d8c7ab',gold:'#bc9757',purple:'#73529c',maroon:'#6b2538',navy:'#172d51',charcoal:'#363f46'}
 const dream={id:'dream',make:'Porsche',model:'911 GT3 RS',color:'Black',body:'Coupe / sports car',dream:true}
 function Bay({v}){
- const uid=useId().replace(/:/g,''),body=vehicleProfile(v).body,suv=body==='SUV',truck=body==='Pickup truck',cyber=body==='Cybertruck',compact=body==='Compact car'||body==='Hatchback',ev=/model y/i.test(v.model),rs=v.dream
+ const uid=useId().replace(/:/g,''),body=vehicleProfile(v).body,suv=body==='SUV',crossover=body==='Compact SUV',truck=body==='Pickup truck',cyber=body==='Cybertruck',compact=body==='Compact car'||body==='Hatchback',ev=/model y/i.test(v.model),rs=v.dream
  const href=rs?porsche:ev&&Number(v.year)<=2024?'https://www.tesla.com/ownersmanual/2020_2024_modely/en_us/':/4runner/i.test(v.model)&&v.year?'https://www.toyota.com/owners/warranty-owners-manuals/vehicle/4runner/'+encodeURIComponent(v.year):'https://www.nhtsa.gov/vehicle/'+[v.year,v.make,v.model].map(x=>encodeURIComponent(x.toUpperCase())).join('/')
  const shade=paint[v.color?.toLowerCase()]||'#7495a4',title=[v.year,v.make,v.model].filter(Boolean).join(' ')
  return <a className="bay" data-paint={v.color||'Unknown'} data-body={body||'Unknown'} href={href} target="_blank" rel="noopener noreferrer" aria-label={'Explore '+title}>
@@ -25,8 +25,8 @@ function Bay({v}){
  <ellipse cx="129" cy="125" rx="111" ry="9" fill="#080e19"/>
  {rs&&<path d="M204 83L197 53H208L216 83M181 51H232V58H181Z" fill="#151721" stroke="#8995a7"/>}
  {suv&&<path d="M84 41V34H205V42" fill="none" stroke="#a4b5bc" strokeWidth="4"/>}
- <path d={cyber?'M12 108L20 81L112 38L233 70L244 103L225 114H30Z':truck?'M13 108V78L67 75L90 42H153L175 73H239V109L222 114H29Z':compact?'M20 108V79Q39 70 63 68L90 43H158L209 73L228 83V109L213 114H35Z':suv?'M18 107V79Q20 70 64 66L89 40Q146 34 210 40L230 67 234 106 221 112H31Z':rs?'M13 112Q14 88 66 84L104 62Q132 49 160 59L213 81Q244 85 239 111L205 117H30Z':'M13 109L17 86Q25 76 62 71Q92 41 136 42Q170 40 214 69L236 73 240 105 223 114H30Z'} fill={'url(#'+uid+'p)'} stroke="#8a9cad" strokeWidth="1.6"/>
- <path d={cyber?'M62 76L113 43L193 65L199 76Z':truck?'M78 72L93 47H150L168 72Z':compact?'M70 70L94 49H155L193 70Z':suv?'M75 67L93 45H207L221 67Z':rs?'M80 83L108 65Q134 54 157 63L193 81Z':'M73 71Q115 23 205 69Z'} fill={'url(#'+uid+'g)'} stroke="#111c26" strokeWidth="2"/>
+ <path d={cyber?'M12 108L20 81L112 38L233 70L244 103L225 114H30Z':truck?'M13 108V78L67 75L90 42H153L175 73H239V109L222 114H29Z':crossover?'M17 108Q14 86 36 79L66 70Q97 39 132 40Q169 36 204 62L229 76Q244 84 240 105L223 114H30Z':compact?'M20 108V79Q39 70 63 68L90 43H158L209 73L228 83V109L213 114H35Z':suv?'M18 107V79Q20 70 64 66L89 40Q146 34 210 40L230 67 234 106 221 112H31Z':rs?'M13 112Q14 88 66 84L104 62Q132 49 160 59L213 81Q244 85 239 111L205 117H30Z':'M13 109L17 86Q25 76 62 71Q92 41 136 42Q170 40 214 69L236 73 240 105 223 114H30Z'} fill={'url(#'+uid+'p)'} stroke="#8a9cad" strokeWidth="1.6"/>
+ <path d={cyber?'M62 76L113 43L193 65L199 76Z':truck?'M78 72L93 47H150L168 72Z':crossover?'M76 70Q104 43 134 45Q165 42 199 66L206 71Z':compact?'M70 70L94 49H155L193 70Z':suv?'M75 67L93 45H207L221 67Z':rs?'M80 83L108 65Q134 54 157 63L193 81Z':'M73 71Q115 23 205 69Z'} fill={'url(#'+uid+'g)'} stroke="#111c26" strokeWidth="2"/>
  <path d={rs?'M132 60L137 82V110M90 87H165L157 111H91':'M134 44V108M87 73V106H164L179 71M175 50L180 71'} fill="none" stroke="#111e2c" strokeWidth="1.5"/>
  <path d="M114 78H124M156 78H165" stroke="#b9d2d9" strokeWidth="2" strokeLinecap="round"/>
  <path d={rs?'M85 106H169':'M86 106H171'} stroke={rs?'#06080a':'#14212c'} strokeWidth="4"/>
@@ -43,8 +43,8 @@ function Bay({v}){
 }
 export function VehicleIcon({car}){
  const body=vehicleProfile(car).body,shade=paint[car.color?.toLowerCase()]||'#849aa7';
- const shapes={'SUV':'M5 24V15L13 7H33L44 16V24Z','Pickup truck':'M3 24V15L10 8H25L32 16H46V24Z','Cybertruck':'M3 24L5 17L23 6L46 16V24Z','Compact car':'M5 24V16L16 8H30L42 17V24Z','Hatchback':'M5 24V15L15 7H32L42 17V24Z','Coupe / sports car':'M3 24L8 18L22 10L34 13L46 20V24Z','Van':'M4 24V7H32L45 16V24Z'};
- return <svg viewBox="0 0 50 32" className="garage-vehicle-icon" role="img" aria-label={(car.color||'Unspecified paint')+' '+(body||'vehicle')}><path d={shapes[body]||'M3 24V17L12 15L20 8H31L41 16L46 18V24Z'} fill={shade} stroke="#b4c6d4" strokeWidth="1.4"/><circle cx="13" cy="24" r="5" fill="#0b1018" stroke="#b4c6d4"/><circle cx="37" cy="24" r="5" fill="#0b1018" stroke="#b4c6d4"/></svg>
+ const shapes={'SUV':'M5 24V15L13 7H33L44 16V24Z','Compact SUV':'M4 24V18Q5 15 13 14Q20 6 28 7Q34 7 41 15L46 18V24Z','Pickup truck':'M3 24V15L10 8H25L32 16H46V24Z','Cybertruck':'M3 24L5 17L23 6L46 16V24Z','Compact car':'M5 24V16L16 8H30L42 17V24Z','Hatchback':'M5 24V15L15 7H32L42 17V24Z','Coupe / sports car':'M3 24L8 18L22 10L34 13L46 20V24Z','Van':'M4 24V7H32L45 16V24Z'};
+ return <svg viewBox="0 0 50 32" className="garage-vehicle-icon" role="img" aria-label={(car.color||'Unspecified paint')+' '+(body||'vehicle')}><path d={shapes[body]||'M3 24V17L12 15L20 8H31L41 16L46 18V24Z'} fill={shade} stroke="#b4c6d4" strokeWidth="1.4"/>{body==='Compact SUV'&&<path d="M15 14Q21 8 28 9Q33 9 38 14Z" fill="#233949" stroke="#a6b8c5" strokeWidth=".6"/>}<circle cx="13" cy="24" r="5" fill="#0b1018" stroke="#b4c6d4"/><circle cx="37" cy="24" r="5" fill="#0b1018" stroke="#b4c6d4"/></svg>
 }
 export function VisualGarage({vehicles}){
  const [open,toggle]=useState(false)
