@@ -167,7 +167,10 @@ def check_toolbelt(browser,url,check_width):
         expect(symbols).to_have_count(7)
         for symbol in symbols.all():
             symbol.focus()
-            expect(symbol.locator(".circuit-label")).to_be_visible()
+            tooltip = symbol.get_by_role("tooltip")
+            expect(tooltip).to_be_visible()
+            expect(tooltip.locator("strong")).to_have_text(symbol.locator(".circuit-label").text_content())
+            assert tooltip.locator("span").inner_text().strip()
         page.evaluate("window.scrollTo(0,0)")
         print("PASS listening reveal, silent default, shuffle, stop and close",flush=True)
         reminder.click()
