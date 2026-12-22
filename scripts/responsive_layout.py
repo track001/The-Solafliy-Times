@@ -148,9 +148,9 @@ def check_month_memory(page, width):
 
 def check_rail_memory(page, width):
     nav = page.get_by_role("navigation", name="Learning categories")
-    nav.get_by_role("button", name="Airport train lines", exact=True).click()
+    nav.get_by_role("button", name="Train lines", exact=True).click()
     expect(page.locator(".month-memory")).to_have_count(0)
-    rail = page.get_by_role("region", name="Airport train lines")
+    rail = page.get_by_role("region", name="Train lines")
     expect(rail.locator(".rail-stop")).to_have_count(33)
     expect(rail.get_by_role("link", name="Official CTA route")).to_have_attribute("href", "https://www.transitchicago.com/blueline/")
     expect(rail.get_by_role("button", name="Memory cue for Harlem (O’Hare branch)", exact=True)).to_be_visible()
@@ -184,7 +184,7 @@ def check_rail_memory(page, width):
     for route_id, count, first, last, clue in [
         ("singapore-changi", 32, "Changi Airport", "Tuas Link", "Tanah Merah"),
         ("seattle-link1", 27, "Lynnwood City Center", "Federal Way Downtown", "SeaTac/Airport"),
-        ("catania-airport", 3, "Catania Airport Terminal", "Catania Centrale", "shuttle"),
+        ("denver-a", 8, "Union Station", "Denver Airport", "RTD"),
     ]:
         rail.get_by_label("Choose a line", exact=True).select_option(route_id)
         expect(rail.locator(".rail-stop")).to_have_count(count)
@@ -1074,7 +1074,7 @@ def main():
                                     lab.get_by_label("I played").select_option("b")
                                     expect(lab.get_by_role("button",name="a1 white rook",exact=True)).to_be_visible()
                                     lab.get_by_label("Enter one move").fill("e4")
-                                    lab.get_by_role("button",name="Play move").click()
+                                    lab.get_by_role("button",name="Save move & next").click()
                                     expect(lab.get_by_role("button",name="e4 white pawn",exact=True)).to_be_visible()
                                     lab.get_by_label("Editable game notation").fill("1. e4 e5 2. Nf3 Nc6")
                                     lab.get_by_role("button",name="Import notation").click()
