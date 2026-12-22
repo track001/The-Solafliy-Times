@@ -103,7 +103,7 @@ export async function signIn(connect=false,{returnToTab=false,travelDocs=false}=
  }catch{clearIntent(PKCE);publish(snapshot.state,'Unable to start secure Google sign-in. Please retry in a supported browser.');return false}
 }
 async function raw(path,method='GET',body,token){
- const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')&&!path.startsWith('/rest/v1/rpc/')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ const r=await fetch(URL+path,{redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000),method,headers:{apikey:KEY,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(method==='PATCH'&&(path.startsWith('/rest/v1/solafliy_ceremony?')||path.startsWith('/rest/v1/paper_home')||path.startsWith('/rest/v1/newspaper_shared_competitions')||path.startsWith('/rest/v1/newspaper_shared_grocery')||path.startsWith('/rest/v1/newspaper_omakase_visits')||path.startsWith('/rest/v1/newspaper_omakase_ratings'))?{Prefer:'return=representation'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_dining_ratings')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{}),...(method==='POST'&&path.startsWith('/rest/v1/newspaper_desk')&&!path.startsWith('/rest/v1/rpc/')?{Prefer:'resolution=merge-duplicates,return=minimal'}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
  if(!r.ok){const err=new Error('Account request failed ('+r.status+')');err.status=r.status;throw err}
  const t=await r.text();return t?JSON.parse(t):null;
 }
@@ -430,4 +430,12 @@ export async function loadListeningCard(){
  ])
  if(generation!==epoch||!helpUser())throw Error('Session changed')
  return {print_webp:art?.[0]?.print_webp,note:notes?.[0]?.note}
+}
+
+// The server limits this singleton to the two verified household Google sessions.
+export async function ceremonyTerm(term){
+ const generation=epoch
+ if(!accountReady()||diningOnly)return null
+ const rows=await request('/rest/v1/solafliy_ceremony?singleton=eq.true&select=term',term?'PATCH':'GET',term?{term}:undefined)
+ return generation===epoch&&accountReady()&&rows?.length===1?rows[0].term:null
 }

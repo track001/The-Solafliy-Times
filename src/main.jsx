@@ -29,7 +29,7 @@ import EngineeringFlow from './EngineeringFlow.jsx';
 const FlightTracker=releaseLazy(()=>import('./FlightTracker.jsx'));
 import TogetherToday from './TogetherToday.jsx';
 import {displayTitle,displayProse} from './editorialTypography.js';
-import {accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,returningFromWhiteboardOAuth,returningFromArcadeOAuth,returningArcadeTab,rememberArcadeTab,loadPrivateChessNote,arcadePopupReturn,completeArcadePopup,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
+import {ceremonyTerm,accountStorage,requireAccount,initializeAccount,returningFromOAuth,returningAccountTab,returningFromWhiteboardOAuth,returningFromArcadeOAuth,returningArcadeTab,rememberArcadeTab,loadPrivateChessNote,arcadePopupReturn,completeArcadePopup,subscribeAccount,getAccountSnapshot,signIn,signOut} from './accountStorage.js';
 import DeskSync,{GoogleButton} from './DeskSync.jsx';
 import ManualDeskLink from './ManualDeskLink.jsx';
 import BookmarkTitleEditor from './BookmarkTitleEditor.jsx';
@@ -240,16 +240,41 @@ function EngineeringFooter({onSecret}){
 }
 
 const ceremonies={'Spring 2027':'2027-05-14','Summer 2027':'2027-12-17','Fall 2027':'2027-12-17'};
-function Ceremony(){
- const key='solafliy:ceremony-term';
- const [term,setTerm]=React.useState(()=>{const t=accountStorage.getItem(key);return Object.hasOwn(ceremonies,t)?t:'Spring 2027'});
- const [state,status]=React.useState('');
+function Ceremony({term,setTerm,revision}){
+ const [state,status]=React.useState('')
+ async function change(e){
+   const next=e.target.value
+   const id=++revision.current
+   status('Saving')
+   try{
+     const saved=await ceremonyTerm(next)
+     if(id===revision.current)setTerm(saved===next?saved:null)
+   }catch{if(id===revision.current)setTerm(null)}
+   finally{status('')}
+ }
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Denver'}).format(new Date());
  const days=Math.round((Date.parse(ceremonies[term])-Date.parse(today))/86400000);
  return <div className="edition-tile metric-tile" data-metric="3" style={{padding:'8px 12px',gap:3}}><small>UCCS commencement</small><strong>{days>0?days+' days':days===0?'Today':'Past ceremony'}</strong>
- <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:6}}><select aria-label="Graduation term" disabled={state==='Saving'} style={{fontSize:14,padding:4,maxWidth:'100%'}} value={term} onChange={async e=>{const t=e.target.value;status('Saving');try{if(!await accountStorage.setItem(key,t))throw Error();setTerm(t);status('')}catch{status('Could not save. Try again.')}}}>{Object.keys(ceremonies).map(t=><option key={t}>{t}</option>)}</select><a href="https://commencement.uccs.edu/" target="_blank" rel="noreferrer">{new Date(ceremonies[term]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</a></div>{state&&<small role="status">{state}</small>}</div>
+ <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:6}}><select aria-label="Graduation term" disabled={state==='Saving'} style={{fontSize:14,padding:4,maxWidth:'100%'}} value={term} onChange={change}>{Object.keys(ceremonies).map(t=><option key={t}>{t}</option>)}</select><a href="https://commencement.uccs.edu/" target="_blank" rel="noreferrer">{new Date(ceremonies[term]+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</a></div>{state&&<small role="status">{state}</small>}</div>
 }
-function EditionMetrics({feed,saved,signedIn}){const stories=Object.entries(feed?.sections??{}).filter(([s])=>!['Career Opportunities','Restaurants of the Week'].includes(s)).flatMap(([,a])=>a);const latest=stories.filter(a=>Number.isFinite(Date.parse(a.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];const member=signedIn&&!getAccountSnapshot().diningOnly;return <section className="panel overview-metrics" aria-label="Edition summary" style={{margin:"10px 0 12px",padding:"12px 16px"}}><div className="eyebrow">Daily summary</div><EditionRunStatus updated={feed?.updated}/><div className="edition-dashboard" style={{margin:"10px 0",gap:8}}>{[['Collected stories',new Set(stories.map(a=>a.url).filter(Boolean)).size],['Saved items',signedIn?Object.keys(saved).length:'Sign in to save'],['News sections',Object.keys(feed?.sections??{}).length]].map(([k,v],i)=>i===2&&member?<Ceremony key={getAccountSnapshot().user?.id}/>:<div className="edition-tile metric-tile" data-metric={i+1} data-guest={i===1&&!signedIn?"true":undefined} key={k} style={{minHeight:76,padding:"10px 12px",gap:4}}><small>{k}</small><strong>{v}</strong></div>)}</div>{latest&&<p style={{fontSize:12,margin:"6px 0"}}>Latest article: <a href={latest.url} target="_blank" rel="noreferrer">{displayTitle(latest.title)}</a> · {new Date(latest.date).toLocaleDateString()}</p>}<details className="edition-source-details"><summary>Edition sources & update history</summary><p>{new Set(stories.map(a=>a.url)).size} stories in the full archive. Browse topic tabs at your own pace.</p><a href="https://github.com/track001/The-Solafliy-Times/actions" target="_blank" rel="noreferrer">Workflow history</a></details></section>}
+function EditionMetrics({feed,saved,signedIn}){
+ const account=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot)
+ const owner=signedIn&&!account.diningOnly?account.user?.id:null
+ const [choice,setChoice]=React.useState(null)
+ const revision=React.useRef(0)
+ const setTerm=term=>setChoice(Object.hasOwn(ceremonies,term)?{owner,term}:null)
+ React.useEffect(()=>{
+   setChoice(null)
+   if(!owner)return
+   const read=()=>{
+     const id=++revision.current
+     ceremonyTerm().then(value=>{if(id===revision.current)setTerm(value)}).catch(()=>{if(id===revision.current)setChoice(null)})
+   }
+   read()
+   window.addEventListener('focus',read)
+   return()=>{revision.current++;window.removeEventListener('focus',read)}
+ },[owner])
+ const stories=Object.entries(feed?.sections??{}).filter(([s])=>!['Career Opportunities','Restaurants of the Week'].includes(s)).flatMap(([,a])=>a);const latest=stories.filter(a=>Number.isFinite(Date.parse(a.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];const member=owner&&choice?.owner===owner;return <section className="panel overview-metrics" aria-label="Edition summary" style={{margin:"10px 0 12px",padding:"12px 16px"}}><div className="eyebrow">Daily summary</div><EditionRunStatus updated={feed?.updated}/><div className="edition-dashboard" style={{margin:"10px 0",gap:8}}>{[['Collected stories',new Set(stories.map(a=>a.url).filter(Boolean)).size],['Saved items',signedIn?Object.keys(saved).length:'Sign in to save'],['News Sections',Object.keys(feed?.sections??{}).length]].map(([k,v],i)=>i===2&&member?<Ceremony key={owner} term={choice.term} setTerm={setTerm} revision={revision}/>:<div className="edition-tile metric-tile" data-metric={i+1} data-guest={i===1&&!signedIn?"true":undefined} key={k} style={{minHeight:76,padding:"10px 12px",gap:4}}><small>{k}</small><strong>{v}</strong></div>)}</div>{latest&&<p style={{fontSize:12,margin:"6px 0"}}>Latest article: <a href={latest.url} target="_blank" rel="noreferrer">{displayTitle(latest.title)}</a> · {new Date(latest.date).toLocaleDateString()}</p>}<details className="edition-source-details"><summary>Edition sources & update history</summary><p>{new Set(stories.map(a=>a.url)).size} stories in the full archive. Browse topic tabs at your own pace.</p><a href="https://github.com/track001/The-Solafliy-Times/actions" target="_blank" rel="noreferrer">Workflow history</a></details></section>}
 function EngineeringPaths({saved,toggle}){
  const resources=[
  {title:'UCCS · MS in Electrical Engineering',source:'Graduate education',url:'https://eas.uccs.edu/academics/programs/electrical-engineering-msee',summary:'30 credits, normally 1–3 years. On-campus and hybrid delivery. Thesis: 24 coursework credits and 6 thesis credits. Non-thesis: 30 coursework credits plus written report and oral presentation. Explore DSP, embedded systems, programmable logic, and communications.',extra:'Fall 2027 application deadline: August 16, 2027. Check assistantship deadlines separately.'},

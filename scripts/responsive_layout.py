@@ -692,7 +692,7 @@ def check_auth_navigation(browser, url):
     auth_token = "fixture." + claims + ".fixture"
     flow = {}
     context = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce", device_scale_factor=1)
-    headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
                "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
     def mock(route):
         request = route.request
@@ -720,6 +720,10 @@ def check_auth_navigation(browser, url):
             route.fulfill(json=True, headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
+        elif "/rest/v1/solafliy_ceremony?" in request.url:
+            if request.method=="PATCH" and flow.get("pair"):
+                flow["term"]=request.post_data_json["term"]
+            route.fulfill(json=[{"term":flow.get("term","Spring 2027")}] if flow.get("pair") else [],headers=headers)
         elif "/rest/v1/newspaper_desk" in request.url:
             route.fulfill(json=[], headers=headers)
         else:
@@ -742,13 +746,21 @@ def check_auth_navigation(browser, url):
         if not TI:
             navigate(page,"Overview")
             term=page.get_by_label("Graduation term")
+            expect(page.locator(".overview-metrics")).to_contain_text("News Sections")
+            expect(term).to_have_count(0)
+            flow["pair"]=True
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
             expect(term).to_have_value("Spring 2027")
             term.select_option("Summer 2027")
             expect(page.locator(".overview-metrics")).to_contain_text("Dec 17, 2027")
             term.select_option("Fall 2027")
             expect(term).to_have_value("Fall 2027")
             check_width(page,"390px private ceremony")
-            print("PASS private ceremony terms",flush=True)
+            flow["pair"]=False
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+            expect(term).to_have_count(0)
+            expect(page.locator(".overview-metrics")).to_contain_text("News Sections")
+            print("PASS private ceremony terms and non-pair fallback",flush=True)
             navigate(page,"Flight Tracker")
         page.get_by_role("button",name="Customize tabs",exact=True).click()
         prefs=page.get_by_role("region",name="Navigation preferences")
