@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-23T04:51:43.187757+00:00",
+  "checkedAt": "2026-12-23T06:37:58.151161+00:00",
   "liveCheckedAt": null,
   "sources": {
-    "Tension Climbing": "ok",
+    "Tension Climbing": "unavailable; previous metadata retained",
     "World Climbing": "unavailable; previous metadata retained",
     "BetaBreakerz": "unavailable; previous metadata retained"
   },
@@ -12,7 +12,8 @@
       "title": "BOARD LORDS 👑 Ep. 12—CHRISTMAS DAY (12/25) with Rei Kawamata, Ritsu Kayotani, and Daiju Bonsho",
       "channel": "Tension Climbing",
       "published": "2026-12-22T23:20:41+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "g9LzWe931P0",
@@ -35,7 +36,8 @@
       "title": "Bay Baes: Quinn and Michael Learn to Comp Climb",
       "channel": "Tension Climbing",
       "published": "2026-12-18T17:00:15+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "iPT4Ec-LDp8",
@@ -130,7 +132,8 @@
       "title": "The Wheel of Misfortune: Beast Setting Edition",
       "channel": "Tension Climbing",
       "published": "2026-12-02T17:26:02+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "70p9mihHDGw",
@@ -145,28 +148,32 @@
       "title": "BOARD LORDS: Episode 11 with Annie Sanders and Jenny Buckley",
       "channel": "Tension Climbing",
       "published": "2026-11-20T17:00:39+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "d6z8U67gLx0",
       "title": "BOARD LORDS SPOTLIGHT: Annie Sanders 👑 BL11 with Annie Sanders and Jenny Buckley out TOMORROW 👀",
       "channel": "Tension Climbing",
       "published": "2026-11-19T16:46:06+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "5ytbXR1cp7E",
       "title": "BOARD LORDS SPOTLIGHT: Jenny Buckley 👑. Watch Board Lords Ep.11- This Friday 👀",
       "channel": "Tension Climbing",
       "published": "2026-11-18T19:12:30+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "aT18lhxAfsM",
       "title": "BOARD LORDS Ep. 11 - THIS FRIDAY 👑 FT. Annie Sanders + Jenny Buckley 👀",
       "channel": "Tension Climbing",
       "published": "2026-11-17T21:24:50+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "AH315a5F8-g",
@@ -189,7 +196,8 @@
       "title": "Wall Stars Ep.2 - OUT NOW on our channel 🎥",
       "channel": "Tension Climbing",
       "published": "2026-10-28T20:12:36+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-23T04:51:39.751965+00:00",
+  "updated": "2026-12-23T06:37:54.785971+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -733,10 +733,28 @@
     ],
     "Quantitative Finance": [
       {
+        "title": "Online Queue-Position Estimation from Level-2 Order Books Using Level-3 Supervision",
+        "url": "https://arxiv.org/abs/2612.36065",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-23T00:00:00-05:00",
+        "lane": "",
+        "category": "Quantitative Finance",
+        "summary": "We show that a single L2-observable signal---matching a cancellation's size against recent additions at the level, which identifies fleeting orders behind the resting…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Market microstructure",
+          "evidence": "We show that a single L2-observable signal---matching a cancellation's size against recent additions at the level, which identifies fleeting orders behind the resting…",
+          "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
+          "question": "How would you model an order that is only partially filled?"
+        }
+      },
+      {
         "title": "Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals",
         "url": "https://arxiv.org/abs/2612.34649",
         "source": "arXiv · Preprint",
-        "date": "2026-12-22T00:00:00-05:00",
+        "date": "2026-12-23T00:00:00-05:00",
         "lane": "",
         "category": "Quantitative Finance",
         "summary": "Using 7.36 million trades in yen, euro, and gold perpetuals that share one reference architecture on one venue, we compare execution prices with…",
@@ -748,24 +766,6 @@
           "evidence": "Using 7.36 million trades in yen, euro, and gold perpetuals that share one reference architecture on one venue, we compare execution prices with…",
           "context": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
           "question": "What data would you keep untouched until the final test?"
-        }
-      },
-      {
-        "title": "The Verified Limit Order Book: Formal Proofs, New-Zero Extraction Tax, and Asynchronous Shells for Market Simulation",
-        "url": "https://arxiv.org/abs/2612.29770",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-21T00:00:00-05:00",
-        "lane": "",
-        "category": "Quantitative Finance",
-        "summary": "On a full-depth AAPL trace of 5.58 million messages, the extracted tree engine produced bit-for-bit identical books and used 0.98 times the CPU…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Market microstructure",
-          "evidence": "On a full-depth AAPL trace of 5.58 million messages, the extracted tree engine produced bit-for-bit identical books and used 0.98 times the CPU…",
-          "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
-          "question": "How would you model an order that is only partially filled?"
         }
       },
       {
@@ -831,37 +831,37 @@
     ],
     "Digital Signal Processing": [
       {
-        "title": "Precoded Modulo Sampling",
-        "url": "https://arxiv.org/abs/2612.31731",
+        "title": "Scalable Multi-object Tracking with STARS: A Structured Trans-dimensional Rao-Blackwellised Gibbs Sampler",
+        "url": "https://arxiv.org/abs/2612.36289",
         "source": "arXiv · Preprint",
-        "date": "2026-12-22T00:00:00-05:00",
+        "date": "2026-12-23T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "The recovery uses only the modulo measurements taken at the same sampling instant and does not assume any additional signal structure, such as…",
+        "summary": "This paper proposes STARS, a structured trans-dimensional Rao-Blackwellised Gibbs sampler for joint multi-object detection and tracking in clutter under a non-homogeneous Poisson process…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Sampling and conversion",
-          "evidence": "The recovery uses only the modulo measurements taken at the same sampling instant and does not assume any additional signal structure, such as…",
+          "evidence": "This paper proposes STARS, a structured trans-dimensional Rao-Blackwellised Gibbs sampler for joint multi-object detection and tracking in clutter under a non-homogeneous Poisson process…",
           "context": "Signals above half the sample rate can fold into the measured band. Conversion noise and analog filtering matter before the digital processing begins.",
           "question": "What would an anti-alias filter need to reject?"
         }
       },
       {
-        "title": "mmGhost: Geometry-Guided Statistical Inference for Ghost Suppression and Reflector Mapping via Collaborative mmWave Radar",
-        "url": "https://arxiv.org/abs/2612.32015",
+        "title": "Frequency-Diversity Potential of Repeater-Assisted Wideband Channels: A Theoretical Analysis",
+        "url": "https://arxiv.org/abs/2612.36595",
         "source": "arXiv · Preprint",
-        "date": "2026-12-22T00:00:00-05:00",
+        "date": "2026-12-23T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "Experiments at two indoor sites illustrate cleaner target trajectories after cross-view association and the utility of collaboration in exploiting incomplete multipath observations: in…",
+        "summary": "We characterize the resulting frequency-diversity potential at fixed total average received power.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "evidence": "Experiments at two indoor sites illustrate cleaner target trajectories after cross-view association and the utility of collaboration in exploiting incomplete multipath observations: in…",
+          "evidence": "We characterize the resulting frequency-diversity potential at fixed total average received power.",
           "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
           "question": "What assumption about timing or phase is most important here?"
         }
@@ -929,6 +929,24 @@
     ],
     "Electrical Engineering": [
       {
+        "title": "Chip Design by Conversation: A 125 mm^2 NPU Array from RTL to Layout",
+        "url": "https://arxiv.org/abs/2612.36377",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-23T00:00:00-05:00",
+        "lane": "",
+        "category": "Electrical Engineering",
+        "summary": "Two incremental rounds that buffered only the measured violators then reduced the count to 7 and to 0.",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Digital design",
+          "evidence": "Two incremental rounds that buffered only the measured violators then reduced the count to 7 and to 0.",
+          "context": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
+          "question": "What would you verify after synthesis besides functional correctness?"
+        }
+      },
+      {
         "title": "Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack",
         "url": "https://arxiv.org/abs/2612.32492",
         "source": "arXiv · Preprint",
@@ -944,24 +962,6 @@
           "evidence": "We propose Verti-Channel (VC) HBM, which realizes each HBM4 channel as a vertical column with a local TSV array above its CU.",
           "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
           "question": "Which interrupt or interface could become the bottleneck?"
-        }
-      },
-      {
-        "title": "Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs",
-        "url": "https://arxiv.org/abs/2612.32631",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-22T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "STEP outperforms vendor compilers by 2.1x, 1.4x, and 1.3x geomean, exceeds NKI-ported academic baselines by 1.2x to 2.5x, and on full-model Qwen-8B serving…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Hardware tradeoffs",
-          "evidence": "STEP outperforms vendor compilers by 2.1x, 1.4x, and 1.3x geomean, exceeds NKI-ported academic baselines by 1.2x to 2.5x, and on full-model Qwen-8B serving…",
-          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
         }
       },
       {
@@ -1033,6 +1033,15 @@
     ],
     "The Human Element": [
       {
+        "title": "The Top “Science of Happiness” Podcast Episodes of 2026 - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaHBhRmNBbFhZMFhlbGRoRFNybTN2RkkyTDdSUUxMN2NIVUFUOGJuOFZWOGVBaUdydHF6V3JSWmpqT2duSkRpM25DM0JQb3czOFloTjhfNWtmN3I0eHZrelp6eTZNeFcxdUMtZFNKdXhZYWI2a184YmRpQ3k3NkFLRjlsQkhNUEJ2Q0FXelUwZHJzNk1udDdLQlJPRFdoMi1f?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-22T15:15:50+00:00",
+        "description": "The Top “Science of Happiness” Podcast Episodes of 2026 Greater Good: The Science of a Meaningful Life",
+        "summary": "The Top “Science of Happiness” Podcast Episodes of 2026 Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Balancing innovation and caution in psychological care - American Psychological Association (APA)",
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE56SGJHVEhSLTJ0dDI5Q3lBNmFOMlZaa2xpVkRITk5aeWliN2lqb1ItYXhqaUJQakdOaF9nbG95REJwYkZORTRONHlxbW45akNEbFdkdEdZekF4MXVpRmVR?oc=5",
         "source": "American Psychological Association (APA)",
@@ -1066,15 +1075,6 @@
         "date": "2026-12-21T11:00:00+00:00",
         "description": "I’d long mistaken volatility for connection. My late husband Ronz showed me a safer way to love - by Deborah Sarvis Read on Psyche",
         "summary": "I’d long mistaken volatility for connection. My late husband Ronz showed me a safer way to love - by Deborah Sarvis Read on Psyche",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "The Top 10 Insights From the “Science of a Meaningful Life” in 2026 - Greater Good: The Science of a Meaningful Life",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMlR6R2pENXRoLXRxRUVaNmwxZjZBOXZaRTZ6VkdsYnRHa0V1c1kzbmozR1FTN3FrRm9JaDJjN3dhaGw5bWVSeVRxd2Qzc3Y1Nzk3Tng2NVFFUXRxUG1nM1pScTJyN2o4OE9xQUdrMlNpbTJ3VVVJelpCZ1BtcUZ2S2p2UDBBR0lBdmRQbkdCXzdseXlBQm9FOFBCclFYNmJvN3JlMU54Wm9BYUt6UU5FNg?oc=5",
-        "source": "Greater Good: The Science of a Meaningful Life",
-        "date": "2026-12-17T22:55:27+00:00",
-        "description": "The Top 10 Insights From the “Science of a Meaningful Life” in 2026 Greater Good: The Science of a Meaningful Life",
-        "summary": "The Top 10 Insights From the “Science of a Meaningful Life” in 2026 Greater Good: The Science of a Meaningful Life",
         "summaryType": "Publisher description"
       },
       {
@@ -1733,18 +1733,18 @@
         "summary": "Teodor Zajder takes the 2×2 world record outright, Ezra Hirschi moves to WR2 in Multi-Blind, and Xuanyi Geng and Yiheng Wang end each other’s winning…"
       },
       {
+        "title": "Rubik's WCA Oceanic Championship 2022 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObmZvSk1NN0FnSGI5TnR5R1p0NTJlVUlIWWVjWHowRmpsUG8xdnE2a01hUF95Y2pxNXZUclhhNENrTEU1SENVSUxoMThhZ2I0bTRNTnhxcDhoOC1oSFdCY3piblNROEt0anNFWlRVV3hQYWw5ZVdXSUNzdzcwQVFBYTRGbzdyYUMwZGhHY0Mzb1RRMWwwSkZHZg?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-22T17:01:03+00:00",
+        "summary": "Rubik's WCA Oceanic Championship 2022 World Cube Association"
+      },
+      {
         "title": "Boise State's Leon Rice has a 'Rubik's Cube' to solve after Santa Clara loss - Sports Illustrated",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPSVl1cFpTVzE1NVo3aS1pOGFPT29WZHNna1RJV2VWWDlfTWd2UHdpajJUZWJ3OGk1dlFDRDd5Rk1pNDY5Z0tIUHV0NUIxR2NGeF9WZE41R01kRUdLWlE2bzVWNzVoX1FqalVhZlNmdlF3MU9TQkhEWEMtWmxwTEVXay1VNGhidy05bXZxcE9PNmlHeWh6SjJBYmcxVE44bXlIZ3I1Qm05bWk5MDI5andmRXZ2UWVvWUVEclBpVA?oc=5",
         "source": "Sports Illustrated",
         "date": "2026-12-22T01:07:46+00:00",
         "summary": "Boise State's Leon Rice has a 'Rubik's Cube' to solve after Santa Clara loss Sports Illustrated"
-      },
-      {
-        "title": "Voting Opens for 2026 Speedcubing TV Awards",
-        "url": "https://www.speedcubersdigest.com/p/voting-opens-for-2026-speedcubing",
-        "source": "Speedcuber's Digest",
-        "date": "2026-12-21T18:02:01+00:00",
-        "summary": "Fans and an expert panel will help select the winners across six categories."
       }
     ],
     "Gaming": [
@@ -2022,75 +2022,39 @@
     ],
     "AI & Emerging Technology": [
       {
-        "title": "An update on OpenAI’s approach to safety cases",
-        "url": "https://openai.com/index/openai-safety-cases-update",
-        "source": "OpenAI",
-        "date": "2026-12-22T12:00:00+00:00",
-        "lane": "",
-        "summary": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Reliability and safety",
-          "evidence": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
-          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
-          "question": "What failure case would you intentionally include in a test suite?"
-        }
-      },
-      {
-        "title": "Glassbox for a Black Box: Probing Small LLMs' Internal Signals for Better Verification and Reasoning",
-        "url": "https://arxiv.org/abs/2612.29452",
+        "title": "CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents",
+        "url": "https://arxiv.org/abs/2612.35575",
         "source": "arXiv · Preprint",
-        "date": "2026-12-21T00:00:00-05:00",
+        "date": "2026-12-23T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "Across five benchmarks spanning mathematics, law, and medicine, a probe on Qwen3.5-9B's attention heads achieves a mean AUROC of 0.824 for detecting incorrect…",
+        "summary": "Existing studies provide essential resources for evaluating research agents, but converting these resources into executable tasks remains challenging, as research objectives, experimental constraints,…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Model evaluation",
-          "evidence": "Across five benchmarks spanning mathematics, law, and medicine, a probe on Qwen3.5-9B's attention heads achieves a mean AUROC of 0.824 for detecting incorrect…",
-          "context": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
-          "question": "Which independent test would give you confidence in the reported result?"
-        }
-      },
-      {
-        "title": "From better models to faster inference with Etched",
-        "url": "https://openai.com/index/faster-inference-with-etched",
-        "source": "OpenAI",
-        "date": "2026-12-18T00:00:00+00:00",
-        "lane": "",
-        "summary": "In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
           "concept": "Inference efficiency",
-          "evidence": "In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+          "evidence": "Existing studies provide essential resources for evaluating research agents, but converting these resources into executable tasks remains challenging, as research objectives, experimental constraints,…",
           "context": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
           "question": "Would you compare time to first token or sustained throughput?"
         }
       },
       {
-        "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-        "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-        "source": "Hugging Face",
-        "date": "2026-12-17T19:24:18+00:00",
-        "lane": "",
-        "summary": "📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin A few weeks ago we released Molmo 3, an update to…",
+        "title": "Language-model agents trained on expert analyses reconstruct coherent X-ray diffraction data",
+        "url": "https://arxiv.org/abs/2612.35577",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-23T00:00:00-05:00",
+        "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
+        "summary": "A fresh agent given only the skills repeated the analysis from scratch and, on the scans it solved, matched the expert's fine-tuned results…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
-          "kind": "article",
-          "concept": "Model architecture",
-          "evidence": "📄 Tech Report | 🤗 Models and data | 💻 vLLM plugin A few weeks ago we released Molmo 3, an update to…",
-          "context": "Architecture controls how information travels through a model. Training data, parameter count, and inference settings complicate comparisons between models.",
-          "question": "What would a controlled ablation tell you?"
+          "kind": "preprint",
+          "concept": "Reliability and safety",
+          "evidence": "A fresh agent given only the skills repeated the analysis from scratch and, on the scans it solved, matched the expert's fine-tuned results…",
+          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
+          "question": "What failure case would you intentionally include in a test suite?"
         }
       },
       {
@@ -2121,6 +2085,36 @@
           "concept": "Training",
           "takeaway": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
           "question": "What would you compare when deciding whether to fine-tune a model?"
+        }
+      },
+      {
+        "title": "Why transformers use attention",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter1/4",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Architecture",
+          "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
+          "question": "How does the meaning of a token change with its surrounding words?"
+        }
+      },
+      {
+        "title": "From tokens to model outputs",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Inference",
+          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+          "question": "Where could tokenization introduce errors?"
         }
       }
     ]
@@ -2416,10 +2410,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-23T04:51:40.562188+00:00",
+    "updated": "2026-12-23T06:37:55.558199+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-23T04:51:12.234959+00:00",
+  "chessNewsUpdated": "2026-12-23T06:37:26.032950+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
