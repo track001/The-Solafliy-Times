@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-23T02:39:13.481379+00:00",
+  "updated": "2026-12-23T04:51:39.751965+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Speed Chess Championship: Sindarov beats Firouzja, Nihal stuns Nakamura",
+        "url": "https://en.chessbase.com/post/speed-chess-ch-2026-qf-underdogs",
+        "source": "ChessBase",
+        "date": "Wed, 23 Dec 2026 04:25:00 GMT",
+        "lane": "",
+        "description": "Nihal Sarin (pictured) and Javokhir Sindarov defeated Hikaru Nakamura and Alireza Firouzja respectively to grab the last two spots in the semifinals of the Speed Chess Championship. Nihal won both blitz sections against five-time champion Nakamura, while Sindarov, making his debut in the competition, remarkably outscored Firouzja in all three sections. In February, Nihal will face Magnus Carlsen and Sindarov will take on Denis Lazavik in London. | Photo: Nils Rohde / ChessBase",
+        "summary": "Nihal Sarin (pictured) and Javokhir Sindarov defeated Hikaru Nakamura and Alireza Firouzja respectively to grab the last two spots in the semifinals of the Speed…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Svitlana's Smart Moves - How to defeat the Scandinavian",
         "url": "https://en.chessbase.com/post/svitlana-s-smart-moves-how-to-defeat-the-scandinavian",
@@ -2403,10 +2416,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-23T02:39:14.212658+00:00",
+    "updated": "2026-12-23T04:51:40.562188+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-23T02:38:45.817519+00:00",
+  "chessNewsUpdated": "2026-12-23T04:51:12.234959+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
