@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-23T01:08:34.295581+00:00",
+  "updated": "2026-12-23T02:08:23.605413+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -18,15 +18,15 @@
       "title": "Trump confirms deal to sell historic property near White House to his library foundation",
       "summary": "Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the…",
       "source": "BBC",
-      "published": "2026-12-22T23:41:27+00:00",
+      "published": "2026-12-23T01:08:35+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump says his library foundation is buying Red Cross headquarters for White House expansion project",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQWlYyQkFNS3EtcGxjSzVfdTk5OVp5XzR1WjNNa2lCNzFQVEZkMGlqaERZN092QVpLQUYzc24teWRHcEhRZWJEcjY1QXFraUFuTUFBLTZVMnc3eFFlcEtXS2lreVVoNndERVh2UWI1bE1sYVpmOXBsbThCLTlUdHlXcWZrNGFSb05hbjdTNmd6V2ZFbFM2NTZmS0VwOXhBQWxLejBr?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-22T18:51:00+00:00"
+          "title": "Trump announces sale of Red Cross HQ in Washington to his presidential library foundation",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-22T23:49:00+00:00"
         }
       ]
     },
@@ -41,5 +41,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-23T01:08:34.295581+00:00"
+  "attemptedAt": "2026-12-23T02:08:23.605413+00:00"
 }
