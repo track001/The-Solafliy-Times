@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T08:51:30.951653+00:00",
+  "checkedAt": "2026-12-23T19:17:00.935144+00:00",
   "liveCheckedAt": null,
   "sources": {
     "Tension Climbing": "ok",
@@ -7,6 +7,20 @@
     "BetaBreakerz": "ok"
   },
   "videos": [
+    {
+      "id": "XrsAfpOWjEA",
+      "title": "BOARD LORDS SPOTLIGHT: Ritsu Kayotani",
+      "channel": "Tension Climbing",
+      "published": "2026-12-23T19:06:36+00:00",
+      "description": "Official channel upload. Watch the original for details."
+    },
+    {
+      "id": "ces4zp_snh0",
+      "title": "Betabreak Episode 25 - with Melina Costanza",
+      "channel": "BetaBreakerz",
+      "published": "2026-12-23T13:47:27+00:00",
+      "description": "Official channel upload. Watch the original for details."
+    },
     {
       "id": "6kpBVyX2fHc",
       "title": "BOARD LORDS 👑 Ep. 12—CHRISTMAS DAY (12/25) with Rei Kawamata, Ritsu Kayotani, and Daiju Bonsho",
@@ -40,13 +54,6 @@
       "title": "Full Commit Slab Flash Attempt 🤯 | Sophie Pošarlie at Tough Love 2026 #bouldering #shorts",
       "channel": "BetaBreakerz",
       "published": "2026-12-18T16:25:48+00:00",
-      "description": "Official channel upload. Watch the original for details."
-    },
-    {
-      "id": "ces4zp_snh0",
-      "title": "Betabreak Episode 25 - with Melina Costanza",
-      "channel": "BetaBreakerz",
-      "published": "2026-12-17T03:43:06+00:00",
       "description": "Official channel upload. Watch the original for details."
     },
     {
@@ -166,13 +173,6 @@
       "title": "Lead Mixed Team final | Fukuoka 2026",
       "channel": "World Climbing",
       "published": "2026-11-08T11:27:49+00:00",
-      "description": "Official channel upload. Watch the original for details."
-    },
-    {
-      "id": "Alm-wgGUL8k",
-      "title": "Wall Stars Ep.2 - OUT NOW on our channel 🎥",
-      "channel": "Tension Climbing",
-      "published": "2026-10-28T20:12:36+00:00",
       "description": "Official channel upload. Watch the original for details."
     }
   ]
