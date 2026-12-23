@@ -1,4 +1,3 @@
-import {helpUser} from './accountStorage.js';
 import {accountStorage,getAccountSnapshot,subscribeAccount} from './accountStorage.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {TOPICS,primaryTopics,groupedRemaining} from './compactNavigationLogic.js';
@@ -14,7 +13,7 @@ function TopicIcon({icon}){return <svg viewBox="0 0 24 24" width="16" height="16
 
 export default function CompactNavigation({active,navigate}){
  const [defaults,setPrimary]=useState(()=>primaryTopics(window.innerWidth)),[pinned,setPinned]=useState(false);
- const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='Toolbelt'||!!helpUser()));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);const origin=chosen?[fixed,...normalize(chosen.routes)].slice(0,Math.min(7,defaults.length)):defaults.slice(0,7);const member=!!auth.user&&!auth.diningOnly;
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='Toolbelt'||(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);const origin=chosen?[fixed,...normalize(chosen.routes)].slice(0,Math.min(7,defaults.length)):defaults.slice(0,7);const member=!!auth.user&&!auth.diningOnly;
  const mode=accountStorage.getItem('solafliy:engr-placement')||'pin';
  const primary=origin.filter(t=>t!=='ENGR 3040');
  if(member&&['pin','keep'].includes(mode)){
@@ -39,7 +38,7 @@ export default function CompactNavigation({active,navigate}){
  </nav></>
 }
 export function NavigationPreferences({}){
- const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='Toolbelt'||!!helpUser()));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='Toolbelt'||(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);
 const [name,setName]=useState(''),[draft,setDraft]=useState(null),[notice,setNotice]=useState(''),[,setRevision]=useState(0);const order=normalize(draft||chosen?.routes||desktop);const save=async value=>{const ok=await accountStorage.setItem(key,JSON.stringify(value));setNotice(ok?'Saved to your account.':'Unable to save. Try again.');if(ok){setDraft(null);setRevision(v=>v+1);window.dispatchEvent(new Event('navigation-prefs-changed'))}};
  React.useEffect(()=>{setDraft(null);setName('');setNotice('')},[auth.user?.id]);
  if(auth.state!=='signed-in')return <section className="navigation-preferences"><h3>Navigation</h3><p>Sign in to bookmark six favorite tabs and save your layout. Feed always stays first.</p></section>;
