@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-23T06:37:54.785971+00:00",
+  "updated": "2026-12-23T06:48:04.944959+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1078,6 +1078,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "Can You Take a Different Perspective on Family Who Hurt You? - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd2xPYUNMT19fMnkxUVVUX21jR3hQZkQxSHlOeDRkV050eFl3b2lvYnFqY2NialdPRkx6MV9ERlRCaGtWN0VlNFFxLUVQZVpZaWp1NEEzLVoxMDItQWZKQVBPb3JsLTV5SEJUNk1JNHRYbGVaTFc4NnRwa1l1cjBGTkRTQWFqTEFYc1dSMnl0c3ZMVkVNWGl1WG54MWVoZ1N0Vkx6aDdEaXc?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-21T19:24:03+00:00",
+        "description": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
+        "summary": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Can You Take a Different Perspective on Family Who Hurt You?",
         "url": "https://greatergood.berkeley.edu/article/item/can_you_take_a_different_perspective_on_family_who_hurt_you",
         "source": "Greater Good Science Center",
@@ -1093,15 +1102,6 @@
         "date": "2026-12-21T14:33:52+00:00",
         "description": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns The Conversation",
         "summary": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns The Conversation",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "How congressional communication has become overwhelmingly partisan and dictated by party leadership - The Conversation",
-        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZWd5SHJVSGdQcmZNWWZVYS1kUy1MWkVpU0JZUzdLQ0hXVm9Ic2hwY2dmeVBBQXJTWnAtRUFPMjB4SXRlOEIyODBpUXp6dWF0M25PSFp3VmZZVHpxOFgtVWQ1aFBSdWxKcVdqZ3VVeDd2RzRTeFVYZ3N0eGEtbU1qeXFsdU1ma2JaMTJod1hjdHB4RkZmX1VZVVFEY1NDcXlKRlVxUW4wZ2s3VmNocGJPMVJxeVNpN2c5QUVGNS1WTl9QMHJyTU5NR3RuNlBnS1E?oc=5",
-        "source": "The Conversation",
-        "date": "2026-12-21T14:14:23+00:00",
-        "description": "How congressional communication has become overwhelmingly partisan and dictated by party leadership The Conversation",
-        "summary": "How congressional communication has become overwhelmingly partisan and dictated by party leadership The Conversation",
         "summaryType": "Publisher description"
       }
     ],
@@ -2410,10 +2410,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-23T06:37:55.558199+00:00",
+    "updated": "2026-12-23T06:48:06.713803+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-23T06:37:26.032950+00:00",
+  "chessNewsUpdated": "2026-12-23T06:47:35.251202+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
