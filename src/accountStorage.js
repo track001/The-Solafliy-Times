@@ -534,3 +534,5 @@ export const readVisitMetrics=days=>request("/rest/v1/rpc/newspaper_read_visit_m
 
 export const familyTravelDocument=()=>request('/rest/v1/rpc/family_travel_document','POST',{});
 export const canManagePlaces=()=>request('/rest/v1/rpc/household_list_editor','POST',{});
+
+export const checkLegStatus=({number,date,from,to})=>request('/functions/v1/newspaper-leg-status','POST',{number,date,from,to})
