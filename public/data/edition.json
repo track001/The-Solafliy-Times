@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-23T06:58:48.194588+00:00",
+  "updated": "2026-12-23T07:11:21.574526+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -2410,10 +2410,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-23T06:58:49.273019+00:00",
+    "updated": "2026-12-23T07:11:22.329683+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-23T06:58:16.428741+00:00",
+  "chessNewsUpdated": "2026-12-23T07:08:46.055092+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
@@ -2474,6 +2474,86 @@
         "profileScore": 105
       },
       {
+        "title": "ASIC Validation Engineer (Silicon Engineering)",
+        "company": "SpaceX",
+        "location": "Redmond, WA",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "Not specified",
+        "url": "https://boards.greenhouse.io/spacex/jobs/8997366002?gh_jid=8997366002",
+        "track": "FPGA / Digital Design",
+        "stage": "Early-career professional",
+        "source": "Employer careers · Greenhouse",
+        "about": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of&nbsp;enabling human life on Mars. ASIC VALIDATION ENGINEER (SILICON ENGINEERING) &nbsp; At SpaceX we’re leveraging our experience in building rockets and spacecraft to deploy Starlink, the world’s most advanced broadband internet system. Starlink is the world’s largest satellite constellation and is providing fast, reliable internet to millions o",
+        "companyDescription": "Launch, spacecraft and satellite communications.",
+        "requirements": [
+          "At SpaceX we’re leveraging our experience in building rockets and spacecraft to deploy Starlink, the world’s most advanced broadband internet system. Starlink is the world’s largest satellite constellation and is providing fast, reliable internet to millions of users worldwide. W",
+          "BASIC QUALIFICATIONS:",
+          "Bachelor’s degree in electrical engineering, computer engineering, or computer science",
+          "1+ years of experience validating ASICs and/or FPGAs",
+          "PREFERRED SKILLS AND EXPERIENCE:",
+          "Master's degree in electrical engineering, physics, or computer science",
+          "Experience working with various high-speed SerDes architectures (NRZ, PAM4) and various clocking modes",
+          "Working experience with Ethernet, PCIe and other high-speed protocol layers",
+          "Experience writing comprehensive test reports covering test boundary conditions and test results",
+          "Experience with serial digital communication protocols such as SPI, I2C, JTAG and/or the software/hardware solutions to exercise these",
+          "Experience with microcontrollers, FPGAs, and/or basic digital signal processing concepts",
+          "Experience developing multi-threaded applications and systems"
+        ],
+        "experience": [
+          "1+ years of experience validating ASICs and/or FPGAs"
+        ],
+        "preferredExperience": [],
+        "requiredYears": 1,
+        "clearance": [
+          "ITAR",
+          "U.S. citizen"
+        ],
+        "skills": [
+          "DSP",
+          "RF",
+          "FPGA",
+          "Microcontrollers",
+          "Hardware interfaces",
+          "C",
+          "Python",
+          "C/C++",
+          "Embedded systems",
+          "Electrical test",
+          "Linux",
+          "Networking",
+          "ASIC"
+        ],
+        "salary": "$140,000.00 - $165,000.00",
+        "posted": "2026-12-22",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Full-time or experience requirements are not clearly aligned with current student status."
+        ],
+        "studentTiming": {
+          "status": "postgrad",
+          "label": "Post-graduation / experience check",
+          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
+        },
+        "matchedSkills": [
+          "DSP",
+          "FPGA",
+          "Microcontrollers",
+          "Hardware interfaces",
+          "C",
+          "Python",
+          "Embedded systems",
+          "Electrical test"
+        ],
+        "profileScore": 102
+      },
+      {
         "title": "Design Verification Engineer (Silicon Engineering)",
         "company": "SpaceX",
         "location": "Redmond, WA",
@@ -2523,7 +2603,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-07-14",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -2669,7 +2749,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -2740,7 +2820,7 @@
         "salary": "",
         "posted": "2026-05-13",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -2809,7 +2889,7 @@
         "salary": "",
         "posted": "2026-06-11",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -2889,7 +2969,7 @@
         "salary": "",
         "posted": "2026-10-31",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -2967,7 +3047,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-14",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3040,7 +3120,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3244,7 +3324,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3264,6 +3344,322 @@
           "Electrical test"
         ],
         "profileScore": 96
+      },
+      {
+        "title": "2027 Summer Intern - Hardware Test, Software Engineering #6342",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/35c4e10c-ec77-46dd-b587-e847c9618a29",
+        "track": "Electrical / Hardware",
+        "stage": "Internship / co-op",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI's mission is to protect service members and civilians with intelligent systems. The Hardware Test Team designs the fixtures, test stands, hardware-in-the-loop systems, and automation used to verify complex aircraft hardware and make new designs dependable, repeatable, and production-ready. As a software engineering intern, you will own a scoped project with a real deliverable while working alongside engineers and technicians across disciplines. You will design, work hands-on with hardware, participate in engineering reviews, and see your work used in an integrated test environment. W",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications",
+          "Currently pursuing a bachelor's or master's degree in computer science, computer engineering, electrical engineering, or a related field.",
+          "Experience debugging software methodically and using source control such as Git for coursework, a team, internship, or personal project.",
+          "Preferred qualifications",
+          "Experience with Python testing, type hints, object-oriented design, packaging, asynchronous programming, or structured logging.",
+          "Experience with CI/CD, containers, SQL databases, data visualization, or web frameworks.",
+          "Experience integrating sensors, microcontrollers, single-board computers, or laboratory equipment in a robotics or embedded-systems project.",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "itar"
+        ],
+        "skills": [
+          "Microcontrollers",
+          "Python",
+          "Embedded systems",
+          "Electrical test",
+          "Linux",
+          "Networking"
+        ],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-11-06",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Summer 2027 · check enrollment",
+          "reason": "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
+        },
+        "matchedSkills": [
+          "Microcontrollers",
+          "Python",
+          "Embedded systems",
+          "Electrical test"
+        ],
+        "profileScore": 94
+      },
+      {
+        "title": "Electrical Engineer I, X-BAT (New Grad)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/10eb4e64-8f2d-473f-a53a-1dc53e90f1d6",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: At Shield AI, we are revolutionizing defense technolog",
+        "companyDescription": "",
+        "requirements": [
+          "As an Electrical Engineer I supporting X-BAT, you will help design, build, and automate systems that validate hardware ranging from power electronics and communications equipment to integrated aircraft subsystems. You will gain hands-on experience with PCB design, Python-based au",
+          "Required qualifications:",
+          "Bachelor’s degree in Electrical Engineering, Computer Engineering, or a related discipline; equivalent relevant hands-on experience may be considered. Students completing an applicable undergraduate or graduate degree in 2026 are also encouraged to apply.",
+          "Hands-on engineering experience through coursework, internships, employment, research, student organizations, or personal projects.",
+          "Preferred qualifications:",
+          "Experience with Python or another scripting language used for test automation or data analysis.",
+          "Experience with PCB design tools such as Altium Designer, KiCad, or Eagle.",
+          "Experience with automated test equipment, data-acquisition systems, or hardware-in-the-loop test systems.",
+          "Experience with requirements management, version control, issue tracking, or configuration-controlled engineering workflows.",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "itar"
+        ],
+        "skills": [
+          "RF",
+          "Hardware interfaces",
+          "Python",
+          "PCB design",
+          "Altium / KiCad",
+          "Embedded systems",
+          "Electrical test",
+          "Systems integration",
+          "Networking"
+        ],
+        "salary": "$45 – $75 per hour",
+        "posted": "2026-11-05",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Confirm graduation/start-date eligibility",
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [
+          "Hardware interfaces",
+          "Python",
+          "Embedded systems",
+          "Electrical test"
+        ],
+        "profileScore": 94
+      },
+      {
+        "title": "June 2027 Co-Op Software Engineer - Hardware Test - 6381",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/489116f1-7611-4c12-949e-b03bfc36b333",
+        "track": "Electrical / Hardware",
+        "stage": "Internship / co-op",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI's mission is to protect service members and civilians with intelligent systems. The Hardware Test Team designs the fixtures, test stands, hardware-in-the-loop systems, and automation used to verify complex aircraft hardware and make new designs dependable, repeatable, and production-ready. As a software engineering intern, you will own a scoped project with a real deliverable while working alongside engineers and technicians across disciplines. You will design, work hands-on with hardware, participate in engineering reviews, and see your work used in an integrated test environment. W",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications",
+          "Currently pursuing a bachelor's or master's degree in computer science, computer engineering, electrical engineering, or a related field.",
+          "Experience debugging software methodically and using source control such as Git for coursework, a team, internship, or personal project.",
+          "Preferred qualifications",
+          "Experience with Python testing, type hints, object-oriented design, packaging, asynchronous programming, or structured logging.",
+          "Experience with CI/CD, containers, SQL databases, data visualization, or web frameworks.",
+          "Experience integrating sensors, microcontrollers, single-board computers, or laboratory equipment in a robotics or embedded-systems project."
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [],
+        "skills": [
+          "Microcontrollers",
+          "Python",
+          "Embedded systems",
+          "Electrical test",
+          "Linux",
+          "Networking"
+        ],
+        "salary": "$35 – $75",
+        "posted": "2026-12-15",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Confirm term dates, graduation eligibility and ability to balance coursework."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Internship / co-op · check timing",
+          "reason": "Confirm term dates, graduation eligibility and ability to balance coursework."
+        },
+        "matchedSkills": [
+          "Microcontrollers",
+          "Python",
+          "Embedded systems",
+          "Electrical test"
+        ],
+        "profileScore": 94
+      },
+      {
+        "title": "RF Engineer I - New Grad (R6108)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/076e1129-ec52-4ee7-9219-dabb0541dd17",
+        "track": "DSP / RF & Communications",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: Shield AI develops intelligent autonomous systems that",
+        "companyDescription": "",
+        "requirements": [
+          "We are seeking a new-graduate RF Hardware Test Engineer to help verify RF modules, assemblies, and interfaces used in airborne and ground systems. Working alongside experienced engineers, you will build practical expertise in RF measurements, instrument automation, data analysis,",
+          "This is an Engineer I (L1) position intended for candidates completing an undergraduate or graduate degree or beginning their professional career. Coursework, research, internships, student teams, and personal projects are all relevant ways to demonstrate readiness.",
+          "Required qualifications:",
+          "Bachelor's or master's degree in Electrical Engineering, Applied Physics, or a related technical field, completed or expected within 12 months of the anticipated start date.",
+          "Coursework, research, project, or internship experience in RF or microwave engineering, communications, electromagnetics, analog circuits, or electronic hardware testing.",
+          "Hands-on laboratory experience gained through coursework, research, an internship, a student organization, or a personal project.",
+          "Preferred qualifications:",
+          "Experience using a vector network analyzer, spectrum analyzer, signal generator, power meter, oscilloscope, noise-figure analyzer, or programmable test equipment.",
+          "Experience automating laboratory instruments or analyzing measurement data using Python, MATLAB, SCPI, or a comparable approach.",
+          "Experience with PCB bring-up, soldering, RF connectors and cables, test fixtures, harnesses, or basic hardware rework.",
+          "Experience on a university design team, research laboratory, internship, co-op, or project involving aerospace, defense, robotics, communications, or other high-reliability hardware.",
+          "Ability to obtain an S//SAR level security clearance, if required by the program."
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "security clearance",
+          "itar"
+        ],
+        "skills": [
+          "RF",
+          "MATLAB",
+          "Python",
+          "PCB design",
+          "Electrical test"
+        ],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-11-13",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [
+          "MATLAB",
+          "Python",
+          "Electrical test"
+        ],
+        "profileScore": 94
+      },
+      {
+        "title": "Software Engineer I, Hardware Test - 6647",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is seeking a Software Engineer II to build software for automated production test stands that functionally test X-BAT avionics and aircraft electrical assemblies. You will develop Python applications and reusable components for test sequencing, equipment control, device communication, measurement collection, and traceable test results. You will independently deliver defined software components and test capabilities within an established architecture, from implementation and automated testing through hardware integration and controlled release. You will collaborate with electrical eng",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications",
+          "* Experience independently delivering a defined software component from requirements through integration and release.",
+          "* Experience integrating software with a device, instrument, embedded system, or comparable external interface, including handling communication errors and unexpected responses.",
+          "* Experience using Git, code review, automated tests, and repeatable build or deployment workflows.",
+          "Preferred qualifications",
+          "* Experience developing software for automated hardware test, manufacturing equipment, robotics, or other hardware-integrated systems.",
+          "* Experience with C or C++, embedded-device interfaces, register-level access, or FPGA-enabled hardware.",
+          "* Experience with programmable power supplies, electronic loads, data-acquisition equipment, digital I/O, or custom fixtures.",
+          "* Experience with test-result databases, serial-number tracking, configuration management, or continuous-integration pipelines."
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [],
+        "skills": [
+          "FPGA",
+          "Python",
+          "C/C++",
+          "Embedded systems",
+          "Electrical test",
+          "Linux",
+          "Networking"
+        ],
+        "salary": "$35 – $65 per hour",
+        "posted": "2026-08-25",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [
+          "FPGA",
+          "Python",
+          "Embedded systems",
+          "Electrical test"
+        ],
+        "profileScore": 94
       },
       {
         "title": "Electromagnetic Effects Engineer (Starlink Aviation)",
@@ -3319,7 +3715,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-21",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3387,7 +3783,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3460,7 +3856,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3534,7 +3930,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3670,7 +4066,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3747,7 +4143,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3814,7 +4210,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-30",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3832,6 +4228,62 @@
           "Python"
         ],
         "profileScore": 93
+      },
+      {
+        "title": "2027 June Co-op - Electrical Engineering, Hardware Test - 6382",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/0f594320-1dba-406e-93c9-97c8396297ef",
+        "track": "Electrical / Hardware",
+        "stage": "Internship / co-op",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI's mission is to protect service members and civilians with intelligent systems. The Hardware Test Team designs the fixtures, test stands, hardware-in-the-loop systems, and automation used to verify complex aircraft hardware and make new designs dependable, repeatable, and production-ready. As a electrical engineering intern, you will own a scoped project with a real deliverable while working alongside engineers and technicians across disciplines. You will design, work hands-on with hardware, participate in engineering reviews, and see your work used in an integrated test environment.",
+        "companyDescription": "",
+        "requirements": [
+          "Required Qualifications:",
+          "* Currently pursuing a bachelor's or master's degree in electrical engineering, computer engineering, or a related field.",
+          "* Hands-on experience through coursework, a laboratory, student design team, internship, or personal technical project.",
+          "Preferred Qualifications:",
+          "* Experience with an electrical CAD tool such as Altium Designer, OrCAD, Capital, or an equivalent platform.",
+          "* Experience using Python or another scripting language for data collection, analysis, or instrument control."
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [],
+        "skills": [
+          "Hardware interfaces",
+          "Python",
+          "Altium / KiCad",
+          "Electrical test",
+          "Networking"
+        ],
+        "salary": "$35 – $65 per hour",
+        "posted": "2026-12-02",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Confirm term dates, graduation eligibility and ability to balance coursework."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Internship / co-op · check timing",
+          "reason": "Confirm term dates, graduation eligibility and ability to balance coursework."
+        },
+        "matchedSkills": [
+          "Hardware interfaces",
+          "Python",
+          "Electrical test"
+        ],
+        "profileScore": 91
       },
       {
         "title": "Entry Level Electrical Engineer",
@@ -3864,7 +4316,7 @@
         "salary": "",
         "posted": "2026-12-14",
         "deadline": "2027-03-14",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3921,7 +4373,7 @@
         "salary": "$150,000 to $250,000",
         "posted": "2025-06-13",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4057,7 +4509,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-08",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4129,7 +4581,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4201,7 +4653,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4261,7 +4713,7 @@
         "salary": "$165K – $200K",
         "posted": "2026-02-26",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4279,6 +4731,62 @@
           "Python",
           "SPICE",
           "Electrical test"
+        ],
+        "profileScore": 88
+      },
+      {
+        "title": "Electrical Engineer I - New Grad (SEA) (R6107)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/88fb99dc-26b8-4937-92a9-b8d13ce4e0f0",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: Founded in 2015, Shield AI is a venture-backed deep-te",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications:",
+          "Have a degree in Electrical Engineering or equivalent",
+          "Experience with electrical design software, Altium, KiCAD, etc.",
+          "Ability to obtain a S//SAR level security clearance desired.",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "security clearance",
+          "itar"
+        ],
+        "skills": [
+          "FPGA",
+          "Altium / KiCad",
+          "Embedded systems",
+          "Systems integration"
+        ],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-11-03",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [
+          "FPGA",
+          "Embedded systems"
         ],
         "profileScore": 88
       },
@@ -4332,6 +4840,66 @@
         "profileScore": 92
       },
       {
+        "title": "Electrical Engineer I, Integration & Test - New Grad (R5136)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/278bdf33-85f0-49ab-a448-567e7e362ca2",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: At Shield AI, we are revolutionizing defense technolog",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications:",
+          "B.S. in Electrical Engineering or equivalent hands-on experience.",
+          "Experience in multidisciplinary hardware projects—whether through internships, jobs, clubs, personal projects, or research.",
+          "Ability to obtain a S//SAR level security clearance desired.",
+          "Preferred qualifications:",
+          "Experience with PCB design tools (Altium, KiCAD, Eagle, etc.).",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "security clearance",
+          "itar"
+        ],
+        "skills": [
+          "RF",
+          "Python",
+          "PCB design",
+          "Altium / KiCad",
+          "Electrical test",
+          "Systems integration"
+        ],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-10-21",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [
+          "Python",
+          "Electrical test"
+        ],
+        "profileScore": 88
+      },
+      {
         "title": "Embedded Software Engineer, Laser Mesh Routing (Starlink)",
         "company": "SpaceX",
         "location": "Bellevue, WA",
@@ -4378,7 +4946,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-10-22",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4443,7 +5011,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-27",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4515,7 +5083,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-07-21",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4587,7 +5155,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-05-27",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4653,7 +5221,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-10-19",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4717,7 +5285,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4792,7 +5360,7 @@
         "salary": "$105,000.00 - $120,000.00",
         "posted": "2026-05-26",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4867,7 +5435,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4942,7 +5510,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5009,7 +5577,7 @@
         "salary": "$120,000.00 - $145,000.00",
         "posted": "2026-12-10",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5026,6 +5594,60 @@
           "Python",
           "Electrical test"
         ],
+        "profileScore": 87
+      },
+      {
+        "title": "Mechanical Engineer I, Hardware Test - 6301",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/8e4c450e-a3f3-413c-94af-f91478519530",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: Shield AI is pioneering the development of AI-powered ",
+        "companyDescription": "",
+        "requirements": [
+          "You will gain hands-on experience in mechanical design, structural analysis, and aerospace test systems while collaborating with engineering, manufacturing, and flight operations teams.",
+          "Required qualifications:",
+          "0–2 years of relevant experience; internships, co-ops, research, and substantial academic projects may count toward this requirement.",
+          "Experience with CAD software such as SolidWorks, CATIA, NX, or similar.",
+          "Hands-on experience building, testing, or troubleshooting mechanical systems.",
+          "Preferred qualifications:",
+          "Internship, co-op, research, or project experience in aerospace, robotics, automotive, test engineering, or a related field.",
+          "Experience designing or testing aerospace structures, test fixtures, or ground support equipment.",
+          "Experience using machine-shop tools or rapid-prototyping methods.",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [
+          "0–2 years of relevant experience;"
+        ],
+        "preferredExperience": [],
+        "requiredYears": 0,
+        "clearance": [
+          "itar"
+        ],
+        "skills": [],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-11-23",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [],
         "profileScore": 87
       },
       {
@@ -5074,7 +5696,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5201,6 +5823,183 @@
         "profileScore": 87
       },
       {
+        "title": "2027 Summer Intern - Hardware Test, Mechanical Engineering - 6426",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/ae99a34d-b5cc-44de-88ce-2aebe6874d0b",
+        "track": "Electrical / Hardware",
+        "stage": "Internship / co-op",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Our Summer Internship program is a wonderful opportunity for Fall and S",
+        "companyDescription": "",
+        "requirements": [
+          "Our Summer Internship program is a wonderful opportunity for Fall and Spring graduates to immerse themselves in an innovative and mission driven culture. Our paid internship program will provide you with hands on mentorship, an opportunity to add real contribution to our company ",
+          "Required qualifications:",
+          "You are an undergraduate, graduate, or PhD student pursuing a degree in Mechanical Engineering, Electrical Engineering, Computer Engineering, Computer Science, or related STEM field.",
+          "Experience with hands-on technical work in a lab, production, or project setting.",
+          "Preferred qualifications:",
+          "Experience with CAD tools such as SolidWorks, NX, or CATIA.",
+          "Hands-on experience with machining, 3D printing, or fabrication.",
+          "Shield AI is proud to offer competitive pay and a housing stipend for qualified hires. While our People Experience team provides resources and assistance, interns are responsible to find their own housing and travel to and from their office location."
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [],
+        "skills": [
+          "Electrical test"
+        ],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-10-13",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Summer 2027 · check enrollment",
+          "reason": "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
+        },
+        "matchedSkills": [
+          "Electrical test"
+        ],
+        "profileScore": 85
+      },
+      {
+        "title": "Power Electronics - Electrical Engineer I",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/1b197484-45f1-4dc4-b72e-cccf3f5b5fcc",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: Shield AI is redefining autonomous aviation with cutti",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications:",
+          "Hands-on experience (coursework, labs, clubs, or internships) with power electronics such as converters, motor drivers, batteries, or high-power systems.",
+          "Experience using lab equipment such as oscilloscopes, power supplies, e-loads, and multimeters.",
+          "Participation in an engineering team/club or hands-on project experience.",
+          "Ability to obtain a S//SAR level security clearance desired.",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "security clearance",
+          "itar"
+        ],
+        "skills": [
+          "RF",
+          "PCB design",
+          "Altium / KiCad",
+          "Electrical test",
+          "Systems integration"
+        ],
+        "salary": "$103,776 – $155,664",
+        "posted": "2026-10-20",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [
+          "Electrical test"
+        ],
+        "profileScore": 85
+      },
+      {
+        "title": "RF Engineer II (R6053)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/66c87244-dfdc-49d1-ada6-6d21a1d315ef",
+        "track": "DSP / RF & Communications",
+        "stage": "Early-career professional",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: Shield AI develops intelligent autonomous systems that",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications:",
+          "Bachelor's degree in Electrical Engineering, Applied Physics, or a related field, or equivalent practical experience.",
+          "Typically 1 or more years of relevant post-undergraduate experience for L2, or 2 or more years for L3. Applicable graduate study and research may count toward experience. Demonstrated capability and scope are more important than years alone.",
+          "Hands-on experience designing, building, or debugging an RF or microwave circuit, module, or PCB assembly through measured verification.",
+          "Experience creating or reviewing RF PCB layouts with controlled impedance, grounding, shielding, component placement, and signal-integrity considerations.",
+          "Preferred qualifications:",
+          "Experience with RF front ends for airborne, defense, space, robotics, or other high-reliability systems.",
+          "Experience integrating GaN or GaAs power amplifiers, MMICs, LNAs, switches, limiters, frequency converters, or high-selectivity filter technologies.",
+          "Experience designing for simultaneous transmit and receive operation, high-power RF, intermodulation control, adjacent-band rejection, or co-site interference and desense.",
+          "Experience with Altium Designer and one or more RF or electromagnetic simulation environments such as ADS, AWR, HFSS, or CST.",
+          "Experience with EMI and EMC design and qualification for military or aerospace hardware.",
+          "Experience developing automated characterization or data-analysis tools in Python, MATLAB, or a similar environment."
+        ],
+        "experience": [
+          "Typically 1 or more years of relevant post-undergraduate experience for L2, or 2 or more years for L3."
+        ],
+        "preferredExperience": [],
+        "requiredYears": 2,
+        "clearance": [
+          "itar",
+          "security clearance"
+        ],
+        "skills": [
+          "RF",
+          "MATLAB",
+          "Python",
+          "PCB design",
+          "Altium / KiCad",
+          "Electrical test"
+        ],
+        "salary": "",
+        "posted": "2026-10-21",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Full-time or experience requirements are not clearly aligned with current student status."
+        ],
+        "studentTiming": {
+          "status": "postgrad",
+          "label": "Post-graduation / experience check",
+          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
+        },
+        "matchedSkills": [
+          "MATLAB",
+          "Python",
+          "Electrical test"
+        ],
+        "profileScore": 85
+      },
+      {
         "title": "Test Engineer",
         "company": "Loft Orbital",
         "location": "Golden, CO",
@@ -5240,7 +6039,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5292,7 +6091,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5355,7 +6154,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-11",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5423,7 +6222,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5569,7 +6368,7 @@
         "salary": "",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5630,7 +6429,7 @@
         "salary": "$130,000.00 - $165,000.00",
         "posted": "2026-08-17",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5645,6 +6444,55 @@
         "matchedSkills": [
           "Python"
         ],
+        "profileScore": 82
+      },
+      {
+        "title": "Engineer I, PCB - New Grad (R6065)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/6ef12308-4d4e-4dc9-859b-0e1f0f2ba4a7",
+        "track": "Electrical / Hardware",
+        "stage": "Graduate / entry level",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: As a PCB Designer at Shield AI you will be responsible",
+        "companyDescription": "",
+        "requirements": [
+          "Required qualifications:",
+          "Direct experience designing a PCB, either from projects or professional exposure.",
+          "Preferred qualifications:",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "itar"
+        ],
+        "skills": [
+          "RF",
+          "PCB design"
+        ],
+        "salary": "$35 – $75 per hour",
+        "posted": "2026-11-13",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Apply only if the employer can accommodate graduation before a full-time start."
+        ],
+        "studentTiming": {
+          "status": "confirm",
+          "label": "Entry level · confirm start",
+          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
+        },
+        "matchedSkills": [],
         "profileScore": 82
       },
       {
@@ -5692,7 +6540,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5808,7 +6656,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-07-14",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5822,6 +6670,73 @@
         },
         "matchedSkills": [
           "Control systems"
+        ],
+        "profileScore": 78
+      },
+      {
+        "title": "Test Engineer (I or II)",
+        "company": "True Anomaly",
+        "location": "Denver, CO",
+        "state": "DEN",
+        "states": [
+          "DEN"
+        ],
+        "workplace": "Not specified",
+        "url": "https://job-boards.greenhouse.io/trueanomalyinc/jobs/5023871007",
+        "track": "Systems / Test",
+        "stage": "Early-career professional",
+        "source": "Employer careers · Greenhouse",
+        "about": "Space is a warfighting domain. True Anomaly seeks those with the talent and ambition to build the technology that secures it. OUR MISSION True Anomaly delivers decisive capabilities for space superiority. We build autonomous spacecraft, advanced payloads, mission software, and space-based interceptors — enabling the U.S. and its Allies to secure the space environment and counter threats from the ultimate high ground. OUR VALUES Be the offset. &nbsp; We create asymmetric advantages with creativity and ingenuity. What would it take? &nbsp;We challenge assumptions to deliver ambitious results. It",
+        "companyDescription": "",
+        "requirements": [
+          "QUALIFICATIONS",
+          "Bachelor’s degree in Aerospace Engineering, Mechanical Engineering, Electrical Engineering, or a related technical field",
+          "Test Engineer I: Bachelor’s degree with 0–1 years of academic or industry experience in a test, validation, or lab environment",
+          "Test Engineer II: Bachelor’s degree with 2–4+ years of hands-on test engineering experience within the aerospace or defense industry, or a Master’s degree with relevant experience",
+          "U.S. Citizenship required due to government contracts",
+          "PREFERRED SKILLS AND EXPERIENCE",
+          "Experience with environmental testing (vibration, thermal, shock, TVAC, EMI/EMC)",
+          "Hands-on experience with lab instrumentation, sensors, and DAQ systems",
+          "Experience with data analysis or automation tools such as LabVIEW, MATLAB, or Python",
+          "Active DoD clearance or ability to obtain one",
+          "Your actual level and base salary will be determined on a case-by-case basis and may vary based on the following considerations: job-related knowledge and skills, education, location, and experience.",
+          "To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the "
+        ],
+        "experience": [
+          "Test Engineer I: Bachelor’s degree with 0–1 years of academic or industry experience in a test, validation, or lab environment",
+          "Test Engineer II: Bachelor’s degree with 2–4+ years of hands-on test engineering experience within the aerospace or defense industry, or a Master’s degree with relevant experience"
+        ],
+        "preferredExperience": [],
+        "requiredYears": 2,
+        "clearance": [
+          "U.S. Citizen",
+          "ITAR",
+          "U.S. citizen"
+        ],
+        "skills": [
+          "MATLAB",
+          "Python",
+          "LabVIEW"
+        ],
+        "salary": "$70,000-$110,000",
+        "posted": "2026-01-14",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Confirm clearance eligibility; no clearance assumed",
+          "Full-time or experience requirements are not clearly aligned with current student status."
+        ],
+        "studentTiming": {
+          "status": "postgrad",
+          "label": "Post-graduation / experience check",
+          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
+        },
+        "matchedSkills": [
+          "MATLAB",
+          "Python"
         ],
         "profileScore": 78
       },
@@ -5871,7 +6786,7 @@
         "salary": "$125,000.00 - $150,000.00",
         "posted": "2026-11-25",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -5935,7 +6850,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-06-25",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -5997,7 +6912,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-19",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -6056,7 +6971,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -6115,7 +7030,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-16",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -6170,7 +7085,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-12-07",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -6231,6 +7146,60 @@
         "profileScore": 78
       },
       {
+        "title": "Power System – High-Voltage Test Engineer II – Electric Powertrain & Battery Systems  (R4728)",
+        "company": "Shield AI",
+        "location": "Seattle, WA, US",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "On-site",
+        "url": "https://jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae",
+        "track": "Systems / Test",
+        "stage": "Early-career professional",
+        "source": "Employer careers · Ashby",
+        "about": "Shield AI is a venture-backed defense-tech company with the mission of protecting service members and civilians with intelligent systems. Its products include Hivemind autonomy software, V-BAT and X-BAT aircraft, and Aechelon simulation and synthetic reality technologies. With offices and facilities across the U.S., Europe, the Middle East, and Asia-Pacific, Shield AI’s technology actively supports operations worldwide. For more information, visit www.shield.ai . Follow Shield AI on LinkedIn , X , Instagram , and YouTube . Job Description: We are growing the Avionics Engineering team to suppor",
+        "companyDescription": "",
+        "requirements": [
+          "The role sits at the intersection of electrical, mechanical and test engineering an engineer with strong, directly relevant dynamometer experience. You will partner closely with the Power Systems team and other cross-functional engineering groups throughout design, verification, ",
+          "Required qualifications",
+          "Associate degree or higher in electrical technology, mechanical technology, mechatronics engineering, electrical engineering, mechanical engineering or a related technical discipline",
+          "Hands-on experience with batteries, dynamometers, electric motors, motor drives, powertrain systems, or comparable electromechanical equipment through employment, internships, academic teams, clubs or personal projects",
+          "Experience setting up and executing hardware tests using instrumentation, sensors and data-acquisition equipment",
+          "Experience troubleshooting systems involving electrical and mechanical components",
+          "Salary compensation is influenced by a wide array of factors including but not limited to skill set, level of experience, licenses and certifications, and specific work location. All offers are contingent on a cleared background and possible reference check. Military fellows and "
+        ],
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [
+          "itar"
+        ],
+        "skills": [
+          "Electrical test"
+        ],
+        "salary": "$42.00 – $75.60 per hour • Multiple Ranges",
+        "posted": "2026-10-20",
+        "deadline": "",
+        "checked": "2026-12-23",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 73,
+        "fitCautions": [
+          "Minimum experience not confirmed",
+          "Full-time or experience requirements are not clearly aligned with current student status."
+        ],
+        "studentTiming": {
+          "status": "postgrad",
+          "label": "Post-graduation / experience check",
+          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
+        },
+        "matchedSkills": [
+          "Electrical test"
+        ],
+        "profileScore": 73
+      },
+      {
         "title": "Electrical Engineer",
         "company": "Anduril",
         "location": "Broomfield, Colorado, United States; Fort Collins, Colorado, United States",
@@ -6282,7 +7251,7 @@
         "salary": "",
         "posted": "2026-12-01",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -6355,7 +7324,7 @@
         "salary": "$114,000- $152,000",
         "posted": "2026-11-09",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -6427,7 +7396,7 @@
         "salary": "",
         "posted": "2026-12-14",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -6497,7 +7466,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -6550,7 +7519,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-01",
         "deadline": "",
-        "checked": "2026-12-22",
+        "checked": "2026-12-23",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -6625,9 +7594,9 @@
         "profileScore": 100
       }
     ],
-    "checked": 32,
-    "total": 111,
-    "updated": "2026-12-22T07:02:13.443077+00:00",
+    "checked": 40,
+    "total": 126,
+    "updated": "2026-12-23T07:11:21.574313+00:00",
     "collectionNote": "Public employer postings and recently researched individual leads. Local employer checks run every edition. Confirm graduation, clearance, work authorization and application status; indexed leads need verification. Restricted boards are targeted search links, not automated imports."
   }
 }
