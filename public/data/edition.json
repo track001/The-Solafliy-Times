@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-23T19:39:12.410167+00:00",
+  "updated": "2026-12-23T21:08:06.642666+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Tari wins Szmetan-Giardelli Masters, Oro and Granda tie for second place",
+        "url": "https://en.chessbase.com/post/szmetan-giardelli-masters-2026-report",
+        "source": "ChessBase",
+        "date": "Wed, 23 Dec 2026 21:10:00 GMT",
+        "lane": "",
+        "description": "Aryan Tari won the Szmetan-Giardelli Masters in Buenos Aires for a second consecutive year. The Norwegian grandmaster scored an undefeated 6½/9, finishing half a point ahead of 13-year-old Faustino Oro and 59-year-old Julio Granda. While Granda remains one of Latin America's highest-rated players, Oro is now less than five rating points away from breaking through the 2600 barrier. | Photo: Argentine Chess Federation",
+        "summary": "Aryan Tari won the Szmetan-Giardelli Masters in Buenos Aires for a second consecutive year. The Norwegian grandmaster scored an undefeated 6½/9, finishing half a point…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Chennai to host inaugural round of Total Chess Tour in March 2027",
         "url": "https://en.chessbase.com/post/total-chess-tour-2027-chennai",
@@ -2449,10 +2462,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-23T19:39:13.970290+00:00",
+    "updated": "2026-12-23T21:08:07.383735+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-23T19:38:41.591564+00:00",
+  "chessNewsUpdated": "2026-12-23T21:07:38.161695+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
