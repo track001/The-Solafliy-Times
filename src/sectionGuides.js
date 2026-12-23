@@ -11,7 +11,7 @@ export const SECTION_GUIDES={
   ],
   "Learning": [
     "Practice recalling a sequence or explore an engineering career path.",
-    "Choose engineering pathways, months of the year, or airport train lines. Return to Saved activities to revisit an exercise.",
+    "Explore engineering pathways or practice the months of the year. Try the Chicago, Singapore, Seattle, and Catania train routes in either direction. Revisit an exercise in Saved activities.",
     "Practice runs whenever you open it. Signed-in saves appear after the account update finishes."
   ],
   "The Garage": [
@@ -127,7 +127,7 @@ export const SECTION_GUIDES={
   "Saved": [
     "Keep articles, job applications, notes, and plans in one place.",
     "Sign in to My Desk to find saved items, update a task, or connect Calendar and Tasks. Shared dining has its own list.",
-    "Account changes sync after saving. Google data depends on the connected account and its permissions."
+    "Changes sync through authenticated storage after you save. Google data depends on the connected account and its permissions."
   ],
   "Personal workspace": [
     "Keep personal plans and saved work organized in My Desk.",
