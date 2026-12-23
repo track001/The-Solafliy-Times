@@ -39,7 +39,7 @@ export function signInForWhiteboard(){try{sessionStorage.setItem(WHITEBOARD_RETU
 function stripCallback(){const clean=new URLSearchParams(location.search);for(const k of ['code','error','error_code','error_description','access_token','refresh_token','provider_token','provider_refresh_token'])clean.delete(k);history.replaceState(null,'',location.pathname+(clean.size?'?'+clean:''))}
 const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function createProof(mode,owner=null){const verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));return {at:Date.now(),mode,owner,verifier,challenge}}
-function authURL(p,connect=false){const params=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL,code_challenge:p.challenge,code_challenge_method:'s256'});if(connect){params.set('scopes',scopes+(p.calendarWrite?' https://www.googleapis.com/auth/calendar.events':'')+(p.travelDocs?' https://www.googleapis.com/auth/documents.readonly':''));params.set('prompt','consent')}return URL+'/auth/v1/authorize?'+params}
+function authURL(p,connect=false){const params=new URLSearchParams({provider:'google',redirect_to:location.origin+import.meta.env.BASE_URL,code_challenge:p.challenge,code_challenge_method:'s256'});if(connect){params.set('scopes',scopes+(p.calendarWrite?' https://www.googleapis.com/auth/calendar.events':'')+(p.travelDocs?' https://www.googleapis.com/auth/documents.readonly':'')+(p.travelDrive?' https://www.googleapis.com/auth/drive.readonly':''));params.set('prompt','consent')}return URL+'/auth/v1/authorize?'+params}
 async function exchangeCode(code,p){if(!validProof(p)||typeof code!=='string'||!code||code.length>512)throw Error('Invalid sign-in callback');const data=await raw('/auth/v1/token?grant_type=pkce','POST',{auth_code:code,code_verifier:p.verifier});if(!data?.access_token||!data?.refresh_token||expiry(data.access_token)<=Date.now())throw Error('Invalid sign-in response');const connected=p.mode==='connect'&&typeof data.provider_token==='string'&&!!data.provider_token;return {access_token:data.access_token,refresh_token:data.refresh_token,provider_token:connected?data.provider_token:null,google_services:connected,google_calendar_write:connected&&p.calendarWrite===true}}
 const ARCADE_TAB=STORE+':arcade-tab';
 export function rememberArcadeTab(tab){try{sessionStorage.setItem(ARCADE_TAB,tab)}catch{}}
@@ -94,11 +94,11 @@ async function adoptArcadeSession(next,owner,priorGeneration){
  if(generation!==epoch)throw Error('Session changed');
  session=verified;persist();publish('signed-in');schedule();
 }
-export async function signIn(connect=false,{returnToTab=false,travelDocs=false,calendarWrite=false,tour=null}={}){
+export async function signIn(connect=false,{returnToTab=false,travelDocs=false,travelDrive=false,calendarWrite=false,tour=null}={}){
  clearIntent(GOOGLE_CONNECT);clearIntent(ACCOUNT_RETURN);clearIntent(PKCE);
  try{
   const optional=connect===true&&snapshot.state==='signed-in'&&!!snapshot.user?.id;
-  const p=await createProof(optional?'connect':'signin',optional?snapshot.user.id:null);if(optional&&travelDocs)p.travelDocs=true;if(optional&&calendarWrite)p.calendarWrite=true;
+  const p=await createProof(optional?'connect':'signin',optional?snapshot.user.id:null);if(optional&&travelDocs)p.travelDocs=true;if(optional&&travelDrive)p.travelDrive=true;if(optional&&calendarWrite)p.calendarWrite=true;
   if(!optional&&(tour==='preview'||tour==='gift'))p.tour=tour;
   sessionStorage.setItem(PKCE,JSON.stringify(p));
   if(returnToTab)sessionStorage.setItem(ACCOUNT_RETURN,JSON.stringify({at:Date.now(),tab:sessionStorage.getItem(ARCADE_TAB)||'Overview'}));
