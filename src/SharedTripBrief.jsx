@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
+import {accountStorage,googleAccessToken,signIn,pairRows,getAccountSnapshot,subscribeAccount} from './accountStorage.js'
 import {localTime} from './flightTrackerLogic.js'
 
 const call=(body={})=>pairRows('rpc/newspaper_trip_brief','','POST',body)
@@ -34,6 +34,78 @@ function Stay({hotel:h,connected}){
    <button type="button" onClick={draft}>Review in Google Calendar</button>
   </div>}
  </article>
+}
+async function importPlan(plan,owner,signal,progress){
+ const valid=()=>!signal.aborted&&getAccountSnapshot().state==='signed-in'&&getAccountSnapshot().user?.id===owner
+ const token=await googleAccessToken()
+ async function api(path,body){
+  if(!valid())throw Error('Stopped')
+  const response=await fetch('https://tasks.googleapis.com/tasks/v1/'+path,{
+   method:body?'POST':'GET',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',
+   signal:AbortSignal.any([signal,AbortSignal.timeout(20000)]),
+   headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+   body:body?JSON.stringify(body):undefined
+  })
+  if(!response.ok)throw Error([401,403].includes(response.status)?'Connect':'Retry')
+  return response.json()
+ }
+ async function all(path){
+  let page='',rows=[]
+  do{
+   const data=await api(path+(page?'&pageToken='+encodeURIComponent(page):''))
+   rows.push(...(data.items||[]))
+   page=data.nextPageToken
+  }while(page)
+  return rows
+ }
+ const lists=await all('users/@me/lists?maxResults=100')
+ const list=lists.find(x=>x.title===plan.title)||await api('users/@me/lists',{title:plan.title})
+ if(!list.id)throw Error('Retry')
+ const path='lists/'+encodeURIComponent(list.id)+'/tasks'
+ const existing=await all(path+'?maxResults=100&showCompleted=true&showHidden=true')
+ let added=0,skipped=0
+ for(const t of [...plan.tasks].reverse()){
+  if(existing.some(x=>x.title===t.title||x.notes?.includes('['+t.id+']'))){skipped++;continue}
+  await api(path,{title:t.title,due:t.due+'T00:00:00.000Z',notes:[t.notes,'',...t.urls,'','['+t.id+']'].join('\n')})
+  added++;progress(added+skipped)
+ }
+ return added+' added, '+skipped+' already on the list.'
+}
+function TaskPlan({auth}){
+ const [plan]=useState(()=>{try{return JSON.parse(accountStorage.getItem('solafliy:trip-task-plan')||'null')}catch{return null}})
+ const [message,M]=useState(''),[busy,B]=useState(false),[reconnect,R]=useState(false)
+ const pending=useRef(null)
+ useEffect(()=>{
+  const stop=()=>pending.current?.abort()
+  window.addEventListener('paper-lock',stop)
+  return()=>{stop();window.removeEventListener('paper-lock',stop)}
+ },[])
+ if(!plan?.tasks?.length||!auth.user)return null
+ async function add(){
+  if(pending.current)return
+  const controller=new AbortController(),owner=auth.user.id
+  pending.current=controller;B(true);M('Checking existing Google Tasks…')
+  const run=()=>importPlan(plan,owner,controller.signal,count=>M(count+' of '+plan.tasks.length+' checked'))
+  try{
+   const result=navigator.locks?await navigator.locks.request('travel-tasks-'+owner,{signal:controller.signal},run):await run()
+   if(!controller.signal.aborted)M(result)
+  }catch(err){
+   const connect=err.message==='Connect'
+   R(connect);M(connect?'Reconnect Google Tasks, then try again.':'Import stopped. Retry to add only missing tasks.')
+  }finally{pending.current=null;B(false)}
+ }
+ return <details className="ft-card" style={{marginBlock:14}}>
+ <summary><strong>Trip checklist · {plan.tasks.length} tasks</strong> · Import to Google Tasks</summary>
+ <p>{plan.title} · Suggested due dates. Review the list, then import it to {auth.user.email}. Existing tasks keep their dates and completion status.</p>
+ <div className="ft-actions">{auth.googleConnected&&!reconnect?
+ <button type="button" disabled={busy} onClick={add}>{busy?'Importing…':'Import '+plan.tasks.length+' tasks'}</button>:
+ <button type="button" onClick={()=>signIn(true,{returnToTab:true,travelDocs:true})}>Connect Google to import</button>}
+ <a href="https://tasks.google.com/" rel="noopener noreferrer" target="_blank">Open Google Tasks</a></div>
+ <p role="status">{message}</p>
+ {plan.tasks.map(t=><details key={t.id}><summary><time dateTime={t.due}>{date(t.due)}</time> · {t.title}</summary>
+ <p>{t.notes}</p>{t.urls.map(u=>/^https:\/\//.test(u)?<p key={u}><a href={u} target="_blank" rel="noopener noreferrer">{new URL(u).hostname}</a></p>:null)}
+ </details>)}
+ </details>
 }
 function FlightComparison({trip}){
  const c=trip.comparison
@@ -124,7 +196,7 @@ export default function SharedTripBrief(){
  return <section className="ft-card ft-pair-brief" aria-label="Shared trip">
   <style>{`.ft-pair-brief{overflow-wrap:anywhere;margin-block:14px}.ft-pair-brief .pair-text{white-space:pre-wrap;line-height:1.55}.ft-pair-brief textarea{width:100%;min-height:8em;display:block;box-sizing:border-box;margin:10px 0}.ft-pair-brief summary{cursor:pointer;color:var(--ft-accent);padding:10px 0}.ft-pair-brief summary:hover{text-decoration:underline}.ft-pair-brief .pair-rows{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.ft-pair-brief article{padding:12px;border-radius:12px;border:1px solid #b7cdee33;background:#10162380}.ft-pair-brief .stay-draft{margin-top:12px;display:grid;gap:8px;font-size:.86rem}.ft-pair-brief .stay-draft input[type=checkbox]{width:auto;min-height:0}.ft-pair-brief button{white-space:normal;overflow-wrap:anywhere}.ft-pair-brief article small,.ft-pair-brief article span{display:block;line-height:1.55;margin-top:5px}`}</style>
   <small className="ft-muted">Shared trip · Both of you can edit this note</small>
-  <h3>{trip.name}</h3><FlightComparison key={trip.id} trip={trip}/>
+  <h3>{trip.name}</h3><TaskPlan auth={auth}/><FlightComparison key={trip.id} trip={trip}/>
   {draft===null?<><p className="pair-text">{row.note}</p><button type="button" onClick={()=>{M('');D(row.note)}}>Edit shared note</button></>:<>
   <label>Shared note<textarea maxLength={1800} value={draft} disabled={busy} onChange={e=>D(e.target.value)}/></label>
   {conflict&&<div role="alert">The note changed while you were editing. Here’s the latest version.<p className="pair-text">{conflict.note}</p><button type="button" onClick={()=>{R(conflict);C(null);D(conflict.note+'\n'+draft)}}>Combine and review</button></div>}
