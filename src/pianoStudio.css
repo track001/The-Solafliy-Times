@@ -151,7 +151,21 @@
 .piano-full-scroll:focus-visible{outline:2px solid var(--piano-accent);outline-offset:2px}
 @media(max-width:450px){.piano-full-scroll{padding:6px 5px 8px}.piano-full-nav button{font-size:11px!important;padding:6px!important}.piano-full-scroll .piano-key{padding-bottom:7px}.piano-full-scroll .piano-key.in-scale::after{bottom:27px}}
 
-.daily-games-section .piano-studio{--piano-accent:#e8bc69}
+
+/* Keep a consistent physical key size independent of viewport or octave length. */
+.piano-studio .piano-keyboard-scroll .piano-keyboard,
+.piano-studio .piano-keyboard-scroll.single-octave .piano-keyboard{
+ width:calc(var(--piano-white-count,15)*44px);min-width:calc(var(--piano-white-count,15)*44px);
+ max-width:none;height:150px;margin:0 auto 0 0
+}
+.piano-studio .piano-full-scroll{--key-width:40px;display:grid;align-content:start;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px 16px;max-height:clamp(225px,38vh,285px)}
+.piano-studio .piano-register{min-width:0;padding-bottom:0}
+.piano-studio .piano-full-scroll .piano-keyboard{width:min(100%,calc(var(--piano-white-count,7)*var(--key-width)));min-width:0;height:126px}
+.piano-studio .piano-full-scroll .piano-key.black{height:62%}
+@media(max-width:520px){.piano-studio .piano-full-scroll{--key-width:37px;grid-template-columns:1fr;gap:10px}.piano-studio .piano-full-scroll .piano-keyboard{height:112px}.piano-studio .piano-keyboard-scroll .piano-keyboard{height:140px}}
+
+
+.piano-studio .piano-full-scroll{display:flex;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;gap:0;align-items:flex-start;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.piano-full-scroll .piano-register{padding:0;margin:0}.piano-full-scroll .piano-register small{border:1px solid #88d8ff;border-bottom:0;box-shadow:0 -3px 8px #70d7ff30;color:#bceaff;text-align:center;white-space:nowrap;font-size:11px;margin:4px 2px;padding-top:3px}.piano-register:last-child small{font-size:10px}.piano-studio .piano-full-scroll .piano-keyboard{padding:0;border:0;border-radius:0;width:100%}.piano-full-scroll .piano-key{touch-action:pan-x pan-y}
 
 .piano-links{border:1px solid #9db5ce50;border-radius:12px;padding:12px;margin:12px 0;min-width:0}
 .piano-links h3{margin:0 0 8px}.piano-links input{font:inherit;min-height:44px;width:100%;min-width:0;box-sizing:border-box}

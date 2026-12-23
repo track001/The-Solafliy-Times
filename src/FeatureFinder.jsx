@@ -2,10 +2,10 @@ import React,{useState,useId} from 'react';
 import {Search,ChevronRight} from 'lucide-react';
 import {findFeatures} from './featureDiscovery.js';
 import './featureDiscovery.css';
-export default function FeatureFinder({navigate,member=false,toolbelt=false}){
+export default function FeatureFinder({navigate,member=false,toolbelt=false,petAccess=false}){
  const [query,setQuery]=useState('');
  const id=useId();
- const results=findFeatures(query,{member,toolbelt});
+ const results=findFeatures(query,{member,toolbelt,petAccess});
  const featured=['The Garage','Quantitative Finance','Learning','Toolbelt'];
  const shown=query.trim()?results:[...results.filter(x=>featured.includes(x.route)),...results.filter(x=>!featured.includes(x.route))];
  return <div className="feature-finder">

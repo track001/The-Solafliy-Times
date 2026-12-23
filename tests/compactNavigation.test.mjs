@@ -28,3 +28,11 @@ test('Learning has unique study activities and engineering pathways; subject dig
  assert.match(s,/tab==='Quantitative Finance'&&<details[^>]*><summary>Quantitative finance labs/);
  assert.match(s,/open\(destination\)/);
 });
+
+import {SECTION_GUIDES} from '../src/sectionGuides.js'
+test('every topic and desk has a complete guide',()=>{
+ for(const key of [...Object.keys(TOPICS),'Saved','Personal workspace']){
+  assert.equal(SECTION_GUIDES[key]?.length,3,key)
+  assert.ok(SECTION_GUIDES[key].every(s=>s.trim().length>20),key)
+ }
+})

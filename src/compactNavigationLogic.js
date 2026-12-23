@@ -1,5 +1,5 @@
 // All newspaper sections have stable route IDs, independent of their short labels.
-export const TOPICS={'ENGR 3040':{label:'ENGR 3040',color:'#96dbbd',icon:'book'},Toolbelt:{label:'Toolbelt',color:'#e0b693',icon:'briefcase'},
+export const TOPICS={Piano:{label:'Piano',color:'#87cafa',icon:'wave'},Pets:{label:'Pets',color:'#e5b99e',icon:'heart'},'ENGR 3040':{label:'ENGR 3040',color:'#96dbbd',icon:'book'},Toolbelt:{label:'Toolbelt',color:'#e0b693',icon:'briefcase'},
  Overview:{label:'Feed',color:'#a9c9ee',icon:'feed'},
  'Current Events':{label:'Current Events',short:'News',color:'#d8b78c',icon:'globe'},
  'Digital Signal Processing':{label:'Digital Signal Processing',short:'DSP',color:'#87adce',icon:'wave'},
@@ -25,8 +25,8 @@ export const TOPICS={'ENGR 3040':{label:'ENGR 3040',color:'#96dbbd',icon:'book'}
 export const TOPIC_GROUPS=[
  ['News & research',['Current Events','Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology']],
  ['Games & sport',['Chess','Speedcubing','Daily Games','Gaming','Competition Climbing']],
- ['Learning & work',['Learning','Career Opportunities','ENGR 3040','Whiteboard','Toolbelt','Technical Overview']],
- ['Life & planning',['The Garage','The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker']]
+ ['Learning & work',['Learning','Career Opportunities','ENGR 3040','Whiteboard','Piano','Toolbelt','Technical Overview']],
+ ['Life & planning',['The Garage','The Human Element','Restaurants of the Week','Streaming','Weather','Flight Tracker','Pets']]
 ];
 export function primaryTopics(width){
  return width>=1600?['Overview','Speedcubing','Quantitative Finance','Career Opportunities','Learning','Chess','The Human Element','Flight Tracker']:

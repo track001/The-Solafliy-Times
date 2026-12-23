@@ -1,124 +1,137 @@
-// Section descriptions reflect the current interface and distinguish published,
-// curated, external, and account-controlled data from live or automatic updates.
 export const SECTION_GUIDES={
- 'Overview':[
-  'A quick daily briefing connecting engineering, career opportunities, news, and personal interests without needing to search multiple sites.',
-  'Scan the edition summary, priority applications, research, and interest picks. Open Explore the newspaper to search for a feature, or sign in to save an item to My Desk.',
-  'The collected edition publishes morning and evening; curated project spotlights and service links are maintained separately.'
- ],
- 'Learning':[
-  'Develop practical engineering skills and train active recall. The memory exercises turn familiar numbers and public transit routes into memorable pictures, so practice can carry over into everyday travel.',
-  'Choose Engineering pathways, Months of the year, Airport train lines, or Saved activities. Study the Dominic number code and memory palace, or practice Chicago, Singapore, Seattle, and Catania routes in either direction. Edit a mnemonic, star difficult stops, or save route and station notes with an approved account.',
-  'Practice is available on demand. Saved mnemonics and notes are account-scoped; reference routes and learning links are curated, not live schedules. Check the linked transit operator before a trip.'
- ],
- 'The Garage':[
-  'Learn automotive systems and find trustworthy, vehicle-specific research before beginning a repair.',
-  'Enter only the vehicle details you know. Choose a type of work, follow source links, or explore the Engineering lab with explanatory quiz feedback. My garage stores profiles and notes only for permitted signed-in accounts.',
-  'Catalogs, recalls, and reference links depend on their providers. Check the exact vehicle configuration and service information before acting on a repair.'
- ],
- 'Toolbelt':[
-  'Carry out everyday writing, document, image, and developer tasks without a paid editing subscription.',
-  'Find a tool by name or category. Import your own file, preview changes, and export a new copy. Local tools keep the file in your browser; separately labeled sharing or external services require explicit action.',
-  'Browser tools run on demand. External lookup and sharing services depend on permissions and availability.'
- ],
- 'Weather':[
-  'Compare local weather and world clocks for home, Washington, and travel destinations.',
-  'Select a preset or search for a city, ZIP/postal code, or known airport. Compare local time to Colorado and view current conditions and seven-day forecasts.',
-  'Forecasts are retrieved from Open-Meteo on demand and refresh every 15 minutes while open. Clocks use current IANA daylight-saving rules.'
- ],
- 'Streaming':[
-  'Keep familiar streaming services and public live television in one place for an easy evening of watching.',
-  'Open a provider in its own site for subscriptions and account access, or use the public live player and alternate feed where available.',
-  'Provider catalogs, sign-in rules, and stream availability are controlled by each broadcaster; a live feed may be unavailable or geographically restricted.'
- ],
- 'Career Opportunities':[
-  'Find internships, co-ops, graduate programs, and entry-level engineering roles that match location and technical interests.',
-  'Review ranked openings by Colorado, Washington, Chicago, or eligible remote work and engineering specialty. Filter for career stage, check the employer listing, and sign in to save roles or track applications. Use Job watch in My Desk for location- and role-specific alerts.',
-  'Career collection normally runs once per Colorado calendar day. An evening edition may retain the same list; openings and deadlines can change sooner on employer sites. Browser notification delivery depends on permissions and connectivity.'
- ],
- 'Restaurants of the Week':[
-  'Make choosing a place to eat together easier, with Colorado Springs and Denver Metro ideas and a rotating special-occasion Michelin spotlight.',
-  'Compare ratings and visit notes, expand restaurant details, and open menus, reservation providers, or directions. Sign in to contribute to the shared restaurant wishlist.',
-  'Curated restaurant picks rotate weekly, Michelin discovery monthly, and restaurant details or hours can change at the source. Reservations are made through external providers.'
- ],
- 'The Human Element':[
-  'Make space for emotional awareness, communication, relationships, and human behavior alongside technical interests.',
-  'Read source-linked articles, explore their practical takeaways, and use the optional check-in. Choose what to share rather than assuming a reflection is public. Save reading for later with an approved account. This is not a diagnostic tool.',
-  'Recent public readings are collected with morning and evening editions when publishers respond. The curated library remains available during an outage. Personal check-ins are separate and update when submitted.'
- ],
- 'Speedcubing':[
-  'Practice pattern recognition and algorithm fluency while keeping up with competition results, records, and cubing research.',
-  'Explore the algorithm library and simulator, step through moves at a comfortable pace, and follow the cubing companion. Read source-linked news, then save useful patterns and stories.',
-  'News is collected twice daily when sources have suitable updates; the algorithm library and practice tools are available on demand.'
- ],
- 'Digital Signal Processing':[
-  'Connect classroom theory to real signals, spectral analysis, filters, communications, and FPGA implementations.',
-  'Explore technical topic lanes and source-linked learning briefs, distinguish research from study picks, and use practice resources to build a filter or test a signal. Save references with an approved account.',
-  'Research collection runs morning and evening. Curated exercises and learning resources are maintained independently and may remain between issues.'
- ],
- 'Electrical Engineering':[
-  'Build a broader view of electronics, embedded systems, hardware design, testing, and industry developments while preparing for engineering work.',
-  'Browse technical stories and topic filters, follow original references, and use Learning for graduate pathways and hands-on examples. Save relevant material or career opportunities.',
-  'News is collected twice daily when available. Degree, certification, and employer requirements should be checked at their original sources.'
- ],
- 'Quantitative Finance':[
-  'Explore the overlap of probability, mathematical reasoning, hardware, low-latency systems, and quantitative research.',
-  'Try the current Jane Street puzzle or choose a past month from the archive. Reviewed recent puzzles offer tailored study workspaces without solutions. Experiment with latency and RTL scenarios, explore quantitative hardware roles, and read the source-linked learning material.',
-  'Collected reading refreshes morning and evening. Puzzle availability follows the publisher; lab examples and career pathways are curated.'
- ],
- 'AI & Emerging Technology':[
-  'Understand new model capabilities, research, safety risks, infrastructure, and policy changes as they relate to engineering and society.',
-  'Use the topic lanes and dated industry snapshot to compare evidence, limitations, and benchmarks. Open original research or provider pages for claims and current prices; save useful references.',
-  'News and research are collected twice daily. The labeled benchmark snapshot is a dated reference, not a live ranking.'
- ],
- 'Chess':[
-  'Support competitive chess, deliberate practice, and opportunities to play with the local community.',
-  'Browse the tournament calendar and organizer links, open tactics practice, and read or star chess stories. Confirm event dates and requirements with organizers.',
-  'News and available calendar data refresh with the editions; tournament details may change at the source.'
- ],
- 'Daily Games':[
-  'Take a short break with logic, pattern recognition, and puzzle practice.',
-  'Choose a daily puzzle from an external provider, or open the whiteboard to sketch a solution. Each linked game has its own rules and account requirements.',
-  'Individual games and daily puzzle availability follow their publishers; the newspaper’s game links are curated.'
- ],
- 'Competition Climbing':[
-  'Follow elite ascents, climbing culture, and competition opportunities, including events in Colorado.',
-  'Review upcoming competitions and original registration information. Filter climbing news by performance, community, industry, films, or podcasts and save interesting stories.',
-  'Reviewed event and news data refresh with the editions when available. Confirm dates, registration, and prices with the organizer.'
- ],
- 'Gaming':[
-  'Keep up with game releases, updates, esports, and the stories behind games, with a space for occasional playful breaks.',
-  'Explore game-specific news and filters, open official announcements, and use the available interactive entertainment. Sign in when a feature requires account-saved progress.',
-  'Game news updates with the editions as sources become available; game releases and live services follow their publishers.'
- ],
- 'Current Events':[
-  'Understand important developments in the United States and internationally, with enough context to see why they matter without treating every headline as a crisis.',
-  'Read the source, publication date, and context before drawing conclusions. Compare regional perspectives and distinguish reported facts from analysis.',
-  'Morning and evening editions use available public sources. Stories may remain when fresh, reliable reporting is unavailable.'
- ],
- 'Flight Tracker':[
-  'Organize travel planning in one place and keep it separate from the public newsfeed.',
-  'Use the travel tools to review and organize itinerary information, relevant links, and requirements. Sign in before accessing private saved records, and verify bookings and flight status with the carrier.',
-  'Personal records change when updated; airline, airport, and travel requirements change at their authoritative sources. The tracker is not a guarantee of live flight availability.'
- ],
- 'Whiteboard':[
-  'Make room for visual thinking, engineering diagrams, calculations, and puzzle-solving.',
-  'Use the canvas tools to sketch, write, and organize ideas. Save to gallery keeps a private sketch; Post to gallery intentionally shares a copy with signed-in gallery readers. Only the author edits its note. Do not share sensitive information in a posted drawing.',
-  'The canvas is interactive on demand. Account saves depend on successful sign-in and connection.'
- ],
- 'Technical Overview':[
-  'Explain how the newspaper is built and maintained, including the distinction between public static assets and authenticated personal records.',
-  'Follow the data flow, publishing automation, security controls, account storage, and external integrations. Use linked documentation and workflow history to evaluate what is actually implemented.',
-  'The description is maintained as features change. Workflow status records publication results; it does not guarantee that every external service is available.'
- ],
- 'Saved':[
-  'Keep useful articles, learning resources, applications, and shared restaurant ideas available after the current edition changes.',
-  'Sign in to view your account-saved items. Add notes, revisit sources, and remove items you no longer need. Shared dining is separate from private personal notes.',
-  'Successful account saves synchronize through the existing authenticated storage; reload or sign in on another device to retrieve them.'
- ],
- 'Personal workspace':[
-  'My Desk keeps private organization, daily tools, and saved work separate from public reading.',
-  'Use the account-protected desk, Toolbelt, saved links and job watch, or connect optional Google services if desired. Personal notes and saved progress require an approved account.',
-  'Account saves update when the server confirms them. Optional Google connections and background notifications depend on permissions and service availability.'
- ]
+  "Overview": [
+    "A quick way to catch up before class or work.",
+    "Scan the briefing, open a story, or use Find a feature to jump straight to a lab or tool.",
+    "Morning and evening editions refresh collected stories. Individual tools have their own schedules."
+  ],
+  "ENGR 3040": [
+    "Keep Engineering Ethics readings, assignments, and course materials together.",
+    "Check the calendar and assignment list. Search the reader for a case study, jump to a page, or pop the book out for a larger view.",
+    "The countdown follows the course dates. Check the instructor’s announcements for schedule changes."
+  ],
+  "Learning": [
+    "Practice recalling a sequence or explore an engineering career path.",
+    "Choose engineering pathways, months of the year, or airport train lines. Return to Saved activities to revisit an exercise.",
+    "Practice runs whenever you open it. Signed-in saves appear after the account update finishes."
+  ],
+  "The Garage": [
+    "Learn how a car system works and practice identifying faults from symptoms.",
+    "Choose a vehicle profile, try an engineering lab or diagnostic scenario, and check the vehicle-specific references before starting work.",
+    "Profiles change when you save them. Check the manufacturer for current recalls and specifications."
+  ],
+  "Toolbelt": [
+    "Keep everyday file, image, writing, and development tools close to your desk.",
+    "Search by task, choose a tool, and preview your changes before exporting a copy.",
+    "Tools run on demand. Connected services depend on their own permissions."
+  ],
+  "Weather": [
+    "Compare conditions and local times before a trip or an outdoor session.",
+    "Search for a city, postal code, or supported airport. Compare the forecast with your world clocks.",
+    "Forecasts refresh while the page is open. Clocks follow each location’s time zone."
+  ],
+  "Streaming": [
+    "Find something to watch or check when a competition starts.",
+    "Browse providers, climbing videos, the broadcast calendar, or live TV. For Mickey Mouse, Mark watched loads the next short.",
+    "Watch progress changes when you mark or undo a short. Providers control playback and event schedules."
+  ],
+  "Career Opportunities": [
+    "Look for engineering internships, co-ops, and early-career roles.",
+    "Filter by location, specialty, and career stage. Open the employer’s listing, save a role, or set up Job watch in My Desk.",
+    "Jobs normally refresh daily. Confirm deadlines with the employer."
+  ],
+  "Restaurants of the Week": [
+    "Pick a restaurant together or find a recipe for a night in.",
+    "Compare distance, hours, and visit notes. Set a date and time for dinner, browse omakase, or save a place to try.",
+    "Weekly picks and monthly Michelin features rotate separately. Check the restaurant for current hours and reservations."
+  ],
+  "The Human Element": [
+    "Make room for relationships, communication, and everyday life alongside engineering.",
+    "Read a story, use the check-in, or visit the puppies. Expand the scene to choose activities or put them down for a nap.",
+    "Readings follow the news editions. The scene and clocks respond to time and weather."
+  ],
+  "Speedcubing": [
+    "Connect competition results with hands-on algorithm practice.",
+    "Pick an algorithm and step through the simulator to track what moves and what stays in place.",
+    "Practice runs on demand. Competition news follows the paper’s editions."
+  ],
+  "Digital Signal Processing": [
+    "Connect signals, filters, and frequency analysis to research and hardware.",
+    "Choose a topic lane, open a research brief, and follow the source for the method and results.",
+    "Research updates with the morning and evening collections when new work is available."
+  ],
+  "Electrical Engineering": [
+    "Explore circuits, embedded systems, hardware testing, and design decisions.",
+    "Filter technical stories by topic. Open the source for specifications or visit Learning for engineering pathways.",
+    "Stories follow the paper’s editions. Publishers maintain the linked technical references."
+  ],
+  "Quantitative Finance": [
+    "Practice probability and explore how computing hardware affects trading systems.",
+    "Try a Jane Street puzzle, browse previous months, or expand the labs for a guided exercise.",
+    "Puzzles follow Jane Street’s schedule. Research updates with the newspaper."
+  ],
+  "AI & Emerging Technology": [
+    "Track what new models can do and where results still need scrutiny.",
+    "Compare research and release notes with the dated industry snapshot. Check how each benchmark was measured.",
+    "Reporting follows the news editions. The snapshot reflects its displayed date."
+  ],
+  "Chess": [
+    "Find tournaments and study positions from your own games.",
+    "Check the calendar or open Chess Lab. Enter a position or game, try a move, then compare it with the analysis.",
+    "Analysis runs on demand. Verify tournament dates with the organizer."
+  ],
+  "Daily Games": [
+    "Take a short puzzle break or work out an idea by hand.",
+    "Choose a game, open Whiteboard to sketch, or practice on the keyboard. Piano also has its own tab.",
+    "Each puzzle follows its publisher’s reset schedule."
+  ],
+  "Piano": [
+    "Work out a melody, practice chords, or revisit a saved song.",
+    "Play the keyboard, choose a register, or try a chord progression. Use the practice tools to work on listening and reading notes.",
+    "Keys respond as you play. Saved links and practice progress update when you save."
+  ],
+  "Pets": [
+    "Keep Howie’s emergency information and care history close at hand.",
+    "Use the clinic call and directions links, check reminders, or search for a vaccine or medication. Expand a section to see the original entries.",
+    "This read-only view follows Ti’s last refresh from the master sheet. Reopen Pets to check the latest shared copy."
+  ],
+  "Competition Climbing": [
+    "Find competitions and follow climbing culture and outdoor ascents.",
+    "Browse upcoming events and filter the stories. Check registration with the organizer or open Streaming for broadcasts.",
+    "News follows the editions. Event dates and registration can change independently."
+  ],
+  "Gaming": [
+    "Follow game releases, updates, and competitive play.",
+    "Filter the headlines by game and open official announcements for patch details. Daily Games has the playable puzzles.",
+    "The feed refreshes with the paper. Studios publish patches on their own schedules."
+  ],
+  "Current Events": [
+    "Catch up on U.S. policy, the Middle East, and international affairs.",
+    "Read the context for each story, then follow its source to see the full reporting.",
+    "The collection runs morning and evening. Check the displayed date for the latest edition."
+  ],
+  "Flight Tracker": [
+    "Compare travel plans, check a connection, or quickly find a travel document.",
+    "Select a trip and leg. Check the status timestamp or copy departure, return, or both. In Travel information, search by name, passport, or KTN.",
+    "Visible flight cards check every two minutes from 36 hours before departure until 12 hours after arrival. Confirm changes with the airline. Refresh the document after edits."
+  ],
+  "Whiteboard": [
+    "Sketch a circuit, a puzzle solution, or a note.",
+    "Save to gallery keeps a private sketch. Post to gallery shares a copy with signed-in gallery readers. Keep personal details out of posted drawings.",
+    "Drawing is immediate. Account saves and posts need a connection."
+  ],
+  "Technical Overview": [
+    "See how the newspaper collects stories, publishes editions, and protects personal records.",
+    "Follow the architecture diagram or open Tech Stack to see how sign-in, storage, and publishing fit together.",
+    "The guide changes with the software. Workflow history shows individual publication results."
+  ],
+  "Saved": [
+    "Keep articles, job applications, notes, and plans in one place.",
+    "Sign in to My Desk to find saved items, update a task, or connect Calendar and Tasks. Shared dining has its own list.",
+    "Account changes sync after saving. Google data depends on the connected account and its permissions."
+  ],
+  "Personal workspace": [
+    "Keep personal plans and saved work organized in My Desk.",
+    "Open saved links, review job applications, or connect Calendar and Tasks. Use the desk controls to arrange your sections.",
+    "Account saves sync when confirmed. Connected services refresh separately."
+  ]
 };
