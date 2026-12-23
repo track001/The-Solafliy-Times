@@ -652,6 +652,8 @@ def check_private_travel(browser, url, width):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         navigate(page, "Flight Tracker")
+        expect(page.get_by_role("searchbox", name="Search", exact=True)).to_be_visible()
+        page.locator(".journey").get_by_role("button", name="Tools", exact=True).click()
         expect(page.locator(".ft-journey-route time")).to_have_count(10)
         expect(page.locator(".ft-booking-details")).not_to_have_attribute("open", "")
         expect(page.locator(".ft-booking-details p")).not_to_be_visible()
