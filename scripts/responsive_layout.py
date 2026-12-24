@@ -625,6 +625,7 @@ def check_private_travel(browser, url, width):
     rows = {key: json.dumps(desk)}
     pet = {"id":"fixture","synced":"2026-12-01","rows":[["Basic information"],["Microchip","SAMPLE" * 15],["Weight"],["2026-12-01","9 lb"]]}
 
+    shared_record = None
     posts = []
     context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
     context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:" + site) + "," + json.dumps(json.dumps(session)) + ")")
@@ -641,6 +642,8 @@ def check_private_travel(browser, url, width):
             route.fulfill(json=True, headers=headers)
         elif "/rest/v1/rpc/paper_pet_record" in request.url:
             route.fulfill(json=pet, headers=headers)
+        elif "/rest/v1/rpc/paper_travel_record" in request.url:
+            route.fulfill(body=json.dumps(shared_record),content_type="application/json",headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
         elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
@@ -719,6 +722,7 @@ def check_private_travel(browser, url, width):
         expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
         query.fill("global entry")
         expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+        shared_record = {"synced":"2026-12-23","sections":[{"title":"TSA PreCheck","fields":[["Known Traveler Number (KTN)","FICTIONAL-KTN"]]},{"title":"Cameron · Passport","fields":[["Passport number","FICTIONAL-PASS"]]}]}
         navigate(page, "Pets")
         record = page.locator(".pet-record")
         expect(record).to_be_visible()
@@ -726,6 +730,18 @@ def check_private_travel(browser, url, width):
         expect(record.locator(".pet-row").first).to_be_visible()
         check_width(page, f"{width}px pet results")
         expect(record.locator("button .google-action-mark")).to_have_count(0)
+        navigate(page, "Flight Tracker")
+        page.get_by_role("navigation", name="Flight Tracker sections").get_by_role("button", name="Travel information").click()
+        shared = page.locator(".household-travel")
+        expect(shared).to_be_visible()
+        expect(shared.get_by_text("FICTIONAL-KTN",exact=True)).not_to_be_visible()
+        shared.get_by_role("button",name="KTN",exact=True).click()
+        expect(shared.get_by_text("FICTIONAL-KTN",exact=True)).to_be_visible()
+        shared.get_by_role("searchbox",name="Search travel records").fill("Cameron passport")
+        expect(shared.get_by_text("FICTIONAL-PASS",exact=True)).to_be_visible()
+        check_width(page,f"{width}px shared travel record")
+        shared.get_by_role("button",name="Hide records").click()
+        expect(shared).to_have_count(0)
     finally:
         context.close()
 
