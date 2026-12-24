@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-23T21:11:07.810737+00:00",
+  "updated": "2026-12-24T00:31:59.425318+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -14,21 +14,13 @@
     },
     {
       "region": "United States",
-      "kind": "policy",
-      "title": "What we know about the deal to sell a historic property near the White House to Trump's foundation",
-      "summary": "The Trump administration's sale of Red Cross headquarters to his library foundation has raised concerns.",
+      "kind": "diplomacy",
+      "title": "US-China trade truce extended by six months",
+      "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
       "source": "BBC",
-      "published": "2026-12-23T18:47:59+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/c50mm0gknjn0o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump announces sale of Red Cross HQ in Washington to his presidential library foundation",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdkd5cU5felJqejViclphWlRCd3RjM3p4VG11TXZ6X2lMNU01bktQeWFKZ0paSDYwZHJGaWZvdnpJMG5hYWUxblpJQ19pekU5bTlPUHRUVkV0MHg1RjcwRTMybnZDRWJZMkhrbmdlN0plQ1NKRnJCSkNUdmhlWERXalZZMEx2WmZEWW1vM2p1bEIwdkgtMnJQelZ2dlJlek9vN2JZRy14bmx1aGQtTXZwWXUySHgxVUZaOFc4?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-23T07:59:34+00:00"
-        }
-      ]
+      "published": "2026-12-23T23:38:51+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
       "region": "Europe",
@@ -41,5 +33,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-23T21:11:07.810737+00:00"
+  "attemptedAt": "2026-12-24T00:31:59.425318+00:00"
 }

@@ -11,7 +11,38 @@
         "url": "https://www.climbing.com/community/ryan-sewell-new-movement-ceo-takes-power-amid-labor-strike/"
       }
     ],
+    "https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html": [
+      {
+        "author": "Elisabetta Basilico, PhD, CFA",
+        "published": "2026-12-16T16:00:00+00:00",
+        "source": "Alpha Architect",
+        "subject": "Tail risk",
+        "subtitle": "",
+        "title": "Investors Hate Tail Risk Beta…Thanks Captain Obvious",
+        "url": "https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/"
+      }
+    ],
+    "https://en.chessbase.com/post/istanbul-prepares-for-a-spectacular-end-to-the-chess-year": [
+      {
+        "author": "",
+        "published": "2026-12-23T12:30:06+00:00",
+        "source": "Chess.com Articles",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
+        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+      }
+    ],
     "https://en.chessbase.com/post/nikita-vitiugov-interview-post-wch-2026": [
+      {
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
+      },
       {
         "author": "Lichess",
         "published": "2026-12-10T21:05:08.141000+00:00",
@@ -20,49 +51,29 @@
         "subtitle": "",
         "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
         "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
-      },
-      {
-        "author": "Daaim Shabazz",
-        "published": "2026-11-25T15:40:25+00:00",
-        "source": "The Chess Drum",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "2026 World Chess Championship (Gukesh vs. Sindarov)",
-        "url": "https://thechessdrum.net/blog/2026/11/25/2026-world-chess-championship-gukesh-vs-sindarov/"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-carlsen-abdusattorov": [
       {
         "author": "",
-        "published": "2026-12-04T14:16:05+00:00",
+        "published": "2026-12-23T12:30:06+00:00",
         "source": "Chess.com Articles",
         "subject": "Carlsen",
         "subtitle": "",
-        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
-        "url": "https://www.chess.com/article/view/chess-rating-is-important"
+        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
+        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-qf-underdogs": [
       {
-        "author": "Lichess",
-        "published": "2026-12-10T21:05:08.141000+00:00",
-        "source": "Lichess Blog",
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
         "subject": "Sindarov",
         "subtitle": "",
-        "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
-        "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
       },
-      {
-        "author": "Daaim Shabazz",
-        "published": "2026-11-25T15:40:25+00:00",
-        "source": "The Chess Drum",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "2026 World Chess Championship (Gukesh vs. Sindarov)",
-        "url": "https://thechessdrum.net/blog/2026/11/25/2026-world-chess-championship-gukesh-vs-sindarov/"
-      }
-    ],
-    "https://en.chessbase.com/post/speed-chess-ch-2026-round-of-16": [
       {
         "author": "NM Chess-Network",
         "published": "2026-11-25T02:27:52.338000+00:00",
@@ -71,6 +82,17 @@
         "subtitle": "",
         "title": "Game 1: Sindarov vs Gukesh | World Chess Championship 2026",
         "url": "https://lichess.org/@/Chess-Network/blog/game-1-sindarov-vs-gukesh-world-chess-championship-2026/KQESGfQk"
+      }
+    ],
+    "https://en.chessbase.com/post/speed-chess-ch-2026-round-of-16": [
+      {
+        "author": "",
+        "published": "2026-12-04T14:16:05+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Carlsen",
+        "subtitle": "",
+        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
+        "url": "https://www.chess.com/article/view/chess-rating-is-important"
       },
       {
         "author": "Daaim Shabazz",
@@ -85,12 +107,12 @@
     "https://en.chessbase.com/post/speed-chess-championship-live-carlsen-vs-abdusattorov": [
       {
         "author": "",
-        "published": "2026-12-04T14:16:05+00:00",
+        "published": "2026-12-23T12:30:06+00:00",
         "source": "Chess.com Articles",
         "subject": "Carlsen",
         "subtitle": "",
-        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
-        "url": "https://www.chess.com/article/view/chess-rating-is-important"
+        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
+        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-movahed-challenges-carlsen": [
@@ -106,6 +128,26 @@
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-sindarov-vs-firouzja": [
       {
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
+      },
+      {
+        "author": "Lichess",
+        "published": "2026-12-10T21:05:08.141000+00:00",
+        "source": "Lichess Blog",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
+        "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
+      }
+    ],
+    "https://en.chessbase.com/post/tata-steel-chess-2027-lineup": [
+      {
         "author": "NM Chess-Network",
         "published": "2026-11-25T02:27:52.338000+00:00",
         "source": "Chess-Network on Lichess",
@@ -115,33 +157,13 @@
         "url": "https://lichess.org/@/Chess-Network/blog/game-1-sindarov-vs-gukesh-world-chess-championship-2026/KQESGfQk"
       },
       {
-        "author": "Daaim Shabazz",
-        "published": "2026-11-25T15:40:25+00:00",
-        "source": "The Chess Drum",
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
         "subject": "Sindarov",
         "subtitle": "",
-        "title": "2026 World Chess Championship (Gukesh vs. Sindarov)",
-        "url": "https://thechessdrum.net/blog/2026/11/25/2026-world-chess-championship-gukesh-vs-sindarov/"
-      }
-    ],
-    "https://en.chessbase.com/post/tata-steel-chess-2027-lineup": [
-      {
-        "author": "Lichess",
-        "published": "2026-12-10T21:05:08.141000+00:00",
-        "source": "Lichess Blog",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
-        "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
-      },
-      {
-        "author": "Daaim Shabazz",
-        "published": "2026-11-25T15:40:25+00:00",
-        "source": "The Chess Drum",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "2026 World Chess Championship (Gukesh vs. Sindarov)",
-        "url": "https://thechessdrum.net/blog/2026/11/25/2026-world-chess-championship-gukesh-vs-sindarov/"
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
       }
     ],
     "https://gripped.com/news/connor-herson-climbs-new-5-14c-trad-route-sang-froid/": [
@@ -199,26 +221,15 @@
         "url": "https://explorersweb.com/two-tough-mixed-climbs-in-the-alps/"
       }
     ],
-    "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf": [
-      {
-        "author": "",
-        "published": "2026-12-12T08:00:00+00:00",
-        "source": "All About Circuits",
-        "subject": "Signal quantization",
-        "subtitle": "Digitally linearizable companding approximates the μ-law curve with eight linear segments, letting simple digital logic convert 14-bit linear PCM into compact 8-bit codes.",
-        "title": "Understanding the Digital Implementation of Companding Laws for PCM Systems",
-        "url": "https://www.allaboutcircuits.com/technical-articles/understanding-the-digital-implementation-of-companding-laws-for-pcm-systems/"
-      }
-    ],
     "https://www.chess.com/news/view/2026-speed-chess-championship-qf-nakamura-nihal-firouzja-sindarov": [
       {
-        "author": "NM Chess-Network",
-        "published": "2026-11-25T02:27:52.338000+00:00",
-        "source": "Chess-Network on Lichess",
+        "author": "Lichess",
+        "published": "2026-12-10T21:05:08.141000+00:00",
+        "source": "Lichess Blog",
         "subject": "Sindarov",
         "subtitle": "",
-        "title": "Game 1: Sindarov vs Gukesh | World Chess Championship 2026",
-        "url": "https://lichess.org/@/Chess-Network/blog/game-1-sindarov-vs-gukesh-world-chess-championship-2026/KQESGfQk"
+        "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
+        "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
       },
       {
         "author": "Daaim Shabazz",
