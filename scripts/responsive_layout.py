@@ -746,7 +746,7 @@ def check_private_travel(browser, url, width):
         context.close()
 
 
-def check_auth_navigation(browser, url):
+def check_auth_navigation(browser, url, width=390):
     # Browser-level PKCE redirect: synthetic identity, no real provider interaction.
     import base64
     import hashlib
@@ -757,7 +757,7 @@ def check_auth_navigation(browser, url):
     claims = base64.urlsafe_b64encode(json.dumps({"exp": int(time.time()) + 3600}).encode()).decode()
     auth_token = "fixture." + claims + ".fixture"
     flow = {}
-    context = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce", device_scale_factor=1)
+    context = browser.new_context(viewport={"width": width, "height": 844}, reduced_motion="reduce", device_scale_factor=1, is_mobile=width<600, has_touch=width<600)
     headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
                "Access-Control-Allow-Headers": "authorization, apikey, content-type, prefer"}
     def mock(route):
@@ -771,6 +771,7 @@ def check_auth_navigation(browser, url):
             params = parse_qs(urlparse(request.url).query)
             flow["challenge"] = params["code_challenge"][0]
             assert params["code_challenge_method"] == ["s256"]
+            assert params["prompt"] == ["select_account"]
             assert "scopes" not in params
             redirect = params["redirect_to"][0]
             assert redirect == url
@@ -804,7 +805,10 @@ def check_auth_navigation(browser, url):
         login = page.locator(".ft-private").get_by_role("button", name="Continue with Google")
         expect(login.locator("svg.google-action-mark")).to_be_visible()
         assert login.evaluate("b=>b.scrollWidth<=b.clientWidth+1 && b.getBoundingClientRect().height>=44")
-        login.click()
+        if width<600:
+            login.tap()
+        else:
+            login.click()
         expect(page.locator(".masthead-account").filter(has_text="auth-fixture@example.test").first).to_contain_text("auth-fixture@example.test", timeout=10000)
         assert flow.get("exchanged"), "PKCE code exchange did not occur"
         assert "code=" not in page.url, "authorization code not removed from the address bar"
@@ -818,7 +822,7 @@ def check_auth_navigation(browser, url):
             expect(tour).to_contain_text("2 of 7")
             tour.get_by_role("button",name="Skip tour").click()
             expect(tour).to_have_count(0)
-        check_width(page, "390px after simulated secure sign-in")
+        check_width(page, f"{width}px after simulated secure sign-in")
         if not TI:
             navigate(page,"Overview")
             check_feature_discovery(page,390,member=True)
@@ -1628,7 +1632,9 @@ def main():
                         print(f"FAIL {failures[-1]}", flush=True)
                 try:
                     check_auth_navigation(browser, url)
-                    print("PASS mobile PKCE authorization-code redirect", flush=True)
+                    print("PASS mobile touch PKCE authorization-code redirect", flush=True)
+                    check_auth_navigation(browser, url, 1440)
+                    print("PASS desktop PKCE authorization-code redirect", flush=True)
                 except Exception as exc:
                     failures.append(f"PKCE browser flow: {exc}")
                     print(f"FAIL {failures[-1]}", flush=True)
