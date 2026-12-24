@@ -129,3 +129,20 @@
 .timmy-blanket{width:115%;left:1%;bottom:0;filter:drop-shadow(0 2px 1px #22352b70);z-index:3}.timmy-quilt-hem{stroke:#687e6e;opacity:.65}
 
 .timmy-blanket{position:absolute;width:75%;height:92%;left:39%;bottom:-13%;z-index:5;overflow:visible;pointer-events:none}.timmy-quilt-silhouette{opacity:1}.timmy-bed{z-index:0}.timmy-stage[data-action=sleep] .timmy-facing{z-index:1}.timmy-stage[data-action=sleep] .timmy-blanket{filter:drop-shadow(0 3px 2px #18262388)}.timmy-stage[data-action=wake] .timmy-blanket{animation:timmy-quilt-fade 1.5s linear both}
+
+/* Grumpy only after a sustained grab. Keep the cube palette and silhouette. */
+.timmy-angry-expression,.timmy-anger-flush,.timmy-angry-sweat{opacity:0;pointer-events:none}
+.timmy-anger-flush,.timmy-angry-expression{transition:opacity 160ms ease-out}
+.timmy-roamer[data-action="drag-angry"] .timmy-facing{cursor:grabbing}
+.timmy-roamer[data-action="drag-angry"] .timmy-eyes{animation:none;transform:none}
+.timmy-roamer[data-action="drag-angry"] .timmy-pupils{transform:none}
+.timmy-roamer[data-action="drag-angry"] .timmy-mouth{opacity:0}
+.timmy-roamer[data-action="drag-angry"] .timmy-angry-expression{opacity:1}
+.timmy-roamer[data-action="drag-angry"] .timmy-anger-flush{opacity:.36;filter:drop-shadow(0 0 4px #e65b4870)}
+.timmy-roamer[data-action="drag-angry"] .timmy-puppet{animation:timmy-indignant-shake .28s ease-in-out infinite}
+.timmy-roamer[data-action="drag-angry"] .timmy-angry-sweat{animation:timmy-indignant-sweat .95s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.timmy-roamer[data-action="drag-angry"] .timmy-speech{color:#8a2d23;border-color:#c87360;background:#fff1df;font-weight:800}
+.timmy-roamer[data-action="drag-angry"] .timmy-speech::after{border-color:#c87360;background:#fff1df}
+@keyframes timmy-indignant-shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-1.6px) rotate(-2deg)}75%{transform:translateX(1.6px) rotate(2deg)}}
+@keyframes timmy-indignant-sweat{0%{opacity:0;transform:translateY(-3px)}25%,58%{opacity:.92}100%{opacity:0;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.timmy-roamer[data-action="drag-angry"] .timmy-puppet,.timmy-roamer[data-action="drag-angry"] .timmy-angry-sweat{animation:none!important}.timmy-roamer[data-action="drag-angry"] .timmy-angry-sweat{opacity:.9}}
