@@ -416,6 +416,9 @@ def check_hidden_features(page, width):
     assert singer.evaluate("el => el.parentElement === document.body"), "Singer must be outside the scrolling app"
     shift = singer.evaluate("""async el => {const before=el.getBoundingClientRect();const y=scrollY;window.scrollTo(0,y>100?0:Math.min(650,document.documentElement.scrollHeight-innerHeight));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const after=el.getBoundingClientRect();return Math.hypot(before.left-after.left,before.top-after.top)}""")
     assert shift < 5, "Red firefly moved with document scrolling"
+    # A settled scroll must not relocate the singer when controls pass underneath.
+    jump = singer.evaluate("""async el => {let previous=null,max=0,active=true;const track=()=>{const r=el.getBoundingClientRect(),p=[r.x,r.y];if(previous)max=Math.max(max,Math.hypot(p[0]-previous[0],p[1]-previous[1]));previous=p;if(active)requestAnimationFrame(track)};track();for(const y of [500,1000,200,0]){scrollTo(0,y);await new Promise(r=>setTimeout(r,320));}active=false;return max}""")
+    assert jump < 10, f"Red firefly jumped after scroll settled: {jump}"
     page.wait_for_timeout(230)
     expect(singer).to_be_visible()
     assert singer.evaluate("el => {const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}"), "Firefly target outside viewport"
