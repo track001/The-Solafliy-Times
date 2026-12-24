@@ -11,6 +11,38 @@ const paths={
 };
 function TopicIcon({icon}){return <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[icon]||paths.feed}/></svg>}
 
+// Modal disclosure: preserve the reading position and prevent a swipe from
+// behaving like a tab selection. The top-layer dialog also makes the page inert.
+function useNavigationDrawer(open,setOpen,trigger){
+ const dialog=useRef(null),unlock=useRef(()=>{}),gesture=useRef(null);
+ React.useLayoutEffect(()=>{
+  if(!open)return;
+  const el=dialog.current;if(!el)return;
+  const root=document.documentElement,body=document.body,x=window.scrollX,y=window.scrollY;
+  const oldRoot=root.style.overflow,oldBody={};
+  const gutter=Math.max(0,window.innerWidth-root.clientWidth);
+  const padding=parseFloat(getComputedStyle(body).paddingRight)||0;
+  const styles={position:'fixed',top:`-${y}px`,left:`-${x}px`,right:'0',width:'100%',boxSizing:'border-box',overflow:'hidden',paddingRight:`${padding+gutter}px`};
+  for(const name of Object.keys(styles))oldBody[name]=body.style[name];
+  root.style.overflow='hidden';Object.assign(body.style,styles);
+  gesture.current=null;
+  el.showModal();
+  unlock.current=()=>{
+   if(el.open)el.close();
+   Object.assign(body.style,oldBody);root.style.overflow=oldRoot;
+   window.scrollTo({top:y,left:x,behavior:'instant'});
+   unlock.current=()=>{};
+  };
+  return ()=>unlock.current();
+ },[open]);
+ const close=()=>{unlock.current();setOpen(false);trigger.current?.focus({preventScroll:true})};
+ const onPointerDownCapture=e=>{gesture.current={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false}};
+ const onPointerMoveCapture=e=>{const g=gesture.current;if(g?.id===e.pointerId&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>10)g.moved=true};
+ const onPointerCancelCapture=e=>{if(gesture.current?.id===e.pointerId)gesture.current.moved=true};
+ const onClickCapture=e=>{if(e.detail!==0&&gesture.current?.moved){e.preventDefault();e.stopPropagation()}};
+ return {dialog,close,gestureProps:{onPointerDownCapture,onPointerMoveCapture,onPointerCancelCapture,onClickCapture}};
+}
+
 export default function CompactNavigation({active,navigate,petAccess=false}){
  const [defaults,setPrimary]=useState(()=>primaryTopics(window.innerWidth)),[pinned,setPinned]=useState(false);
  const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const key='solafliy:navigation-presets-v1';const fixed='Overview';const available=Object.keys(TOPICS).filter(x=>x!==fixed&&(x!=='Pets'||petAccess)&&(x!=='Toolbelt'||(getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly)));const read=()=>{try{return JSON.parse(accountStorage.getItem(key)||'{}')}catch{return {}}};const prefs=read();const presets=Array.isArray(prefs.presets)?prefs.presets:[];const chosen=presets.find(x=>x.name===prefs.active);const desktop=primaryTopics(1600);const normalize=routes=>[...new Set([...(Array.isArray(routes)?routes:[]),...desktop,...available].filter(x=>available.includes(x)))].slice(0,6);const origin=chosen?[fixed,...normalize(chosen.routes)].slice(0,Math.min(7,defaults.length)):defaults.slice(0,7);const member=!!auth.user&&!auth.diningOnly;
@@ -21,19 +53,18 @@ export default function CompactNavigation({active,navigate,petAccess=false}){
   primary.splice(primary.includes('Career Opportunities')?primary.indexOf('Career Opportunities')+1:1,0,'ENGR 3040');
  }
  const [,setRevision]=useState(0);useEffect(()=>{const refresh=()=>setRevision(v=>v+1);window.addEventListener('navigation-prefs-changed',refresh);return()=>window.removeEventListener('navigation-prefs-changed',refresh)},[]);
- const menu=useRef(null),trigger=useRef(null);const open=pinned,hidden=!!TOPICS[active]&&!primary.includes(active);
- const close=()=>setPinned(false);
+ const trigger=useRef(null);const open=pinned,hidden=!!TOPICS[active]&&!primary.includes(active);
+ const {dialog,close,gestureProps}=useNavigationDrawer(open,setPinned,trigger);
  useEffect(()=>{const update=()=>setPrimary(primaryTopics(window.innerWidth));window.addEventListener('resize',update);return()=>window.removeEventListener('resize',update)},[]);
- useEffect(()=>{const outside=e=>{if(!menu.current?.contains(e.target))close()};const esc=e=>{if(e.key==='Escape'){const inside=menu.current?.contains(document.activeElement);close();if(inside)trigger.current?.focus()}};document.addEventListener('pointerdown',outside);document.addEventListener('keydown',esc);return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',esc)}},[]);
- const choose=route=>{const fromMenu=menu.current?.contains(document.activeElement);navigate(route);close();if(fromMenu)requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}))};
+ const choose=route=>{if(open)close();navigate(route)};
  const topicButton=(route,compact=false)=>{const t=TOPICS[route];return <button key={route} type="button" className={active===route?'active':''} style={{'--tab-accent':t.color}} aria-current={active===route?'page':undefined} aria-pressed={active===route} title={t.label} onClick={()=>choose(route)}><TopicIcon icon={t.icon}/><span>{compact?t.short||t.label:t.label}</span></button>};
  return <>{member&&<TermPrompt key={auth.user.id} mode={mode}/>}<nav className="cam-topic-nav"  aria-label="Newspaper sections">
   <div className="cam-nav-primary">{primary.filter(r=>r===fixed||available.includes(r)).map(route=>topicButton(route,true))}</div>
-  <div className="cam-nav-more" ref={menu} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))close()}}>
+  <div className="cam-nav-more">
    <button ref={trigger} type="button" className={'cam-nav-trigger'+(hidden?' active':'')} style={{'--tab-accent':hidden?TOPICS[active].color:'#e8bc69'}} aria-expanded={open} aria-current={hidden&&!open?'page':undefined} aria-controls={open?"cam-topic-menu":undefined} aria-label={hidden?TOPICS[active].label+', more topics':'More topics'} title={hidden?TOPICS[active].label:'More topics'} onClick={()=>{if(pinned)close();else setPinned(true)}}>
     <span>{hidden?(active==='Flight Tracker'?'Flights':TOPICS[active].short||TOPICS[active].label):'More'}</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
    </button>
-   {open&&<div className="cam-nav-popover" id="cam-topic-menu">{groupedRemaining(primary).map(([label,routes])=><div key={label}><h3>{label}</h3><div className="cam-nav-group">{routes.filter(r=>available.includes(r)&&(r!=='ENGR 3040'||(member&&mode!=='archive'))).map(route=>topicButton(route))}</div></div>)}</div>}
+   {open&&<dialog ref={dialog} className="cam-nav-popover nav-drawer" id="cam-topic-menu" aria-labelledby="cam-topic-menu-title" onCancel={e=>{e.preventDefault();close()}} {...gestureProps}><header className="nav-drawer-header"><h2 id="cam-topic-menu-title">Newspaper sections</h2><button type="button" autoFocus className="nav-drawer-close" onClick={close}>Close navigation</button></header><div className="nav-drawer-scroll" tabIndex={0} aria-label="Scrollable sections">{groupedRemaining(primary).map(([label,routes])=><div key={label}><h3>{label}</h3><div className="cam-nav-group">{routes.filter(r=>available.includes(r)&&(r!=='ENGR 3040'||(member&&mode!=='archive'))).map(route=>topicButton(route))}</div></div>)}</div></dialog>}
   </div>
  </nav></>
 }
