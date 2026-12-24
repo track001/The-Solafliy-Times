@@ -51,10 +51,9 @@ function ActiveFireflyField(){
     const canvas=ref.current,ctx=canvas?.getContext('2d');
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     const viewport=window.visualViewport;
-    let width=viewport?.width||window.innerWidth,height=viewport?.height||window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0,scrollTimeout=0;
+    let width=viewport?.width||window.innerWidth,height=viewport?.height||window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
     const offset=()=>({x:viewport?.offsetLeft||0,y:viewport?.offsetTop||0});
     const red=singerPos.current||{x:width*.82,y:height*.37,phase:Math.random()*6.28};singerPos.current=red;
-    let scrolling=false;
     const clamp=(v,max)=>Math.max(30,Math.min(max-30,v));
     // The red singer follows only its own motion in visual-viewport coordinates.
     // Moving page controls must never redirect it or cause a post-scroll jump.
@@ -63,7 +62,8 @@ function ActiveFireflyField(){
       if(!el||el.matches(':active')||document.body.classList.contains('arcade-open'))return;
       red.x=clamp(red.x,width);red.y=clamp(red.y,height);
       el.hidden=false;el.style.display='grid';
-      el.style.pointerEvents=scrolling&&!el.matches(':focus-visible')?'none':'auto';
+      // Native touch-action cancels a tap when it becomes a scroll. Keep the hit target live after modal dismissal.
+      el.style.pointerEvents='auto';
       const o=offset();el.style.transform='translate3d('+(red.x+o.x-24).toFixed(2)+'px,'+(red.y+o.y-24).toFixed(2)+'px,0)';
     }
     function moveSinger(dt){
@@ -100,12 +100,12 @@ function ActiveFireflyField(){
     }
     let relocation=0;const observer=new MutationObserver(()=>{if(!relocation)relocation=requestAnimationFrame(()=>{relocation=0;position();});});
     observer.observe(document.body,{childList:true,subtree:true});
-    function onScroll(){scrolling=true;clearTimeout(scrollTimeout);position();scrollTimeout=setTimeout(()=>{scrolling=false;position()},200)}
+    function onScroll(){position()}
     resize();refresh();
     window.addEventListener('resize',resize);viewport?.addEventListener('resize',resize);viewport?.addEventListener('scroll',onScroll);window.addEventListener('scroll',onScroll,{passive:true,capture:true});window.addEventListener('pointermove',proximity,{passive:true});
     document.addEventListener('visibilitychange',refresh);
     motion.addEventListener('change',refresh);
-    return()=>{observer.disconnect();cancelAnimationFrame(relocation);clearTimeout(scrollTimeout);cancelAnimationFrame(raf);window.removeEventListener('resize',resize);viewport?.removeEventListener('resize',resize);viewport?.removeEventListener('scroll',onScroll);window.removeEventListener('scroll',onScroll,true);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
+    return()=>{observer.disconnect();cancelAnimationFrame(relocation);cancelAnimationFrame(raf);window.removeEventListener('resize',resize);viewport?.removeEventListener('resize',resize);viewport?.removeEventListener('scroll',onScroll);window.removeEventListener('scroll',onScroll,true);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
   },[]);
   return <>{createPortal(<><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/><button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerDown={e=>{if(e.pointerType==='mouse'&&e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button></>,document.body)}</>;
 }
