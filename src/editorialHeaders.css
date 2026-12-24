@@ -68,3 +68,127 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
  .edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)>summary{padding:11px 10px}
  .edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)>:not(summary){margin-inline:10px}
 }
+
+/* Reading mode: a deliberate vertical rhythm for long-form articles.
+   Keep the existing newspaper palette, but remove busy artwork behind prose. */
+.edition-app .edition-news.compact-news {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  max-width: 920px;
+  margin-inline: auto;
+}
+.edition-app :is(.edition-news.compact-news,.priority-grid) > .edition-story,
+.edition-app .edition-story:has(.article-reading-context) {
+  align-items: stretch;
+  gap: 20px;
+  padding: 30px 32px;
+  background: color-mix(in srgb, var(--surface, #221e20) 94%, #14131a);
+  border-radius: 16px;
+  border-color: #bcb39b55;
+  min-width: 0;
+}
+.edition-app .edition-story > a:has(h3) {
+  width: 100%; padding-right: 38px; box-sizing: border-box;
+}
+.edition-app .edition-story > .save-star { top: 22px; right: 17px; }
+.edition-app .edition-story h3,
+.edition-app .edition-news.compact-news .edition-story h3,
+.edition-app .brief-row .brief-title {
+  font-size: clamp(21px, 2.5vw, 26px);
+  line-height: 1.37;
+  margin: 9px 0 0;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+.edition-app .edition-story .story-meta,
+.edition-app .edition-news.compact-news .story-meta,
+.edition-app .brief-row > div > small {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  color: #c5c1bc;
+  opacity: 1;
+}
+.edition-app .article-reading-context {
+  width: 100%; max-width: 72ch;
+  font-size: 17px; line-height: 1.82;
+  color: #f1eae2;
+  min-width: 0;
+}
+.edition-app .article-reading-context p,
+.edition-app .article-reading-context li,
+.edition-app .edition-story:has(.article-reading-context) p,
+.edition-app .edition-story:has(.article-reading-context) li {
+  font-size: inherit;
+  line-height: 1.82;
+  color: inherit;
+}
+.edition-app .article-reading-context .reading-excerpt {
+  margin: 0 0 25px; padding: 0 0 22px;
+  border-bottom: 1px solid #c8bca43b;
+}
+.edition-app .article-reading-context .reading-label {
+  display: block; font-size: 14px; margin-bottom: 9px;
+  line-height: 1.5; color: #d5c5f2;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+  :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure) {
+  box-sizing: border-box; width: 100%; max-width: 100%;
+  margin: 16px 0 !important; padding: 0;
+  border: 1px solid #bcb39b55; border-radius: 12px;
+  background: #ffffff07;
+  color: #f1eae2; font-size: 16px; line-height: 1.8;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+  :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)>summary {
+  display: list-item; padding: 16px 18px;
+  min-height: 54px; box-sizing: border-box; font-size: 16px;
+  font-weight: 700; line-height: 1.5; opacity: 1;
+  cursor: pointer; list-style-position: inside;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story) details.article-why {
+  border-color: #9bd6b85c; background: #9bd6b80b;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story) details.article-question {
+  border-color: #e6c88666; background: #e6c8860b;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+  :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)[open] {
+  padding-bottom: 18px; background: #ffffff0c;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+  :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)[open]>summary {
+  border-bottom: 1px solid #c8bca44d;
+  margin-bottom: 18px;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+  :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)>:not(summary) {
+  margin: 14px 18px; line-height: 1.8;
+  max-width: 69ch; overflow-wrap: anywhere;
+}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story) details.article-answer {
+  width: auto; margin: 20px 18px 4px !important;
+}
+.edition-app .article-reading-context details p > small:first-child {
+  font-size: 13px; color: #c5c1bc; font-weight: 600;
+}
+.edition-app .article-reading-context details li {margin: 10px 0}
+.edition-app .article-reading-context details ul {padding-left: 20px}
+.edition-app .article-reading-context details p + p {margin-top: 20px}
+.edition-app .brief-row {padding-block: 26px;gap: 16px}
+.edition-app .brief-row > div {min-width: 0}
+.edition-app .brief-row .brief-title {margin: 9px 0 12px}
+.edition-app .brief-row + .brief-row {border-top-color:#c8bca444}
+@media(max-width:719px) {
+  .edition-app .edition-news.compact-news {gap: 20px}
+  .edition-app :is(.edition-news.compact-news,.priority-grid) > .edition-story,
+  .edition-app .edition-story:has(.article-reading-context) {padding: 22px 16px;gap: 17px}
+  .edition-app .edition-story > a:has(h3) {padding-right: 32px}
+  .edition-app .edition-story > .save-star {top: 15px;right: 8px}
+  .edition-app .article-reading-context {font-size: 16px;line-height:1.78}
+  .edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+    :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)>summary {padding: 15px 12px}
+  .edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story)
+    :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)>:not(summary) {margin-inline: 12px}
+  .edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story) details.article-answer {margin-inline: 12px !important}
+}
