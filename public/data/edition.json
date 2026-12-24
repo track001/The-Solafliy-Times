@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-24T09:54:49.356468+00:00",
+  "updated": "2026-12-24T16:44:29.549370+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -205,6 +205,19 @@
         "lane": "",
         "description": "The Round of 16 stage of the Speed Chess Championship XI concluded with the last two matches on Thursday. GM Magnus Carlsen defeated GM Sina Movahed 14-7 in the first match of the day, while GM Nodirbek Abdusattorov dominated GM Vincent Keymer 16....",
         "summary": "The Round of 16 stage of the Speed Chess Championship XI concluded with the last two matches on Thursday. GM Magnus Carlsen defeated GM Sina…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "A Carol For Two Bishops",
+        "url": "https://en.chessbase.com/post/a-carol-for-two-bishops",
+        "source": "ChessBase",
+        "date": "Thu, 24 Dec 2026 12:00:00 GMT",
+        "lane": "",
+        "description": "Emanuel Lasker was born on Christmas Eve, 1868. Perhaps this explains his generosity towards Johann Hermann Bauer, whom he presented with two beautifully gift-wrapped bishops at the Amsterdam tournament of 1889. Our Radio ChessBase Christmas Special celebrates one of the most famous combinations in chess history with Christmas carols, rap and a touch of electro swing. And we take you behind the scenes of a rather unusual musical production.",
+        "summary": "Emanuel Lasker was born on Christmas Eve, 1868. Perhaps this explains his generosity towards Johann Hermann Bauer, whom he presented with two beautifully gift-wrapped bishops…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -994,6 +1007,24 @@
     ],
     "Electrical Engineering": [
       {
+        "title": "Synaptics Launches Ultra-Low-Power Dual-Frequency GNSS IC",
+        "url": "https://www.embedded.com/synaptics-launches-ultra-low-power-dual-frequency-gnss-ic/",
+        "source": "Embedded",
+        "date": "2026-12-24T13:00:00+00:00",
+        "lane": "",
+        "summary": "has introduced the SYN4780, a dual-frequency global navigation satellite system (GNSS) IC designed for wearables and other battery-powered devices.",
+        "category": "Electrical Engineering",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Hardware tradeoffs",
+          "evidence": "has introduced the SYN4780, a dual-frequency global navigation satellite system (GNSS) IC designed for wearables and other battery-powered devices.",
+          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
+          "question": "What measurement would distinguish a design limit from a layout problem?"
+        }
+      },
+      {
         "title": "EvoFFT: Evolutionary Multi-Objective Design Space Exploration of Mixed-Precision FFT Architectures for RISC-V Systems",
         "url": "https://arxiv.org/abs/2612.38323",
         "source": "arXiv · Preprint",
@@ -1076,21 +1107,6 @@
           "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
           "question": "How could inserting a pipeline stage improve setup timing?"
         }
-      },
-      {
-        "title": "Clock domains and safe crossings",
-        "url": "https://docs.amd.com/api/khub/documents/du8QRxSeuzL5M3yxyVRWNA/content",
-        "source": "AMD Vivado documentation",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Clock-domain crossing",
-          "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
-          "question": "Why is synchronizing every bit independently not enough for a data bus?"
-        }
       }
     ],
     "The Human Element": [
@@ -1168,6 +1184,19 @@
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
+        "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
+        "source": "Climbing Business Journal",
+        "date": "Sat, 19 Dec 2026 03:48:57 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Top CBJ Stories of 2026",
         "url": "https://climbingbusinessjournal.com/top-cbj-stories-of-2026/",
@@ -1254,19 +1283,6 @@
         "lane": "Culture & industry",
         "description": "<p>News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the culmination of over 15 years of passion, shaping, and a relentless obsession with design. A Demanding Label Evaluated by independent international routesetters on material quality, product diversity and technical sophistication; [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/artline-achieves-platinum-status/\">Artline Achieves Platinum Status</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
-        "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
-        "source": "Climbing Business Journal",
-        "date": "Sat, 19 Dec 2026 03:48:57 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
-        "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1827,6 +1843,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "Japanese robot solves Rubik's cube in .081 seconds - upi",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZDhVZWZxRXdqcnRKVVZqYUh3ejFKSDBkUTJLRHdscXFZN1d4cFJRRjcyUUpPeG80U0I1TmpSYXF0d1BXZXA2aVUzLXo4ZWhYMG5zaUVtTTNIdElia2ZKbkI1R0NKYUk2cTlyOU1GRV9aV2JvTFF1ZGFPTmZqREdZR0REUG1aNXJ1VXBzT04yWXVhVi1Tc29lMmFXa0dQOGZjcHBj0gGoAUFVX3lxTE1VTUZ2YWN1bjN1YUp2RTh0ZmEzbFA4anZIWjFDNE9tTTNDblczT0lXTHhuZTliczFTSzhPQTBreTVuNENwWUMyb0tvVnp4MnlrdlNyUmhvX2liaVNteGhzYVFlNlV3RXBwWXJkS3ZZWlhUNFZGSzUxZVoteGxoOXJJY0MxdWRha3g5dnlKcGpQT25tNmVKSV93T2pmTVVVMS1LdS12MjZxaw?oc=5",
+        "source": "upi",
+        "date": "2026-12-24T13:00:32+00:00",
+        "summary": "Japanese robot solves Rubik's cube in .081 seconds upi"
+      },
+      {
         "title": "Polish Child Sets New World Record Average for Solving 2×2 Rubik’s Cube in 0.83 Seconds - Yahoo Sports",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdHpZT2ExdTVnak5SaDFUakVXWFljZ0ZqYkhnWTRfMXFpeWYxMHQ3bS1RODVVM0F4VDJpU0tzQkxPbTFmVTRYRTlvc1MyS1NYSUZJbW43S0RLTkZVbXJabUtFTmRLbzhBQ3ZGWFVoTzNrUFFQLVJva19SUW1DX3hYT09UMUxKcm1LV3BsMzRueXk?oc=5",
         "source": "Yahoo Sports",
@@ -1834,18 +1857,11 @@
         "summary": "Polish Child Sets New World Record Average for Solving 2×2 Rubik’s Cube in 0.83 Seconds Yahoo Sports"
       },
       {
-        "title": "MCA Heartland Championship 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPWE9ZX1poVXNZLXVwWDNTQ1Zna2piOFoxYzZyaEg2bDBWWHJEYk9JbDZ6SmN4S2JKQTYxdktOaHoxMloxejZSUWFtekJDekVqdXQ5S2p5SWdoNWVsbDg0WEVmTHIzTDNwYTVNTFdxRXVUUVhZck9IWHpua2dDRW9RYVZheHhCMnc?oc=5",
+        "title": "Iowa Quiet Championship 2026 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPUHlSNDBsRWJaV0JCMlVjbDBGQUZCTG5ycVFhZy1NV1M2NWRPOHhpcTB4OU1iVklVUDVGeUI2Q3hFNnJsSzlfQnQtaHJYaHNsQmxaVUZzU08tOEZVMUNtMzdDcDFJM2JucTFXakJVV2RwWk9CbnAyRjF2ZmhRZVc5MXJhZ0hfMnVE?oc=5",
         "source": "World Cube Association",
-        "date": "2026-12-23T15:06:24+00:00",
-        "summary": "MCA Heartland Championship 2027 World Cube Association"
-      },
-      {
-        "title": "Indiana Championship 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNd2R1R1RIZTJieW9sOHBGeXM0MU5YVGJtUnA5c3VfT3ZmMGU5N3ZhcUtvLXN1Tzl6Mm10T1hFU2s5d2wtaEo2TF9EUWZUU3BKX0M2U29lampjdUV1VHhmdjJKcmZyZEtxME0wSVFpMFNoaTJKdjFVQzJwNWNvTzMwektyX3c?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-23T15:06:22+00:00",
-        "summary": "Indiana Championship 2027 World Cube Association"
+        "date": "2026-12-23T15:06:41+00:00",
+        "summary": "Iowa Quiet Championship 2026 World Cube Association"
       }
     ],
     "Gaming": [
@@ -2517,10 +2533,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-24T09:54:50.769085+00:00",
+    "updated": "2026-12-24T16:44:30.393246+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-24T09:54:21.464887+00:00",
+  "chessNewsUpdated": "2026-12-24T16:44:03.257504+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
