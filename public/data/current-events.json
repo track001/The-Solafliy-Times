@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-24T03:00:55.115729+00:00",
+  "updated": "2026-12-24T06:25:58.271219+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -18,17 +18,9 @@
       "title": "US-China trade truce extended by six months",
       "summary": "The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
       "source": "BBC",
-      "published": "2026-12-24T00:39:29+00:00",
+      "published": "2026-12-24T04:50:47+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump administration says the US and China agree to extend their trade truce for 6 months",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-23T23:34:00+00:00"
-        }
-      ]
+      "responses": []
     },
     {
       "region": "Europe",
@@ -41,5 +33,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-24T03:00:55.115729+00:00"
+  "attemptedAt": "2026-12-24T06:25:58.271219+00:00"
 }

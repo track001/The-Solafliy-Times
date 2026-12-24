@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-24T03:00:54.008994+00:00",
+  "updated": "2026-12-24T06:25:57.186845+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -883,39 +883,39 @@
     ],
     "Digital Signal Processing": [
       {
-        "title": "Scalable Multi-object Tracking with STARS: A Structured Trans-dimensional Rao-Blackwellised Gibbs Sampler",
-        "url": "https://arxiv.org/abs/2612.36289",
+        "title": "Time-to-Solution Analysis of QAOA-Based User Scheduling for Multi-Antenna Users in mmWave Hybrid Beamforming",
+        "url": "https://arxiv.org/abs/2612.38444",
         "source": "arXiv · Preprint",
-        "date": "2026-12-23T00:00:00-05:00",
+        "date": "2026-12-24T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "This paper proposes STARS, a structured trans-dimensional Rao-Blackwellised Gibbs sampler for joint multi-object detection and tracking in clutter under a non-homogeneous Poisson process…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Sampling and conversion",
-          "evidence": "This paper proposes STARS, a structured trans-dimensional Rao-Blackwellised Gibbs sampler for joint multi-object detection and tracking in clutter under a non-homogeneous Poisson process…",
-          "context": "Signals above half the sample rate can fold into the measured band. Conversion noise and analog filtering matter before the digital processing begins.",
-          "question": "What would an anti-alias filter need to reject?"
-        }
-      },
-      {
-        "title": "Frequency-Diversity Potential of Repeater-Assisted Wideband Channels: A Theoretical Analysis",
-        "url": "https://arxiv.org/abs/2612.36595",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-23T00:00:00-05:00",
-        "lane": "Research",
-        "category": "Digital Signal Processing",
-        "summary": "We characterize the resulting frequency-diversity potential at fixed total average received power.",
+        "summary": "We derive necessary conditions on gate errors and sample budgets and compare the resulting schedules with the exhaustive optimum for up to 32…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "evidence": "We characterize the resulting frequency-diversity potential at fixed total average received power.",
+          "evidence": "We derive necessary conditions on gate errors and sample budgets and compare the resulting schedules with the exhaustive optimum for up to 32…",
           "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
           "question": "What assumption about timing or phase is most important here?"
+        }
+      },
+      {
+        "title": "EvoFFT: Evolutionary Multi-Objective Design Space Exploration of Mixed-Precision FFT Architectures for RISC-V Systems",
+        "url": "https://arxiv.org/abs/2612.38323",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-24T00:00:00-05:00",
+        "lane": "Research",
+        "category": "Digital Signal Processing",
+        "summary": "As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Frequency analysis",
+          "evidence": "As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents…",
+          "context": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
+          "question": "How would doubling the observation window change the frequency bins?"
         }
       },
       {
@@ -981,75 +981,39 @@
     ],
     "Electrical Engineering": [
       {
-        "title": "Chip Design by Conversation: A 125 mm^2 NPU Array from RTL to Layout",
-        "url": "https://arxiv.org/abs/2612.36377",
+        "title": "EvoFFT: Evolutionary Multi-Objective Design Space Exploration of Mixed-Precision FFT Architectures for RISC-V Systems",
+        "url": "https://arxiv.org/abs/2612.38323",
         "source": "arXiv · Preprint",
-        "date": "2026-12-23T00:00:00-05:00",
+        "date": "2026-12-24T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "Two incremental rounds that buffered only the measured violators then reduced the count to 7 and to 0.",
+        "summary": "As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Embedded systems",
+          "evidence": "As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents…",
+          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
+          "question": "Which interrupt or interface could become the bottleneck?"
+        }
+      },
+      {
+        "title": "Faithful Single-Precision Floating-Point Tangent for FPGAs",
+        "url": "https://arxiv.org/abs/2612.39113",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-24T00:00:00-05:00",
+        "lane": "",
+        "category": "Electrical Engineering",
+        "summary": "The implementation inputs values in the interval $[-\\pi/2, \\pi/2]$, targets the IEEE-754 single-precision format and has an accuracy of 1$ulp$.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Digital design",
-          "evidence": "Two incremental rounds that buffered only the measured violators then reduced the count to 7 and to 0.",
+          "evidence": "The implementation inputs values in the interval $[-\\pi/2, \\pi/2]$, targets the IEEE-754 single-precision format and has an accuracy of 1$ulp$.",
           "context": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
           "question": "What would you verify after synthesis besides functional correctness?"
-        }
-      },
-      {
-        "title": "Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack",
-        "url": "https://arxiv.org/abs/2612.32492",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-22T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "We propose Verti-Channel (VC) HBM, which realizes each HBM4 channel as a vertical column with a local TSV array above its CU.",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Embedded systems",
-          "evidence": "We propose Verti-Channel (VC) HBM, which realizes each HBM4 channel as a vertical column with a local TSV array above its CU.",
-          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-          "question": "Which interrupt or interface could become the bottleneck?"
-        }
-      },
-      {
-        "title": "How Memory Protection Units Work and Where They Fall Short",
-        "url": "https://www.embedded.com/how-memory-protection-units-work-and-where-they-fall-short/",
-        "source": "Embedded",
-        "date": "2026-12-16T19:30:18+00:00",
-        "lane": "",
-        "summary": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
-        "category": "Electrical Engineering",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Hardware tradeoffs",
-          "evidence": "An MPU can prevent a low-value operation from corrupting a safety-critical task's memory, but struggles to restrict pre-trained AI workloadsrunning on hardware accelerators.",
-          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
-        }
-      },
-      {
-        "title": "Mikroe Adds Integrated Firmware Trace Tool to NECTO Studio",
-        "url": "https://www.embedded.com/mikroe-adds-integrated-firmware-trace-tool-to-necto-studio/",
-        "source": "Embedded",
-        "date": "2026-12-15T14:00:00+00:00",
-        "lane": "",
-        "summary": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
-        "category": "Electrical Engineering",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Embedded systems",
-          "evidence": "Mikroe has released NECTO Studio 7.5.3, introducing an integrated Trace Tool that brings firmware tracing and logic analysis into its multi-architecture development environment.",
-          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-          "question": "Which interrupt or interface could become the bottleneck?"
         }
       },
       {
@@ -1080,6 +1044,36 @@
           "concept": "Timing closure",
           "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
           "question": "How could inserting a pipeline stage improve setup timing?"
+        }
+      },
+      {
+        "title": "Clock domains and safe crossings",
+        "url": "https://docs.amd.com/api/khub/documents/du8QRxSeuzL5M3yxyVRWNA/content",
+        "source": "AMD Vivado documentation",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Clock-domain crossing",
+          "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
+          "question": "Why is synchronizing every bit independently not enough for a data bus?"
+        }
+      },
+      {
+        "title": "How shift registers move data",
+        "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/",
+        "source": "All About Circuits",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Sequential logic",
+          "takeaway": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
+          "question": "How many clock edges does an eight-stage serial register need to fill?"
         }
       }
     ],
@@ -2113,39 +2107,39 @@
     ],
     "AI & Emerging Technology": [
       {
-        "title": "CSForge: Towards Autonomous Construction of Verifiable Environments for Computer Science Research Agents",
-        "url": "https://arxiv.org/abs/2612.35575",
+        "title": "Emergence of a minimal world model in model-free agents -- shaped by the body it helps regulate",
+        "url": "https://arxiv.org/abs/2612.37772",
         "source": "arXiv · Preprint",
-        "date": "2026-12-23T00:00:00-05:00",
+        "date": "2026-12-24T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "Existing studies provide essential resources for evaluating research agents, but converting these resources into executable tasks remains challenging, as research objectives, experimental constraints,…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Inference efficiency",
-          "evidence": "Existing studies provide essential resources for evaluating research agents, but converting these resources into executable tasks remains challenging, as research objectives, experimental constraints,…",
-          "context": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
-          "question": "Would you compare time to first token or sustained throughput?"
-        }
-      },
-      {
-        "title": "Language-model agents trained on expert analyses reconstruct coherent X-ray diffraction data",
-        "url": "https://arxiv.org/abs/2612.35577",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-23T00:00:00-05:00",
-        "lane": "Breakthroughs",
-        "category": "AI & Emerging Technology",
-        "summary": "A fresh agent given only the skills repeated the analysis from scratch and, on the scans it solved, matched the expert's fine-tuned results…",
+        "summary": "Model-free reinforcement learning can thus give rise to a minimal world model that supports bodily regulation and is itself shaped by the needs…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Reliability and safety",
-          "evidence": "A fresh agent given only the skills repeated the analysis from scratch and, on the scans it solved, matched the expert's fine-tuned results…",
+          "evidence": "Model-free reinforcement learning can thus give rise to a minimal world model that supports bodily regulation and is itself shaped by the needs…",
           "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
           "question": "What failure case would you intentionally include in a test suite?"
+        }
+      },
+      {
+        "title": "SLICE: Portable Intermittent Neural Inference with Application-Controlled Persistence",
+        "url": "https://arxiv.org/abs/2612.37948",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-24T00:00:00-05:00",
+        "lane": "Breakthroughs",
+        "category": "AI & Emerging Technology",
+        "summary": "An efficient int8 engine with static model deployment and hardware-accelerated kernels executes a model in resumable work units behind an explicit cursor; a…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Inference efficiency",
+          "evidence": "An efficient int8 engine with static model deployment and hardware-accelerated kernels executes a model in resumable work units behind an explicit cursor; a…",
+          "context": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
+          "question": "Would you compare time to first token or sustained throughput?"
         }
       },
       {
@@ -2501,10 +2495,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-24T03:00:54.970848+00:00",
+    "updated": "2026-12-24T06:25:58.055293+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-24T03:00:23.752192+00:00",
+  "chessNewsUpdated": "2026-12-24T06:25:31.135660+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
