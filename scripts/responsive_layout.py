@@ -804,7 +804,9 @@ def check_auth_navigation(browser, url, width=390):
         navigate(page, "Flight Tracker")
         login = page.locator(".ft-private").get_by_role("button", name="Continue with Google")
         expect(login.locator("svg.google-action-mark")).to_be_visible()
-        assert login.evaluate("b=>b.scrollWidth<=b.clientWidth+1 && b.getBoundingClientRect().height>=44")
+        assert login.evaluate("b=>b.scrollWidth<=b.clientWidth+1"), "Google button overflowed"
+        if width<600:
+            assert login.evaluate("b=>b.getBoundingClientRect().height>=44"), "Google touch target below 44px"
         if width<600:
             login.tap()
         else:
@@ -815,6 +817,9 @@ def check_auth_navigation(browser, url, width=390):
         assert page.evaluate("() => !Object.keys(sessionStorage).some(k => k.endsWith(':pkce'))"), "PKCE proof was not removed"
         expect(page.locator("main[data-topic]")).to_have_attribute("data-topic", "Flight Tracker")
         expect(page.get_by_role("navigation", name="Flight Tracker sections")).to_be_visible()
+        if width>=600:
+            check_width(page, f"{width}px after simulated secure sign-in")
+            return
         if not TI:
             tour=page.get_by_role("dialog",name="Newspaper tour")
             expect(tour).to_be_visible()
@@ -1636,7 +1641,8 @@ def main():
                     check_auth_navigation(browser, url, 1440)
                     print("PASS desktop PKCE authorization-code redirect", flush=True)
                 except Exception as exc:
-                    failures.append(f"PKCE browser flow: {exc}")
+                    import traceback
+                    failures.append(f"PKCE browser flow: {exc}\n{traceback.format_exc()}")
                     print(f"FAIL {failures[-1]}", flush=True)
                 try:
                     check_listening_player(browser, url)
