@@ -192,3 +192,13 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
     :is(details.article-why,details.article-question,details.article-answer,details.compact-disclosure,details.mobile-disclosure)>:not(summary) {margin-inline: 12px}
   .edition-app :is(.article-reading-context,.edition-story,.brief-row,.current-story) details.article-answer {margin-inline: 12px !important}
 }
+
+/* The bookmark belongs in the heading, never in its own layout row. */
+.edition-app .edition-story:has(.article-reading-context){position:relative}
+.edition-app .edition-story:has(.article-reading-context)>button.save-star{position:absolute;inset:22px 22px auto auto;z-index:2;width:44px;height:44px;min-width:44px;margin:0}
+.edition-app .edition-story:has(.article-reading-context)>a:has(h3){padding-right:0;min-width:0}
+.edition-app .edition-story:has(.article-reading-context)>a .story-meta{min-height:44px;padding-right:50px;box-sizing:border-box;margin-bottom:7px;display:flex;align-items:center;justify-content:flex-start;gap:5px;flex-wrap:wrap;line-height:1.4}
+.edition-app .gaming-news .story-meta{display:grid!important;grid-template-columns:minmax(0,1fr);align-content:center;gap:4px}
+.edition-app .gaming-news .story-meta strong{font-size:14px}
+.edition-app .gaming-news .story-meta .game-source{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:719px){.edition-app .edition-story:has(.article-reading-context)>button.save-star{inset:17px 12px auto auto}.edition-app .edition-story:has(.article-reading-context)>a .story-meta{padding-right:48px}}

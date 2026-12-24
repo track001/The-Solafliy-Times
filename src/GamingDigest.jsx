@@ -36,7 +36,7 @@ export default function GamingDigest({articles,saved,savedIdFor,toggle}){
     return <article className="edition-story" key={a.url}>
      <button className="save-star" aria-label={(active?'Unstar ':'Star ')+a.title} aria-pressed={active} onClick={()=>toggle('article:'+a.url,record)}>{active?'★':'☆'}</button>
      <a href={a.url} target="_blank" rel="noreferrer">
-      <div className="story-meta"><strong style={{color:'#e8bc69'}}>{a.game}</strong> · {a.source||'Publisher'} · {new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date(a)))}</div>
+      <div className="story-meta"><strong style={{color:'#e8bc69'}}>{a.game}</strong><span className="game-source">{a.source||'Publisher'} · {new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date(a)))}</span></div>
       <h3>{displayTitle(a.title)}</h3>
      </a>
      <ReadingContext item={a} topic="Gaming"/>

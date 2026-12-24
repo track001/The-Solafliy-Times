@@ -56,7 +56,7 @@ def check_garage(browser, url, width, check_width, navigate):
             controls=g.locator(".garage-research-fields input, .garage-research-fields select")
             boxes=[controls.nth(i).bounding_box() for i in range(controls.count())]
             assert all(abs(b["height"]-44)<1 for b in boxes), boxes
-            columns=3 if width>800 else 2
+            columns=3 if width>800 else 1 if width<=560 else 2
             for i in range(0,len(boxes),columns):
                 assert max(b["y"] for b in boxes[i:i+columns])-min(b["y"] for b in boxes[i:i+columns])<1, boxes
             g.get_by_label("Symptom, repair, or fault code").fill("P0302")
@@ -64,6 +64,12 @@ def check_garage(browser, url, width, check_width, navigate):
             expect(g.get_by_role("link",name="Cylinder 2 misfire (P0302)")).to_have_attribute("href","https://repairpal.com/obd-ii-code-p0302")
             g.get_by_label("Year",exact=True).click()
             expect(g.get_by_role("option",name="1995",exact=True)).to_have_count(1)
+            suggestions=g.get_by_role("listbox",name="Year suggestions")
+            suggestions.evaluate("el=>el.scrollTop=el.scrollHeight")
+            expect(suggestions).to_be_visible()
+            g.get_by_role("option",name="1995",exact=True).click()
+            expect(g.get_by_label("Year",exact=True)).to_have_value("1995")
+            assert g.get_by_label("Year",exact=True).evaluate("el=>parseFloat(getComputedStyle(el).fontSize)>=16")
             g.get_by_label("Year",exact=True).fill("1988")
             expect(g.get_by_label("Year",exact=True)).to_have_value("1988")
             g.get_by_label("Year",exact=True).fill("202")

@@ -14,3 +14,10 @@
 .garage-profile-meta dt{font-size:12px;color:#bfcdd9}.garage-profile-meta dd{margin:3px 0 0;color:var(--garage-cyan);overflow-wrap:anywhere}
 @media(max-width:800px){.garage .garage-vehicle-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){.garage .garage-vehicle-fields,.garage .garage-profile-fields{grid-template-columns:1fr}}
+
+/* Touch panning stays inside the suggestions; text inputs never invoke iOS auto-zoom. */
+.garage .garage-field :is(input:not([type=range]),select,textarea){font-size:16px;min-width:0;max-width:100%;box-sizing:border-box}
+.garage .garage-suggestions{touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;max-height:min(240px,38vh);z-index:30}
+.garage .garage-suggestions [role=option]{min-height:44px;touch-action:pan-y;font-size:15px}
+.garage .garage-field span{overflow-wrap:anywhere}
+@media(max-width:560px){.garage .garage-vehicle-fields,.garage .garage-profile-fields{grid-template-columns:minmax(0,1fr);gap:12px}.garage .garage-vehicle-fields .garage-field,.garage .garage-profile-fields .garage-field{grid-template-rows:auto 44px}.garage .garage-vehicle-fields .garage-field>input,.garage .garage-vehicle-fields .garage-field>select{height:44px;max-height:44px}}

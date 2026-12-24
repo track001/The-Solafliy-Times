@@ -50,16 +50,19 @@ function ActiveFireflyField(){
   useLayoutEffect(()=>{
     const canvas=ref.current,ctx=canvas?.getContext('2d');
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
+    const viewport=window.visualViewport;
+    let width=viewport?.width||window.innerWidth,height=viewport?.height||window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0,scrollingUntil=0,scrollTimeout=0;
+    const offset=()=>({x:viewport?.offsetLeft||0,y:viewport?.offsetTop||0});
     const red=singerPos.current||{x:width*.82,y:height*.37,phase:Math.random()*6.28};singerPos.current=red;
     let obstacles=[], measuredAt=0;
     const interactive='button,a[href],input,textarea,select,summary,label,iframe,video[controls],[role=button],[role=link],[contenteditable=true]';
     const clamp=(v,max)=>Math.max(30,Math.min(max-30,v));
     function measure(force=false){
       const now=performance.now();if(!force&&now-measuredAt<220)return;measuredAt=now;
-      obstacles=Array.from(document.querySelectorAll(interactive)).filter(el=>el!==singer.current&&!singer.current?.contains(el)).map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height&&r.right>0&&r.left<width&&r.bottom>0&&r.top<height);
+      const o=offset();
+      obstacles=Array.from(document.querySelectorAll(interactive)).filter(el=>el!==singer.current&&!singer.current?.contains(el)).map(el=>{const r=el.getBoundingClientRect();return {left:r.left-o.x,right:r.right-o.x,top:r.top-o.y,bottom:r.bottom-o.y,width:r.width,height:r.height}}).filter(r=>r.width&&r.height&&r.right>0&&r.left<width&&r.bottom>0&&r.top<height);
     }
-    const blocked=(x,y,pad=25)=>obstacles.some(r=>x+pad>r.left&&x-pad<r.right&&y+pad>r.top&&y-pad<r.bottom);
+    const blocked=(x,y,pad=25)=>performance.now()>=scrollingUntil&&obstacles.some(r=>x+pad>r.left&&x-pad<r.right&&y+pad>r.top&&y-pad<r.bottom);
     function safeTarget(){
       for(let radius=30;radius<=Math.max(width,height);radius+=30){for(let step=0;step<12;step++){
         const a=step*Math.PI/6,x=clamp(red.x+radius*Math.cos(a),width),y=clamp(red.y+radius*Math.sin(a),height);
@@ -74,14 +77,14 @@ function ActiveFireflyField(){
     function position(force=false){
       const el=singer.current;
       if(!el||el.matches(':active')||document.body.classList.contains('arcade-open'))return;
-      measure(force);red.x=clamp(red.x,width);red.y=clamp(red.y,height);
+      if(performance.now()>=scrollingUntil)measure(force);red.x=clamp(red.x,width);red.y=clamp(red.y,height);
       // Never leave a visible, unclickable singer over another control.
       const target=blocked(red.x,red.y)?safeTarget():red;
       el.hidden=!target;
       el.style.display=target?'grid':'none';
       if(!target)return;
       red.x=target.x;red.y=target.y;
-      el.style.transform='translate3d('+(red.x-24).toFixed(2)+'px,'+(red.y-24).toFixed(2)+'px,0)';
+      const o=offset();el.style.transform='translate3d('+(red.x+o.x-24).toFixed(2)+'px,'+(red.y+o.y-24).toFixed(2)+'px,0)';
     }
     function moveSinger(dt){
       if(!hover.current){
@@ -95,11 +98,11 @@ function ActiveFireflyField(){
       }
       position();
     }
-    function proximity(e){if(!singer.current)return;const near=Math.hypot(e.clientX-red.x,e.clientY-red.y)<52;singer.current.dataset.near=String(near);}
+    function proximity(e){if(!singer.current)return;const o=offset();const near=Math.hypot(e.clientX-red.x-o.x,e.clientY-red.y-o.y)<52;singer.current.dataset.near=String(near);}
     const resize=()=>{
-      width=window.innerWidth;height=window.innerHeight;
+      width=viewport?.width||window.innerWidth;height=viewport?.height||window.innerHeight;
       const dpr=Math.min(window.devicePixelRatio||1,1.5);
-      if(canvas&&ctx){canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);world.resize(width,height);}
+      if(canvas&&ctx){const o=offset();canvas.style.width=width+'px';canvas.style.height=height+'px';canvas.style.transform='translate3d('+o.x+'px,'+o.y+'px,0)';canvas.width=Math.ceil(width*dpr);canvas.height=Math.ceil(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);world.resize(width,height);}
       position(true);
     };
     function frame(now){
@@ -117,12 +120,13 @@ function ActiveFireflyField(){
     }
     let relocation=0;const observer=new MutationObserver(()=>{if(!relocation)relocation=requestAnimationFrame(()=>{relocation=0;position(true);});});
     observer.observe(document.body,{childList:true,subtree:true});
+    function onScroll(){scrollingUntil=performance.now()+180;clearTimeout(scrollTimeout);position();scrollTimeout=setTimeout(()=>position(true),200)}
     resize();refresh();
-    window.addEventListener('resize',resize);window.addEventListener('scroll',position,{passive:true,capture:true});window.addEventListener('pointermove',proximity,{passive:true});
+    window.addEventListener('resize',resize);viewport?.addEventListener('resize',resize);viewport?.addEventListener('scroll',onScroll);window.addEventListener('scroll',onScroll,{passive:true,capture:true});window.addEventListener('pointermove',proximity,{passive:true});
     document.addEventListener('visibilitychange',refresh);
     motion.addEventListener('change',refresh);
-    return()=>{observer.disconnect();cancelAnimationFrame(relocation);cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('scroll',position,true);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
+    return()=>{observer.disconnect();cancelAnimationFrame(relocation);cancelAnimationFrame(raf);clearTimeout(scrollTimeout);window.removeEventListener('resize',resize);viewport?.removeEventListener('resize',resize);viewport?.removeEventListener('scroll',onScroll);window.removeEventListener('scroll',onScroll,true);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
   },[]);
-  return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>{createPortal(<button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerDown={e=>{if(e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
+  return <>{createPortal(<><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/><button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerDown={e=>{if(e.pointerType==='mouse'&&e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button></>,document.body)}</>;
 }
 

@@ -413,6 +413,11 @@ def check_hidden_features(page, width):
         page.get_by_role("button", name="Close appearance", exact=True).click()
     expect(singer).to_be_visible()
     assert singer.evaluate("el => getComputedStyle(el).position") == "fixed"
+    assert singer.evaluate("el => el.parentElement === document.body"), "Singer must be outside the scrolling app"
+    shift = singer.evaluate("""async el => {const before=el.getBoundingClientRect();const y=scrollY;window.scrollTo(0,y>100?0:Math.min(650,document.documentElement.scrollHeight-innerHeight));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const after=el.getBoundingClientRect();return Math.hypot(before.left-after.left,before.top-after.top)}""")
+    assert shift < 5, "Red firefly moved with document scrolling"
+    page.wait_for_timeout(230)
+    expect(singer).to_be_visible()
     assert singer.evaluate("el => {const r=el.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}"), "Firefly target outside viewport"
     singer.press("Enter")
     arcade = page.get_by_role("dialog", name="Eat Your Playlist - Sky Force Edition")
@@ -1239,6 +1244,7 @@ def check_puppy_meadow(browser, url, width):
             expect(scene).to_be_visible()
             expect(scene.locator(".meadow-dog")).to_have_count(2)
             check_width(page,f"{width}px {role} puppy meadow")
+            assert meadow.locator(".meadow-wrap").evaluate("el=>el.scrollWidth<=el.clientWidth+1"), "Meadow controls overflow the panel"
             meadow.get_by_role("button",name="Hide Puppies").click()
             expect(scene).to_have_count(0)
             meadow.get_by_role("button",name="Show Puppies").click()
@@ -1338,6 +1344,11 @@ def main():
                                 card = reading_cards.first
                                 assert card.evaluate("el => getComputedStyle(el.parentElement).gridTemplateColumns.trim().split(/\\s+/).length") == 1, "Reading articles must be one column"
                                 assert card.locator(".reading-excerpt").evaluate("el => parseFloat(getComputedStyle(el).fontSize)>=16 && parseFloat(getComputedStyle(el).lineHeight)>=27"), "Reading text too tight"
+                                star = card.locator(":scope > button.save-star")
+                                meta = card.locator(":scope > a .story-meta")
+                                if star.count() and meta.count():
+                                    assert star.evaluate("el=>getComputedStyle(el).position") == "absolute", "Bookmark consumed its own row"
+                                    assert abs(star.bounding_box()["y"]-meta.bounding_box()["y"])<14, "Bookmark and article header are not aligned"
                                 why = card.locator("details.article-why").first
                                 if why.count():
                                     expect(why.locator("summary")).to_be_visible()

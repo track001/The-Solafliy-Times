@@ -50,9 +50,10 @@ export const vinEndpoint=vin=>/^[A-HJ-NPR-Z0-9]{17}$/i.test(vin.trim())?'https:/
 export const epaEndpoint=id=>/^\d+$/.test(String(id))?'https://www.fueleconomy.gov/ws/rest/vehicle/'+id:null;
 export async function fetchPublic(url,signal){
  if(!url)throw Error('Missing lookup');
- const r=await fetch(url,{headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'no-referrer',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000)});
- if(!r.ok)throw Error('Source returned '+r.status);
- return r.json();
+ const controller=new AbortController(),abort=()=>controller.abort();
+ if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+ const timer=setTimeout(abort,12000);
+ try{const r=await fetch(url,{headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!r.ok)throw Error('Source returned '+r.status);return await r.json()}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
 }
 export const asList=x=>Array.isArray(x)?x:x?[x]:[];
 export function parseGarage(raw){try{const p=JSON.parse(raw);return {jobs:Array.isArray(p?.jobs)?p.jobs.filter(x=>x&&typeof x.id==='string'):[],wishlist:Array.isArray(p?.wishlist)?p.wishlist.filter(x=>x&&typeof x.id==='string'):[]}}catch{return {jobs:[],wishlist:[]}}}
@@ -64,7 +65,7 @@ export function totals(jobs){return jobs.reduce((t,j)=>({cost:t.cost+money(j.par
 // input useful before the network responds; it is not a comprehensive database.
 const VPIC='https://vpic.nhtsa.dot.gov/api/vehicles/';
 export const STARTER_MAKES=[['Tesla',441],['Toyota',448],['Honda',474],['Ford',460],['Chevrolet',467],['BMW',452],['Porsche',584],['Nissan',478],['Subaru',523],['Mazda',473],['Hyundai',498],['Kia',499],['Volkswagen',482],['Audi',582],['Mercedes-Benz',449],['GMC',472],['Dodge',476],['Lexus',515],['Volvo',485],['Acura',475],['Jeep',0],['Ram',0],['Rivian',0]].map(([name,id])=>({name,id}));
-export const STARTER_MODELS={tesla:['Model 3','Model Y','Model S','Model X','Cybertruck','Roadster','Semi','Cybercab']};
+export const STARTER_MODELS={tesla:['Model 3','Model Y','Model S','Model X','Cybertruck','Roadster','Semi','Cybercab'],toyota:['4Runner','Camry','Corolla','Highlander','RAV4','Tacoma','Tundra','Prius','Land Cruiser','Sequoia','Sienna','Avalon','Yaris','Supra','86'],porsche:['911','718 Boxster','718 Cayman','Cayenne','Macan','Panamera','Taycan'],honda:['Civic','Accord','CR-V','HR-V','Pilot','Odyssey','Ridgeline'],ford:['F-150','Escape','Explorer','Mustang','Bronco','Ranger','Fusion','Edge'],chevrolet:['Silverado','Tahoe','Suburban','Equinox','Malibu','Corvette','Traverse','Colorado'],subaru:['Outback','Forester','Crosstrek','Impreza','WRX','Legacy','Ascent'],nissan:['Altima','Sentra','Rogue','Pathfinder','Frontier','Titan','Versa','Leaf','Z'],bmw:['3 Series','5 Series','X3','X5','X1','i4','iX']};
 export const catalogKey=s=>String(s||'').trim().toLowerCase();
 export const yearOptions=()=>Array.from({length:new Date().getFullYear()-1995+1},(_,i)=>String(new Date().getFullYear()-i));
 export function suggestionMatches(values,input,limit=8){
@@ -75,7 +76,7 @@ export function parseMakeCatalog(data){return asList(data?.Results).filter(r=>ty
 export function mergeMakeCatalog(...groups){const map=new Map();for(const group of groups)for(const make of group){const k=catalogKey(make.name);if(!map.has(k))map.set(k,make);else if(!map.get(k).id&&make.id)map.set(k,{...map.get(k),id:make.id});}return [...map.values()]}
 export function modelCatalogURL(make,year=''){
  if(!make?.name)return null;
- const yr=/^\d{4}$/.test(year)&&Number(year)>1995&&Number(year)<=new Date().getFullYear()+2;
+ const yr=/^\d{4}$/.test(year)&&Number(year)>=1995&&Number(year)<=new Date().getFullYear()+2;
  const id=Number(make.id);const validId=Number.isInteger(id)&&id>0;
  const path=validId?(yr?'GetModelsForMakeIdYear/makeId/'+id+'/modelyear/'+year:'GetModelsForMakeId/'+id):(yr?'GetModelsForMakeYear/make/'+enc(make.name)+'/modelyear/'+year:'GetModelsForMake/'+enc(make.name));
  return VPIC+path+'?format=json';
