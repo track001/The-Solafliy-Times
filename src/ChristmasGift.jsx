@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React from 'react';
 import {accountReady,getPrivateInvitation,getAccountSnapshot,subscribeAccount,getInvitationRSVP,saveInvitationRSVP,invitationCalendarToken,signIn,returningInvitationOAuth,clearGoogleAccess} from './accountStorage.js';
 import './giftFeatures.css';
@@ -97,7 +98,7 @@ export default function ChristmasGift({open,setOpen}){
     <details className="gift-chef"><summary>{data.chefTitle} <span>Why he matters</span></summary><p>{data.chefText} {Array.isArray(data.chefLinks)&&data.chefLinks.filter(link=>typeof link.url==='string'&&/^https:\/\//.test(link.url)).map(link=><React.Fragment key={link.url}> · <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></React.Fragment>)}</p></details>
     <div className="gift-footer">
      <h3 className="christmas-greeting">{data.greeting}</h3>
-     {data.canAccept?<button type="button" className="gift-accept" disabled={saving||accepted} onClick={accept}>{saving?'Saving to Camendar…':accepted?'Accepted ♡ · On Camendar':'Accept invitation ♡'}</button>:<span role="status">{accepted?'Accepted ♡ · On Camendar':'Awaiting Cameron’s response'}</span>}
+     {data.canAccept?<button type="button" className="gift-accept" disabled={saving||accepted} onClick={accept}>{!accepted&&!auth.googleCalendarWrite&&<GoogleMark/>}{saving?'Saving to Camendar…':accepted?'Accepted ♡ · On Camendar':'Accept invitation ♡'}</button>:<span role="status">{accepted?'Accepted ♡ · On Camendar':'Awaiting Cameron’s response'}</span>}
      {saveError&&<p role="alert">{saveError}</p>}
     </div></>}
    </section>

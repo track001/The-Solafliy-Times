@@ -48,7 +48,8 @@ export default function Pets({owner,data}){
  .pet-record .pet-row small{color:#ffdcab;display:block}
  .pet-record input{padding:12px;border:1px solid #ffffff66;border-radius:12px;background:#141925;color:white;width:100%;box-sizing:border-box;font-size:16px}
  .pet-record .pet-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
- .pet-record button{min-height:40px;white-space:normal;padding:7px 11px}
+ .pet-record .pet-row,.pet-record .pet-tools,.pet-record article{min-width:0;overflow-wrap:anywhere}
+ .pet-record button{max-width:100%;min-height:44px;white-space:normal;padding:7px 11px}
  .pet-record details{scroll-margin-top:100px}
  `}</style>
  <small>Pets · Shared record · Synced {pretty(data.synced)} · Sheet updated {data.rows[0]?.[1]}</small>

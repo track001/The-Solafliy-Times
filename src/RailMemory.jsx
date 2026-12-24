@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {accountStorage,requireAccount,accountReady,subscribeAccount,getAccountSnapshot} from './accountStorage.js';
 import {ROUTES,displayStop,matchesStop,makeRailRound,parseRailRecord,serializeRailRecord,railCue,RAIL_STORAGE_KEY} from './railMemory.js';
@@ -93,7 +94,7 @@ function RailLab({route,auth,routeId,setRouteId,initialStopId}){
   </div>}
   <section className="rail-private" ref={editor} aria-label="Private route study notes">
    <h4>Study notebook</h4>
-   {!signedIn?<><p className="muted">Sign in to save difficult stops, personal mnemonics, and notes to your private account. Practice is available to everyone.</p><button type="button" onClick={()=>requireAccount()}>Sign in to save progress</button></>:<>
+   {!signedIn?<><p className="muted">Sign in to save difficult stops, personal mnemonics, and notes to your private account. Practice is available to everyone.</p><button type="button" onClick={()=>requireAccount()}><GoogleMark/>Sign in to save progress</button></>:<>
     <div className="rail-star-list"><strong>Starred stops ({sortedStars.length})</strong>{!sortedStars.length?<p className="muted">Star a stop that needs another pass.</p>:<ul>{sortedStars.map(stop=><li key={stop.id}><button type="button" onClick={()=>noteOnStop(stop)}>{displayStop(stop)}</button><StarButton stop={stop} compact/></li>)}</ul>}</div>
     <label>Note for<select aria-label="Note for" value={notesFor} onChange={e=>changeEditor(e.target.value)}><option value="route">Entire route</option>{route.stops.map(stop=><option key={stop.id} value={stop.id}>{displayStop(stop)}</option>)}</select></label>
     <label htmlFor="rail-note">What are you working on or stuck on?</label><textarea id="rail-note" rows={3} value={draft} maxLength={notesFor==='route'?2000:1000} placeholder="Write a troublesome stop, study goal, or note…" onChange={e=>setDraft(e.target.value)} disabled={busy}/>

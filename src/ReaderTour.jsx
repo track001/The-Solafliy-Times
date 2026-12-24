@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useEffect,useRef,useState} from 'react'
 import {ChevronLeft, ChevronRight, X} from 'lucide-react'
 import Illustration from './TourIllustrations.jsx'
@@ -100,7 +101,7 @@ export default function ReaderTour({replay,onEnd}){
     {loading?<p role="status">Opening your tour…</p>:blocked?<><p role="alert">We couldn’t load your tour. Your place is safe.</p><button className="st-begin" onClick={()=>{setResult(null);retry(n=>n+1)}}>Try again</button></>:<>
      <p>A little something I made for you.</p>
      {failed&&<p role="alert">Sign-in didn’t finish. Try again with your invited Google account.</p>}
-     <button className="st-begin" disabled={busy} onClick={begin}>{owner?'Continue as '+user.email:busy?'Opening Google…':'Sign in with Google'}</button>
+     <button className="st-begin" disabled={busy} onClick={begin}>{!owner&&<GoogleMark/>}{owner?'Continue as '+user.email:busy?'Opening Google…':'Sign in with Google'}</button>
      <p className="st-detail">{mode==='preview'?'Previewing won’t count as a first visit.':owner?'Your tour starts here.':'Sign in to begin your tour.'}</p>
     </>}
     <button className="st-pass" onClick={dismiss}>Continue to newspaper</button>

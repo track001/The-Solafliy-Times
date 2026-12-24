@@ -457,6 +457,10 @@ def check_hidden_features(page, width):
     arcade.get_by_role("button", name="Close game").click()
     expect(arcade).not_to_be_visible()
     # Confirm the visible red firefly also opens the game via pointer/touch target.
+    assert singer.evaluate("""el => {
+        const r=el.getBoundingClientRect()
+        return el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+    }"""), "Visible singer must receive the tap"
     singer.click()
     expect(arcade).to_be_visible()
     secret = arcade.locator(".orbit-secret button")
@@ -619,6 +623,8 @@ def check_private_travel(browser, url, width):
     desk = {"version": 1, "trips": [{"id": "fixture", "name": "Long fictional itinerary name for a mobile wrapping check",
             "traveler": "Fixture traveler", "status": "Booked", "bookingNote": note, "flights": flights}]}
     rows = {key: json.dumps(desk)}
+    pet = {"id":"fixture","synced":"2026-12-01","rows":[["Basic information"],["Microchip","SAMPLE" * 15],["Weight"],["2026-12-01","9 lb"]]}
+
     posts = []
     context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce", device_scale_factor=1)
     context.add_init_script("sessionStorage.setItem(" + json.dumps("newspaper-session:" + site) + "," + json.dumps(json.dumps(session)) + ")")
@@ -633,6 +639,8 @@ def check_private_travel(browser, url, width):
             route.fulfill(status=204, headers=headers)
         elif "/rest/v1/rpc/newspaper_account_access" in request.url:
             route.fulfill(json=True, headers=headers)
+        elif "/rest/v1/rpc/paper_pet_record" in request.url:
+            route.fulfill(json=pet, headers=headers)
         elif "/auth/v1/user" in request.url:
             route.fulfill(json=user, headers=headers)
         elif "/rest/v1/newspaper_desk" in request.url and request.method == "GET":
@@ -711,6 +719,13 @@ def check_private_travel(browser, url, width):
         expect(search.get_by_text("Vault unlocked.", exact=True)).to_be_visible()
         query.fill("global entry")
         expect(result.get_by_text("fixture-login@example.test", exact=True)).to_be_visible()
+        navigate(page, "Pets")
+        record = page.locator(".pet-record")
+        expect(record).to_be_visible()
+        record.locator('input[type="search"]').fill("microchip")
+        expect(record.locator(".pet-row").first).to_be_visible()
+        check_width(page, f"{width}px pet results")
+        expect(record.locator("button .google-action-mark")).to_have_count(0)
     finally:
         context.close()
 
@@ -770,7 +785,10 @@ def check_auth_navigation(browser, url):
         page.goto(url, wait_until="domcontentloaded")
         page.locator("main[data-topic]").wait_for()
         navigate(page, "Flight Tracker")
-        page.locator(".ft-private").get_by_role("button", name="Continue with Google").click()
+        login = page.locator(".ft-private").get_by_role("button", name="Continue with Google")
+        expect(login.locator("svg.google-action-mark")).to_be_visible()
+        assert login.evaluate("b=>b.scrollWidth<=b.clientWidth+1 && b.getBoundingClientRect().height>=44")
+        login.click()
         expect(page.locator(".masthead-account").filter(has_text="auth-fixture@example.test").first).to_contain_text("auth-fixture@example.test", timeout=10000)
         assert flow.get("exchanged"), "PKCE code exchange did not occur"
         assert "code=" not in page.url, "authorization code not removed from the address bar"

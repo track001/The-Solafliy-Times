@@ -1,3 +1,4 @@
+import GoogleMark from './GoogleMark.jsx';
 import React,{useState,useMemo,useRef} from 'react';
 import {accountStorage,accountReady,getAccountSnapshot,signIn} from './accountStorage.js';
 import {profileFor} from './janeStreetProfiles.js';
@@ -58,7 +59,7 @@ export function JaneStreetNotebook({puzzle,items,owner,progressRef,profile}){
   const options=choices.filter(x=>!savedOnly||x.month===current.month||readWork(accountStorage,x.month));
   return <details className="jsp-guide jsp-notebook" open={!!owner}>
     <summary>My Puzzle Notebook <span className="muted">{owner?savedCount+' saved':'Private'}</span></summary>
-    {!owner?<div><p className="muted">Sign in to save your personal notes and layer settings by month. Other readers cannot see your work.</p><button type="button" onClick={()=>signIn(false,{returnToTab:true})}>Sign In to Save Progress</button></div>:<>
+    {!owner?<div><p className="muted">Sign in to save your personal notes and layer settings by month. Other readers cannot see your work.</p><button type="button" onClick={()=>signIn(false,{returnToTab:true})}><GoogleMark/>Sign In to Save Progress</button></div>:<>
       <div className="jsp-archive-filters"><label>Puzzle Month<select value={current.month} onChange={e=>{if(!dirtyRef.current||window.confirm("Switch months without saving these notes?")){dirtyRef.current=false;setMonth(e.target.value);}}}>{options.map(x=><option key={x.month} value={x.month}>{monthLabel(x.month)}: {x.title}{readWork(accountStorage,x.month)?' (Saved)':''}</option>)}</select></label><label className="jsp-saved-only"><input type="checkbox" checked={savedOnly} onChange={e=>setSavedOnly(e.target.checked)}/> Saved Months Only</label></div>
       <p className="muted">Only your signed-in account can read or edit this work. Save before changing months.</p>
       <WorkEditor key={owner+':'+current.month} item={current} current={current.month===puzzle.month} owner={owner} progressRef={progressRef} profile={profile} dirtyRef={dirtyRef} onSaved={()=>setRevision(n=>n+1)}/>

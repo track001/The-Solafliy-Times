@@ -52,39 +52,48 @@ function ActiveFireflyField(){
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
     let width=window.innerWidth,height=window.innerHeight,world=new FireflyWorld(width,height),raf=0,last=0;
     const red=singerPos.current||{x:width*.82,y:height*.37,phase:Math.random()*6.28};singerPos.current=red;
-    let destination=null, obstacles=[], measuredAt=0;
-    const interactive='button,a[href],input,textarea,select,summary,label,[role=button],[role=link],[contenteditable=true]';
+    let obstacles=[], measuredAt=0;
+    const interactive='button,a[href],input,textarea,select,summary,label,iframe,video[controls],[role=button],[role=link],[contenteditable=true]';
     const clamp=(v,max)=>Math.max(30,Math.min(max-30,v));
     function measure(force=false){
       const now=performance.now();if(!force&&now-measuredAt<220)return;measuredAt=now;
       obstacles=Array.from(document.querySelectorAll(interactive)).filter(el=>el!==singer.current&&!singer.current?.contains(el)).map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height&&r.right>0&&r.left<width&&r.bottom>0&&r.top<height);
     }
-    const blocked=(x,y)=>obstacles.some(r=>x+25>r.left&&x-25<r.right&&y+25>r.top&&y-25<r.bottom);
+    const blocked=(x,y,pad=25)=>obstacles.some(r=>x+pad>r.left&&x-pad<r.right&&y+pad>r.top&&y-pad<r.bottom);
     function safeTarget(){
       for(let radius=30;radius<=Math.max(width,height);radius+=30){for(let step=0;step<12;step++){
         const a=step*Math.PI/6,x=clamp(red.x+radius*Math.cos(a),width),y=clamp(red.y+radius*Math.sin(a),height);
         if(!blocked(x,y))return {x,y};
-      }}return null;
+      }}
+      // Dense screens can leave a narrow gap between controls.
+      for(const pad of [25,12])for(let y=30;y<=height-30;y+=12)for(let x=30;x<=width-30;x+=12){
+        if(!blocked(x,y,pad))return {x,y};
+      }
+      return null;
     }
     function position(force=false){
+      const el=singer.current;
+      if(!el||el.matches(':active')||document.body.classList.contains('arcade-open'))return;
       measure(force);red.x=clamp(red.x,width);red.y=clamp(red.y,height);
-      const el=singer.current;if(!el)return;
-      let unsafe=blocked(red.x,red.y);
-      if(destination&&blocked(destination.x,destination.y))destination=null;
-      if(unsafe&&!destination&&!document.body.classList.contains('arcade-open'))destination=safeTarget();
-      // Reduced-motion readers get a stationary safe location instead of a glide.
-      if(motion.matches&&destination){red.x=destination.x;red.y=destination.y;destination=null;unsafe=blocked(red.x,red.y);}
+      // Never leave a visible, unclickable singer over another control.
+      const target=blocked(red.x,red.y)?safeTarget():red;
+      el.hidden=!target;
+      el.style.display=target?'grid':'none';
+      if(!target)return;
+      red.x=target.x;red.y=target.y;
       el.style.transform='translate3d('+(red.x-24).toFixed(2)+'px,'+(red.y-24).toFixed(2)+'px,0)';
-      el.style.pointerEvents=unsafe?'none':'auto';el.style.opacity=unsafe?'.55':'1';if(unsafe)hover.current=false;
     }
     function moveSinger(dt){
-      if(destination){
-        const dx=destination.x-red.x,dy=destination.y-red.y,d=Math.hypot(dx,dy),step=Math.min(d,80*dt);
-        if(d>0){red.x+=dx/d*step;red.y+=dy/d*step;}if(d<2)destination=null;
-      }else if(!hover.current){
-        red.phase+=dt*.35;red.x+=(Math.cos(red.phase)*15+(width-28-red.x)*.13)*dt;red.y+=Math.sin(red.phase*1.17)*11*dt;
-        if(red.x<30||red.x>width-30)red.phase=Math.PI-red.phase;if(red.y<30||red.y>height-30)red.phase=-red.phase;
-      }position();
+      if(!hover.current){
+        red.phase+=dt*.35;
+        const x=red.x+(Math.cos(red.phase)*15+(width-28-red.x)*.13)*dt;
+        const y=red.y+Math.sin(red.phase*1.17)*11*dt;
+        if(x<30||x>width-30||blocked(x,red.y))red.phase=Math.PI-red.phase;
+        else red.x=x;
+        if(y<30||y>height-30||blocked(red.x,y))red.phase=-red.phase;
+        else red.y=y;
+      }
+      position();
     }
     function proximity(e){if(!singer.current)return;const near=Math.hypot(e.clientX-red.x,e.clientY-red.y)<52;singer.current.dataset.near=String(near);}
     const resize=()=>{
@@ -114,6 +123,6 @@ function ActiveFireflyField(){
     motion.addEventListener('change',refresh);
     return()=>{observer.disconnect();cancelAnimationFrame(relocation);cancelAnimationFrame(raf);window.removeEventListener('resize',resize);window.removeEventListener('scroll',position,true);window.removeEventListener('pointermove',proximity);document.removeEventListener('visibilitychange',refresh);motion.removeEventListener('change',refresh);};
   },[]);
-  return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>{createPortal(<button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
+  return <><canvas ref={ref} className="firefly-field" aria-hidden="true" style={{display:'block',width:'100%',height:'100%',pointerEvents:'none'}}/>{createPortal(<button ref={singer} type="button" className="secret-singer" aria-label="Singing firefly" title="A little singer…" onPointerDown={e=>{if(e.isPrimary&&e.button===0)e.currentTarget.setPointerCapture(e.pointerId)}} onPointerEnter={()=>{hover.current=true}} onPointerLeave={()=>{hover.current=false}} onFocus={()=>{hover.current=true}} onBlur={()=>{hover.current=false}} onClick={()=>window.dispatchEvent(new CustomEvent('solafliy-open-arcade'))}><span className="secret-singer-core" aria-hidden="true"/><svg className="secret-singer-mic" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="4.5" y="1" width="7" height="11" rx="3.5" fill="currentColor"/><path d="M2 9v1a6 6 0 0012 0V9M8 16v3M5 19h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg></button>,document.body)}</>;
 }
 
