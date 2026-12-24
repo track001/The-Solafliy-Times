@@ -38,3 +38,33 @@ details.article-why,details.article-question{padding:9px 12px;margin:7px 0;borde
 details.article-why>summary,details.article-question>summary{cursor:pointer;font-weight:750;line-height:1.5}
 details.article-why>summary{color:#a5e5c5}details.article-why.article-inferred>summary{color:#f5b18e}details.article-question>summary{color:#f1d283}
 details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.55}
+
+/* Comfortable editorial reading: distinct headline, excerpt and optional context. */
+.edition-app .edition-news.compact-news{gap:16px}
+.edition-app .edition-news.compact-news .edition-story,
+.edition-app .edition-story{padding:20px 46px 20px 20px;min-width:0}
+.edition-app .edition-news.compact-news .edition-story h3,
+.edition-app .edition-story h3{font-size:clamp(17px,2vw,20px);line-height:1.43;margin:8px 0 13px;text-wrap:pretty}
+.edition-app .edition-news.compact-news .story-meta,
+.edition-app .edition-story .story-meta{font-size:12px;line-height:1.55;margin-bottom:8px;gap:7px;flex-wrap:wrap}
+.edition-app .article-reading-context{font-size:15px;line-height:1.72;overflow-wrap:anywhere;max-width:74ch}
+.edition-app .article-reading-context .reading-excerpt{margin:0 0 17px}
+.edition-app .article-reading-context .reading-label{display:block;font-size:12px;line-height:1.5;margin-bottom:5px;letter-spacing:.02em}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question){padding:0;margin:10px 0;border:1px solid #bcb39b30;border-radius:9px;background:#ffffff05;font-size:14px;line-height:1.65}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)>summary{padding:12px 14px;min-height:44px;box-sizing:border-box;font-size:14px;font-weight:650;line-height:1.45;opacity:1;cursor:pointer}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)[open]{padding-bottom:13px;background:#ffffff08}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)[open]>summary{border-bottom:1px solid #bcb39b28;margin-bottom:12px}
+.edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)>:not(summary){margin:10px 14px;line-height:1.68;max-width:72ch}
+.edition-app .article-reading-context li{margin:6px 0}
+.edition-app .brief-row{padding-block:18px;gap:12px}
+.edition-app .brief-row .brief-title{display:block;line-height:1.45;font-size:18px;margin:8px 0}
+.edition-app .brief-row small{display:block;margin:6px 0 12px}
+.edition-app .brief-job{padding:16px}
+.edition-app .brief-job p{margin:9px 0;line-height:1.65}
+@media(max-width:719px){
+ .edition-app .edition-news.compact-news{gap:13px}
+ .edition-app .edition-news.compact-news .edition-story,.edition-app .edition-story{padding:16px 40px 16px 14px}
+ .edition-app .article-reading-context{font-size:15px;line-height:1.68}
+ .edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)>summary{padding:11px 10px}
+ .edition-app :is(.article-reading-context,.edition-story,.brief-row) :is(details.compact-disclosure,details.article-why,details.article-question)>:not(summary){margin-inline:10px}
+}

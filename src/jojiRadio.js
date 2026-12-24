@@ -72,5 +72,5 @@ export function shuffleJojiTracks(random=Math.random){
 
 export function shuffledJojiURL(random=Math.random){
  const [first,...remaining]=shuffleJojiTracks(random);
- return 'https://www.youtube-nocookie.com/embed/'+first+'?autoplay=1&playsinline=1&loop=1&playlist='+remaining.join(',');
+ return 'https://www.youtube-nocookie.com/embed/'+first+'?autoplay=0&mute=1&controls=1&playsinline=1&loop=1&playlist='+remaining.join(',');
 }

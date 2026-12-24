@@ -19,8 +19,10 @@ test('shuffle changes first song and queue while preserving every track exactly 
 test('embed uses only the privacy-enhanced YouTube host and includes the full shuffled queue',()=>{
  const a=new URL(shuffledJojiURL(()=>0)),b=new URL(shuffledJojiURL(()=>.9999));
  assert.equal(a.origin,'https://www.youtube-nocookie.com');
- assert.equal(a.searchParams.get('autoplay'),'1');
+ assert.equal(a.searchParams.get('autoplay'),'0');
  assert.equal(a.searchParams.get('playsinline'),'1');
+ assert.equal(a.searchParams.get('mute'),'1');
+ assert.equal(a.searchParams.get('controls'),'1');
  assert.notEqual(a.pathname,b.pathname);
  for(const url of [a,b]){
   const ids=[url.pathname.split('/').at(-1),...url.searchParams.get('playlist').split(',')];
@@ -32,7 +34,10 @@ test('arcade only generates the queue on music opt-in, not game restarts or rend
  const source=readFileSync(new URL('../src/SecretArcade.jsx',import.meta.url),'utf8');
  assert.match(source,/\[musicURL,U\]=useState\(null\)/);
  assert.match(source,/U\(withMusic\?shuffledJojiURL\(\):null\)/);
- assert.match(source,/U\(music\?null:shuffledJojiURL\(\)\)/);
+ assert.match(source,/if\(!music\)U\(shuffledJojiURL\(\)\)/);
+ assert.match(source,/function audioSettings\(\)\{queuedFire.current=false;if\(gameRef.current.status==='running'\)P\(true\)/);
+ assert.match(source,/onClick=\{\(\)=>U\(null\)\} disabled=\{!music\}>Music off/);
+ assert.doesNotMatch(source,/allow="autoplay/);
  assert.match(source,/src=\{musicURL\}/);
  assert.doesNotMatch(source.match(/function restart\(\)\{[^\n]+/)[0],/shuffledJojiURL|U\(/);
 });
