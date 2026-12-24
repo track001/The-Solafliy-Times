@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-24T06:47:10.257900+00:00",
+  "updated": "2026-12-24T07:15:44.198118+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -25,13 +25,21 @@
     {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
-      "summary": "Those killed include a mother and her two daughters in Zaporizhzhia, as a sustained attack on Kyiv cut power to thousands.",
+      "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+      "summary": "Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
       "source": "BBC",
-      "published": "2026-12-23T18:43:15+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-      "responses": []
+      "published": "2026-12-24T07:09:37+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Myanmar’s military-backed leader announces 36-hour unilateral ceasefire for Christmas",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQbV95S2ZZWlZwVmxQSEIwT2J2Q0JkTnJJTWxSa2NHRlQ4UnRsU2hJSDhxdnZPUzRsTnRxZnZOdHVZdGc2SnNmeVl0bnZ5YWNxSklBbjM2N29uR1U4bXVZYU5YRzBsTnZ0MjEyb2ctNFNqazc5SWNtWTdVTF9iWGlwVDkwYkpGQ1FIbVFBclJyZFlyMDk3cFl1WlJJSDhWZw?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-23T16:16:00+00:00"
+        }
+      ]
     }
   ],
-  "attemptedAt": "2026-12-24T06:47:10.257900+00:00"
+  "attemptedAt": "2026-12-24T07:15:44.198118+00:00"
 }
