@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-24T19:22:57.032505+00:00",
+  "updated": "2026-12-24T19:30:27.602415+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -20,15 +20,7 @@
       "source": "BBC",
       "published": "2026-12-24T14:25:11+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump administration says the US and China have agreed to extend their trade truce for 6 months",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONUtsVWtHVUVfN080WnEtMjZiVHpPNTU2MjN3WG10RXRET3ZMQ2s1X1ZxZjNRVU0wdDZSU0lPQlBlb2lNci1IWHJfX1JFX1I3RjNtS2doTHFKUGRFRzE1RWpGc081XzNxYVpGcGtaTzNjRTNjZHowS2w1QzRCb1B0NWs4MVFULUhlV2ExREFwR0FOX2xfX29wNW9seUR2QTFobC10VkN0WFFKX2RTRHN3MDB1aUZieXFVNlNtSkltNkR1bHlvZlZWaVY3bW90SUtrblBMeU0yUHg3ZFBDZURtUkVVbWw0cmY3?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-23T21:52:00+00:00"
-        }
-      ]
+      "responses": []
     },
     {
       "region": "Europe",
@@ -49,5 +41,5 @@
       ]
     }
   ],
-  "attemptedAt": "2026-12-24T19:22:57.032505+00:00"
+  "attemptedAt": "2026-12-24T19:30:27.602415+00:00"
 }
