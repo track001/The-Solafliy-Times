@@ -25,7 +25,7 @@ export function useChristmasSurprise(){
   if(!eligible||!isChristmas()||accountStorage.getItem(seenKey)||presented.current===owner)return
   let live=true
   const tryOpen=()=>{
-   if(!live||!accountReady()||getAccountSnapshot().user?.id!==owner||document.querySelector('dialog[open]'))return
+   if(!live||presented.current===owner||accountStorage.getItem(seenKey)||!accountReady()||getAccountSnapshot().user?.id!==owner||document.querySelector('dialog[open]'))return
    presented.current=owner;setMode('arrival')
   }
   const timer=setInterval(tryOpen,400);tryOpen()

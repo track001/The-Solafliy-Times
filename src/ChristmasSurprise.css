@@ -23,3 +23,7 @@
 @media(prefers-reduced-motion:reduce){.cs-pop-gift .cs-lid{transform:translate(-60%,-85%) rotate(-33deg)}.cs-pop-right .cs-lid{transform:translate(60%,-85%) rotate(33deg)}}
 .cs-screen{padding:0;position:relative}.cs-screen img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.15);transform-origin:50% 75%}
 .cs-dialog .cs-delivery{display:block;width:100%;padding:0;border:0;background:transparent;border-radius:15px;min-height:0}
+.cs-pop .cs-puppy{bottom:33%}
+.cs-window .cs-puppy{bottom:-18%;--puppy-scale:.8}
+.cs-wing{top:87%;height:49%}
+@media(max-width:560px){.cs-window .cs-puppy{bottom:-17%;--puppy-scale:.56}}
