@@ -27,3 +27,45 @@
 .cs-window .cs-puppy{bottom:-18%;--puppy-scale:.8}
 .cs-wing{top:87%;height:49%}
 @media(max-width:560px){.cs-window .cs-puppy{bottom:-17%;--puppy-scale:.56}}
+
+/* Christmas-only gestures and character expressions, leaving the ordinary meadow unchanged. */
+.cs-honey .ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-face .dog-eye{width:6px;height:7px;animation-delay:-2.1s}
+.cs-honey .ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-eye-left{left:21px}
+.cs-honey .ti-puppy-meadow .meadow-actors .meadow-dog .dog-head .dog-eye-right{right:21px}
+.cs-popping .dog-front-leg{height:27px;width:17px;z-index:6;transform-origin:50% 5px;border-top-color:var(--ink)}
+.cs-popping .dog-arm-left{left:12px;transform:rotate(145deg);animation:cs-cheer-left 1.35s ease-in-out infinite}
+.cs-popping .dog-arm-right{left:59px;transform:rotate(-145deg);animation:cs-cheer-right 1.35s .13s ease-in-out infinite}
+.cs-honey.cs-popping .dog-arm-left{animation-delay:-.25s}.cs-honey.cs-popping .dog-arm-right{animation-delay:-.05s}
+@keyframes cs-cheer-left{0%,100%{transform:rotate(138deg)}50%{transform:rotate(158deg)}}
+@keyframes cs-cheer-right{0%,100%{transform:rotate(-138deg)}50%{transform:rotate(-158deg)}}
+.cs-laptop{width:62%;left:19%;bottom:22%;z-index:2;animation:cs-monitor-lift 3.2s ease-in-out infinite;transform-origin:center bottom}
+.cs-monitor-bezel{height:6px;background:#9caebd;border-radius:0 0 6px 6px}
+.cs-screen{border-radius:8px 8px 0 0}
+.cs-lifting .dog-rig{animation:cs-shoulder-strain 3.2s ease-in-out infinite}
+.cs-honey.cs-lifting .dog-rig{animation-delay:0s!important}
+.cs-lifting .dog-front-leg{transform-origin:50% 5px;height:26px;z-index:7;border-top-color:var(--ink)}
+.cs-giving .dog-arm-right{transform:rotate(-112deg)}.cs-receiving .dog-arm-left{transform:rotate(112deg)}
+.cs-giving .dog-arm-left{transform:rotate(48deg)}.cs-receiving .dog-arm-right{transform:rotate(-48deg)}
+.cs-lifting .dog-cheek{opacity:.8}
+@keyframes cs-monitor-lift{0%,100%{transform:translateY(4px) rotate(-1deg)}36%{transform:translateY(-7px) rotate(.6deg)}54%{transform:translateY(-5px) rotate(-.3deg)}70%{transform:translateY(-6px) rotate(.3deg)}}
+@keyframes cs-shoulder-strain{0%,100%{transform:translateY(3px) scaleY(.96)}36%{transform:translateY(-4px) scaleY(1.045)}45%,65%{transform:translateY(-3px) rotate(.8deg)}55%,75%{transform:translateY(-4px) rotate(-.8deg)}}
+.cs-slide-2{background:radial-gradient(ellipse at 50% 54%,#315772 10%,#162d4b 74%)}
+.cs-slide-2 .cs-clouds{opacity:.15}
+.cs-globe{position:absolute;inset:0;height:100%;width:100%;filter:drop-shadow(0 8px 14px #0b1b3066)}
+.cs-slide-2 .cs-route{top:8%;left:8%;right:8%;color:#f4e9d3;z-index:4}.cs-slide-2 .cs-route>i{display:none}
+.cs-transatlantic{left:10%;right:auto;width:44%;height:24%;bottom:auto;top:43%;animation:cs-cross-ocean 5.4s ease-in-out infinite;z-index:5;filter:drop-shadow(0 4px 4px #152c4b66)}
+.cs-transatlantic .cs-window .cs-puppy{--puppy-scale:.62;bottom:-13%}
+@keyframes cs-cross-ocean{0%{left:7%;top:44%;transform:rotate(-8deg)}45%{left:28%;top:30%;transform:rotate(-1deg)}85%,100%{left:49%;top:44%;transform:rotate(5deg)}}
+.cs-exchange .dog-front-leg{z-index:7;transform-origin:50% 5px}
+.cs-white.cs-exchange .dog-arm-right{transform:rotate(-93deg)}.cs-honey.cs-exchange .dog-arm-left{transform:rotate(93deg)}
+.cs-exchange-gift{width:13%;height:23%;bottom:19%;z-index:6;animation:cs-exchange-left 3.3s ease-in-out infinite}
+.cs-exchange-left{left:35%;--gift:#a64258}
+.cs-exchange-right{right:35%;--gift:#3f789f;--ribbon:#e8c68e;animation-name:cs-exchange-right}
+.cs-exchange-right .cs-box{background:linear-gradient(115deg,#5b99be,#32678c)}
+.cs-exchange-gift .cs-lid i,.cs-exchange-gift .cs-lid b{border-width:3px}
+@keyframes cs-exchange-left{0%,100%{transform:translate(-18%,2%) rotate(-7deg)}50%{transform:translate(30%,-13%) rotate(4deg)}}
+@keyframes cs-exchange-right{0%,100%{transform:translate(18%,2%) rotate(7deg)}50%{transform:translate(-30%,-13%) rotate(-4deg)}}
+.cs-puppy .cs-head-ducky{position:absolute;top:-22px;left:31px;width:29px;height:34px;z-index:9;transform:rotate(-7deg);animation:cs-duck-balance 2.6s ease-in-out infinite}
+@keyframes cs-duck-balance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg) translateY(-1px)}}
+@media(max-width:560px){.cs-transatlantic{width:47%;height:23%}.cs-transatlantic .cs-window .cs-puppy{--puppy-scale:.38;bottom:-14%}.cs-exchange-gift{width:15%;height:22%;bottom:20%}.cs-exchange-left{left:33%}.cs-exchange-right{right:33%}.cs-laptop{width:62%;bottom:21%}}
+@media(prefers-reduced-motion:reduce){.cs-transatlantic{left:30%;top:35%}.cs-laptop{transform:none}}

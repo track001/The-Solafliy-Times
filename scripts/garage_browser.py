@@ -67,7 +67,7 @@ def check_garage(browser, url, width, check_width, navigate):
             g.get_by_label("Common parts").select_option("Door (no mirror)")
             g.get_by_label("Position / side (optional)").select_option("Driver front (left)")
             expect(g.get_by_text("$69.99",exact=True)).to_be_visible()
-            expect(g.get_by_role("link",name="Open yard inventory").nth(1)).to_have_attribute("href","https://littletonupullit.com/vehicle-inventory")
+            expect(g.locator('a[href="https://littletonupullit.com/vehicle-inventory"]').filter(has_text="Open yard inventory")).to_be_visible()
             g.get_by_role("button",name="Use reference price").click()
             g.get_by_label("AutoZone / retail total ($)").fill("150")
             g.get_by_label("Yard tax, fees, travel, etc. ($)").fill("10")

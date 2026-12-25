@@ -523,6 +523,9 @@ def check_private_invitation(browser, url, width, height):
             route.fulfill(json=user,headers=headers)
         elif "/rest/v1/rpc/newspaper_account_access" in req.url:
             route.fulfill(json=True,headers=headers)
+        elif "/rest/v1/solafliy_private_invitation?select=can_accept:payload->>canAccept" in __import__("urllib.parse", fromlist=["unquote"]).unquote(req.url):
+            assert req.headers.get("authorization","").startswith("Bearer ")
+            route.fulfill(json=[{"can_accept":"false"}],headers=headers)
         elif "/rest/v1/solafliy_private_invitation" in req.url:
             reads.append(req.url)
             assert req.headers.get("authorization","").startswith("Bearer ")

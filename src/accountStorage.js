@@ -241,6 +241,13 @@ export async function getGarageView(){
 }
 // Fetch only the recipient-specific reminder field; never retrieve the surprise invitation from My Desk.
 // Only the invitation recipient can access the personalized meadow. Fetch no invitation payload.
+// Read only the recipient's entitlement, never the private invitation payload.
+export async function canOpenChristmasSurprise(){
+ if(!accountReady()||diningOnly)return false;
+ const owner=snapshot.user?.id,generation=epoch;
+ const rows=await request('/rest/v1/solafliy_private_invitation?select=can_accept:payload->>canAccept');
+ return generation===epoch&&owner===snapshot.user?.id&&accountReady()&&!diningOnly&&Array.isArray(rows)&&rows.length===1&&rows[0].can_accept==='true';
+}
 export async function canUsePersonalMeadow(){
  if(!accountReady()||diningOnly)return false;
  const owner=snapshot.user?.id,generation=epoch;
