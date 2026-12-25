@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-24T19:30:26.271280+00:00",
+  "updated": "2026-12-25T00:16:17.641976+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Brandon Jacobson scores 9/10 to obtain clear victory in Sitges",
+        "url": "https://en.chessbase.com/post/sunway-sitges-2026-final-report",
+        "source": "ChessBase",
+        "date": "Thu, 24 Dec 2026 20:26:00 GMT",
+        "lane": "",
+        "description": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The 23-year-old US grandmaster won all five of his games following the rest day, beating three fellow GMs in the final three rounds. Jules Moussard secured third place after prevailing in a three-player blitz playoff. | Photo: Sunway Chess Festival",
+        "summary": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "A Carol For Two Bishops",
         "url": "https://en.chessbase.com/post/a-carol-for-two-bishops",
@@ -847,21 +860,6 @@
         }
       },
       {
-        "title": "Measuring generalization instead of fit",
-        "url": "https://developers.google.com/machine-learning/crash-course",
-        "source": "Google ML Crash Course",
-        "category": "Quantitative Finance",
-        "lane": "",
-        "summary": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Generalization",
-          "takeaway": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
-          "question": "What could cause the training and test losses to diverge?"
-        }
-      },
-      {
         "title": "Backtesting without look-ahead bias",
         "url": "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I/",
         "source": "QuantStart",
@@ -905,6 +903,21 @@
           "takeaway": "A probability distribution describes possible outcomes, not just their average. Comparing empirical tails with model assumptions can identify risk that a normal approximation misses.",
           "question": "Which sample quantile would you examine for rare large losses?"
         }
+      },
+      {
+        "title": "Working with a normal distribution",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html",
+        "source": "SciPy",
+        "category": "Quantitative Finance",
+        "lane": "",
+        "summary": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Statistical modeling",
+          "takeaway": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
+          "question": "What does a histogram or quantile plot reveal that the mean cannot?"
+        }
       }
     ],
     "Digital Signal Processing": [
@@ -942,21 +955,6 @@
           "evidence": "As edge-computing demands increasingly dense on-chip digital signal processing (DSP) acceleration, navigating the trade-offs among precision, power dissipation, silicon area, and latency presents…",
           "context": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
           "question": "How would doubling the observation window change the frequency bins?"
-        }
-      },
-      {
-        "title": "When a signal aliases",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
-        "source": "Analog Devices",
-        "category": "Digital Signal Processing",
-        "lane": "Applied DSP",
-        "summary": "Sampling at a finite rate makes some continuous-time frequencies indistinguishable. An analog anti-alias filter reduces unwanted energy before the ADC.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Sampling",
-          "takeaway": "Sampling at a finite rate makes some continuous-time frequencies indistinguishable. An analog anti-alias filter reduces unwanted energy before the ADC.",
-          "question": "If an ADC samples at 10 kHz, where does a 7 kHz tone appear?"
         }
       },
       {
@@ -1002,6 +1000,21 @@
           "concept": "Numerical precision",
           "takeaway": "Cascaded second-order sections help avoid numerical errors associated with direct high-order IIR transfer functions. This is particularly relevant when precision is limited.",
           "question": "What happens when you quantize coefficients more aggressively?"
+        }
+      },
+      {
+        "title": "Zero-phase filtering versus real time",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html",
+        "source": "SciPy",
+        "category": "Digital Signal Processing",
+        "lane": "Applied DSP",
+        "summary": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Phase and latency",
+          "takeaway": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
+          "question": "How would you handle the same phase requirement in a live system?"
         }
       }
     ],
@@ -1079,21 +1092,6 @@
         }
       },
       {
-        "title": "The analog front end before digital processing",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
-        "source": "Analog Devices",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Data acquisition",
-          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
-        }
-      },
-      {
         "title": "Reading an FPGA timing path",
         "url": "https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Timing-Path-Details",
         "source": "AMD Vivado documentation",
@@ -1106,6 +1104,21 @@
           "concept": "Timing closure",
           "takeaway": "Setup and hold checks compare arrival time with required time. Negative slack identifies a timing violation, even if an RTL simulation passed.",
           "question": "How could inserting a pipeline stage improve setup timing?"
+        }
+      },
+      {
+        "title": "Clock domains and safe crossings",
+        "url": "https://docs.amd.com/api/khub/documents/du8QRxSeuzL5M3yxyVRWNA/content",
+        "source": "AMD Vivado documentation",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Clock-domain crossing",
+          "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
+          "question": "Why is synchronizing every bit independently not enough for a data bus?"
         }
       }
     ],
@@ -1165,15 +1178,6 @@
         "summaryType": "Publisher description"
       },
       {
-        "title": "The Top “Science of Happiness” Podcast Episodes of 2026",
-        "url": "https://greatergood.berkeley.edu/article/item/the_top_science_of_happiness_podcast_episodes_of_2026",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-22T12:14:00+00:00",
-        "description": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
-        "summary": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
-        "summaryType": "Publisher description"
-      },
-      {
         "title": "Can You Take a Different Perspective on Family Who Hurt You? - Greater Good: The Science of a Meaningful Life",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd2xPYUNMT19fMnkxUVVUX21jR3hQZkQxSHlOeDRkV050eFl3b2lvYnFqY2NialdPRkx6MV9ERlRCaGtWN0VlNFFxLUVQZVpZaWp1NEEzLVoxMDItQWZKQVBPb3JsLTV5SEJUNk1JNHRYbGVaTFc4NnRwa1l1cjBGTkRTQWFqTEFYc1dSMnl0c3ZMVkVNWGl1WG54MWVoZ1N0Vkx6aDdEaXc?oc=5",
         "source": "Greater Good: The Science of a Meaningful Life",
@@ -1181,9 +1185,44 @@
         "description": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
         "summary": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
         "summaryType": "Publisher description"
+      },
+      {
+        "title": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVkc5Q0RTckZ6REs4UXF0c3pwbkJHRkJxYm0ycVg3MDlVeHZkUk94ZVVGRWZiZ2tqekVaeDRTeXdNRlBBQm1GbVZndE83bmlWS0lLSWRfUnJHczJrYXpJT1p5YmdZVGFKanVxNWEtMnE4eVJJX2Ftd1B4VjFvVkNkbGptbTlJM2RDM05oNTAwVzAzWkxvbzVXeG5NTWtmeEdwSHdWNFJCSU1QMUdZZ0hwNWtOUW16aGFTcjYtWjQ2andIUVlTU05v?oc=5",
+        "source": "The Conversation",
+        "date": "2026-12-21T14:33:52+00:00",
+        "description": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns The Conversation",
+        "summary": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns The Conversation",
+        "summaryType": "Publisher description"
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "The Year in Bouldering: 2026’s Biggest Sends",
+        "url": "https://gripped.com/news/the-year-in-bouldering-2026s-biggest-sends/",
+        "source": "Gripped",
+        "date": "Thu, 24 Dec 2026 22:46:30 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>From V18 breakthroughs to a record number of V17 sends, it was a historic year in bouldering</p>\n<p>The post <a href=\"https://gripped.com/news/the-year-in-bouldering-2026s-biggest-sends/\">The Year in Bouldering: 2026’s Biggest Sends</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "From V18 breakthroughs to a record number of V17 sends, it was a historic year in bouldering The post The Year in Bouldering: 2026’s Biggest…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "15 Tips for Bouldering in the Cold",
+        "url": "https://gripped.com/profiles/15-tips-for-bouldering-in-the-cold/",
+        "source": "Gripped",
+        "date": "Thu, 24 Dec 2026 20:10:37 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>When the opportunity strikes, get outside and take advantage of that perfect cold weather friction with these tips</p>\n<p>The post <a href=\"https://gripped.com/profiles/15-tips-for-bouldering-in-the-cold/\">15 Tips for Bouldering in the Cold</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "When the opportunity strikes, get outside and take advantage of that perfect cold weather friction with these tips The post 15 Tips for Bouldering in…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Seb Bouin Makes First Ascent of Kairos 5.15c in China",
         "url": "https://gripped.com/news/seb-bouin-makes-first-ascent-of-kairos-5-15c-in-china/",
@@ -1270,32 +1309,6 @@
         "lane": "Culture & industry",
         "description": "<p>One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/\">Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award The post Legendary Alpinist Jim Elzinga…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
-        "url": "https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/",
-        "source": "Gripped",
-        "date": "Sun, 20 Dec 2026 21:16:20 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent</p>\n<p>The post <a href=\"https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/\">Joe Kinder, 46, Climbs Death of Villains 5.15a</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent The post Joe Kinder,…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Holiday Gift Ideas for Climbers Who Already Have It All",
-        "url": "https://gripped.com/profiles/holiday-gift-ideas-for-climbers-who-already-have-it-all/",
-        "source": "Gripped",
-        "date": "Sun, 20 Dec 2026 17:33:18 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>It can be hard to buy a present for a climber who seemingly already has everything – here are a few ideas</p>\n<p>The post <a href=\"https://gripped.com/profiles/holiday-gift-ideas-for-climbers-who-already-have-it-all/\">Holiday Gift Ideas for Climbers Who Already Have It All</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "It can be hard to buy a present for a climber who seemingly already has everything – here are a few ideas The post Holiday…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1413,6 +1426,32 @@
         "lane": "Culture & industry",
         "description": "<p>CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week&#8230; &#160; Marketing Manager, Demand &#38; Lifecycle Sender One Los Angeles, CA &#8220;This hands-on role is for you if you enjoy building, launching, testing, and optimizing campaigns across paid search, paid social, email, SMS, and [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/\">Manage Demand &#038; Lifecycle Marketing with Sender One &#8211; Climbing Jobs Weekly 2026 December 18</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Joe Kinder, 46, Climbs Death of Villains 5.15a",
+        "url": "https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/",
+        "source": "Gripped",
+        "date": "Sun, 20 Dec 2026 21:16:20 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent</p>\n<p>The post <a href=\"https://gripped.com/news/joe-kinder-46-climbs-death-of-villains-5-15a/\">Joe Kinder, 46, Climbs Death of Villains 5.15a</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Joe Kinder has repeated Death of Villains, a route he originally bolted and for which Kai Lightner made the first ascent The post Joe Kinder,…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Holiday Gift Ideas for Climbers Who Already Have It All",
+        "url": "https://gripped.com/profiles/holiday-gift-ideas-for-climbers-who-already-have-it-all/",
+        "source": "Gripped",
+        "date": "Sun, 20 Dec 2026 17:33:18 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>It can be hard to buy a present for a climber who seemingly already has everything – here are a few ideas</p>\n<p>The post <a href=\"https://gripped.com/profiles/holiday-gift-ideas-for-climbers-who-already-have-it-all/\">Holiday Gift Ideas for Climbers Who Already Have It All</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "It can be hard to buy a present for a climber who seemingly already has everything – here are a few ideas The post Holiday…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1911,6 +1950,13 @@
         "date": "2026-12-20T17:42:13+00:00"
       },
       {
+        "title": "Holiday collabs hit Rocket League: Kung Fu Panda, Hololive, Doctor Doom, and great cars - Esports.gg",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAxdlFzZG45ckpfSW1oeVVNS3dpNFVQc29qOE0zbFM5bzc3RENWclpySGlVSGR0TjdUQmwzblFNbVgyeUlDejFCakRTRmhRY2ZyWl9rOGJNZVo2RzFfZ1ZnV0ZkWVN0TXVyamF5V09EZjIxR05tUDJBSjRrYjgzdw?oc=5",
+        "source": "Esports.gg",
+        "game": "Rocket League",
+        "date": "2026-12-20T16:21:40+00:00"
+      },
+      {
         "title": "Street Brawl Hotfix - 12-19-2026",
         "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463743392",
         "source": "Steam · Official announcements",
@@ -1925,13 +1971,6 @@
         "source": "Notebookcheck",
         "game": "Rocket League",
         "date": "2026-12-18T18:34:00+00:00"
-      },
-      {
-        "title": "All 20 Rocket League teams in the RLCS 2027 Club Championship: Rosters, format - Esports.gg",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOSXl0YjNVR1F2WXg2TnhRSnRjeDhZVnI3NmI3ZEgxQ0NLN1pXaVNFcmN2c0NpNFo5dTl0TzJqTENtT0Nna3BSdlJjTkdBclhpNUd5U0g4ZldDYkp5azJ5R25Ib3otaTRQUWRSWG0yZlJzQjN3SWRhYzVZdjdtSXA5UWlpZE1jWkQw?oc=5",
-        "source": "Esports.gg",
-        "game": "Rocket League",
-        "date": "2026-12-17T14:00:25+00:00"
       },
       {
         "title": "[Beta] Game Server APIs for Team Test and Team Create",
@@ -2224,21 +2263,6 @@
         }
       },
       {
-        "title": "How language models learn representations",
-        "url": "https://huggingface.co/learn/llm-course/chapter1/8",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Training",
-          "takeaway": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-          "question": "What would you compare when deciding whether to fine-tune a model?"
-        }
-      },
-      {
         "title": "Why transformers use attention",
         "url": "https://huggingface.co/learn/llm-course/en/chapter1/4",
         "source": "Hugging Face Course",
@@ -2251,6 +2275,21 @@
           "concept": "Architecture",
           "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
           "question": "How does the meaning of a token change with its surrounding words?"
+        }
+      },
+      {
+        "title": "From tokens to model outputs",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Inference",
+          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+          "question": "Where could tokenization introduce errors?"
         }
       }
     ]
@@ -2546,10 +2585,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-24T19:30:27.369923+00:00",
+    "updated": "2026-12-25T00:16:18.638054+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-24T19:29:57.282676+00:00",
+  "chessNewsUpdated": "2026-12-25T00:15:32.664573+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
