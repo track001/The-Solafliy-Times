@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-25T01:17:51.018683+00:00",
+  "updated": "2026-12-25T01:28:56.173325+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -2253,24 +2253,6 @@
         }
       },
       {
-        "title": "Bringing real-time security oversight to AI agents",
-        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-        "source": "Google DeepMind",
-        "date": "2026-12-22T14:02:46+00:00",
-        "lane": "",
-        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Reliability and safety",
-          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
-          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
-          "question": "What failure case would you intentionally include in a test suite?"
-        }
-      },
-      {
         "title": "An update on OpenAI’s approach to safety cases",
         "url": "https://openai.com/index/openai-safety-cases-update",
         "source": "OpenAI",
@@ -2316,6 +2298,21 @@
           "concept": "Inference",
           "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
           "question": "Where could tokenization introduce errors?"
+        }
+      },
+      {
+        "title": "What a benchmark cannot tell you",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "source": "Google ML Crash Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Evaluation",
+          "takeaway": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
+          "question": "When would recall be more informative than overall accuracy?"
         }
       }
     ]
@@ -2611,10 +2608,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-25T01:17:52.001260+00:00",
+    "updated": "2026-12-25T01:28:56.940525+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-25T01:17:20.717278+00:00",
+  "chessNewsUpdated": "2026-12-25T01:28:29.040578+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
