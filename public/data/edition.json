@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-25T01:43:04.453856+00:00",
+  "updated": "2026-12-25T01:53:26.930414+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1204,21 +1204,21 @@
         "summaryType": "Publisher description"
       },
       {
-        "title": "The Top “Science of Happiness” Podcast Episodes of 2026",
-        "url": "https://greatergood.berkeley.edu/article/item/the_top_science_of_happiness_podcast_episodes_of_2026",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-22T12:14:00+00:00",
-        "description": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
-        "summary": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
-        "summaryType": "Publisher description"
-      },
-      {
         "title": "Can You Take a Different Perspective on Family Who Hurt You? - Greater Good: The Science of a Meaningful Life",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd2xPYUNMT19fMnkxUVVUX21jR3hQZkQxSHlOeDRkV050eFl3b2lvYnFqY2NialdPRkx6MV9ERlRCaGtWN0VlNFFxLUVQZVpZaWp1NEEzLVoxMDItQWZKQVBPb3JsLTV5SEJUNk1JNHRYbGVaTFc4NnRwa1l1cjBGTkRTQWFqTEFYc1dSMnl0c3ZMVkVNWGl1WG54MWVoZ1N0Vkx6aDdEaXc?oc=5",
         "source": "Greater Good: The Science of a Meaningful Life",
         "date": "2026-12-21T19:24:03+00:00",
         "description": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
         "summary": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVkc5Q0RTckZ6REs4UXF0c3pwbkJHRkJxYm0ycVg3MDlVeHZkUk94ZVVGRWZiZ2tqekVaeDRTeXdNRlBBQm1GbVZndE83bmlWS0lLSWRfUnJHczJrYXpJT1p5YmdZVGFKanVxNWEtMnE4eVJJX2Ftd1B4VjFvVkNkbGptbTlJM2RDM05oNTAwVzAzWkxvbzVXeG5NTWtmeEdwSHdWNFJCSU1QMUdZZ0hwNWtOUW16aGFTcjYtWjQ2andIUVlTU05v?oc=5",
+        "source": "The Conversation",
+        "date": "2026-12-21T14:33:52+00:00",
+        "description": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns The Conversation",
+        "summary": "Researchers to the rescue: 3 ways to help kids manage big feelings and avoid holiday meltdowns The Conversation",
         "summaryType": "Publisher description"
       }
     ],
@@ -2611,10 +2611,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-25T01:43:05.176155+00:00",
+    "updated": "2026-12-25T01:53:28.109971+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-25T01:42:36.874310+00:00",
+  "chessNewsUpdated": "2026-12-25T01:52:42.150945+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
