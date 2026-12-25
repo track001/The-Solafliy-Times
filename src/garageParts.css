@@ -1,0 +1,35 @@
+.garage .garage-workflow{display:grid;gap:12px}
+.garage .garage-step{border:1px solid #8296ad75;border-radius:13px;background:#101b28d9;padding:16px;display:grid;gap:12px;min-width:0}
+.garage .garage-step h3{display:flex;align-items:center;gap:10px;margin:0;color:var(--garage-gold)}
+.garage-step-number{display:grid;place-items:center;border:1px solid #e9cb9266;background:#283746;border-radius:50%;width:32px;height:32px;flex:none;color:#f6e4bf;font-size:15px}
+.garage-parts-stack,.garage-diagnostic,.garage-cost{display:grid;gap:12px}
+.garage .garage-parts-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.garage .garage-parts-fields .garage-field{display:grid;align-content:end;min-width:0}
+.garage-workflow input,.garage-workflow select,.garage-workflow textarea{font-size:16px!important;min-height:44px;max-width:100%}
+.garage-diagnostic{padding:12px;border:1px solid #86c4d355;border-radius:10px;background:#152b37}
+.garage-diagnostic ol{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.5}
+.garage-diagnostic strong{color:var(--garage-cyan)}
+.garage-provider-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.garage-provider{display:grid;gap:10px;align-content:start;padding:13px;border:1px solid #8296ad70;border-radius:10px;background:#152333}
+.garage-provider h4{margin:0;color:#e7edf4;font-size:16px}
+.garage-provider p,.garage-subtle{font-size:14px;color:#c3cfd9;line-height:1.5}
+.garage-provider small{font-size:12px;color:#9ad8e4}
+.garage-preferred{border-color:#e9cb9290;box-shadow:0 0 12px #e9cb9216}
+.garage-provider-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.garage .garage-parts-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid #8296ad70;border-radius:8px;background:#1b2d3b;text-decoration:none;line-height:1.3}
+.garage-price,.garage-cost-result{display:grid;gap:5px;padding:10px;background:#19392f;border:1px solid #82c39c70;border-radius:8px;color:#c5f0cb}
+.garage-price strong,.garage-cost-result strong{font-size:18px;color:#c5f0cb}
+.garage-search-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#1a2938;border-radius:8px;padding:10px}
+.garage-search-copy span{flex:1 1 180px;overflow-wrap:anywhere}
+.garage-safety{border:1px solid #d8998c;color:#ffd3ca;background:#452c2e;padding:12px;border-radius:8px}
+.garage .garage-cost{border:1px solid #8296ad70;border-radius:10px;padding:12px}
+.garage-cost[open]{display:grid;gap:12px}
+.garage-cost[open]>summary{margin-bottom:12px}
+.garage-cost[open]>*+*{margin-top:10px}
+@media(max-width:560px){.garage .garage-step{padding:12px}.garage .garage-parts-fields{grid-template-columns:1fr}.garage-provider-grid{grid-template-columns:1fr}.garage-provider-links>a{flex:1 1 120px;justify-content:center}.garage-workflow .garage-primary{width:100%}}
+.garage-research-form{display:grid;gap:12px;min-width:0}
+.garage-step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.garage-step-nav button{min-height:44px;color:var(--garage-cyan)}
+.garage-step,.garage-research-form,.garage form[ref]{scroll-margin-top:90px}
+.garage-vin{padding:10px;border:1px solid #8296ad70;border-radius:8px}
+.garage-vin[open]>*+*{margin-top:10px}

@@ -164,7 +164,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -185,3 +185,6 @@ jobs:
         run: python scripts/check_live_bookmark_refresh.py
       - name: Verify deployed admin status and search filters
         run: python scripts/check_admin_filters.py
+
+      - name: Verify released Garage parts workflow at mobile and desktop widths
+        run: python scripts/check_live_garage_parts.py

@@ -53,12 +53,43 @@ def check_garage(browser, url, width, check_width, navigate):
         try:
             g=enter(page)
             check_width(page,f"{width}px Garage lookup")
-            controls=g.locator(".garage-research-fields input, .garage-research-fields select")
+            controls=g.locator(".garage-workflow .garage-vehicle-fields input")
             boxes=[controls.nth(i).bounding_box() for i in range(controls.count())]
             assert all(abs(b["height"]-44)<1 for b in boxes), boxes
-            columns=3 if width>800 else 1 if width<=560 else 2
+            columns=4 if width>800 else 1 if width<=560 else 2
             for i in range(0,len(boxes),columns):
                 assert max(b["y"] for b in boxes[i:i+columns])-min(b["y"] for b in boxes[i:i+columns])<1, boxes
+            # Exercise a real parts query without calling retailer APIs or writing public data.
+            g.get_by_label("What are you diagnosing?").select_option("Door / body / window")
+            g.get_by_label("What is not working?").select_option("Physical damage")
+            g.get_by_label("Mileage (mi, optional)").fill("155000")
+            g.get_by_label("Tests / observations (optional)").fill("Fixture evidence")
+            g.get_by_label("Common parts").select_option("Door (no mirror)")
+            g.get_by_label("Position / side (optional)").select_option("Driver front (left)")
+            expect(g.get_by_text("$69.99",exact=True)).to_be_visible()
+            expect(g.get_by_role("link",name="Open yard inventory").nth(1)).to_have_attribute("href","https://littletonupullit.com/vehicle-inventory")
+            g.get_by_role("button",name="Use reference price").click()
+            g.get_by_label("AutoZone / retail total ($)").fill("150")
+            g.get_by_label("Yard tax, fees, travel, etc. ($)").fill("10")
+            expect(g.get_by_text("Yard costs $60.01 less (40%)")).to_be_visible()
+            g.get_by_label("Yard / donor vehicle / row / stock number (optional)").fill("Fixture row 20")
+            g.get_by_label("Yard region").select_option("springs")
+            expect(g.get_by_text("Littleton U-Pull-It",exact=True)).to_have_count(0)
+            check_width(page,f"{width}px Garage parts and cost comparison")
+            if signed_in:
+                expect(g.get_by_role("button",name="Continue to private repair record")).to_be_visible()
+                g.get_by_role("button",name="Continue to private repair record").click()
+                expect(g.get_by_label("Mileage (mi)")).to_have_value("155000")
+                expect(g.get_by_label("Parts used")).to_have_value("Door (no mirror)")
+                assert "Fixture evidence" in g.get_by_label("Private notes").input_value()
+                g.get_by_role("button",name="Save private record").click()
+                expect(g.get_by_text("Saved privately to your account.")).to_be_visible()
+                assert json.loads(rows[key])["jobs"][0]["mileage"]=="155000"
+                assert "Fixture row 20" in json.loads(rows[key])["jobs"][0]["notes"]
+            else:
+                expect(g.get_by_role("button",name="Continue to private repair record")).to_have_count(0)
+                g.get_by_role("button",name="Engineering lab").click()
+            g.get_by_role("button",name="Find parts & diagnose").click()
             g.get_by_label("Symptom, repair, or fault code").fill("P0302")
             g.get_by_role("button",name="Search resources").click()
             expect(g.get_by_role("link",name="Cylinder 2 misfire (P0302)")).to_have_attribute("href","https://repairpal.com/obd-ii-code-p0302")
@@ -224,4 +255,5 @@ def check_garage(browser, url, width, check_width, navigate):
         finally:
             context.close()
     print(f"PASS {width}px Garage search, lab, comparison, and private records",flush=True)
+
 
