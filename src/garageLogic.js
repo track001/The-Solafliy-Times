@@ -20,12 +20,17 @@ const reviewedModels={
 const codePages={
  P0302:['Cylinder 2 misfire (P0302)','https://repairpal.com/obd-ii-code-p0302','Code meaning and potential causes, not a diagnosis']
 };
+export const manufacturerService=v=>{
+ const make=String(v.make||'').trim().toLowerCase();
+ const portals={toyota:'https://techinfo.toyota.com/',honda:'https://techinfo.honda.com/',ford:'https://www.motorcraftservice.com/',chevrolet:'https://www.acdelcotds.com/subscriptions',gmc:'https://www.acdelcotds.com/subscriptions',bmw:'https://bmwtechinfo.bmwgroup.com/',hyundai:'https://hyundaitechinfo.com/',jeep:'https://www.techauthority.com/',ram:'https://www.techauthority.com/',tesla:'https://service.tesla.com/'};
+ return portals[make]||'https://oem1stop.com/';
+};
 export function researchLinks(v){
  if(!queryFor(v))return [];
  const make=catalogKey(v.make),model=catalogKey(v.model),year=Number(v.year),tesla=make==='tesla',toyota=make==='toyota',modelY=tesla&&model==='model y',modelY2020=modelY&&year>=2020&&year<=2024;
  const exact=reviewedModels[[make,model,v.year].join('|')]||[];
  const code=String(v.issue||'').toUpperCase().match(/\b[PCBU][0-9A-F]{4}\b/g)||[];
- const links=[...code.filter(c=>!tesla&&codePages[c]).map(c=>codePages[c]),...exact,
+ const links=[[v.make+' factory service portal',manufacturerService(v),'Select exact model and powertrain; factory procedures may require a subscription'],...code.filter(c=>!tesla&&codePages[c]).map(c=>codePages[c]),...exact,
  ...(toyota?[['Toyota Technical Information System','https://techinfo.toyota.com/','Factory repair manuals, wiring diagrams, and service bulletins; subscription may apply']]:[]),
  ...(toyota&&model==='4runner'&&year>=2003&&year<=2009?[['4th-generation 4Runner common problems','https://www.youtube.com/watch?v=84I2Cq3ziR4','Toyota master diagnostic technician overview, 2003–2009'],...(/brake/i.test(queryFor(v))?[['4Runner front brake demonstration','https://www.youtube.com/watch?v=6i1yoRsGF5g','TRQ 2003–2009 demonstration; verify factory instructions and specifications']]:[])]:[]),
  ...(tesla?[['Tesla service information','https://service.tesla.com/','Official manufacturer service manuals and repair information'],['Tesla owner manuals','https://www.tesla.com/ownersmanual/','Official manuals by model and generation']]:[]),
@@ -140,4 +145,12 @@ export function vehicleProfile(v){
 export const vehicleCacheKey=v=>[v.year,v.make,v.model].map(x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ')).join('|');
 export async function readGarageCache(signal){
  try{const r=await fetchPublic(new URL('data/garage-source-cache.json',document.baseURI).href,signal);return r?.version===1?r:null}catch{return null}
+}
+
+export async function readBulkVehicle(v,kind,signal){
+ if(!completeVehicle(v)||!['epa','recalls','complaints'].includes(kind))return null;
+ try{
+  const data=await fetchPublic(new URL('data/garage-bulk/'+kind+'/'+v.year+'.json',document.baseURI).href,signal);
+  return data?.[vehicleCacheKey(v)]||null;
+ }catch{return null}
 }

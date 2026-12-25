@@ -11,6 +11,8 @@ import urllib.request
 
 PATH = pathlib.Path('public/data/garage-source-cache.json')
 VEHICLES = [('Tesla', 'Model Y', y) for y in range(2020, 2027)] + [('Tesla', 'Model 3', y) for y in range(2018, 2027)] + [('Tesla', model, y) for model in ('Model S', 'Model X') for y in range(2021, 2025)] + [('Tesla', 'Cybertruck', y) for y in range(2024, 2027)] + [('Toyota', '4Runner', 2008)]
+from garage_vehicles import MATRIX
+VEHICLES = list(dict.fromkeys(VEHICLES + MATRIX))
 STAMP = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
 def get(url):
     req = urllib.request.Request(url, headers={'Accept':'application/json', 'User-Agent':'SolafliyTimes-public-vehicle-data/1.0'})
@@ -88,7 +90,7 @@ def main():
         for key,kind,data in pool.map(collect,tasks):
             if data is not None: cache['vehicles'].setdefault(key,{})[kind]=data
         ids=sorted({r['value'] for item in cache['vehicles'].values() for r in item.get('epa',{}).get('options',[])})
-        for id,data in pool.map(spec,[i for i in ids if i not in cache['specs']]):
+        for id,data in pool.map(spec,[i for i in ids if i.isdigit() and i not in cache['specs']]):
             if data: cache['specs'][id]=data
     PATH.parent.mkdir(parents=True,exist_ok=True)
     PATH.write_text(json.dumps(cache,ensure_ascii=True,separators=(',',':'),sort_keys=True)+'\n')
