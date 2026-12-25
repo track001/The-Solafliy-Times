@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-25T18:53:52.946038+00:00",
+  "updated": "2026-12-25T19:09:27.200234+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1957,6 +1957,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "French Championship 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeGpKeE5PNlVoYVhvdkZIY3RJQWpSUTdpNksxSGF1X3JHWVZoTWRtN2ZJVW45ZmRKa2pSZFRKcE9jT2h2Q2xUNHNmb0s1Y1otS2xWakhJbW5naktqa0NZaGdXZjVoczAxSkptSEpJcVdsQnZ4bGJHM0JwLXB3azZRaFVURQ?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-25T18:02:47+00:00",
+        "summary": "French Championship 2027 World Cube Association"
+      },
+      {
         "title": "New York Big and Quiet Championship 2026 - World Cube Association",
         "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZHpoVGdObGRmeDNJVk5Ca3hLMnN6VmVHdEI1T3FOWWx5d3BuM3hsSUJRUm9xZ25iUV9DOXhFdkRNOGhHbXlOVkpKYzJKaWVCekExbHcxZndLWmdWRWllbkFILWg3ZVl1QkFWM1RGWTFGQ1ZGVUE2VjVrRldmZ2ZHLXNPSFVPaHJTTUxuLUNlc2ZYbjVmb1Q2VXh1cGE?oc=5",
         "source": "World Cube Association",
@@ -1969,13 +1976,6 @@
         "source": "Speedcuber's Digest",
         "date": "2026-12-25T01:00:58+00:00",
         "summary": "Nine of the world’s top 10 in 3×3 are entered in Zhengzhou, David Montenegro goes for 3 straight in Panama and Mumbai says goodbye to…"
-      },
-      {
-        "title": "Japanese robot solves Rubik's cube in .081 seconds - upi",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZDhVZWZxRXdqcnRKVVZqYUh3ejFKSDBkUTJLRHdscXFZN1d4cFJRRjcyUUpPeG80U0I1TmpSYXF0d1BXZXA2aVUzLXo4ZWhYMG5zaUVtTTNIdElia2ZKbkI1R0NKYUk2cTlyOU1GRV9aV2JvTFF1ZGFPTmZqREdZR0REUG1aNXJ1VXBzT04yWXVhVi1Tc29lMmFXa0dQOGZjcHBj0gGoAUFVX3lxTE1VTUZ2YWN1bjN1YUp2RTh0ZmEzbFA4anZIWjFDNE9tTTNDblczT0lXTHhuZTliczFTSzhPQTBreTVuNENwWUMyb0tvVnp4MnlrdlNyUmhvX2liaVNteGhzYVFlNlV3RXBwWXJkS3ZZWlhUNFZGSzUxZVoteGxoOXJJY0MxdWRha3g5dnlKcGpQT25tNmVKSV93T2pmTVVVMS1LdS12MjZxaw?oc=5",
-        "source": "upi",
-        "date": "2026-12-24T13:00:32+00:00",
-        "summary": "Japanese robot solves Rubik's cube in .081 seconds upi"
       }
     ],
     "Gaming": [
@@ -2641,10 +2641,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-25T18:53:53.665713+00:00",
+    "updated": "2026-12-25T19:09:28.024517+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-25T18:53:25.198773+00:00",
+  "chessNewsUpdated": "2026-12-25T19:08:59.614194+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
