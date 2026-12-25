@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-25T22:48:48.729332+00:00",
+  "updated": "2026-12-25T23:23:28.363430+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -25,28 +25,21 @@
     {
       "region": "Europe",
       "kind": "diplomacy",
-      "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
-      "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
+      "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+      "summary": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter.",
       "source": "BBC",
-      "published": "2026-12-25T22:23:34+00:00",
+      "published": "2026-12-25T23:21:36+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYX2oxVkZEUmxVMjZGc0E3SW5FOWtRVndGRWxqZ0JDSG1mWjZOYlNPVFRnUTJ1UldxV2huMlBfR0EtOHBBSnlrclc1SnFObnM3c3diYmJnbU1RN0E?oc=5",
-          "source": "BBC",
-          "published": "2026-12-25T13:03:48+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcS1XMG82dGJZRHlTdzBCWmhIajJteDBFZjhZSDhILU9IUGlKSV84QmVWN1lpV3ZaUlFHTWZGWkZvNzlXZGJWSC05aVZ6MkZMLWVYc1RJQjlrdzd4aWpoQ1EwUzdfU3VGVnJxOG9kY3N0V0daV2p0a09KRGs3VmFpR2pHNTF4NFRVWmVnVFRpRTNQWWxiRDRvQ3hSZW9JWXRiT0RndzdwUThZT0Fsd0cwN01BZFFVTUZP?oc=5",
+          "title": "Kremlin says Russia will stick to holiday ceasefire if Kyiv does too",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYjlRMFd2bl9VdE1hVVJkV0Y0VEx4RFphemNtNzhUV0VzTG1zZUJkdzQwbVN1WUctNU1kTHB1NkxjMzVNcDdGSkZ6SUx4MUJvLTNxZEttM3Y0SWVneHFfaFlKaG9KNmxaZHJNMWg1STIwQWJXS2FYY3Jfb1JoS1k0WG9LdG5IcE5BVmRZQUJzUjJYYjFUMnJoRHZmWTdnQQ?oc=5",
           "source": "Reuters",
-          "published": "2026-12-25T17:15:02+00:00"
+          "published": "2026-12-23T12:45:16+00:00"
         }
       ]
     }
   ],
-  "attemptedAt": "2026-12-25T22:48:48.729332+00:00"
+  "attemptedAt": "2026-12-25T23:23:28.363430+00:00"
 }
