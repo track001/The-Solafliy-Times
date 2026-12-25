@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-25T19:09:27.200234+00:00",
+  "updated": "2026-12-25T19:25:56.614529+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Chess calendar 2027",
+        "url": "https://en.chessbase.com/post/chess-calendar-2027",
+        "source": "ChessBase",
+        "date": "Fri, 25 Dec 2026 20:15:00 GMT",
+        "lane": "",
+        "description": "Chess fans can once again look forward to a packed tournament calendar in 2027. The action gets under way on 7 January with the Tata Steel Chess India tournament in Kolkata. Highlights include the World Cups, featuring a new format, and the Grand Swiss tournaments. A new addition to the calendar is the European Chess Superleague in February. Here is a look at what lies ahead. | Photo: FIDE",
+        "summary": "Chess fans can once again look forward to a packed tournament calendar in 2027. The action gets under way on 7 January with the Tata…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "ChessBase Christmas Puzzles 1",
         "url": "https://en.chessbase.com/post/chessbase-christmas-puzzles-3",
@@ -2641,10 +2654,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-25T19:09:28.024517+00:00",
+    "updated": "2026-12-25T19:25:57.626231+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-25T19:08:59.614194+00:00",
+  "chessNewsUpdated": "2026-12-25T19:25:27.534556+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
