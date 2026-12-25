@@ -77,6 +77,10 @@ def run(browser, origin, width, height, allowed):
         expect(launcher).to_be_visible(timeout=20000)
         tour=page.get_by_role("dialog",name="Newspaper tour")
         if tour.is_visible(): tour.get_by_role("button",name="Skip tour").click()
+        if SITE == "solafliy":
+            assert launcher.evaluate("e=>e.parentElement.classList.contains('masthead-account-actions') && !!e.closest('.masthead-account')")
+            assert launcher.evaluate("e=>{const r=e.getBoundingClientRect(),p=e.closest('.masthead-account').getBoundingClientRect();return r.x>=p.x-1&&r.right<=p.right+1&&r.y>=p.y-1&&r.bottom<=p.bottom+1}")
+            if width<600: assert launcher.bounding_box()["height"]>=44
         launcher.click()
         room=page.locator(".dev-room")
         records=room.locator(".dev-record")

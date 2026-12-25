@@ -9,12 +9,12 @@ import {getAccountSnapshot,subscribeAccount,canReadAuditLog,feedbackCall,helpUse
 import AdminInbox from './AdminInbox.jsx'
 export function Inbox(){return <AdminInbox defaultPaper="solafliy"/>}
 export function AdminInboxLauncher(){
- const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot),owner=auth.state==='signed-in'?auth.user?.id:null;
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot),owner=auth.state==='signed-in'&&!auth.diningOnly?auth.user?.id:null;
  const [grant,setGrant]=useState(null),[open,setOpen]=useState(false),dialog=useRef(null);
- useEffect(()=>{let current=true;setGrant(null);setOpen(false);if(!owner)return;const verify=()=>canReadAuditLog().then(allowed=>{if(current&&getAccountSnapshot().user?.id===owner){setGrant(allowed===true?owner:null);if(allowed!==true)setOpen(false)}}).catch(()=>{if(current){setGrant(null);setOpen(false)}});verify();const timer=setInterval(verify,60000);return()=>{current=false;clearInterval(timer)}},[owner]);
+ useEffect(()=>{let current=true;setGrant(null);setOpen(false);if(!owner)return;const verify=()=>canReadAuditLog().then(allowed=>{if(current&&getAccountSnapshot().state==='signed-in'&&!getAccountSnapshot().diningOnly&&getAccountSnapshot().user?.id===owner){setGrant(allowed===true?owner:null);if(allowed!==true)setOpen(false)}}).catch(()=>{if(current){setGrant(null);setOpen(false)}});verify();const timer=setInterval(verify,60000);return()=>{current=false;clearInterval(timer)}},[owner]);
  useEffect(()=>{if(open&&owner&&grant===owner&&!dialog.current?.open)dialog.current?.showModal()},[open,grant,owner]);
  if(!owner||grant!==owner)return null;
- return <><button type="button" className="admin-inbox-launch" onClick={()=>setOpen(true)}>Admin/Dev</button>{open&&<dialog ref={dialog} className="paper-dialog admin-inbox-dialog" aria-label="Admin/Dev" onClose={()=>setOpen(false)}><div className="admin-inbox-heading"><h2>Admin/Dev</h2><button type="button" onClick={()=>dialog.current?.close()}>Close</button></div><Inbox key={owner}/></dialog>}</>
+ return <><button type="button" className="admin-inbox-launch" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(true)}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>Admin/Dev</span></button>{open&&<dialog ref={dialog} className="paper-dialog admin-inbox-dialog" aria-label="Admin/Dev" onClose={()=>setOpen(false)}><div className="admin-inbox-heading"><h2>Admin/Dev</h2><button type="button" onClick={()=>dialog.current?.close()}>Close</button></div><Inbox key={owner}/></dialog>}</>
 }
 export default function Help({tab,navigate}){
  const [replay,setReplay]=useState(false)

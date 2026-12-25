@@ -632,3 +632,13 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .edition-app footer p.muted:has(>a[href$="privacy.html"]){text-align:center;margin:10px auto;max-width:650px;line-height:1.7}
 .edition-app footer p.muted>a[href$="privacy.html"]{display:inline-flex;align-items:center;gap:6px;font:400 13px/1.7 "DM Sans",system-ui,sans-serif;color:#d98999;text-decoration:none;letter-spacing:normal;text-transform:none}
 .edition-app footer p.muted>a[href$="privacy.html"]:is(:hover,:focus-visible){color:#f0bdc7;text-decoration:underline}
+
+/* The private launcher lives beside sign-out, not as an implicit masthead grid item. */
+.edition-app .compact-masthead .masthead-account{flex-wrap:wrap;align-items:center}
+.edition-app .compact-masthead .masthead-email{flex:1 1 120px}
+.edition-app .compact-masthead .masthead-account-actions{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:5px;margin-left:auto;max-width:100%}
+.edition-app .compact-masthead .masthead-account-actions>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-height:32px;padding:5px 8px;white-space:nowrap;font-size:11px;line-height:1.2;color:var(--masthead-tone);background:#19171ec9;border:1px solid color-mix(in srgb,var(--masthead-tone) 34%,transparent);border-radius:7px}
+.edition-app .compact-masthead .masthead-account-actions>.admin-inbox-launch{background:color-mix(in srgb,var(--masthead-tone) 11%,#19171e);border-color:color-mix(in srgb,var(--masthead-tone) 58%,transparent);font-weight:650}
+.edition-app .compact-masthead .admin-inbox-launch svg{flex:none}
+.edition-app .compact-masthead .masthead-account-actions>button:is(:hover,:focus-visible,[aria-expanded=true]){background:color-mix(in srgb,var(--masthead-tone) 23%,#19171e);border-color:var(--masthead-tone);box-shadow:0 0 9px color-mix(in srgb,var(--masthead-tone) 25%,transparent)}
+@media(max-width:719px){.edition-app .compact-masthead .masthead-account{grid-column:1/-1;margin-left:0;width:100%}.edition-app .compact-masthead .masthead-account-actions>button{min-height:44px;padding:7px 10px}}
