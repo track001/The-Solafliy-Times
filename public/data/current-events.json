@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-25T19:25:57.811424+00:00",
+  "updated": "2026-12-25T22:33:01.396282+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -23,15 +23,30 @@
       "responses": []
     },
     {
-      "region": "Africa",
-      "kind": "disaster",
-      "title": "DR Congo floods kill at least 115 in Kinshasa",
-      "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+      "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
       "source": "BBC",
-      "published": "2026-12-24T23:14:26+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
-      "responses": []
+      "published": "2026-12-25T22:23:34+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Russia and Ukraine Christmas truce holds but Kremlin resists calls to extend it",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYX2oxVkZEUmxVMjZGc0E3SW5FOWtRVndGRWxqZ0JDSG1mWjZOYlNPVFRnUTJ1UldxV2huMlBfR0EtOHBBSnlrclc1SnFObnM3c3diYmJnbU1RN0E?oc=5",
+          "source": "BBC",
+          "published": "2026-12-25T13:03:48+00:00"
+        },
+        {
+          "label": "U.S. response",
+          "title": "US military says no major long-range attacks reported during Ukraine ceasefire",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcS1XMG82dGJZRHlTdzBCWmhIajJteDBFZjhZSDhILU9IUGlKSV84QmVWN1lpV3ZaUlFHTWZGWkZvNzlXZGJWSC05aVZ6MkZMLWVYc1RJQjlrdzd4aWpoQ1EwUzdfU3VGVnJxOG9kY3N0V0daV2p0a09KRGs3VmFpR2pHNTF4NFRVWmVnVFRpRTNQWWxiRDRvQ3hSZW9JWXRiT0RndzdwUThZT0Fsd0cwN01BZFFVTUZP?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-25T17:15:02+00:00"
+        }
+      ]
     }
   ],
-  "attemptedAt": "2026-12-25T19:25:57.811424+00:00"
+  "attemptedAt": "2026-12-25T22:33:01.396282+00:00"
 }
