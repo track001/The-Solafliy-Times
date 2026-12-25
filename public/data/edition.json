@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-25T07:33:20.620414+00:00",
+  "updated": "2026-12-25T18:26:18.092054+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "ChessBase Christmas Puzzles 1",
+        "url": "https://en.chessbase.com/post/chessbase-christmas-puzzles-3",
+        "source": "ChessBase",
+        "date": "Fri, 25 Dec 2026 12:00:00 GMT",
+        "lane": "",
+        "description": "How about some chess entertainment at Christmas time? Well, take a look at this position and try to figure out what White must do to win the game. It is one of the light-hearted problems Werner Keym has given us to solve. Following a decades-old tradition, we will again be providing you with a week of festive chess problems that tickle the mind.",
+        "summary": "How about some chess entertainment at Christmas time? Well, take a look at this position and try to figure out what White must do to…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Calabria - the cradle of modern chess",
         "url": "https://en.chessbase.com/post/calabria-cradle-of-modern-chess",
@@ -42,19 +55,6 @@
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "Brandon Jacobson scores 9/10 to obtain clear victory in Sitges",
-        "url": "https://en.chessbase.com/post/sunway-sitges-2026-final-report",
-        "source": "ChessBase",
-        "date": "Thu, 24 Dec 2026 20:26:00 GMT",
-        "lane": "",
-        "description": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The 23-year-old US grandmaster won all five of his games following the rest day, beating three fellow GMs in the final three rounds. Jules Moussard secured third place after prevailing in a three-player blitz playoff. | Photo: Sunway Chess Festival",
-        "summary": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
         "title": "A Carol For Two Bishops",
         "url": "https://en.chessbase.com/post/a-carol-for-two-bishops",
         "source": "ChessBase",
@@ -62,6 +62,19 @@
         "lane": "",
         "description": "Emanuel Lasker was born on Christmas Eve, 1868. Perhaps this explains his generosity towards Johann Hermann Bauer, whom he presented with two beautifully gift-wrapped bishops at the Amsterdam tournament of 1889. Our Radio ChessBase Christmas Special celebrates one of the most famous combinations in chess history with Christmas carols, rap and a touch of electro swing. And we take you behind the scenes of a rather unusual musical production.",
         "summary": "Emanuel Lasker was born on Christmas Eve, 1868. Perhaps this explains his generosity towards Johann Hermann Bauer, whom he presented with two beautifully gift-wrapped bishops…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Brandon Jacobson scores 9/10 to obtain clear victory in Sitges",
+        "url": "https://en.chessbase.com/post/sunway-sitges-2026-final-report",
+        "source": "ChessBase",
+        "date": "Thu, 24 Dec 2026 20:26:00 GMT",
+        "lane": "",
+        "description": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The 23-year-old US grandmaster won all five of his games following the rest day, beating three fellow GMs in the final three rounds. Jules Moussard secured third place after prevailing in a three-player blitz playoff. | Photo: Sunway Chess Festival",
+        "summary": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1160,21 +1173,21 @@
     ],
     "The Human Element": [
       {
+        "title": "Ho ho help. How to get through family Christmas gatherings without conflict - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUTM4b19rYjk4ZnhmVDlta3VuZXRnZklGdkUzUmozMmFsLWNJNEM3TTR6N1RVcU1RWGkxTV9ZSUJCTVlwNjR2SDlvSWhLX3ZwTmdNUk84c3RtejczSTktU25WNU5nMFVNbko1bk85em92bEV5c3BmQU9kQWp6alk0cktMNTVzRjU5RkdnRFdmdzlPNjhBOFZZY0Q5MmpyMEpDUE1NbHJYeDl4VGZnemc?oc=5",
+        "source": "The Conversation",
+        "date": "2026-12-23T19:11:14+00:00",
+        "description": "Ho ho help. How to get through family Christmas gatherings without conflict The Conversation",
+        "summary": "Ho ho help. How to get through family Christmas gatherings without conflict The Conversation",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Can You Get Happier and More Resilient in One Month?",
         "url": "https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month",
         "source": "Greater Good Science Center",
         "date": "2026-12-23T16:12:00+00:00",
         "description": "At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help…",
         "summary": "At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help…",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships - The Conversation",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWkdldFVZRk9XTUlaMG5rOElVbHE5cEdTaURKOHZyLTJlajVIZTg0TTN2djE0YlJwd2ttQTRkYjdfYnI5UlFaSThMTlh0QnhydFdLRlBLanVybUhtcEcxOGZrSnVNc2MwN3NDbURqc0Y0N1E3eUR0VnUzMTVaZWtXeVJ3Y1ZLOXNtUlR0Z3RPT0w5ZHFOdGI1MVNRbHJRXzFmRWJZTkdxTjRjbEw2RGI5bUJNbktOZXB3dHVNT0p4OFUtb1NfYmhZSlJ3NTdhc0xq?oc=5",
-        "source": "The Conversation",
-        "date": "2026-12-23T12:27:43+00:00",
-        "description": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
-        "summary": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
         "summaryType": "Publisher description"
       },
       {
@@ -1205,6 +1218,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWkdldFVZRk9XTUlaMG5rOElVbHE5cEdTaURKOHZyLTJlajVIZTg0TTN2djE0YlJwd2ttQTRkYjdfYnI5UlFaSThMTlh0QnhydFdLRlBLanVybUhtcEcxOGZrSnVNc2MwN3NDbURqc0Y0N1E3eUR0VnUzMTVaZWtXeVJ3Y1ZLOXNtUlR0Z3RPT0w5ZHFOdGI1MVNRbHJRXzFmRWJZTkdxTjRjbEw2RGI5bUJNbktOZXB3dHVNT0p4OFUtb1NfYmhZSlJ3NTdhc0xq?oc=5",
+        "source": "The Conversation",
+        "date": "2026-12-23T12:27:43+00:00",
+        "description": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
+        "summary": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Worried about losing your partner to GTA6 over the holiday break? Here’s why it’s fun for women, too - The Conversation",
         "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbENCWGdKS2NKWFBzZ3RjR0NRXzZPRVNGTm8tYjc1YjdJd1FhTENnQm4tYlJGMnBEVVB4MVdBczVmcFpTRzZNTFhMT0ZMOHZKWWRxSDQyWUllVUZGbXdQRFBPTEhCMkdZeGtIQkhzTVRoWWQ4TnpHZnE4UzZnN3BJc2dGY3JPUm9KQWZLSDg0QjE1OXJrbmQzWnlwUmRqT2ZySHdQZmQ2dm1RRlpkOHZudDFyQ0lFTWhFQUdMUV9jaVNsVnNjRzN6TXdsUQ?oc=5",
         "source": "The Conversation",
@@ -1221,18 +1243,22 @@
         "description": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
         "summary": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
         "summaryType": "Publisher description"
-      },
-      {
-        "title": "Can You Take a Different Perspective on Family Who Hurt You? - Greater Good: The Science of a Meaningful Life",
-        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOd2xPYUNMT19fMnkxUVVUX21jR3hQZkQxSHlOeDRkV050eFl3b2lvYnFqY2NialdPRkx6MV9ERlRCaGtWN0VlNFFxLUVQZVpZaWp1NEEzLVoxMDItQWZKQVBPb3JsLTV5SEJUNk1JNHRYbGVaTFc4NnRwa1l1cjBGTkRTQWFqTEFYc1dSMnl0c3ZMVkVNWGl1WG54MWVoZ1N0Vkx6aDdEaXc?oc=5",
-        "source": "Greater Good: The Science of a Meaningful Life",
-        "date": "2026-12-21T19:24:03+00:00",
-        "description": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
-        "summary": "Can You Take a Different Perspective on Family Who Hurt You? Greater Good: The Science of a Meaningful Life",
-        "summaryType": "Publisher description"
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
+        "url": "https://gripped.com/climbing-podcast/solo-climber-on-everest-and-a-new-5-15c-climbing-news-on-christmas-day/",
+        "source": "Gripped",
+        "date": "Fri, 25 Dec 2026 14:11:36 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Some climbing news on Christmas Day 2026</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/solo-climber-on-everest-and-a-new-5-15c-climbing-news-on-christmas-day/\">Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Some climbing news on Christmas Day 2026 The post Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day appeared first…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "The Year in Bouldering: 2026’s Biggest Sends",
         "url": "https://gripped.com/news/the-year-in-bouldering-2026s-biggest-sends/",
@@ -1931,6 +1957,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "New York Big and Quiet Championship 2026 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZHpoVGdObGRmeDNJVk5Ca3hLMnN6VmVHdEI1T3FOWWx5d3BuM3hsSUJRUm9xZ25iUV9DOXhFdkRNOGhHbXlOVkpKYzJKaWVCekExbHcxZndLWmdWRWllbkFILWg3ZVl1QkFWM1RGWTFGQ1ZGVUE2VjVrRldmZ2ZHLXNPSFVPaHJTTUxuLUNlc2ZYbjVmb1Q2VXh1cGE?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-25T03:48:56+00:00",
+        "summary": "New York Big and Quiet Championship 2026 World Cube Association"
+      },
+      {
         "title": "The Weekend Preview: December 25-27, 2026",
         "url": "https://www.speedcubersdigest.com/p/speedcubing-weekend-preview-december-25-2026",
         "source": "Speedcuber's Digest",
@@ -1943,13 +1976,6 @@
         "source": "upi",
         "date": "2026-12-24T13:00:32+00:00",
         "summary": "Japanese robot solves Rubik's cube in .081 seconds upi"
-      },
-      {
-        "title": "Polish Child Sets New World Record Average for Solving 2×2 Rubik’s Cube in 0.83 Seconds - Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdHpZT2ExdTVnak5SaDFUakVXWFljZ0ZqYkhnWTRfMXFpeWYxMHQ3bS1RODVVM0F4VDJpU0tzQkxPbTFmVTRYRTlvc1MyS1NYSUZJbW43S0RLTkZVbXJabUtFTmRLbzhBQ3ZGWFVoTzNrUFFQLVJva19SUW1DX3hYT09UMUxKcm1LV3BsMzRueXk?oc=5",
-        "source": "Yahoo Sports",
-        "date": "2026-12-23T21:13:08+00:00",
-        "summary": "Polish Child Sets New World Record Average for Solving 2×2 Rubik’s Cube in 0.83 Seconds Yahoo Sports"
       }
     ],
     "Gaming": [
@@ -2615,10 +2641,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-25T07:33:21.789817+00:00",
+    "updated": "2026-12-25T18:26:19.677563+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-25T07:30:43.503862+00:00",
+  "chessNewsUpdated": "2026-12-25T18:25:47.273595+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
