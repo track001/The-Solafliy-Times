@@ -248,11 +248,18 @@ export async function canOpenChristmasSurprise(){
  const rows=await request('/rest/v1/solafliy_private_invitation?select=can_accept:payload->>canAccept');
  return generation===epoch&&owner===snapshot.user?.id&&accountReady()&&!diningOnly&&Array.isArray(rows)&&rows.length===1&&rows[0].can_accept==='true';
 }
+// A lightweight server-authorized replay check also permits Ti, without changing the recipient invitation.
+export async function canReplayChristmasSurprise(){
+ if(!accountReady()||diningOnly)return false;
+ const owner=snapshot.user?.id,generation=epoch;
+ const rows=await request('/rest/v1/solafliy_christmas_memories?select=position&limit=1');
+ return generation===epoch&&owner===snapshot.user?.id&&accountReady()&&!diningOnly&&Array.isArray(rows)&&rows.length===1;
+}
 // Account-scoped, in-memory Christmas media. Never cache or expose to an anonymous reader.
 export async function loadChristmasMemories(){
  if(!accountReady()||diningOnly)return null;
  const owner=snapshot.user?.id,generation=epoch;
- if(!await canOpenChristmasSurprise())return null;
+ if(!await canReplayChristmasSurprise())return null;
  const rows=await request('/rest/v1/solafliy_christmas_memories?select=position,image_b64,details&order=position.asc');
  if(generation!==epoch||owner!==snapshot.user?.id||!accountReady()||diningOnly||!Array.isArray(rows)||rows.length!==19||!rows.every((r,i)=>r.position===i+1&&typeof r.image_b64==='string'&&/^[A-Za-z0-9+/]+={0,2}$/.test(r.image_b64)))return null;
  return {memories:rows.map(r=>'data:image/webp;base64,'+r.image_b64),details:rows[0].details};
@@ -458,6 +465,13 @@ export async function updateSavedDiningList(key,places,original){
 }
 
 export const canReadAuditLog=()=>request('/rest/v1/rpc/newspaper_can_read_audit_log','POST',{});
+async function auditPages(name){let all=[];for(let offset=0;;offset+=500){const rows=await request('/rest/v1/rpc/'+name+'?limit=500&offset='+offset,'POST',{});if(!Array.isArray(rows))throw Error('Audit records unavailable');all.push(...rows);if(rows.length<500)return all;}}
+export const readAuditLog=()=>auditPages('newspaper_read_audit_log');
+export const readAuditReviewDetails=()=>auditPages('newspaper_audit_review_details');
+export const readAuditReviewHistory=()=>request('/rest/v1/rpc/newspaper_audit_review_history','POST',{});
+export const reviewAuditAccount=(event,action,reason)=>request('/rest/v1/rpc/newspaper_review_account','POST',{p_event:event,p_action:action,p_reason:reason});
+export const readSetupEvents=()=>request('/rest/v1/rpc/newspaper_setup_events','POST',{});
+export const manageHouseholds=(op,args={})=>request('/rest/v1/rpc/manage_households','POST',{op,args});
 
 export const loadPrivateClimbList=()=>request('/rest/v1/newspaper_climbing_list?select=id,map_url,pins&id=eq.1');
 export const updatePrivateClimbList=pins=>request('/rest/v1/newspaper_climbing_list?id=eq.1','PATCH',{pins});

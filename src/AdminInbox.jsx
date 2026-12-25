@@ -15,7 +15,7 @@ export default function AdminInbox({audit,readSetupEvents,defaultPaper='ti'}){
  const papers=Object.entries(titles).map(([id,label])=><option key={id} value={id}>{label}</option>)
  const [rows,set]=useState([]),[q,Q]=useState(''),[note,N]=useState(''),[err,E]=useState(''),[status,setStatus]=useState('open')
  const [sort,order]=useState('Open'),[focus,focusOn]=useState(''),[events,record]=useState([]),[issue,warn]=useState('')
- const tagKey='ti-admin-labels-v1'
+ const tagKey='solafliy:admin-labels-v1'
  const [manual,tag]=useState(()=>{try{return JSON.parse(accountStorage.getItem(tagKey)||'{}')||{}}catch{return {}}})
  async function toggleLabel(id,label){
   const old=manual[id]||[],next={...manual,[id]:old.includes(label)?old.filter(x=>x!==label):[...old,label]}

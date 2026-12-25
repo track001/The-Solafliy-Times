@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState,useSyncExternalStore} from 'react'
-import {accountStorage,accountReady,getAccountSnapshot,subscribeAccount,canOpenChristmasSurprise,loadChristmasMemories} from './accountStorage.js'
+import {accountStorage,accountReady,getAccountSnapshot,subscribeAccount,canOpenChristmasSurprise,canReplayChristmasSurprise,loadChristmasMemories} from './accountStorage.js'
 import Howie from './meadow/Howie.jsx'
 import {MaltesePuppet} from './meadow/PuppyMeadow.jsx'
 import './ChristmasSurprise.css'
@@ -15,14 +15,15 @@ export function useChristmasSurprise(){
   if(!owner)return
   let retry
   async function verify(){
-   try{const allowed=await canOpenChristmasSurprise();if(live&&getAccountSnapshot().user?.id===owner)setGrant(allowed===true?owner:null)}
+   try{const recipient=await canOpenChristmasSurprise();const allowed=recipient||await canReplayChristmasSurprise();if(live&&getAccountSnapshot().user?.id===owner)setGrant(allowed?{owner,recipient}:null)}
    catch{if(live)retry=setTimeout(verify,12000)}
   }
   verify();return()=>{live=false;clearTimeout(retry)}
  },[owner])
- const eligible=!!owner&&grant===owner
+ const eligible=!!owner&&grant?.owner===owner
+ const autoEligible=eligible&&grant?.recipient===true
  useEffect(()=>{
-  if(!eligible||!isChristmas()||accountStorage.getItem(seenKey)||presented.current===owner)return
+  if(!autoEligible||!isChristmas()||accountStorage.getItem(seenKey)||presented.current===owner)return
   let live=true
   const tryOpen=()=>{
    if(!live||presented.current===owner||accountStorage.getItem(seenKey)||!accountReady()||getAccountSnapshot().user?.id!==owner||document.querySelector('dialog[open]'))return
@@ -30,8 +31,8 @@ export function useChristmasSurprise(){
   }
   const timer=setInterval(tryOpen,400);tryOpen()
   return()=>{live=false;clearInterval(timer)}
- },[eligible,owner])
- function remember(){if(eligible&&getAccountSnapshot().user?.id===owner){presented.current=owner;void accountStorage.setItem(seenKey,'seen')}}
+ },[autoEligible,owner])
+ function remember(){if(autoEligible&&getAccountSnapshot().user?.id===owner){presented.current=owner;void accountStorage.setItem(seenKey,'seen')}}
  return {eligible,mode:eligible?mode:'',replay(){if(eligible){remember();setMode('arrival')}},unwrap(){remember();setMode('slides')},close(){remember();setMode('')}}
 }
 const slides=[
