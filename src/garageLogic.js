@@ -151,6 +151,9 @@ export async function readBulkVehicle(v,kind,signal){
  if(!completeVehicle(v)||!['epa','recalls','complaints'].includes(kind))return null;
  try{
   const data=await fetchPublic(new URL('data/garage-bulk/'+kind+'/'+v.year+'.json',document.baseURI).href,signal);
-  return data?.[vehicleCacheKey(v)]||null;
+  const key=vehicleCacheKey(v),aliasMap={'ford|mustang mach-e':'ford|mustang mach e','gmc|sierra 2500 hd':'gmc|sierra 2500','gmc|sierra 3500 hd':'gmc|sierra 3500'};
+  const alias=kind==='epa'?null:aliasMap[key.split('|').slice(1).join('|')];
+  const exact=data?.[key]||(alias&&data?.[v.year+'|'+alias]);
+  return exact||null;
  }catch{return null}
 }

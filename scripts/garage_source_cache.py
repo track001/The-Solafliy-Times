@@ -88,7 +88,10 @@ def main():
     tasks=[(*v,k) for v in VEHICLES for k in ('recalls','complaints','epa') if k!='epa' or not cache['vehicles'].get(f'{v[2]}|{v[0].lower()}|{v[1].lower()}',{}).get('epa')]
     with cf.ThreadPoolExecutor(max_workers=8) as pool:
         for key,kind,data in pool.map(collect,tasks):
-            if data is not None: cache['vehicles'].setdefault(key,{})[kind]=data
+            if data is not None:
+                entry=cache['vehicles'].setdefault(key,{})
+                if data.get('total')==0 and entry.get(kind,{}).get('total',0)>0: continue
+                entry[kind]=data
         ids=sorted({r['value'] for item in cache['vehicles'].values() for r in item.get('epa',{}).get('options',[])})
         for id,data in pool.map(spec,[i for i in ids if i.isdigit() and i not in cache['specs']]):
             if data: cache['specs'][id]=data
