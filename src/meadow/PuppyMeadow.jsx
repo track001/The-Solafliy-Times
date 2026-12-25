@@ -161,7 +161,7 @@ class PoseBlend extends React.Component {
  }
  render(){return React.cloneElement(this.props.children,{ref:this.root})}
 }
-function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
+export function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
  const running=scene==='run'||scene==='meet'||scene==='approach'||scene==='carry';
  const pair=['gift','hug','rest','bench','meet','eat','approach','squish','icecream','catch','balance','rainplay','rainhold','sun','breeze'].includes(scene);const pairCenter=scene==='bench'?33:scene==='rest'?40:scene==='eat'||scene==='approach'?43:40;const spread=scene==='squish'?33:['rainplay','rainhold'].includes(scene)?45:scene==='hug'?30:scene==='gift'?39:scene==='rest'?58:37;
  return <PoseBlend pose={scene+rain}><span className={'meadow-dog meadow-dog-'+variant} data-scene={scene==='rest'?'pause':scene} data-running={running} data-rain={rain} data-winter={winter} data-fall={fall} data-summer={summer} data-ice={scene==='ice'&&frozen} style={{'--dog-x':pair?'calc('+pairCenter+'% + '+(variant==='snow'?-spread:spread)+'px)':x*100+'%','--dog-travel':walk+'ms'}} aria-hidden="true">
