@@ -1,5 +1,16 @@
 {
   "byUrl": {
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
+      {
+        "author": "App Economy Insights",
+        "published": "2026-12-15T13:02:36+00:00",
+        "source": "App Economy Insights",
+        "subject": "AI agents",
+        "subtitle": "How AI is rewriting the economics of enterprise software",
+        "title": "Who Pays for AI Agents?",
+        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
+      }
+    ],
     "https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html": [
       {
         "author": "Elisabetta Basilico, PhD, CFA",
