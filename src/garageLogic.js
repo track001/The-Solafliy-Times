@@ -25,7 +25,7 @@ export function researchLinks(v){
  const make=catalogKey(v.make),model=catalogKey(v.model),year=Number(v.year),tesla=make==='tesla',toyota=make==='toyota',modelY=tesla&&model==='model y',modelY2020=modelY&&year>=2020&&year<=2024;
  const exact=reviewedModels[[make,model,v.year].join('|')]||[];
  const code=String(v.issue||'').toUpperCase().match(/\b[PCBU][0-9A-F]{4}\b/g)||[];
- const links=[...code.filter(c=>codePages[c]).map(c=>codePages[c]),...exact,
+ const links=[...code.filter(c=>!tesla&&codePages[c]).map(c=>codePages[c]),...exact,
  ...(toyota?[['Toyota Technical Information System','https://techinfo.toyota.com/','Factory repair manuals, wiring diagrams, and service bulletins; subscription may apply']]:[]),
  ...(toyota&&model==='4runner'&&year>=2003&&year<=2009?[['4th-generation 4Runner common problems','https://www.youtube.com/watch?v=84I2Cq3ziR4','Toyota master diagnostic technician overview, 2003–2009'],...(/brake/i.test(queryFor(v))?[['4Runner front brake demonstration','https://www.youtube.com/watch?v=6i1yoRsGF5g','TRQ 2003–2009 demonstration; verify factory instructions and specifications']]:[])]:[]),
  ...(tesla?[['Tesla service information','https://service.tesla.com/','Official manufacturer service manuals and repair information'],['Tesla owner manuals','https://www.tesla.com/ownersmanual/','Official manuals by model and generation']]:[]),
@@ -43,7 +43,7 @@ export function researchLinks(v){
 export const completeVehicle=v=>/^\d{4}$/.test(v.year||'')&&Number(v.year)>=1900&&Number(v.year)<=2100&&!!v.make?.trim()&&!!v.model?.trim();
 export function vehicleEndpoints(v){
  if(!completeVehicle(v))return null;
- const p=new URLSearchParams({make:v.make.trim(),model:v.model.trim(),modelYear:v.year});
+ const p=new URLSearchParams({make:v.make.trim(),model:v.model.trim(),modelYear:v.year}).toString().replace(/\+/g,'%20');
  return {recalls:'https://api.nhtsa.gov/recalls/recallsByVehicle?'+p,complaints:'https://api.nhtsa.gov/complaints/complaintsByVehicle?'+p,epa:'https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?'+new URLSearchParams({year:v.year,make:v.make.trim(),model:v.model.trim()})};
 }
 export const vinEndpoint=vin=>/^[A-HJ-NPR-Z0-9]{17}$/i.test(vin.trim())?'https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+enc(vin.trim().toUpperCase())+'?format=json':null;
@@ -134,4 +134,10 @@ export function vehicleProfile(v){
  // Correct legacy generic SUV classifications for Model Y without rewriting saved records.
  if(y&&(!profile.body||profile.body==='SUV'))profile.body='Compact SUV';
  return profile;
+}
+
+
+export const vehicleCacheKey=v=>[v.year,v.make,v.model].map(x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ')).join('|');
+export async function readGarageCache(signal){
+ try{const r=await fetchPublic(new URL('data/garage-source-cache.json',document.baseURI).href,signal);return r?.version===1?r:null}catch{return null}
 }

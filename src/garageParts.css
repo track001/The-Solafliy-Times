@@ -33,3 +33,16 @@
 .garage-step,.garage-research-form,.garage form[ref]{scroll-margin-top:90px}
 .garage-vin{padding:10px;border:1px solid #8296ad70;border-radius:8px}
 .garage-vin[open]>*+*{margin-top:10px}
+
+.garage-guided-plan{display:grid;gap:.9rem;min-width:0;line-height:1.6;padding:clamp(.9rem,3vw,1.4rem)}
+.garage-guided-plan h4{font-size:1.3rem;margin:0;color:var(--garage-gold,#e8cf96)}
+.garage-guided-plan h5{font-size:1rem;color:#d9ecd9;margin:0}
+.garage-guided-plan p,.garage-guided-plan ol,.garage-guided-plan ul{margin:0}
+.garage-guided-plan li+li{margin-top:.45rem}
+.garage-guided-plan ol,.garage-guided-plan ul{padding-inline-start:1.5rem}
+.garage-plan-heading small{color:#b4d5cd}
+.garage-plan-next{display:grid;gap:.65rem;border:1px solid #648e83;border-radius:.7rem;padding:1rem;background:#18302d66}
+.garage-guided-plan textarea{box-sizing:border-box;width:100%;min-width:0;margin:.75rem 0}
+.garage-guided-plan details{min-width:0;overflow-wrap:anywhere}
+.garage .garage-official-grid,.garage .garage-reference-links .garage-grid{align-items:start;grid-auto-rows:auto}
+.garage .garage-official-grid .garage-card{min-height:0;height:auto;align-self:start}
