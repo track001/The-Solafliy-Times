@@ -2,13 +2,13 @@ import React,{useEffect,useState} from 'react'
 import './howie.css'
 
 const stops=[['wander',5500],['sniff',4200],['lap',5200],['watch',3900],['play',3900],['watch',2800],['home',6400],['sit',7200],['ride',10500],['lick',5200],['home',4700]]
-export default function Howie({personal=false,puddle,onCleanup,snack,frozen,spill,reduced,scene,season,weather,sandwich}){
+export default function Howie({personal=false,puddle,onCleanup,snack,frozen,spill,reduced,scene,season,weather,sandwich,christmasGift=false,christmasAction=null}){
  const [i,step]=useState(0)
  useEffect(()=>{
-  if(reduced||spill||snack)return
+  if(reduced||spill||snack||christmasAction)return
   const t=setTimeout(()=>step(n=>(n+1)%stops.length),stops[i][1])
   return()=>clearTimeout(t)
- },[i,spill,reduced,snack])
+ },[i,spill,reduced,snack,christmasAction])
  const sweater=weather==='hail'||(!['rain','snow'].includes(weather)&&['fall','winter'].includes(season))
  const coat=['rain','snow'].includes(weather)
  const [cleanup,setCleanup]=useState(false)
@@ -19,8 +19,8 @@ export default function Howie({personal=false,puddle,onCleanup,snack,frozen,spil
    setCleanup(pick)
    if(pick){last.current=now;const t=setTimeout(()=>setCleanup(false),8800);return()=>clearTimeout(t)}
  },[scene,reduced])
- const sleeping=scene==='nap',bed=sleeping||scene==='camp'
- const action=bed?'bed':snack?'chew':reduced?'sit':spill?'berry':scene==='rainhold'?'warm':scene==='rainplay'?'splash':cleanup&&scene==='rest'?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0]
+ const sleeping=scene==='nap'||christmasAction==='bed',bed=sleeping||scene==='camp'
+ const action=christmasAction|| (bed?'bed':snack?'chew':reduced?'sit':spill?'berry':scene==='rainhold'?'warm':scene==='rainplay'?'splash':cleanup&&scene==='rest'?'cleanup':scene==='ducks'?'sit':frozen?(i%2?'sit':'wander'):stops[i][0])
  useEffect(()=>{onCleanup(action==='cleanup')},[action,onCleanup])
  return <div className="howie"  data-sando={sandwich} data-action={action} role="img" aria-label={personal?"Howie, a little beige Shorkie":"A little beige dog"}>
  {bed&&<span className="heated-bed"><i/><i/><i/></span>}
@@ -42,12 +42,13 @@ export default function Howie({personal=false,puddle,onCleanup,snack,frozen,spil
  {sleeping?<path d="M47 38q4 5 8 0M76 38q4 5 8 0" fill="none"/>:<g className="howie-blink" fill="#38281f" stroke="none"><ellipse cx="51" cy="39" rx="3" ry="3.5"/><ellipse cx="80" cy="39" rx="3" ry="3.5"/></g>}
  <path d="M41 51Q44 42 59 44Q66 40 73 44Q88 41 90 51Q90 58 76 55Q68 62 58 56Q41 60 41 51Z" fill="#ffe3b7" strokeWidth="1.8"/>
  <ellipse cx="66" cy="46" rx="5" ry="3.6" stroke="none" fill="#42302a"/>
+ {christmasGift&&<g transform="translate(65 54) rotate(12)" strokeWidth="1.6"><path d="M-15 -4Q-23 -10 -24 -3Q-29 2 -23 7Q-20 11 -15 5H15Q21 11 24 5Q29 0 23 -5Q19 -10 15 -4Z" fill="#fffdf2" stroke="#a28f78"/><path d="M0 0Q-10 -10 -12 -4Q-14 3 -1 2Q7 -9 11 -4Q14 2 1 2L6 9 0 5 -5 10 -2 2Z" fill="#c74658" stroke="#8f3545"/><circle cx="0" cy="1" r="2.5" fill="#ed8190" stroke="#8f3545"/></g>}
  <path className="howie-tongue" d="M61 52C60 60 61 69 67 69Q74 69 72 52Z" strokeWidth="1.5" fill="#ff8894"/>
  {snack&&<g transform="translate(66 52)"><g className="howie-chew" role="img" aria-label={snack}>
  {snack==='Pig Ear'?<><path d="M-1 0Q-12 1 -9 11Q-5 17 4 20Q15 25 24 22Q28 20 20 11Q12 -1 2 0Z" fill="#d8954c" stroke="#87441c" strokeWidth="2.2"/><path d="M-4 6Q5 3 17 17Q4 16 -4 6" fill="#ae5a2e" stroke="#f7c77b" strokeWidth="2"/></>:<g transform="rotate(19)"><path d="M0 -3L14 -4 19 -3 36 -5 43 -3 42 4 20 6 14 4 0 5Z" fill="#8a422e" stroke="#58281d" strokeWidth="2"/><path d="M5 0L30 -1M15 2L39 1" stroke="#d48952" strokeWidth="1.6"/></g>}
  </g></g>}
  </g>
- {['berry','warm'].includes(action)&&[51,75].map(x=><g key={x} transform={'translate('+x+' 64)'}><ellipse className="beg-paw" rx="6.5" ry="8" fill="#ffe7ba"/></g>)}
+ {['berry','warm','beg'].includes(action)&&[51,75].map(x=><g key={x} transform={'translate('+x+' 64)'}><ellipse className="beg-paw" rx="6.5" ry="8" fill="#ffe7ba"/></g>)}
  </g></g></svg>
  {action==='berry'&&sandwich&&<span className="howie-puff">pfft</span>}
  {action==='ride'&&<span className="little-rider"><i/></span>}

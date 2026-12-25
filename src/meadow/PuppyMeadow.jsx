@@ -161,7 +161,7 @@ class PoseBlend extends React.Component {
  }
  render(){return React.cloneElement(this.props.children,{ref:this.root})}
 }
-export function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain}){
+export function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,rain,christmasJacket=false,christmasCap=false,christmasChopsticks=false,christmasScarf=false,christmasGasp=false}){
  const running=scene==='run'||scene==='meet'||scene==='approach'||scene==='carry';
  const pair=['gift','hug','rest','bench','meet','eat','approach','squish','icecream','catch','balance','rainplay','rainhold','sun','breeze'].includes(scene);const pairCenter=scene==='bench'?33:scene==='rest'?40:scene==='eat'||scene==='approach'?43:40;const spread=scene==='squish'?33:['rainplay','rainhold'].includes(scene)?45:scene==='hug'?30:scene==='gift'?39:scene==='rest'?58:37;
  return <PoseBlend pose={scene+rain}><span className={'meadow-dog meadow-dog-'+variant} data-scene={scene==='rest'?'pause':scene} data-running={running} data-rain={rain} data-winter={winter} data-fall={fall} data-summer={summer} data-ice={scene==='ice'&&frozen} style={{'--dog-x':pair?'calc('+pairCenter+'% + '+(variant==='snow'?-spread:spread)+'px)':x*100+'%','--dog-travel':walk+'ms'}} aria-hidden="true">
@@ -169,9 +169,9 @@ export function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,ra
   <span className="dog-rig">
    <span className="dog-tail"/>
 
-   <ParkBody white={variant==='snow'}/>
-   <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>
-   <span className="dog-collar"><i/></span>{rain&&<RainShell/>}
+   <ParkBody white={variant==='snow'}/>{christmasJacket&&<svg className="cs-knit-jacket-full" viewBox="0 0 88 104" aria-hidden="true"><defs><pattern id="cs-knit-weave" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#d1d1ce"/><path d="M1 0V4M2 0V4" stroke="#a6a9a9" strokeWidth=".5" opacity=".8"/></pattern></defs><path d="M21 43Q10 50 13 62Q9 73 14 79Q20 89 44 90Q68 89 74 79Q79 72 75 63Q77 51 66 43Z" fill="url(#cs-knit-weave)" stroke="#73777b" strokeWidth="2.6" strokeLinejoin="round"/><path d="M15 78Q44 87 73 78L72 84Q44 94 16 84Z" fill="#b7bbbd" stroke="#73777b" strokeWidth="1.4"/><path d="M28 47Q34 52 44 65Q54 52 60 47L57 58L46 67H42L31 58Z" fill="#e4c398" stroke="#73777b" strokeWidth="1.6"/><path d="M28 47L34 50L44 65L32 59Z M60 47L54 50L44 65L56 59Z" fill="#b7bbbd" stroke="#73777b" strokeWidth="1.2"/><path d="M44 65V76" stroke="#e2e5e4" strokeWidth="1.6"/><rect x="42.4" y="65" width="3.2" height="5" rx="1" fill="#b2b9be"/><path d="M57 67h8" stroke="#92999c" strokeWidth="1.5"/></svg>}
+   <span className="dog-front-leg dog-arm-left"/><span className="dog-front-leg dog-arm-right"/>{christmasChopsticks&&<svg className="cs-held-chopsticks" viewBox="0 0 88 104" aria-hidden="true"><g transform={variant==='honey'? "translate(88 0) scale(-1 1)" : undefined} strokeLinecap="round"><path d="M19 72L-7 51M16 76L-9 56" stroke="#4d3325" strokeWidth="3.5"/><path d="M19 72L-7 51M16 76L-9 56" stroke="#d7b685" strokeWidth="1.8"/></g></svg>}{christmasScarf&&<svg className="cs-grey-scarf" viewBox="0 0 88 104" aria-hidden="true"><path d="M17 48Q44 57 69 48L69 57Q46 67 17 57Z" fill="#91969b" stroke="#383a3c" strokeWidth="2.5"/><path d="M48 56L64 54L65 82L50 85Z" fill="#aeb2b5" stroke="#383a3c" strokeWidth="2.4"/><path d="M52 78L64 76M53 81L65 79M23 54Q44 61 65 54" stroke="#70767a" strokeWidth="1.2"/></svg>}
+   {christmasJacket&&<svg className="cs-knit-collar-overlay" viewBox="0 0 88 104" aria-hidden="true"><path d="M14 48Q20 55 34 56L44 68 31 62Q19 60 14 56Z M74 48Q68 55 54 56L44 68 57 62Q69 60 74 56Z" fill="#d0d2d2" stroke="#797d80" strokeWidth="1.1"/><path d="M18 53l3 6m3-5 3 7m3-5 3 6m37-9-3 6m-3-5-3 7m-3-5-3 6" stroke="#a9adae" strokeWidth=".7"/></svg>}<span className="dog-collar"><i/></span>{rain&&<RainShell/>}
    {variant==='honey'&&['rainplay','rainhold'].includes(scene)&&<LeafUmbrella/>}
    {variant==='snow'&&['carry','run'].includes(scene)&&<span className="dog-squishy-duck"><span className="squishy-body"/><span className="squishy-head"/><span className="squishy-cap"/><span className="squishy-jacket"/><span className="squishy-feet"/></span>}
    {summer&&!rain&&<span className="dog-summer-visor"/>}{scene==='icecream'&&<span className="dog-icecream"><i/><b/></span>}
@@ -182,7 +182,7 @@ export function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,ra
    {scene==='eat'&&variant==='snow'&&<span className="thermometer"><i/></span>}
    {scene==='eat'&&variant==='honey'&&<span className="sneeze">Achoo!</span>}
    <span className="dog-head">
-    <ParkPortrait white={variant==='snow'}/>{(winter||fall)&&!rain&&<span className="dog-winter-scarf"/>}
+    <ParkPortrait white={variant==='snow'}/>{christmasCap&&<span className="cs-flat-cap"><i/></span>}{(winter||fall)&&!rain&&<span className="dog-winter-scarf"/>}
     {winter&&!rain&&<span className="dog-beanie"/>}{rain&&<RainShell hood/>}
     <span className="dog-face">
     {variant==='honey'&&scene==='eat'&&<><i className="cream-dot"/><i className="wipe-tissue"/></>}
@@ -191,8 +191,7 @@ export function MaltesePuppet({variant,scene,x,walk,frozen,winter,fall,summer,ra
      <i className="dog-cheek dog-cheek-left"/><i className="dog-cheek dog-cheek-right"/>
      <svg className="plush-mouth" viewBox="0 0 28 22" stroke="#171214" strokeWidth="3.1" strokeLinecap="round" strokeLinejoin="round" fill="none">
       <path className="plush-nose" d="M9.9 3.1C10 .7 18 .7 18.1 3.1Q18.2 4.7 15.2 6.8Q14 7.7 12.8 6.8Q9.8 4.7 9.9 3.1Z" fill="#171214" stroke="none"/>
-      <path className="tiny-tongue" d="M8 12 C9 23 19 22 20 12 Q17 12 14 10 Q11 12 8 12Z" fill="#c97567" strokeWidth="2.6"/>
-      <path className="dog-smile" d="M14 5L14 9 M3 10 Q9 15 14 9 Q19 15 25 10"/>
+      {christmasGasp?<><path d="M14 6V9" strokeWidth="1.8"/><ellipse cx="14" cy="15" rx="5.3" ry="6" fill="#38272b" stroke="#171214" strokeWidth="1.5"/></>:<><path className="tiny-tongue" d="M8 12 C9 23 19 22 20 12 Q17 12 14 10 Q11 12 8 12Z" fill="#c97567" strokeWidth="2.6"/><path className="dog-smile" d="M14 5L14 9 M3 10 Q9 15 14 9 Q19 15 25 10"/></>}
      </svg>
     </span>
    </span>

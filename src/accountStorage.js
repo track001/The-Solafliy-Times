@@ -248,6 +248,15 @@ export async function canOpenChristmasSurprise(){
  const rows=await request('/rest/v1/solafliy_private_invitation?select=can_accept:payload->>canAccept');
  return generation===epoch&&owner===snapshot.user?.id&&accountReady()&&!diningOnly&&Array.isArray(rows)&&rows.length===1&&rows[0].can_accept==='true';
 }
+// Account-scoped, in-memory Christmas media. Never cache or expose to an anonymous reader.
+export async function loadChristmasMemories(){
+ if(!accountReady()||diningOnly)return null;
+ const owner=snapshot.user?.id,generation=epoch;
+ if(!await canOpenChristmasSurprise())return null;
+ const rows=await request('/rest/v1/solafliy_christmas_memories?select=position,image_b64,details&order=position.asc');
+ if(generation!==epoch||owner!==snapshot.user?.id||!accountReady()||diningOnly||!Array.isArray(rows)||rows.length!==19||!rows.every((r,i)=>r.position===i+1&&typeof r.image_b64==='string'&&/^[A-Za-z0-9+/]+={0,2}$/.test(r.image_b64)))return null;
+ return {memories:rows.map(r=>'data:image/webp;base64,'+r.image_b64),details:rows[0].details};
+}
 export async function canUsePersonalMeadow(){
  if(!accountReady()||diningOnly)return false;
  const owner=snapshot.user?.id,generation=epoch;
@@ -551,3 +560,4 @@ export const familyTravelDocument=()=>request('/rest/v1/rpc/family_travel_docume
 export const canManagePlaces=()=>request('/rest/v1/rpc/household_list_editor','POST',{});
 
 export const checkLegStatus=({number,date,from,to})=>request('/functions/v1/newspaper-leg-status','POST',{number,date,from,to})
+

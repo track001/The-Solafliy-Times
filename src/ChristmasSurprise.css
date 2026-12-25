@@ -98,7 +98,342 @@
 .cs-table-lamp-stem{position:absolute;left:46%;width:8%;top:19%;height:65%;background:linear-gradient(90deg,#15191b,#5b5550,#181817);min-width:1px;z-index:2}
 .cs-table-lamp-base{position:absolute;bottom:0;left:8%;width:84%;height:20%;border-radius:45% 45% 35% 35%;background:linear-gradient(#4b4238,#22221f 48%,#151717 50%);box-shadow:0 2px 2px #39241477;z-index:2}
 
+/* Christmas preview refinement: opaque knitwear, our living room, slower flight, and dinner memories. */
+.cs-puppy .meadow-dog[data-winter=true]{--winter-knit:#7899b1}
+.cs-honey .meadow-dog[data-winter=true]{--winter-knit:#b46e74}
+.cs-puppy .meadow-dog .dog-head .dog-beanie{position:absolute;display:block;top:-8px;left:15px;width:55px;height:26px;background:repeating-linear-gradient(90deg,var(--winter-knit) 0 4px,#0000000b 4px 5px,var(--winter-knit) 5px 7px);background-color:var(--winter-knit);border:2px solid #282323;border-radius:50% 50% 14% 14%;box-shadow:inset 0 -5px #eee1c8;z-index:6;opacity:1}
+.cs-puppy .meadow-dog .dog-head .dog-winter-scarf,.cs-puppy .meadow-dog .dog-head .dog-winter-scarf:after{background-color:var(--winter-knit);opacity:1}
+.cs-gift-tag{position:absolute;z-index:6;top:35%;right:4%;width:34%;padding:8% 2% 7%;background:#f7e3bd;color:#703e3e;border:1px solid #bda67e;border-radius:3px;transform:rotate(12deg);font:700 clamp(8px,1.7vw,15px)/1.15 Georgia,serif;box-shadow:1px 2px 2px #22181150}
+.cs-gift-tag:before{content:'';position:absolute;width:1px;height:75%;background:#e9d8ad;left:50%;bottom:100%;transform:rotate(-15deg);transform-origin:bottom}
+.cs-gift-tag:after{content:'';position:absolute;width:4px;height:4px;top:10%;left:calc(50% - 2px);background:#9c745b;border-radius:50%}
+.cs-slide-1{background:radial-gradient(ellipse at 28% 30%,#edc79b 0,#ae8064 40%,#75513e 74%,#4c3733);--puppy-scale:1.18}
+.cs-slide-1 .cs-room-glow{inset:0;background:radial-gradient(ellipse at 27% 22%,#fff0b264,transparent 62%);pointer-events:none}
+.cs-slide-1 .cs-floor{inset:71% 0 0;background:repeating-linear-gradient(166deg,#0000 0 20px,#563a362c 21px 23px),linear-gradient(#ae7854,#73513f);border-top:4px solid #816147}
+.cs-home-rug{position:absolute;left:13%;right:13%;height:23%;bottom:2%;background:radial-gradient(ellipse,#c59d80,#ac806b 80%);border:2px solid #dec1a4;border-radius:50%;box-shadow:0 3px 7px #49342d77}
+.cs-sunflowers{position:absolute;left:10%;top:3%;width:17%;height:32%;filter:drop-shadow(1px 3px 2px #5f442e66)}
+.cs-home-tv{position:absolute;right:7%;top:7%;width:29%;height:30%;border:4px solid #352c29;border-radius:5px;background:radial-gradient(ellipse at 30% 60%,#63765a,#25332e 80%);box-shadow:0 2px 6px #33211c88;color:#f4e5be;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4%;overflow:hidden;z-index:1}
+.cs-home-tv .cs-tv-netflix{position:absolute;top:7%;left:6%;font:800 clamp(5px,1.2vw,11px)/1 Arial,sans-serif;color:#f15a55;letter-spacing:.04em}
+.cs-tv-title{font:700 clamp(8px,1.6vw,16px)/1.35 Georgia,serif;max-width:90%;white-space:nowrap;text-shadow:1px 1px 2px #112519}
+.cs-tv-title b{background:#537740;color:#e7f2db;border:1px solid #7a9864;padding:0 1px}
+.cs-home-console{position:absolute;right:5%;top:37%;width:33%;height:3%;background:#654635;border-radius:1px;box-shadow:0 5px 0 #513728}
+.cs-slide-1 .cs-laptop{width:55%;left:22.5%;bottom:28%}
+.cs-rice{position:absolute;bottom:5%;z-index:5;width:13%;height:16%;filter:drop-shadow(0 3px 2px #49302588)}
+.cs-rice-left{left:10%}.cs-rice-right{right:10%}
+.cs-rice b{position:absolute;inset:24% 0 0;background:linear-gradient(#ece3ce,#b6a38a);border:1px solid #745a45;border-radius:12% 12% 45% 45%}
+.cs-rice-top{position:absolute;z-index:2;top:0;left:0;width:100%;height:48%;border:2px solid #c7aa85;border-radius:50%;background:#f4dfb5;overflow:hidden}
+.cs-rice-top i{position:absolute;top:10%;left:7%;width:56%;height:35%;background:#9c5537;border-radius:50%;transform:rotate(15deg);box-shadow:inset 0 1px #d88e58}
+.cs-rice-top i:nth-child(2){left:38%;top:26%;transform:rotate(-16deg)}.cs-rice-top i:nth-child(3){left:18%;top:57%;transform:rotate(7deg)}.cs-rice-top i:nth-child(4){left:18%;top:14%;width:10%;height:18%;background:#739152}.cs-rice-top i:nth-child(5){left:72%;top:48%;width:13%;height:23%;background:#80a463}
+.cs-rice em{position:absolute;z-index:3;left:61%;bottom:14%;width:33%;height:2px;background:#d0b490;transform:rotate(-53deg);box-shadow:0 4px #d0b490}
+.cs-howie-run{position:absolute;left:28%;right:28%;bottom:4%;height:23%;z-index:6;pointer-events:none}
+.cs-howie-run .howie{--w:clamp(37px,9vw,66px);bottom:0;left:0!important;width:var(--w);animation:cs-howie-run 4.8s ease-in-out infinite;transition:none}
+.cs-howie-run .howie-turn{animation:cs-howie-turn 4.8s step-end infinite!important}
+.cs-howie-run .howie-step{animation:how-step .25s infinite!important}
+.cs-howie-run .howie .foot1,.cs-howie-run .howie .foot3{animation-direction:reverse!important}
+@keyframes cs-howie-run{0%,100%{left:0;transform:translateY(0)}23%{transform:translateY(-5px)}47%,53%{left:calc(100% - var(--w));transform:translateY(0)}75%{transform:translateY(-5px)}}
+@keyframes cs-howie-turn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+/* Large cabin windows, little passengers, staggered snacks and prosecco. */
+.cs-transatlantic{width:53%;height:30%;animation:cs-cross-ocean-slow 20s linear infinite}
+.cs-transatlantic .cs-fuselage{gap:3%;padding-left:2%;padding-right:4%}
+.cs-transatlantic .cs-window{width:32%;height:77%;border-radius:27%;background:linear-gradient(#8eb1c4 0 63%,#8395a0 64%)}
+.cs-transatlantic .cs-cockpit{width:13%;height:33%}
+.cs-transatlantic .cs-window .cs-puppy{--puppy-scale:.46;bottom:3%;left:47%}
+.cs-passenger .dog-rig{animation:cs-passenger-snack 5s ease-in-out infinite}
+.cs-honey.cs-passenger .dog-rig{animation:cs-passenger-snack 5s -1.7s ease-in-out infinite!important}
+.cs-flight-snack{position:absolute;bottom:4%;left:8%;width:23%;height:38%;background:#f2bc62;border:1px solid #97703d;border-radius:2px;z-index:5;transform-origin:50% 90%;animation:cs-snack-lift 5s infinite}
+.cs-flight-snack i{position:absolute;left:10%;right:10%;top:12%;height:25%;background:#e9e1c8;border-radius:1px}
+.cs-flight-snack b{position:absolute;left:22%;right:22%;top:44%;height:33%;background:#bc674b;border-radius:50%}
+.cs-second-snack{animation-delay:-1.7s}
+.cs-prosecco{position:absolute;right:8%;bottom:5%;height:49%;width:20%;transform-origin:bottom center;z-index:6;animation:cs-glass-lift 5s infinite}
+.cs-prosecco i{position:absolute;top:0;left:8%;width:84%;height:67%;border:1px solid #fff4dc;border-radius:3px 3px 45% 45%;background:linear-gradient(0deg,#f6d084 0 56%,#e8f4f333 57%)}
+.cs-prosecco i:after{content:'';position:absolute;left:45%;bottom:24%;width:2px;height:2px;border-radius:50%;background:#fff5cf;box-shadow:-2px 3px #fff5cf,2px -4px #fff5cf}
+.cs-prosecco b{position:absolute;left:47%;top:66%;width:1px;height:29%;background:#f9f0df}
+.cs-prosecco b:after{content:'';position:absolute;width:7px;height:2px;background:#f9f0df;left:-3px;bottom:0;border-radius:50%}
+.cs-second-glass{animation-delay:-1.7s}
+@keyframes cs-snack-lift{0%,100%,60%{transform:none}20%,32%{transform:translate(40%,-15%) rotate(10deg)}}
+@keyframes cs-glass-lift{0%,100%,40%{transform:none}62%,76%{transform:translate(-38%,-30%) rotate(-12deg)}}
+@keyframes cs-passenger-snack{0%,100%{transform:none}25%{transform:rotate(-3deg)}68%{transform:rotate(4deg)}}
+@keyframes cs-cross-ocean-slow{0%{left:3%;top:41%;transform:rotate(-7deg)}38%{left:21%;top:26%;transform:rotate(-2deg)}78%,100%{left:44%;top:41%;transform:rotate(4deg)}}
+.cs-globe{filter:drop-shadow(0 9px 17px #071b2b80)}
+/* Dinner: muted ambient light, a warm cordless lamp, engraved ceramic, menus and a gentle camera flash. */
+.cs-slide-3 .cs-lamp{background:radial-gradient(ellipse at 50% 15%,#e4b67b25,transparent 68%)}
+.cs-slide-3 .cs-lamp:before{background:#bda080;box-shadow:0 0 10px #c08b5655}
+.cs-table-lamp-glow{left:-270%;width:640%;height:200%;top:0;background:radial-gradient(ellipse at 50% 28%,#ffd299b0,#f9a95040 42%,transparent 74%)}
+.cs-tea{width:11%;height:40%;background:linear-gradient(135deg,#aabd9f,#7a8e73 67%,#53685d);border:1.5px solid #45594d;box-shadow:inset 0 -4px #53685d66;border-radius:35% 35% 40% 40%}
+.cs-tea:after{display:none}
+.cs-tea-rim{position:absolute;top:-5%;left:0;right:0;height:36%;background:#789f55;border:2px solid #d5dbc1;border-radius:50%;box-shadow:inset 0 1px 3px #436b34}
+.cs-tea-tag{position:absolute;top:13%;right:-14%;width:17%;height:65%;border-top:1px solid #eee0ba;border-right:1px solid #eee0ba;z-index:2}
+.cs-tea-tag:after{content:'';position:absolute;width:7px;height:9px;right:-3px;bottom:-1px;background:#ede5ca;border:1px solid #a7976e;border-radius:1px;transform:rotate(-8deg)}
+.cs-tea i:nth-of-type(2){left:48%;animation-delay:-.65s}
+.cs-tea-right i:nth-of-type(2){animation-delay:-1.4s}
+.cs-menu{position:absolute;top:44%;width:11%;height:53%;background:#e9d7b6;border:1px solid #b69e74;border-radius:2px;display:flex;flex-direction:column;align-items:center;gap:6%;padding:3% 1% 1%;color:#5e4a3b;box-shadow:1px 2px 2px #5a3d2f55;z-index:4}
+.cs-menu-left{left:0;transform:rotate(9deg)}.cs-menu-right{right:0;transform:rotate(-10deg)}
+.cs-menu b{font:700 clamp(3px,.7vw,7px)/1 Georgia,serif;letter-spacing:.06em}
+.cs-menu i{height:1px;width:83%;background:#ad9a7c;display:block}
+.cs-menu em{font:italic clamp(4px,.9vw,9px)/1 cursive;color:#6c4c37;transform:rotate(-11deg)}
+.cs-camera{position:absolute;right:4%;top:14%;width:9%;height:10%;border-radius:4px;background:#2c2928;border:1px solid #5d5851;box-shadow:0 3px 5px #10110d88;z-index:4;transform:rotate(-8deg)}
+.cs-camera i{position:absolute;left:31%;top:9%;width:49%;aspect-ratio:1;background:radial-gradient(circle at 40% 40%,#789bab 0 13%,#282c30 14% 43%,#86857b 44% 60%,#313031 61%);border-radius:50%;border:1px solid #958d80}
+.cs-camera b{position:absolute;right:2%;top:8%;width:23%;height:20%;background:#f8e7ba;border-radius:2px;animation:cs-camera-light 6s 0s 1 both}
+.cs-camera-flash{position:absolute;inset:0;background:radial-gradient(ellipse at 89% 20%,#fff4d8 0%,#fff1c8 65%,#ffedc6 100%);opacity:0;pointer-events:none;z-index:12;animation:cs-camera-photo 6s 0s 1 both}
+@keyframes cs-camera-light{0%,64%,77%,100%{box-shadow:none}68%{box-shadow:0 0 19px 7px #fff4cb}}
+@keyframes cs-camera-photo{0%,64%,77%,100%{opacity:0}68%{opacity:.30}}
+.cs-quarterzip .cs-knit-jacket{position:absolute;left:17px;top:50px;width:54px;height:39px;z-index:2;border:2px solid #303436;border-radius:15px 15px 10px 10px;background:repeating-linear-gradient(90deg,#6b747a 0 2px,#717a80 2px 3px);box-shadow:inset 0 -5px #4c555a}
+.cs-quarterzip .cs-knit-jacket i{position:absolute;left:14px;top:-4px;width:22px;height:12px;border-radius:4px 4px 45% 45%;background:#565e64;border:1px solid #394147}
+.cs-quarterzip .cs-knit-jacket b{position:absolute;left:49%;top:5px;height:17px;width:2px;background:#d1d5d5;z-index:1}
+.cs-quarterzip .cs-knit-jacket b:before{content:'';position:absolute;width:4px;height:5px;background:#b6bcbf;left:-1px;top:0;border-radius:1px}
+.cs-quarterzip .cs-knit-jacket em{position:absolute;right:6px;top:18px;width:9px;height:3px;border-radius:1px;background:#a1a8ab}
+.cs-quarterzip .meadow-dog .dog-front-leg{background:#6b747a;border-color:#33383a}
+.cs-quarterzip .dog-collar{display:none}
+@media(max-width:560px){
+ .cs-slide-1{--puppy-scale:.78}.cs-slide-1 .cs-laptop{bottom:31%}.cs-home-tv{width:31%;top:6%;height:25%}.cs-home-console{top:31%;width:35%}.cs-sunflowers{height:30%;width:22%;left:7%}
+ .cs-transatlantic{width:55%;height:28%}.cs-transatlantic .cs-window .cs-puppy{--puppy-scale:.31;bottom:3%}
+ .cs-menu{padding:2% 1% 1%}.cs-tea-tag:after{width:5px;height:7px}
+}
+@media(prefers-reduced-motion:reduce){.cs-transatlantic{left:23%;top:31%}.cs-howie-run .howie{left:35%!important}.cs-camera-flash{opacity:0}}
+.cs-copy .cs-dates{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 15px;margin:12px auto 0;font-size:clamp(13px,2vw,16px);color:#efcf9c;line-height:1.35}
+.cs-dates span{white-space:nowrap}
+.cs-home-tv{right:2.5%;width:20%;height:25%;top:4%;z-index:1}
+.cs-home-console{right:2%;width:21%;top:29%}
+.cs-sunflowers{left:4%;top:4%;width:16%}
+.cs-menu{padding-top:2%;gap:5%}
+@media(max-width:560px){.cs-home-tv{width:23%;right:1%;height:21%;top:4%;border-width:2px}.cs-home-console{width:24%;right:.5%;top:25%}.cs-tv-title{font-size:clamp(6px,2vw,10px)}.cs-sunflowers{width:19%;left:3%}.cs-copy .cs-dates{gap:5px 11px}}
+
+/* Gift preview: the running path owns position, and the outfit covers the whole torso. */
+.cs-howie-run{left:28%;right:auto;width:clamp(37px,9vw,66px);animation:cs-howie-traverse 4.5s ease-in-out infinite}
+.cs-howie-run .howie{animation:none!important;left:0!important;transition:none!important}
+.cs-howie-run .howie-turn{animation-duration:4.5s!important}
+.cs-howie-run .howie-tongue{display:none}
+@keyframes cs-howie-traverse{0%,100%{left:28%;transform:translateY(0)}24%,75%{transform:translateY(-4px)}47%,53%{left:64%;transform:translateY(0)}}
+.cs-rice-top{height:64%;top:-4%;overflow:hidden}
+.cs-rice-top svg{display:block;width:100%;height:100%}
+.cs-rice-steam{position:absolute;bottom:84%;left:22%;width:57%;height:60%;z-index:5}
+.cs-rice-steam i{position:absolute;bottom:0;left:15%;width:19%;height:100%;border-left:2px solid #fff2d4c9;border-radius:50%;animation:cs-rice-vapor 2.5s ease-out infinite}
+.cs-rice-steam i:nth-child(2){left:43%;animation-delay:-.85s}
+.cs-rice-steam i:nth-child(3){left:72%;animation-delay:-1.7s}
+@keyframes cs-rice-vapor{0%{opacity:0;transform:translateY(5px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-12px) scaleX(1.3)}}
+.cs-quarterzip .cs-knit-jacket-full{position:absolute;inset:0;width:88px;height:104px;z-index:3;pointer-events:none}
+.cs-quarterzip .meadow-actors .meadow-dog .dog-rig .dog-collar{display:none!important}
+.cs-quarterzip .meadow-actors .meadow-dog .dog-front-leg{z-index:4;background:linear-gradient(90deg,#737f87,#515e67);border-color:#333b41;box-shadow:inset 0 -4px #424d56}
+.cs-flat-cap{position:absolute;left:11px;top:-4px;width:59px;height:25px;background:repeating-linear-gradient(120deg,#63534d 0 2px,#71615a 2px 4px);border:2px solid #332c28;border-radius:60% 70% 26% 34%;z-index:7;transform:rotate(-5deg);box-shadow:inset 0 -4px #48403c}
+.cs-flat-cap i{position:absolute;right:-8px;bottom:-3px;width:36px;height:7px;background:#493e38;border:1.8px solid #332c28;border-radius:20% 70% 65% 40%;transform:rotate(8deg)}
+.cs-transatlantic{animation:cs-cross-ocean-slow 10s linear infinite}
+.cs-airliner-wing-back{position:absolute;left:15%;top:-20%;width:48%;height:60%;z-index:1;overflow:visible}
+.cs-airliner-wing-front{position:absolute;left:23%;top:71%;width:53%;height:64%;z-index:3;overflow:visible}
+.cs-transatlantic .cs-fuselage{z-index:2}
+.cs-air-love{position:absolute;z-index:7;top:0;color:#ffadbf;font-size:clamp(10px,2vw,19px);text-shadow:0 1px 3px #503442;animation:cs-air-heart 2.15s ease-out infinite;pointer-events:none}
+.cs-love-one{left:24%}.cs-love-two{left:49%;animation-delay:-1.1s}
+@keyframes cs-air-heart{0%{opacity:0;transform:translateY(0) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(1.1)}}
+.cs-aircraft-label{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-weight:700;font-size:clamp(11px,2vw,16px);color:#fff3df;text-shadow:0 1px 4px #172b3e;z-index:8;background:#172b3ee0;padding:5px 10px;border-radius:7px}
+.cs-aircraft-label small{display:block;font-size:clamp(9px,1.3vw,12px);font-weight:400;color:#ccdeed}
+.cs-flight-snack{width:27%;height:48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1%;background:linear-gradient(#f8d282,#e5a84c);border-color:#895f31}
+.cs-flight-snack span{font:800 clamp(4px,.95vw,8px)/1 sans-serif;color:#6b351d}
+.cs-flight-snack svg{height:65%;width:91%;display:block}
+.cs-plate i.cs-snapper{background:linear-gradient(0deg,#f1e6cc 0 38%,#e9b9ae 39% 44%,#f6dcd0 45% 57%,#c8797e 58% 61%,#f6e5da 62% 77%,#e6a9a1 78% 81%,#f5ddd4 82%);box-shadow:inset 0 -2px #d2c4ac}
+@media(prefers-reduced-motion:reduce){.cs-howie-run{animation:none!important;left:45%}.cs-howie-run .howie{left:0!important}.cs-rice-steam i,.cs-air-love{animation:none!important}.cs-transatlantic{animation:none!important}}
+/* Finishing details. Chopsticks move with the outside paws, leaving the monitor hand free. */
+.cs-paw-chopsticks{position:absolute;left:45%;top:47%;width:2.5px;height:32px;background:#b18453;box-shadow:4px 0 #d5b080;border-radius:2px;transform-origin:50% 7px;transform:rotate(-76deg);z-index:11}
+.cs-receiving .cs-paw-chopsticks{transform:rotate(76deg)}
+.cs-slide-1 .cs-rice em{display:none}
+.cs-flight-snack{width:16%;height:30%;left:5%;bottom:3%;animation:cs-snack-lift-small 5s infinite}
+.cs-second-snack{animation-delay:-1.7s}
+.cs-flight-snack span{font-size:clamp(3px,.65vw,6px)}
+@keyframes cs-snack-lift-small{0%,100%,60%{transform:none}20%,32%{transform:translate(12%,-5%) rotate(7deg)}}
+.cs-transatlantic .cs-fuselage{padding-bottom:4%}
+.cs-plane-model{position:absolute;bottom:8%;right:12%;z-index:6;color:#223853;background:#e6edf0e6;border-radius:2px;padding:0 3px;font-weight:800;font-size:clamp(6px,1.25vw,12px);white-space:nowrap;line-height:1.25}
+.cs-dining.cs-white .dog-collar{display:none!important}
+.cs-grey-scarf{position:absolute;inset:0;width:88px;height:104px;z-index:6;pointer-events:none}
+.cs-plate i.cs-tuna{background:linear-gradient(#c24e65 0 55%,#fff0d9 56%)}
+.cs-plate i.cs-salmon{background:repeating-linear-gradient(140deg,#ffae81 0 5px,#f9cbb0 5px 7px,#e88766 7px 10px);position:relative;overflow:hidden}
+.cs-plate i.cs-salmon:after{content:'';position:absolute;inset:57% 0 0;background:#fff0d9}
+.cs-menu em{font-family:serif;font-style:italic;font-weight:700;letter-spacing:-1px;transform:rotate(-13deg);font-size:clamp(6px,1.2vw,12px)}
+/* Private, silent, cinematic photo finale. No flashing white frames; soft dissolves. */
+.cs-slide-5{aspect-ratio:1.5;min-height:280px;background:#161720;margin-bottom:16px}
+.cs-montage,.cs-memory{position:absolute;inset:0;overflow:hidden}
+.cs-memory{opacity:0;transition:opacity .65s ease;display:grid;place-items:center;background:#1b1a20}
+.cs-memory-active{opacity:1;z-index:1}
+.cs-memory img{display:block;width:100%;height:100%;object-fit:contain;filter:sepia(.06) saturate(.93);animation:cs-memory-drift 8s ease-out both}
+.cs-memory:last-of-type img{filter:none}
+@keyframes cs-memory-drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+.cs-film-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,#11101950 100%)}
+.cs-montage-end{position:absolute;top:8%;left:0;right:0;z-index:3;pointer-events:none;color:#fff1d6;text-align:center;font:italic clamp(26px,5vw,49px)/1.2 Georgia,serif;letter-spacing:.015em;text-shadow:0 2px 16px #172231,0 0 23px #1a2333;animation:cs-end-appear 1.8s .4s both}
+@keyframes cs-end-appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cs-film-controls{position:absolute;z-index:4;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:5px}
+.cs-film-controls button{background:#171b27d9;border-color:#e3cba17d;font-size:13px;min-height:36px;padding:5px 11px}
+@media(max-width:560px){.cs-slide-5{aspect-ratio:4/5;min-height:280px}.cs-memory img{object-fit:contain}.cs-montage-end{top:14%;font-size:28px}.cs-plane-model{font-size:6px}.cs-film-controls button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.cs-memory img,.cs-montage-end{animation:none!important}.cs-memory{transition:none!important}}
+.cs-held-chopsticks{position:absolute;inset:0;width:88px;height:104px;z-index:12;overflow:visible;pointer-events:none}
+.cs-plane-model{right:10%;bottom:9%;background:#e5edf1;padding:1px 2px;z-index:6;white-space:nowrap}
+.cs-memory:before{content:"";position:absolute;inset:-10%;background:var(--memory-bg) center/cover;filter:blur(22px) brightness(.36);opacity:.8;z-index:0}
+.cs-memory img{position:relative;z-index:1;animation:none}
+.cs-memory-active img{animation:cs-memory-drift 8s ease-out both}
+@media(max-width:560px){.cs-montage-end{top:17%}}
+/* Cinematic montage and geographical flight card. */
+.cs-memory{transition:opacity .14s ease}.cs-memory-active img{animation:none}
+.cs-montage-end{animation:cs-end-appear .5s ease-out both}
+.cs-film-hud{position:absolute;z-index:4;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,#101018e8 35%);display:grid;gap:8px}
+.cs-film-track{display:flex;align-items:center;gap:10px;color:#f9e9d3;font-size:11px;font-variant-numeric:tabular-nums}
+.cs-film-track progress{flex:1;min-width:0;height:4px;border:0;border-radius:5px;background:#ffffff35;accent-color:#eed3a1}
+.cs-film-track progress::-webkit-progress-bar{background:#ffffff35;border-radius:5px}.cs-film-track progress::-webkit-progress-value{background:#eed3a1;border-radius:5px}
+.cs-film-controls{position:static;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.cs-film-controls a{color:#e8d3b7;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+.cs-plane-model{background:transparent;padding:0;right:13%;bottom:10%;font-weight:500;font-size:clamp(5px,1.05vw,10px);letter-spacing:.01em;color:#29435d}
+.cs-flight-snack svg{height:89%;width:100%}
+.cs-route-codes{position:absolute;top:4%;left:50%;transform:translateX(-50%);color:#f8edda;font-size:clamp(10px,1.9vw,15px);font-weight:600;white-space:nowrap;text-shadow:0 1px 4px #193d55;z-index:6}
+.cs-flight-fact{position:absolute;right:3%;bottom:3%;z-index:6;max-width:31%;padding:6px 9px;border-radius:12px;background:#edf3f0e8;color:#26465d;font-size:clamp(8px,1.5vw,12px);line-height:1.3;box-shadow:0 2px 8px #223d4b35}
+.cs-flight-fact b,.cs-flight-fact span{display:block}.cs-flight-fact b{font-weight:650}
+.cs-transatlantic{animation-duration:8.4s;top:49%}.cs-slide-2 .cs-globe{transform:translateY(-5%)}
+@keyframes cs-cross-ocean-slow{0%{left:3%;top:54%;transform:rotate(-5deg)}38%{left:21%;top:43%;transform:rotate(-2deg)}82%,100%{left:44%;top:54%;transform:rotate(3deg)}}
+.cs-quarterzip .meadow-actors .meadow-dog .dog-front-leg{background:repeating-linear-gradient(90deg,#d1d1cf 0 2px,#b3b5b6 2px 3px);border-color:#777b7d;box-shadow:inset 0 -4px #a1a4a6}
+.cs-knit-collar-overlay{position:absolute;inset:0;width:88px;height:104px;z-index:7;pointer-events:none}
+.cs-slide-6{background:radial-gradient(ellipse at 50% 35%,#633d37,#170f1a 75%)}.cs-magic{position:absolute;inset:0;overflow:hidden}
+.cs-magic-spot{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#f4c69230,transparent 68%)}
+.cs-magic-table{position:absolute;left:8%;right:8%;bottom:8%;height:45%;background:repeating-linear-gradient(90deg,#691e30,#7d2436 7%,#421325 15%);border-radius:48% 48% 12% 12% / 15% 15% 6% 6%;box-shadow:0 8px 12px #110b15}
+.cs-magic-stage{position:absolute;inset:-45% 9% 35%}
+.cs-magic-cup{position:absolute;bottom:10%;height:77%;width:21%;background:linear-gradient(95deg,#7b5032,#eecfa2 35%,#b98c58 67%,#533e2c);clip-path:polygon(21% 0,79% 0,100% 100%,0 100%);border-radius:24% 24% 10% 10%;filter:drop-shadow(0 2px 3px #100812);z-index:2}
+.cs-magic-cup-0{left:7%;animation:cs-magic-left 6s ease-in-out infinite}.cs-magic-cup-1{left:39.5%;animation:cs-magic-middle 6s ease-in-out infinite}.cs-magic-cup-2{left:72%;animation:cs-magic-right 6s ease-in-out infinite}
+.cs-magic-ball{position:absolute;left:46%;bottom:10%;width:8%;aspect-ratio:1;background:radial-gradient(circle at 35% 25%,#ffb59f,#d3313f 45%,#6c1328);border-radius:50%;animation:cs-magic-ball 6s ease-in-out infinite}
+@keyframes cs-magic-middle{0%,10%,30%,60%,90%,100%{transform:translateY(0)}18%,78%{transform:translateY(-85%)}}@keyframes cs-magic-left{0%,32%,68%,100%{transform:translateX(0)}45%,55%{transform:translateX(150%) translateY(-24%)}}@keyframes cs-magic-right{0%,32%,68%,100%{transform:translateX(0)}45%,55%{transform:translateX(-150%)}}@keyframes cs-magic-ball{0%,35%{left:46%}56%,85%{left:78%}100%{left:46%}}
+.cs-magic-note{position:absolute;top:9%;left:0;right:0;text-align:center;color:#f7dfb4;font:italic clamp(14px,3vw,24px) Georgia,serif}
+.cs-cosmos-link{display:inline-block;margin-top:10px;color:#f4d6aa;text-underline-offset:4px}
+@media(max-width:560px){.cs-flight-fact{font-size:8px;max-width:34%;padding:4px 6px}.cs-film-hud{padding:8px}.cs-film-controls a{font-size:10px}.cs-plane-model{font-size:5px}}
+@media(prefers-reduced-motion:reduce){.cs-magic-cup,.cs-magic-ball{animation:none!important}.cs-magic-cup-1{transform:translateY(-85%)}.cs-transatlantic{animation:none!important}.cs-memory{transition:none}}
+.cs-preview-masthead{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;padding:9px 12px;border:1px solid #9b8d7355;border-radius:10px;background:#1e2633;color:#e5d7c0;font-size:12px;margin-bottom:24px}
+.cs-preview-masthead button{font:inherit;padding:7px 12px;min-height:36px;border:1px solid #bcac8588;border-radius:7px;background:#302c35;color:#f5dfbc}
+.cs-preview-masthead .cs-cosmos-alert{box-shadow:0 0 10px #d7ab6040}
+.cs-dismiss-note{font-size:12px!important;color:#d9c4a7;margin:0 auto 16px!important;max-width:440px}
+.cs-bonus-dismiss{margin:12px auto 0;display:grid;justify-items:center;gap:8px}
+.cs-bonus-dismiss p{font-size:12px;margin:0;color:#d6c4ae;max-width:360px}
+.cs-bonus-dismiss button{font-size:12px;padding:7px 12px}
+.cs-magic-cup i{position:absolute;top:0;left:20%;width:60%;height:8%;border-radius:50%;background:#efe0c0;box-shadow:inset 0 1px 3px #654628}
+.cs-magic-cup b{position:absolute;bottom:0;left:0;width:100%;height:10%;border-radius:50%;background:#a2764f;box-shadow:inset 0 -2px 4px #493424}
+.cs-memory{transition:none}.cs-memory-previous{opacity:1;z-index:0}.cs-memory-active{animation:cs-film-crossfade .14s linear both}
+@keyframes cs-film-crossfade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cs-memory-active{animation:none}}
+/* Reserve the film controls' own space; every original photo fits intact. */
+.cs-memory{inset:0 0 77px;display:block}
+.cs-memory img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;object-position:center;animation:none!important}
+.cs-film-hud{min-height:77px;box-sizing:border-box;background:linear-gradient(#15131d,#101018);padding:9px 12px}
+.cs-montage-end{top:4%;font-size:clamp(23px,4vw,42px)}
+.cs-plane-model{box-sizing:border-box;right:8%;bottom:7%;border:1px solid #6c8497;background:#e4edf2;box-shadow:0 1px 2px #1c2f444a;border-radius:3px;padding:2px 4px;font-size:clamp(5.5px,1.13vw,10px);font-weight:650;line-height:1;letter-spacing:.01em;color:#233b50;z-index:8}
+.cs-matcha-martini,.cs-lemon-rocks{position:absolute;z-index:8;pointer-events:none}
+.cs-matcha-martini{left:17%;top:-51%;width:14%;height:83%}.cs-lemon-rocks{right:17%;top:-37%;width:14%;height:68%}
+.cs-matcha-martini svg,.cs-lemon-rocks svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 2px #39271966)}
+.cs-magic-performance{position:absolute;inset:0;width:100%;height:100%}
+.cs-magic-note{top:7%;z-index:2}
+.cs-magic-routine{animation:cs-magic-reset 12s linear infinite}
+.cs-magic-center{animation:cs-magic-center-lift 12s ease-in-out infinite}
+.cs-magic-stack{animation:cs-magic-stack-lift 12s ease-in-out infinite}
+.cs-magic-placed-ball{animation:cs-magic-place-ball 12s ease-in-out infinite}
+.cs-magic-hand{animation:cs-magic-glove 12s ease-in-out infinite}
+.cs-magic-wand{animation:cs-magic-wand-tap 12s ease-in-out infinite;transform-origin:402px 13px}
+.cs-magic-reveal-ball{animation:cs-magic-reveal 12s linear infinite}
+@keyframes cs-magic-center-lift{0%,9%{transform:translateY(-50px)}19%,66%{transform:translateY(0)}78%,100%{transform:translateY(-64px)}}
+@keyframes cs-magic-stack-lift{0%,34%{transform:translate(0,0)}42%{transform:translate(0,-115px)}49%{transform:translate(140px,-115px)}56%,66%{transform:translate(140px,-30px)}78%,100%{transform:translate(140px,-94px)}}
+@keyframes cs-magic-place-ball{0%,20%{transform:translate(0,0);opacity:1}32%,51%{transform:translate(70px,-79px);opacity:1}54%,100%{transform:translate(70px,-79px);opacity:0}}
+@keyframes cs-magic-glove{0%,17%{transform:translate(0,-28px);opacity:0}20%{transform:translate(0,110px);opacity:1}32%{transform:translate(70px,31px);opacity:1}36%,100%{transform:translate(70px,-70px);opacity:0}}
+@keyframes cs-magic-wand-tap{0%,54%{transform:translate(58px,-70px);opacity:0}57%{transform:translate(0,14px) rotate(-4deg);opacity:1}60%{transform:translate(-28px,30px) rotate(-6deg);opacity:1}62%{transform:translate(-28px,17px) rotate(-6deg);opacity:1}64%{transform:translate(-28px,30px) rotate(-6deg);opacity:1}68%,100%{transform:translate(58px,-70px);opacity:0}}
+@keyframes cs-magic-reveal{0%,67%{opacity:0}68%,100%{opacity:1}}
+@keyframes cs-magic-reset{0%,92%{opacity:1}96%,98%{opacity:0}100%{opacity:1}}
+@media(max-width:560px){.cs-memory{inset:0 0 87px}.cs-film-hud{min-height:87px;padding:7px 8px}.cs-montage-end{top:5%;font-size:25px}.cs-plane-model{font-size:6px;padding:1px 3px}.cs-matcha-martini{top:-39%;height:73%;left:16%}.cs-lemon-rocks{top:-32%;height:64%;right:16%}}
+@media(prefers-reduced-motion:reduce){.cs-magic-routine,.cs-magic-center,.cs-magic-stack,.cs-magic-placed-ball,.cs-magic-hand,.cs-magic-wand,.cs-magic-reveal-ball{animation:none!important}.cs-magic-center{transform:translateY(-64px)}.cs-magic-stack{transform:translate(140px,-94px)}.cs-magic-placed-ball,.cs-magic-hand,.cs-magic-wand{opacity:0}.cs-magic-reveal-ball{opacity:1}}
+/* Souvenir boarding passes, not travel documents. Reveal once per visit to this slide. */
+.cs-flight-fact{max-width:36%;text-align:center;padding:7px 10px;background:#edf3f0f5}
+.cs-flight-fact strong{display:block;font-size:clamp(12px,2.2vw,17px);line-height:1.35;white-space:nowrap;font-weight:800}
+.cs-flight-fact span{font-size:clamp(8px,1.3vw,11px);white-space:nowrap}
+.cs-boarding-passes{position:absolute;z-index:12;top:13%;left:50%;width:min(78%,530px);transform:translateX(-50%);display:flex;flex-direction:column;gap:7px;pointer-events:none;animation:cs-tickets-reveal 3.6s ease-in-out forwards;filter:drop-shadow(0 5px 12px #09162888)}
+.cs-boarding-pass{overflow:hidden;border-radius:7px;background:#f5f1e6;color:#1b344e;border:1px solid #bbc1bd;font-family:Arial,sans-serif;text-align:left;transform:rotate(-2deg)}
+.cs-boarding-pass:nth-child(2){transform:rotate(2deg)}
+.cs-ticket-header{display:flex;justify-content:space-between;align-items:center;background:#244c71;color:#f8f3e8;font-size:clamp(7px,1.3vw,11px);font-weight:700;letter-spacing:.04em;padding:5px 9px}
+.cs-ticket-body{display:flex;align-items:stretch}
+.cs-ticket-main{flex:1;min-width:0;padding:5px 11px}
+.cs-ticket-main small,.cs-ticket-stub small{display:block;font-size:clamp(5px,.85vw,8px);letter-spacing:.05em;color:#506476}
+.cs-ticket-main>strong{font-size:clamp(9px,1.5vw,13px);line-height:1.1}
+.cs-ticket-route{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0}
+.cs-ticket-route b{display:block;font-size:clamp(17px,3vw,27px);line-height:1}
+.cs-ticket-route>span{font-size:clamp(15px,2.4vw,23px);color:#7796ad}
+.cs-ticket-details{display:flex;gap:12px;font-size:clamp(6px,1vw,9px);color:#506476}
+.cs-ticket-details b{color:#23394d}
+.cs-ticket-stub{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:21%;border-left:1px dashed #9ba8af;padding:4px}
+.cs-ticket-stub>span{font-size:clamp(11px,2vw,17px);font-weight:800}
+.cs-ticket-stub i{width:80%;height:23px;background:repeating-linear-gradient(90deg,#23394d 0 1px,transparent 1px 3px,#23394d 3px 5px,transparent 5px 7px,#23394d 7px 8px,transparent 8px 10px);opacity:.8}
+@keyframes cs-tickets-reveal{0%{opacity:0;transform:translate(-50%,13px) scale(.93)}12%,65%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-12px) scale(.96);visibility:hidden}}
+@media(max-width:560px){.cs-flight-fact{padding:5px 6px;max-width:40%}.cs-flight-fact strong{font-size:11px}.cs-flight-fact span{font-size:7px}.cs-boarding-passes{top:12%;width:76%;gap:5px}.cs-ticket-main{padding:3px 7px}.cs-ticket-header{padding:4px 7px}.cs-ticket-route{margin:2px 0}.cs-ticket-stub i{height:16px}}
+@media(prefers-reduced-motion:reduce){.cs-boarding-passes{animation:cs-tickets-static 3.6s steps(1,end) forwards}}@keyframes cs-tickets-static{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+.cs-preview-masthead{flex-direction:column}.cs-cosmos-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+/* Christmas Cold Supermoon: a bright cratered disc with a gentle halo. */
+.cs-moon-delivery{background:radial-gradient(ellipse at 83% 18%,#7894bd80,transparent 46%),linear-gradient(#172d4e,#66829e 66%,#dbe8ef 67%)}
+.cs-moon-delivery .cs-moon{width:19%;top:5%;right:6%;background:radial-gradient(ellipse at 32% 34%,#b8b5a34d 0 7%,transparent 9%),radial-gradient(ellipse at 65% 60%,#c5c3b164 0 12%,transparent 15%),radial-gradient(ellipse at 34% 75%,#c3baa44a 0 9%,transparent 11%),radial-gradient(ellipse at 64% 24%,#e3ddc54d 0 10%,transparent 13%),radial-gradient(circle at 38% 36%,#fffef4 0%,#fff5d7 58%,#e5d9ad 100%);box-shadow:0 0 15px #fff2cc,0 0 34px #fff2c5b0,0 0 75px #e7eeff7d;animation:cs-moon-pulse 4s ease-in-out infinite alternate}
+@keyframes cs-moon-pulse{to{box-shadow:0 0 20px #fff3d6,0 0 48px #fff2c5c0,0 0 88px #e7eeff88}}
+.cs-slide-0 .cs-exclaim{left:0;right:0;top:8%;font-size:clamp(18px,3.8vw,34px)}
+.cs-moon-point .meadow-actors .dog-rig .dog-arm-right{height:34px;animation:cs-point-moon 3.2s 1.4s ease-in-out infinite;transform:rotate(-145deg)}
+.cs-moon-point .meadow-actors .dog-rig .dog-arm-left{animation:cs-moon-other-paw 3.2s 1.4s ease-in-out infinite}
+@keyframes cs-point-moon{0%,100%{transform:rotate(-145deg)}30%,75%{transform:rotate(-134deg)}}
+@keyframes cs-moon-other-paw{0%,12%{transform:rotate(120deg)}30%,85%{transform:rotate(24deg)}100%{transform:rotate(120deg)}}
+.cs-moon-gasp .ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-eye{width:5.6px;height:6.4px;animation:none}
+.cs-moon-gasp .ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-muzzle .dog-smile{top:7px;left:7px;width:9px;height:10px;background:#382a2c;border:1px solid #382a2c;border-radius:50%}
+.cs-moon-gasp .dog-smile:before,.cs-moon-gasp .dog-smile:after,.cs-moon-gasp .dog-tongue{display:none!important}
+@media(max-width:560px){.cs-moon-delivery .cs-moon{width:21%;right:5%;top:6%}.cs-slide-0 .cs-exclaim{font-size:19px;top:9%}}
+.cs-moon-gasp .ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-eye{translate:1px -1px;animation:none!important}
+.cs-moon-gasp .dog-head{rotate:-7deg}
+.cs-moon-point .dog-head{rotate:-6deg}
+/* Three short effects in a continuous performance: penetration, transposition, final production. */
+.cs-magic-routine{animation:cs-magic-three-reset 16s linear infinite}
+.cs-magic-center{animation:cs-magic-three-center 16s ease-in-out infinite}
+.cs-magic-stack{animation:cs-magic-three-left 16s ease-in-out infinite}
+.cs-magic-right-cup{animation:cs-magic-three-right 16s ease-in-out infinite}
+.cs-magic-placed-ball{animation:cs-magic-three-place 16s ease-in-out infinite}
+.cs-magic-hand{animation:cs-magic-three-hand 16s ease-in-out infinite}
+.cs-magic-wand{animation:cs-magic-three-wand 16s ease-in-out infinite;transform-origin:402px 13px}
+.cs-magic-reveal-ball{animation:cs-magic-three-middle-ball 16s steps(1,end) infinite}
+.cs-magic-right-reveal{animation:cs-magic-three-right-ball 16s steps(1,end) infinite}
+.cs-magic-left-reveal{animation:cs-magic-three-left-ball 16s steps(1,end) infinite}
+@keyframes cs-magic-three-center{0%,3%{transform:translateY(-51px)}8%,33%{transform:translateY(0)}38%,47%{transform:translateY(-62px)}52%,65%{transform:translateY(0)}70%,77%{transform:translateY(-62px)}82%,87%{transform:translateY(0)}92%,100%{transform:translateY(-62px)}}
+@keyframes cs-magic-three-left{0%,18%{transform:translate(0,0)}23%{transform:translate(0,-115px)}27%{transform:translate(140px,-115px)}31%,33%{transform:translate(140px,-30px)}38%{transform:translate(140px,-92px)}43%{transform:translate(0,-92px)}47%,87%{transform:translate(0,0)}92%,100%{transform:translate(0,-62px)}}
+@keyframes cs-magic-three-right{0%,48%{transform:translateY(0)}52%,55%{transform:translateY(-62px)}59%,69%{transform:translateY(0)}74%,77%{transform:translateY(-62px)}82%,87%{transform:translateY(0)}92%,100%{transform:translateY(-62px)}}
+@keyframes cs-magic-three-place{0%,10%{opacity:1;transform:translate(0,0)}17%,30%{opacity:1;transform:translate(70px,-79px)}31%,100%{opacity:0;transform:translate(70px,-79px)}}
+@keyframes cs-magic-three-hand{0%,7%{opacity:0;transform:translate(0,-30px)}10%{opacity:1;transform:translate(0,110px)}17%{opacity:1;transform:translate(70px,31px)}21%,100%{opacity:0;transform:translate(70px,-70px)}}
+@keyframes cs-magic-three-wand{0%,27%{opacity:0;transform:translate(58px,-70px)}29%{opacity:1;transform:translate(-28px,15px)}31%{opacity:1;transform:translate(-28px,30px)}33%{opacity:1;transform:translate(-28px,13px)}36%,55%{opacity:0;transform:translate(58px,-70px)}58%{opacity:1;transform:translate(-28px,65px)}60%{opacity:1;transform:translate(-28px,99px)}64%{opacity:1;transform:translate(112px,65px)}66%{opacity:1;transform:translate(112px,99px)}69%,81%{opacity:0;transform:translate(58px,-70px)}83%{opacity:1;transform:translate(-168px,75px)}85%{opacity:1;transform:translate(-28px,75px)}87%{opacity:1;transform:translate(112px,75px)}90%,100%{opacity:0;transform:translate(58px,-70px)}}
+@keyframes cs-magic-three-middle-ball{0%{opacity:0}34%{opacity:1}53%{opacity:0}88%{opacity:1}}
+@keyframes cs-magic-three-right-ball{0%{opacity:0}68%{opacity:1}}
+@keyframes cs-magic-three-left-ball{0%{opacity:0}88%{opacity:1}}
+@keyframes cs-magic-three-reset{0%,97%{opacity:1}99%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cs-magic-center,.cs-magic-stack,.cs-magic-right-cup{transform:translateY(-62px)}.cs-magic-right-reveal,.cs-magic-left-reveal,.cs-magic-reveal-ball{opacity:1}.cs-magic-placed-ball,.cs-magic-wand,.cs-magic-hand{opacity:0}}
+/* One wand shape and stroke width, independent of performance phase. */
+.cs-magic-wand path{stroke-width:4.8;stroke-linecap:round}
+/* A quiet delivery, then Cameron points out the Cold Supermoon and Ti hops in delight. */
+.cs-moon-delivery .cs-sled-team{animation-duration:3s}
+.cs-moon-bubble{position:absolute;top:5%;left:8%;width:61%;padding:9px 12px;background:#fff7e5;color:#263951;border:1px solid #d1b78b;border-radius:13px;z-index:9;font-size:clamp(13px,2.4vw,19px);font-weight:650;line-height:1.25;box-shadow:0 3px 10px #14263f55;animation:cs-appear .32s ease-out both}
+.cs-moon-bubble::after{content:'';position:absolute;right:0;bottom:-12px;width:18px;height:18px;background:#fff7e5;border-right:1px solid #d1b78b;border-bottom:1px solid #d1b78b;clip-path:polygon(0 0,100% 0,100% 100%);transform:skewX(-12deg)}
+.cs-delivery-point .meadow-actors .dog-rig .dog-arm-right{top:54px;left:66px;width:18px;height:30px;border:2.5px solid var(--ink);z-index:10;transform-origin:50% 5px;animation:cs-point-moon 2.8s ease-in-out infinite}
+.cs-delivery-point .meadow-actors .dog-rig .dog-arm-left{animation:none;transform:rotate(10deg)}
+.cs-delivery-hop{animation:cs-delivery-hop 1.05s ease-in-out 3}
+@keyframes cs-delivery-hop{0%,100%{transform:translateX(-50%) scale(var(--puppy-scale))}45%{transform:translateX(-50%) translateY(-15px) scale(var(--puppy-scale))}}
+.cs-delivery-hop .meadow-actors .dog-rig .dog-arm-left{transform:rotate(105deg)}
+.cs-delivery-hop .meadow-actors .dog-rig .dog-arm-right{transform:rotate(-105deg)}
+.cs-howie-home{position:absolute;bottom:4%;width:clamp(38px,9vw,66px);height:23%;z-index:6;transform:translateX(-50%);transition:left 2.6s ease-in-out;pointer-events:none}
+.cs-howie-home .howie{--w:clamp(38px,9vw,66px);left:0!important;bottom:0!important;width:var(--w);transition:none!important;animation:none!important}
+.cs-howie-home .howie-turn{animation:none!important}
+.cs-howie-home[data-phase="0"] .howie-turn{transform:scaleX(-1)}
+.cs-howie-home[data-mode="wander"] .howie-step{animation:how-step .6s ease-in-out infinite!important}
+.cs-howie-home:not([data-mode="wander"]) .howie-step{animation:none!important}
+.cs-howie-home[data-mode="beg"] .howie-breathe{transform:rotate(-28deg) translate(0,-3px);transform-origin:30% 80%;animation:cs-howie-beg 1.4s ease-in-out infinite}
+@keyframes cs-howie-beg{50%{transform:rotate(-35deg) translate(0,-4px)}}
+.cs-howie-home[data-mode="beg"] .beg-paw{animation:begging .9s ease-in-out infinite}
+.cs-howie-home[data-mode="beg"] .howie-tongue,.cs-howie-home[data-mode="bed"] .howie-tongue,.cs-howie-home[data-mode="bed"] .howie-step{display:none}
+.cs-howie-home[data-mode="bed"] .howie svg{transform:scaleY(.65);transform-origin:center bottom;animation:cs-howie-nap 3.3s ease-in-out infinite}
+@keyframes cs-howie-nap{50%{transform:scaleY(.69)}}
+.cs-howie-beg-bubble,.cs-howie-zzz{position:absolute;top:-20%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:7;font-size:clamp(8px,1.5vw,12px);padding:3px 6px;border-radius:8px;color:#5a3b2d;background:#fff0d7}
+.cs-howie-zzz{background:none;color:#ffeccd;animation:cs-appear 1.3s infinite alternate}
+.cs-film-audio-note{display:block;text-align:center;font-size:11px;color:#ddd1c4;margin-top:4px;line-height:1.25}
+.cs-memory{inset:0 0 98px}.cs-film-hud{min-height:98px}
+@media(max-width:560px){.cs-moon-bubble{font-size:12px;padding:6px 8px;top:5%;left:5%;width:63%}.cs-delivery-hop{animation-name:cs-delivery-hop}.cs-memory{inset:0 0 110px}.cs-film-hud{min-height:110px}.cs-film-audio-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.cs-howie-home{transition:none!important}.cs-delivery-point .dog-arm-right{transform:rotate(-140deg)}}
+
+/* The montage begins automatically after decoding the photos. */
+.cs-memory{inset:0 0 77px}.cs-film-hud{min-height:77px}
+@media(max-width:560px){.cs-memory{inset:0 0 87px}.cs-film-hud{min-height:87px}}
+
 /* Christmas duck: two visible yellow wings, outside the pink jacket. */
-.cs-head-ducky .squishy-jacket::before,.cs-head-ducky .squishy-jacket::after{content:"";position:absolute;width:7px;height:10px;top:0;background:#ffe16f;border:1px solid #eead57;border-radius:60% 60% 55% 55%;box-shadow:inset 0 -1px #efbb58;z-index:1}
-.cs-head-ducky .squishy-jacket::before{left:-9px;transform:rotate(27deg)}
-.cs-head-ducky .squishy-jacket::after{right:-9px;transform:rotate(-27deg)}
+.cs-head-ducky .squishy-jacket::before,.cs-head-ducky .squishy-jacket::after{content:"";position:absolute;width:5px;height:6px;top:1px;background:#ffe16f;border:1px solid #eead57;border-radius:60% 60% 55% 55%;box-shadow:inset 0 -1px #efbb58;z-index:1}
+.cs-head-ducky .squishy-jacket::before{left:-6px;transform:rotate(27deg)}
+.cs-head-ducky .squishy-jacket::after{right:-6px;transform:rotate(-27deg)}
+
