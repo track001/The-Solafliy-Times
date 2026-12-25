@@ -1,28 +1,20 @@
 import GoogleMark from './GoogleMark.jsx';
 import DevelopmentNotes,{HelpUpdateLabel} from './DevelopmentNotes.jsx'
 import {formatFeedbackContext,suggestedSection} from './feedbackContext.js'
-import {HelpAlert,notificationLabel,useHelpUpdates,ReaderReplies,PublishAnnouncement,Respond,AdminMailOverview} from './HelpDispatch.jsx'
+import {HelpAlert,notificationLabel,useHelpUpdates,ReaderReplies} from './HelpDispatch.jsx'
 import ReaderTour from './ReaderTour.jsx'
 import FeatureFinder from './FeatureFinder.jsx'
 import React,{useState,useEffect,useRef} from 'react'
-import {DevRecord} from './AdminRecord.jsx'
-import {getAccountSnapshot,feedbackCall,helpUser,signIn,forgetHelp} from './accountStorage.js'
-export function Inbox(){
- const [paper,P]=useState(''),[author,A]=useState(''),[target,T]=useState('solafliy'),[lane,L]=useState('all')
- const mine=x=>x.sender?x.sender===getAccountSnapshot().user?.id:x.category==='Dev note'&&!x.contact
- const titles={ti:'Ti Times',solafliy:'Solafliy Times'}
- const papers=Object.entries(titles).map(([id,label])=><option key={id} value={id}>{label}</option>)
-
- const [rows,set]=useState([]),[q,Q]=useState(''),[note,N]=useState(''),[err,E]=useState(''),[hide,H]=useState(true)
- async function load(){try{set(await feedbackCall('?select=*&order=created_at.desc'));E('')}catch{E('Could not load feedback. Retry.')}}
- useEffect(()=>{load();let t=setInterval(load,60000);return()=>clearInterval(t)},[])
- async function change(id,body){try{await feedbackCall(id?'?id=eq.'+id:'',id?'PATCH':'POST',body);if(!id)N('');await load()}catch{E('Could not save. Please retry.')}}
- return <details className="panel paper-log" open><summary>Dev log & feedback · {rows.filter(x=>!x.done).length} open</summary>
- <AdminMailOverview rows={rows} onChoose={which=>{L(which);H(true);P('');A('');Q('')}}/><PublishAnnouncement/><form onSubmit={e=>{e.preventDefault();change(null,{paper:target,category:'Dev note',section:'Admin',message:note.trim()})}}><select aria-label="New Note Paper" value={target} onChange={e=>T(e.target.value)}>{papers}</select><textarea aria-label="Private developer note" value={note} required maxLength={1800} placeholder="Private dev note or test…" onChange={e=>N(e.target.value)}/><button disabled={!note.trim()}>Add dev note</button></form>
- <select aria-label="Filter by Newspaper" value={paper} onChange={e=>P(e.target.value)}><option value="">Both Newspapers</option>{papers}</select>
- <select aria-label="Filter by Author" value={author} onChange={e=>A(e.target.value)}><option value="">Everyone</option><option value="me">Submitted by Me</option><option value="other">Others</option></select>
- <button type="button" onClick={()=>L("all")}>All entries</button><input type="search" placeholder="Search reports, pages, or email" value={q} onChange={e=>Q(e.target.value)}/> <button onClick={load}>Refresh</button> <label><input type="checkbox" checked={hide} onChange={e=>H(e.target.checked)}/> Open only</label><span role="status">{err}</span>
- <div className="admin-record-list">{rows.filter(x=>(lane==='all'||lane==='bugs'&&x.category==='Bug'||lane==='reports'&&x.category!=='Dev note'||lane==='dev'&&x.category==='Dev note'||lane==='security'&&(/security/i.test(x.section||'')||x.category==='Security'))&&(!paper||paper===x.paper)&&(!author||mine(x)===(author==='me'))&&(!hide||!x.done)&&JSON.stringify(x).toLowerCase().includes(q.toLowerCase())).map(x=><DevRecord key={x.id} report={x} category={x.category} author={mine(x)?'Ti':x.contact||'Unknown reader'}><label><input type="checkbox" checked={x.done} onChange={()=>change(x.id,{done:!x.done})}/> Mark resolved</label>{['Bug','Idea','Question'].includes(x.category)&&<Respond report={x}/>}</DevRecord>)}</div></details>
+import {getAccountSnapshot,subscribeAccount,canReadAuditLog,feedbackCall,helpUser,signIn,forgetHelp} from './accountStorage.js'
+import AdminInbox from './AdminInbox.jsx'
+export function Inbox(){return <AdminInbox defaultPaper="solafliy"/>}
+export function AdminInboxLauncher(){
+ const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot),owner=auth.state==='signed-in'?auth.user?.id:null;
+ const [grant,setGrant]=useState(null),[open,setOpen]=useState(false),dialog=useRef(null);
+ useEffect(()=>{let current=true;setGrant(null);setOpen(false);if(!owner)return;const verify=()=>canReadAuditLog().then(allowed=>{if(current&&getAccountSnapshot().user?.id===owner){setGrant(allowed===true?owner:null);if(allowed!==true)setOpen(false)}}).catch(()=>{if(current){setGrant(null);setOpen(false)}});verify();const timer=setInterval(verify,60000);return()=>{current=false;clearInterval(timer)}},[owner]);
+ useEffect(()=>{if(open&&owner&&grant===owner&&!dialog.current?.open)dialog.current?.showModal()},[open,grant,owner]);
+ if(!owner||grant!==owner)return null;
+ return <><button type="button" className="admin-inbox-launch" onClick={()=>setOpen(true)}>Admin/Dev</button>{open&&<dialog ref={dialog} className="paper-dialog admin-inbox-dialog" aria-label="Admin/Dev" onClose={()=>setOpen(false)}><div className="admin-inbox-heading"><h2>Admin/Dev</h2><button type="button" onClick={()=>dialog.current?.close()}>Close</button></div><Inbox key={owner}/></dialog>}</>
 }
 export default function Help({tab,navigate}){
  const [replay,setReplay]=useState(false)
