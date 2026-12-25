@@ -69,3 +69,15 @@
 @keyframes cs-duck-balance{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg) translateY(-1px)}}
 @media(max-width:560px){.cs-transatlantic{width:47%;height:23%}.cs-transatlantic .cs-window .cs-puppy{--puppy-scale:.38;bottom:-14%}.cs-exchange-gift{width:15%;height:22%;bottom:20%}.cs-exchange-left{left:33%}.cs-exchange-right{right:33%}.cs-laptop{width:62%;bottom:21%}}
 @media(prefers-reduced-motion:reduce){.cs-transatlantic{left:30%;top:35%}.cs-laptop{transform:none}}
+/* Readable silhouettes at phone scale: raised paws outside the head and hands on the screen. */
+.cs-popping .meadow-actors .dog-rig .dog-front-leg{top:54px;height:30px;width:18px;border:2.5px solid var(--ink);z-index:10}
+.cs-popping .meadow-actors .dog-rig .dog-arm-left{left:4px}
+.cs-popping .meadow-actors .dog-rig .dog-arm-right{left:66px}
+@keyframes cs-cheer-left{0%,100%{transform:rotate(115deg)}50%{transform:rotate(135deg)}}
+@keyframes cs-cheer-right{0%,100%{transform:rotate(-115deg)}50%{transform:rotate(-135deg)}}
+.cs-lifting .buddy-bag{display:none}
+.cs-lifting .meadow-actors .dog-rig .dog-front-leg{height:31px;width:19px;border:2.5px solid var(--ink);z-index:10}
+.cs-giving .meadow-actors .dog-rig .dog-arm-right{left:65px;top:55px;transform:rotate(-108deg)}
+.cs-receiving .meadow-actors .dog-rig .dog-arm-left{left:4px;top:55px;transform:rotate(108deg)}
+.cs-head-ducky .squishy-body{background:#f5a1c0;border-color:#be6a89}
+.cs-head-ducky .squishy-head{background:#ffc0d6;border-color:#c87c99}
