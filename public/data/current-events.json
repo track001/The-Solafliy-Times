@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-26T01:15:27.758104+00:00",
+  "updated": "2026-12-26T03:19:28.007561+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -28,7 +28,7 @@
       "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
       "summary": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter.",
       "source": "BBC",
-      "published": "2026-12-25T23:21:36+00:00",
+      "published": "2026-12-26T02:03:46+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
@@ -41,5 +41,5 @@
       ]
     }
   ],
-  "attemptedAt": "2026-12-26T01:15:27.758104+00:00"
+  "attemptedAt": "2026-12-26T03:19:28.007561+00:00"
 }
