@@ -230,6 +230,17 @@
         "url": "https://explorersweb.com/two-tough-mixed-climbs-in-the-alps/"
       }
     ],
+    "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf": [
+      {
+        "author": "",
+        "published": "2026-12-12T08:00:00+00:00",
+        "source": "All About Circuits",
+        "subject": "Signal quantization",
+        "subtitle": "Digitally linearizable companding approximates the μ-law curve with eight linear segments, letting simple digital logic convert 14-bit linear PCM into compact 8-bit codes.",
+        "title": "Understanding the Digital Implementation of Companding Laws for PCM Systems",
+        "url": "https://www.allaboutcircuits.com/technical-articles/understanding-the-digital-implementation-of-companding-laws-for-pcm-systems/"
+      }
+    ],
     "https://www.chess.com/news/view/2026-speed-chess-championship-qf-nakamura-nihal-firouzja-sindarov": [
       {
         "author": "Lichess",
@@ -283,26 +294,6 @@
         "subtitle": "",
         "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
         "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
-      }
-    ],
-    "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I/": [
-      {
-        "author": "Lorelie Esplanada",
-        "published": "2026-12-21T12:02:05+00:00",
-        "source": "AlgoSeek",
-        "subject": "Backtesting",
-        "subtitle": "",
-        "title": "How to Choose Historical Tick Data for Backtesting",
-        "url": "https://algoseek.com/blog/data-guides/how-to-choose-historical-tick-data-for-backtesting/"
-      },
-      {
-        "author": "Quant Beckman",
-        "published": "2026-12-01T14:43:56+00:00",
-        "source": "Quant Beckman",
-        "subject": "Backtesting",
-        "subtitle": "BACKTESTING SERIES - Volume IV",
-        "title": "Backtesting - Building your backtesting pipeline",
-        "url": "https://www.quantbeckman.com/p/backtesting-building-your-backtesting"
       }
     ]
   }
