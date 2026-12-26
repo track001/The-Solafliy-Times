@@ -39,8 +39,8 @@ const slides=[
  {title:'merry christmas, i love you!',body:'',label:'Two puppies pop out of their Christmas presents with both paws raised in excitement'},
  {title:'present #1',body:'your digital newspaper',label:'Both smiling puppies hold up The Solafliy Times at home, with sunflowers, rice bowls, a Breaking Bad title on the TV, and Howie sniffing, begging beside the rice bowls, then resting on his heated bed'},
  {title:'present #2',body:'Valentine’s Day and our 13-month anniversary, together in Sicily.',label:'The puppies fly from the USA across the Atlantic Ocean to Sicily, eating plane snacks and sipping prosecco'},
- {title:'Kizaki',body:'omakase and genmaicha, together.',label:'The puppies smile across a softly lit Kizaki table with tuna sushi, steaming genmaicha, signed menus, a small black lamp and a camera taking their photo'},
- {title:'one more little gift',body:'i have one more small gift to give you later today. i love you, and i’m excited to keep growing and eating more good food together.',label:'The puppies exchange two small wrapped Christmas presents while the pink squishy duck sits on the white puppy’s head'},
+ {title:'present #3',body:'Kizaki: omakase and genmaicha, together.',label:'The puppies smile across a softly lit Kizaki table with tuna sushi, steaming genmaicha, signed menus, a small black lamp and a camera taking their photo'},
+ {title:'present #4',body:'i have one more small gift to give you later today. i love you, and i’m excited to keep growing and eating more good food together.',label:'The puppies exchange two small wrapped Christmas presents while the pink squishy duck sits on the white puppy’s head'},
  {title:'',body:'',label:'A cinematic montage of nineteen memories together, ending on the rooftop at sunset'},
  {title:'one more thing',body:'a redesign preview for your dad, preserving the heart of his original website. feel free to share the link with him.',label:'An animated cups and balls magic trick on a red velvet table'}
 ]
