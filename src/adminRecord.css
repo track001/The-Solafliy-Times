@@ -85,3 +85,78 @@
 .admin-inbox-dialog{box-sizing:border-box;width:min(940px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 .admin-inbox-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.admin-inbox-heading h2{margin:0}.admin-inbox-heading button{min-height:44px}
 @media(max-width:360px){.admin-filter-grid{grid-template-columns:minmax(0,1fr)}.admin-status-filter button span{display:block;margin:3px 0 0}}
+
+/* Admin is a wide workspace, not the narrow feedback dialog. Specificity
+   intentionally beats the shared .paper-dialog rules regardless of CSS order. */
+.paper-dialog.admin-inbox-dialog {
+  box-sizing: border-box;
+  width: min(940px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 2vw, 22px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-top: 72px;
+}
+.admin-inbox-dialog .admin-inbox-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #181923;
+  padding: 6px 0;
+}
+.admin-inbox-dialog .dev-room {
+  min-width: 0;
+  margin: 8px 0 0;
+}
+.admin-inbox-dialog .dev-room > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.admin-inbox-dialog .dev-room > nav button {
+  min-width: 0;
+  white-space: normal;
+}
+.admin-inbox-dialog .audit-log,
+.admin-inbox-dialog .admin-record-list {
+  min-width: 0;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Account labels need a full row, even on a zoomed desktop. Keep the
+   classification and review status below so they never squeeze the email. */
+.admin-inbox-dialog .dev-room .audit-record:not([open]) > summary {
+  grid-template-columns: minmax(0, 1fr) !important;
+  column-gap: 0 !important;
+}
+.admin-inbox-dialog .dev-room .audit-record:not([open]) :is(.admin-record-top, .admin-context, .admin-message, .admin-badges, .admin-time) {
+  grid-area: auto;
+  grid-column: 1;
+  justify-self: stretch;
+}
+.admin-inbox-dialog .audit-record .admin-person {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.admin-inbox-dialog .audit-record .admin-person strong {
+  font-family: inherit;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.admin-inbox-dialog .audit-record .admin-badges {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px) {
+  .paper-dialog.admin-inbox-dialog {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    padding: 12px;
+  }
+  .admin-inbox-dialog .dev-room > nav[aria-label="Admin/Dev"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
