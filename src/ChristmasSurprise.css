@@ -360,8 +360,8 @@
 @media(prefers-reduced-motion:reduce){.cs-boarding-passes{animation:cs-tickets-static 3.6s steps(1,end) forwards}}@keyframes cs-tickets-static{0%{opacity:1}100%{opacity:0;visibility:hidden}}
 .cs-preview-masthead{flex-direction:column}.cs-cosmos-top{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 /* Christmas Cold Supermoon: a bright cratered disc with a gentle halo. */
-.cs-moon-delivery{background:radial-gradient(ellipse at 83% 18%,#7894bd80,transparent 46%),linear-gradient(#172d4e,#66829e 66%,#dbe8ef 67%)}
-.cs-moon-delivery .cs-moon{width:19%;top:5%;right:6%;background:radial-gradient(ellipse at 32% 34%,#b8b5a34d 0 7%,transparent 9%),radial-gradient(ellipse at 65% 60%,#c5c3b164 0 12%,transparent 15%),radial-gradient(ellipse at 34% 75%,#c3baa44a 0 9%,transparent 11%),radial-gradient(ellipse at 64% 24%,#e3ddc54d 0 10%,transparent 13%),radial-gradient(circle at 38% 36%,#fffef4 0%,#fff5d7 58%,#e5d9ad 100%);box-shadow:0 0 15px #fff2cc,0 0 34px #fff2c5b0,0 0 75px #e7eeff7d;animation:cs-moon-pulse 4s ease-in-out infinite alternate}
+.cs-moon-delivery,.cs-slide-0{background:radial-gradient(ellipse at 83% 18%,#7894bd80,transparent 46%),linear-gradient(#172d4e,#66829e 66%,#dbe8ef 67%)}
+.cs-moon-delivery .cs-moon,.cs-slide-0 .cs-moon{width:19%;top:5%;right:6%;background:radial-gradient(ellipse at 32% 34%,#b8b5a34d 0 7%,transparent 9%),radial-gradient(ellipse at 65% 60%,#c5c3b164 0 12%,transparent 15%),radial-gradient(ellipse at 34% 75%,#c3baa44a 0 9%,transparent 11%),radial-gradient(ellipse at 64% 24%,#e3ddc54d 0 10%,transparent 13%),radial-gradient(circle at 38% 36%,#fffef4 0%,#fff5d7 58%,#e5d9ad 100%);box-shadow:0 0 15px #fff2cc,0 0 34px #fff2c5b0,0 0 75px #e7eeff7d;animation:cs-moon-pulse 4s ease-in-out infinite alternate}
 @keyframes cs-moon-pulse{to{box-shadow:0 0 20px #fff3d6,0 0 48px #fff2c5c0,0 0 88px #e7eeff88}}
 .cs-slide-0 .cs-exclaim{left:0;right:0;top:8%;font-size:clamp(18px,3.8vw,34px)}
 .cs-moon-point .meadow-actors .dog-rig .dog-arm-right{height:34px;animation:cs-point-moon 3.2s 1.4s ease-in-out infinite;transform:rotate(-145deg)}
@@ -371,7 +371,7 @@
 .cs-moon-gasp .ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-eye{width:5.6px;height:6.4px;animation:none}
 .cs-moon-gasp .ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-muzzle .dog-smile{top:7px;left:7px;width:9px;height:10px;background:#382a2c;border:1px solid #382a2c;border-radius:50%}
 .cs-moon-gasp .dog-smile:before,.cs-moon-gasp .dog-smile:after,.cs-moon-gasp .dog-tongue{display:none!important}
-@media(max-width:560px){.cs-moon-delivery .cs-moon{width:21%;right:5%;top:6%}.cs-slide-0 .cs-exclaim{font-size:19px;top:9%}}
+@media(max-width:560px){.cs-moon-delivery .cs-moon,.cs-slide-0 .cs-moon{width:21%;right:5%;top:6%}.cs-slide-0 .cs-exclaim{font-size:19px;top:9%}}
 .cs-moon-gasp .ti-puppy-meadow .meadow-actors .meadow-dog .dog-face .dog-eye{translate:1px -1px;animation:none!important}
 .cs-moon-gasp .dog-head{rotate:-7deg}
 .cs-moon-point .dog-head{rotate:-6deg}
