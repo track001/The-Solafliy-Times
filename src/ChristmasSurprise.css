@@ -437,3 +437,53 @@
 .cs-head-ducky .squishy-jacket::before{left:-6px;transform:rotate(27deg)}
 .cs-head-ducky .squishy-jacket::after{right:-6px;transform:rotate(-27deg)}
 
+
+/* Keep navigation outside the scrollable scene and copy. Back/Next never
+   move offscreen, including landscape, split-screen, and browser zoom. */
+dialog.cs-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow: hidden;
+}
+.cs-dialog > .cs-header {
+  flex: 0 0 auto;
+  margin-bottom: 8px;
+}
+.cs-dialog > .cs-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding: 4px;
+}
+.cs-dialog > .cs-content:focus-visible {
+  outline: 2px solid #f5c97d;
+  outline-offset: -2px;
+}
+.cs-dialog > .cs-controls {
+  flex: 0 0 auto;
+  padding: 10px 0 0;
+  margin: 4px 0 0;
+  border-top: 1px solid #bfa47a44;
+  background: transparent;
+}
+.cs-dialog > .cs-arrival-controls { justify-content: center; }
+.cs-content > .cs-scene:not(.cs-slide-5), .cs-content > .cs-delivery {
+  margin-inline: auto;
+}
+.cs-dialog .cs-copy { padding-block: 10px 12px; }
+@media (min-width: 561px) and (max-height: 800px) {
+  .cs-content > .cs-scene:not(.cs-slide-5), .cs-content > .cs-delivery {
+    max-width: max(370px, calc((94dvh - 310px) * 1.85));
+  }
+}
+@media (max-height: 600px) {
+  dialog.cs-dialog[open] { padding: 10px 12px; border-radius: 16px; }
+  .cs-dialog .cs-copy h2 { font-size: clamp(22px, 4vw, 28px); }
+  .cs-dialog .cs-copy p { font-size: 15px; }
+  .cs-dialog > .cs-controls { padding-top: 6px; }
+}

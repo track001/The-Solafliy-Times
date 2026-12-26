@@ -133,20 +133,23 @@ function Scene({page,privateData,failed,retry}){return <div className={'cs-scene
  page===3?<Sushi/>:page===5?(privateData?<MemoryMontage memories={privateData.memories}/>:<div className="cs-copy" role="status">{failed?<button onClick={retry}>Retry loading photos</button>:"Loading your memories…"}</div>):page===6?<MagicTrick/>:<><Snow/><Puppy white winter duck style={{left:'28%',bottom:'16%'}} kind="cs-exchange"/><Puppy winter style={{left:'72%',bottom:'16%'}} kind="cs-exchange"/><Present className="cs-exchange-gift cs-exchange-left"/><Present className="cs-exchange-gift cs-exchange-right"/><div className="cs-heart">♥</div></>}
  </div>}
 export default function ChristmasSurprise({surprise}){
- const dialog=useRef(null),[page,setPage]=useState(0)
+ const dialog=useRef(null),contentRef=useRef(null),[page,setPage]=useState(0)
  const {mode}=surprise
  const [privateData,setPrivateData]=useState(null),[failed,setFailed]=useState(false),[retryCount,setRetryCount]=useState(0)
  useEffect(()=>{let active=true;setPrivateData(null);setFailed(false);if(mode){loadChristmasMemories().then(data=>{if(active){setPrivateData(data);setFailed(!data)}}).catch(()=>{if(active)setFailed(true)})}return()=>{active=false}},[!!mode,retryCount])
 
  useEffect(()=>{const d=dialog.current;if(!mode||!d)return;d.showModal();return()=>{if(d.open)d.close()}},[!!mode])
  useEffect(()=>{if(mode==='arrival')setPage(0);else if(mode==='slides')setPage(surprise.initialPage||0)},[mode,surprise.initialPage])
+ useEffect(()=>{if(contentRef.current)contentRef.current.scrollTop=0},[mode,page])
  if(!mode)return null
  const arrival=mode==='arrival'
  function advance(){if(page===slides.length-1)surprise.close();else setPage(p=>p+1)}
  return <dialog ref={dialog} className="cs-dialog" aria-label="Christmas surprise" onCancel={e=>{e.preventDefault();surprise.close()}} onKeyDown={e=>{if(!arrival&&e.key==='ArrowRight'){e.preventDefault();advance()}else if(!arrival&&e.key==='ArrowLeft'){e.preventDefault();setPage(p=>Math.max(0,p-1))}}}>
  <header className="cs-header"><span>christmas 2026</span><button type="button" onClick={surprise.close}>Close</button></header>
- {arrival?<><button type="button" className="cs-delivery" aria-label="Unwrap the Christmas present" onClick={surprise.unwrap}><Arrival/></button><div className="cs-copy"><h2>a christmas delivery for you!</h2></div><button type="button" className="cs-open" onClick={surprise.unwrap}>Open your present</button></>:<>
+ <div className="cs-content" ref={contentRef} tabIndex={0} role="region" aria-label="Christmas slideshow content">
+ {arrival?<><button type="button" className="cs-delivery" aria-label="Unwrap the Christmas present" onClick={surprise.unwrap}><Arrival/></button><div className="cs-copy"><h2>a christmas delivery for you!</h2></div></>:<>
  <Scene key={page} page={page} privateData={privateData} failed={failed} retry={()=>setRetryCount(n=>n+1)}/>{page!==5&&<div className="cs-copy" aria-live="polite"><h2>{slides[page].title}</h2>{slides[page].body&&<p>{slides[page].body}</p>}{page===6&&<><a className="cs-cosmos-link" href="https://cosmos-theater-preview.pages.dev/" target="_blank" rel="noopener noreferrer">Open Cosmo’s Magic Theater redesign preview</a><p className="cs-bonus-dismiss">you can always find the preview above Feature Freeze in your newspaper.</p></>}{privateData?.details?.dates?.[page]&&<div className="cs-dates">{privateData.details.dates[page].map(date=><span key={date}>{date}</span>)}</div>}</div>}
- <footer className="cs-controls"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)}>Back</button><span>{page+1} / {slides.length}</span><button type="button" className="cs-open" onClick={advance}>{page===slides.length-1?'Finish':'Next'}</button></footer></>}
+ </>}</div>
+ {arrival?<footer className="cs-controls cs-arrival-controls"><button type="button" className="cs-open" onClick={surprise.unwrap}>Open your present</button></footer>:<footer className="cs-controls"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)}>Back</button><span>{page+1} / {slides.length}</span><button type="button" className="cs-open" onClick={advance}>{page===slides.length-1?'Finish':'Next'}</button></footer>}
  </dialog>
 }
