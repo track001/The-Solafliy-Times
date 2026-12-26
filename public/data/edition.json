@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-26T07:07:56.496271+00:00",
+  "updated": "2026-12-26T17:58:14.396419+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -15,6 +15,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "World Rapid Championship - Live!",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
+        "source": "ChessBase",
+        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
+        "lane": "",
+        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
+        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Learning strategy from Boris Spassky",
         "url": "https://en.chessbase.com/post/learning-strategy-from-boris-spassky",
@@ -1215,6 +1228,15 @@
     ],
     "The Human Element": [
       {
+        "title": "Can You Get Happier and More Resilient in One Month? - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTUhWVGZYUDFmQTJteVpzMnZ5eGtuZS15TEl0T0VST3l2M1lqV3ZhbFpLbXdHM29KYVhyTzJNS2RRSU9aa18zNm01Q2RvYm5zV21CUk56TFVwOUZIbW5SRmhoZUUyLV9zcW5IelFvZ3V1emliaHQxYXdoaTgzeGt3bXZwek8wZ1hmbHJNa29nNEUzaEFRZ2J1Mmw5ZVJBZw?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-23T23:14:04+00:00",
+        "description": "Can You Get Happier and More Resilient in One Month? Greater Good: The Science of a Meaningful Life",
+        "summary": "Can You Get Happier and More Resilient in One Month? Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Ho ho help. How to get through family Christmas gatherings without conflict - The Conversation",
         "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUTM4b19rYjk4ZnhmVDlta3VuZXRnZklGdkUzUmozMmFsLWNJNEM3TTR6N1RVcU1RWGkxTV9ZSUJCTVlwNjR2SDlvSWhLX3ZwTmdNUk84c3RtejczSTktU25WNU5nMFVNbko1bk85em92bEV5c3BmQU9kQWp6alk0cktMNTVzRjU5RkdnRFdmdzlPNjhBOFZZY0Q5MmpyMEpDUE1NbHJYeDl4VGZnemc?oc=5",
         "source": "The Conversation",
@@ -1251,21 +1273,21 @@
         "summaryType": "Publisher description"
       },
       {
-        "title": "The Top “Science of Happiness” Podcast Episodes of 2026 - Greater Good: The Science of a Meaningful Life",
-        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaHBhRmNBbFhZMFhlbGRoRFNybTN2RkkyTDdSUUxMN2NIVUFUOGJuOFZWOGVBaUdydHF6V3JSWmpqT2duSkRpM25DM0JQb3czOFloTjhfNWtmN3I0eHZrelp6eTZNeFcxdUMtZFNKdXhZYWI2a184YmRpQ3k3NkFLRjlsQkhNUEJ2Q0FXelUwZHJzNk1udDdLQlJPRFdoMi1f?oc=5",
-        "source": "Greater Good: The Science of a Meaningful Life",
-        "date": "2026-12-22T15:15:50+00:00",
-        "description": "The Top “Science of Happiness” Podcast Episodes of 2026 Greater Good: The Science of a Meaningful Life",
-        "summary": "The Top “Science of Happiness” Podcast Episodes of 2026 Greater Good: The Science of a Meaningful Life",
-        "summaryType": "Publisher description"
-      },
-      {
         "title": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships - The Conversation",
         "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWkdldFVZRk9XTUlaMG5rOElVbHE5cEdTaURKOHZyLTJlajVIZTg0TTN2djE0YlJwd2ttQTRkYjdfYnI5UlFaSThMTlh0QnhydFdLRlBLanVybUhtcEcxOGZrSnVNc2MwN3NDbURqc0Y0N1E3eUR0VnUzMTVaZWtXeVJ3Y1ZLOXNtUlR0Z3RPT0w5ZHFOdGI1MVNRbHJRXzFmRWJZTkdxTjRjbEw2RGI5bUJNbktOZXB3dHVNT0p4OFUtb1NfYmhZSlJ3NTdhc0xq?oc=5",
         "source": "The Conversation",
         "date": "2026-12-23T12:27:43+00:00",
         "description": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
         "summary": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
+        "summaryType": "Publisher description"
+      },
+      {
+        "title": "The Top “Science of Happiness” Podcast Episodes of 2026 - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQaHBhRmNBbFhZMFhlbGRoRFNybTN2RkkyTDdSUUxMN2NIVUFUOGJuOFZWOGVBaUdydHF6V3JSWmpqT2duSkRpM25DM0JQb3czOFloTjhfNWtmN3I0eHZrelp6eTZNeFcxdUMtZFNKdXhZYWI2a184YmRpQ3k3NkFLRjlsQkhNUEJ2Q0FXelUwZHJzNk1udDdLQlJPRFdoMi1f?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-22T15:15:50+00:00",
+        "description": "The Top “Science of Happiness” Podcast Episodes of 2026 Greater Good: The Science of a Meaningful Life",
+        "summary": "The Top “Science of Happiness” Podcast Episodes of 2026 Greater Good: The Science of a Meaningful Life",
         "summaryType": "Publisher description"
       },
       {
@@ -1276,18 +1298,22 @@
         "description": "Worried about losing your partner to GTA6 over the holiday break? Here’s why it’s fun for women, too The Conversation",
         "summary": "Worried about losing your partner to GTA6 over the holiday break? Here’s why it’s fun for women, too The Conversation",
         "summaryType": "Publisher description"
-      },
-      {
-        "title": "The Top “Science of Happiness” Podcast Episodes of 2026",
-        "url": "https://greatergood.berkeley.edu/article/item/the_top_science_of_happiness_podcast_episodes_of_2026",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-22T12:14:00+00:00",
-        "description": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
-        "summary": "As another year comes to a close, we’re looking back on the conversations, ideas, and moments that made 2026 memorable for the Greater Good…",
-        "summaryType": "Publisher description"
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "New 740-metre Ice Climb Adventure in Greece",
+        "url": "https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/",
+        "source": "Gripped",
+        "date": "Sat, 26 Dec 2026 14:52:10 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>The multi-pitch WI5 M3+ is the first of its kind in the area. The climbers waited years for conditions to line up just right</p>\n<p>The post <a href=\"https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/\">New 740-metre Ice Climb Adventure in Greece</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "The multi-pitch WI5 M3+ is the first of its kind in the area. The climbers waited years for conditions to line up just right The…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Solo Climber on Everest and a New 5.15c | Climbing News on Christmas Day",
         "url": "https://gripped.com/climbing-podcast/solo-climber-on-everest-and-a-new-5-15c-climbing-news-on-christmas-day/",
@@ -1406,19 +1432,6 @@
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast",
-        "url": "https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/",
-        "source": "Gripped",
-        "date": "Mon, 21 Dec 2026 13:45:18 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/\">Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award The post Legendary Alpinist Jim Elzinga…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
         "title": "Top CBJ Stories of 2026",
         "url": "https://climbingbusinessjournal.com/top-cbj-stories-of-2026/",
         "source": "Climbing Business Journal",
@@ -1530,6 +1543,19 @@
         "lane": "Culture & industry",
         "description": "<p>CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week&#8230; &#160; Marketing Manager, Demand &#38; Lifecycle Sender One Los Angeles, CA &#8220;This hands-on role is for you if you enjoy building, launching, testing, and optimizing campaigns across paid search, paid social, email, SMS, and [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/\">Manage Demand &#038; Lifecycle Marketing with Sender One &#8211; Climbing Jobs Weekly 2026 December 18</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast",
+        "url": "https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/",
+        "source": "Gripped",
+        "date": "Mon, 21 Dec 2026 13:45:18 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award</p>\n<p>The post <a href=\"https://gripped.com/climbing-podcast/legendary-alpinist-jim-elzinga-on-the-dangers-of-alpinism-gripped-the-climbing-podcast/\">Legendary Alpinist Jim Elzinga on the Dangers of Alpinism | Gripped, The Climbing Podcast</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "One of Canada's most experienced alpine climbers talks about alpinism in the Canadian Rockies and the John Lauchlan Award The post Legendary Alpinist Jim Elzinga…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1999,18 +2025,18 @@
     ],
     "Speedcubing": [
       {
+        "title": "Mid-Atlantic Quiet Championship 2026 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNcjBWUHNDTG1HSDMzS2ZYYXROcUtlWmk0U1NIWi1RZ1huQzZqbFdWcVVuRl96SzdBMW9fX1FhZXlDUU1GS2x0d2NCMzhUdzlraU80WWs5MFhOdUdDSzRmZTZidWljLTBLMS1NREhycXhERHh0TFZnNWRrWENlWUNoSllkSkotNTQ0LTJTZDZ1WWpMM2s?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-26T11:38:14+00:00",
+        "summary": "Mid-Atlantic Quiet Championship 2026 World Cube Association"
+      },
+      {
         "title": "Tokyo Winter 2027 - World Cube Association",
         "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE91MjBzSzhybFk1MVhHUDJsUTAzeVd3SWM1RTRVUXNIQ0lhSDhFbFppMzMxT1lyM3RZUHpVaF9lRXNrM2E3RE50dEthUV9QNEJlZWgweVRUUnZPZjQ0MldnRk4wZkFnckZSbEVhblNFNjY1aE0?oc=5",
         "source": "World Cube Association",
         "date": "2026-12-26T01:33:26+00:00",
         "summary": "Tokyo Winter 2027 World Cube Association"
-      },
-      {
-        "title": "French Championship 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeGpKeE5PNlVoYVhvdkZIY3RJQWpSUTdpNksxSGF1X3JHWVZoTWRtN2ZJVW45ZmRKa2pSZFRKcE9jT2h2Q2xUNHNmb0s1Y1otS2xWakhJbW5naktqa0NZaGdXZjVoczAxSkptSEpJcVdsQnZ4bGJHM0JwLXB3azZRaFVURQ?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-25T18:02:47+00:00",
-        "summary": "French Championship 2027 World Cube Association"
       },
       {
         "title": "The Weekend Preview: December 25-27, 2026",
@@ -2689,10 +2715,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-26T07:07:57.465699+00:00",
+    "updated": "2026-12-26T17:58:15.087450+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-26T07:05:13.548897+00:00",
+  "chessNewsUpdated": "2026-12-26T17:57:44.072876+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
