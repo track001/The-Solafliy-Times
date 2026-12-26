@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-26T03:54:54.592003+00:00",
+  "updated": "2026-12-26T06:20:43.429599+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1036,6 +1036,24 @@
         }
       },
       {
+        "title": "Implementing FM De-modulators with DSP",
+        "url": "https://www.dsprelated.com/showarticle/1824.php",
+        "source": "DSPRelated",
+        "date": "2026-12-19T18:27:25+00:00",
+        "lane": "Applied DSP",
+        "summary": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
+        "category": "Digital Signal Processing",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Signals and systems",
+          "evidence": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
+          "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
+          "question": "What assumption about timing or phase is most important here?"
+        }
+      },
+      {
         "title": "What an FFT window actually does",
         "url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html",
         "source": "SciPy",
@@ -1078,21 +1096,6 @@
           "concept": "Phase and latency",
           "takeaway": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
           "question": "How would you handle the same phase requirement in a live system?"
-        }
-      },
-      {
-        "title": "ADC resolution and the ideal SNR limit",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
-        "source": "Analog Devices",
-        "category": "Digital Signal Processing",
-        "lane": "Hardware & FPGA",
-        "summary": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Quantization",
-          "takeaway": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
-          "question": "How much ideal SNR does one additional bit provide?"
         }
       }
     ],
@@ -1983,18 +1986,18 @@
     ],
     "Speedcubing": [
       {
+        "title": "Tokyo Winter 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE91MjBzSzhybFk1MVhHUDJsUTAzeVd3SWM1RTRVUXNIQ0lhSDhFbFppMzMxT1lyM3RZUHpVaF9lRXNrM2E3RE50dEthUV9QNEJlZWgweVRUUnZPZjQ0MldnRk4wZkFnckZSbEVhblNFNjY1aE0?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-26T01:33:26+00:00",
+        "summary": "Tokyo Winter 2027 World Cube Association"
+      },
+      {
         "title": "French Championship 2027 - World Cube Association",
         "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQeGpKeE5PNlVoYVhvdkZIY3RJQWpSUTdpNksxSGF1X3JHWVZoTWRtN2ZJVW45ZmRKa2pSZFRKcE9jT2h2Q2xUNHNmb0s1Y1otS2xWakhJbW5naktqa0NZaGdXZjVoczAxSkptSEpJcVdsQnZ4bGJHM0JwLXB3azZRaFVURQ?oc=5",
         "source": "World Cube Association",
         "date": "2026-12-25T18:02:47+00:00",
         "summary": "French Championship 2027 World Cube Association"
-      },
-      {
-        "title": "New York Big and Quiet Championship 2026 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOZHpoVGdObGRmeDNJVk5Ca3hLMnN6VmVHdEI1T3FOWWx5d3BuM3hsSUJRUm9xZ25iUV9DOXhFdkRNOGhHbXlOVkpKYzJKaWVCekExbHcxZndLWmdWRWllbkFILWg3ZVl1QkFWM1RGWTFGQ1ZGVUE2VjVrRldmZ2ZHLXNPSFVPaHJTTUxuLUNlc2ZYbjVmb1Q2VXh1cGE?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-25T03:48:56+00:00",
-        "summary": "New York Big and Quiet Championship 2026 World Cube Association"
       },
       {
         "title": "The Weekend Preview: December 25-27, 2026",
@@ -2315,6 +2318,42 @@
         }
       },
       {
+        "title": "An update on OpenAI’s approach to safety cases",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "source": "OpenAI",
+        "date": "2026-12-22T12:00:00+00:00",
+        "lane": "",
+        "summary": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
+        "category": "AI & Emerging Technology",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Reliability and safety",
+          "evidence": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
+          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
+          "question": "What failure case would you intentionally include in a test suite?"
+        }
+      },
+      {
+        "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+        "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+        "source": "Hugging Face",
+        "date": "2026-12-18T00:00:00+00:00",
+        "lane": "",
+        "summary": "At step 120, the model used 28% fewer output tokens per solved attempt than the base model, but its average score fell by…",
+        "category": "AI & Emerging Technology",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Model evaluation",
+          "evidence": "At step 120, the model used 28% fewer output tokens per solved attempt than the base model, but its average score fell by…",
+          "context": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
+          "question": "Which independent test would give you confidence in the reported result?"
+        }
+      },
+      {
         "title": "From tokens to model outputs",
         "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
         "source": "Hugging Face Course",
@@ -2342,36 +2381,6 @@
           "concept": "Evaluation",
           "takeaway": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
           "question": "When would recall be more informative than overall accuracy?"
-        }
-      },
-      {
-        "title": "Understanding the limits of language models",
-        "url": "https://huggingface.co/learn/llm-course/en/chapter1/10",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Reliability",
-          "takeaway": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
-          "question": "How could you evaluate whether an answer is grounded in its source?"
-        }
-      },
-      {
-        "title": "How language models learn representations",
-        "url": "https://huggingface.co/learn/llm-course/chapter1/8",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Training",
-          "takeaway": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-          "question": "What would you compare when deciding whether to fine-tune a model?"
         }
       }
     ]
@@ -2667,10 +2676,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-26T03:54:55.503405+00:00",
+    "updated": "2026-12-26T06:20:44.355278+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-26T03:54:24.678575+00:00",
+  "chessNewsUpdated": "2026-12-26T06:20:10.222618+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
