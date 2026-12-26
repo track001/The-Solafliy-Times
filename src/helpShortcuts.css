@@ -1,0 +1,43 @@
+/* Equal-size shortcuts inside Help; admin masthead and dialog are unaffected. */
+.paper-dialog .help-shortcuts {
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:10px;
+ margin:12px 0 20px;
+ min-width:0;
+}
+.paper-dialog .help-shortcuts > button {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ box-sizing:border-box;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ min-height:48px;
+ margin:0;
+ padding:12px 14px;
+ border-radius:11px;
+ font-size:inherit;
+ line-height:1.35;
+ white-space:normal;
+ text-align:center;
+ overflow-wrap:break-word;
+}
+.paper-dialog .help-shortcuts > button.cs-replay {
+ color:#f2ddbb;
+ background:#292821;
+ border-color:#bfa270;
+ box-shadow:0 0 12px #e0b37e15;
+}
+.paper-dialog .help-shortcuts > button.admin-inbox-launch {
+ color:#e7e4f1;
+ border-color:#707c96;
+}
+.paper-dialog .help-shortcuts > button svg {flex:none;}
+.paper-dialog .help-shortcuts > button:focus-visible {outline:2px solid #f4ce8b;outline-offset:3px;}
+@media(max-width:480px) {
+ .paper-dialog .help-shortcuts {gap:12px;}
+ .paper-dialog .help-shortcuts > button {min-height:48px;font-size:clamp(14px,4vw,16px);}
+}
