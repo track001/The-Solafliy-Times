@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-26T06:20:47.582453+00:00",
+  "checkedAt": "2026-12-26T07:08:00.337677+00:00",
   "liveCheckedAt": null,
   "sources": {
-    "Tension Climbing": "ok",
+    "Tension Climbing": "unavailable; previous metadata retained",
     "World Climbing": "unavailable; previous metadata retained",
     "BetaBreakerz": "unavailable; previous metadata retained"
   },
@@ -12,7 +12,8 @@
       "title": "BOARD LORDS: Episode 12 with Ritsu Kayotani, Rei Kawamata, and Daiju Bansho",
       "channel": "Tension Climbing",
       "published": "2026-12-25T17:00:21+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "W8taH2RWtKQ",
@@ -27,14 +28,16 @@
       "title": "BOARD LORDS SPOTLIGHT: Rei Kawamata",
       "channel": "Tension Climbing",
       "published": "2026-12-24T22:04:15+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "lxKHQiRfGv8",
       "title": "BOARD LORDS SPOTLIGHT: Daiju Bansho",
       "channel": "Tension Climbing",
       "published": "2026-12-24T21:47:29+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "6AGgCUldUuo",
@@ -49,7 +52,8 @@
       "title": "BOARD LORDS SPOTLIGHT: Ritsu Kayotani",
       "channel": "Tension Climbing",
       "published": "2026-12-23T19:06:36+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "ces4zp_snh0",
@@ -64,7 +68,8 @@
       "title": "BOARD LORDS 👑 Ep. 12—CHRISTMAS DAY (12/25) with Rei Kawamata, Ritsu Kayotani, and Daiju Bonsho",
       "channel": "Tension Climbing",
       "published": "2026-12-22T23:20:41+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "g9LzWe931P0",
@@ -87,7 +92,8 @@
       "title": "Bay Baes: Quinn and Michael Learn to Comp Climb",
       "channel": "Tension Climbing",
       "published": "2026-12-18T17:00:15+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "iPT4Ec-LDp8",
@@ -166,7 +172,8 @@
       "title": "The Wheel of Misfortune: Beast Setting Edition",
       "channel": "Tension Climbing",
       "published": "2026-12-02T17:26:02+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "70p9mihHDGw",
@@ -181,7 +188,8 @@
       "title": "BOARD LORDS: Episode 11 with Annie Sanders and Jenny Buckley",
       "channel": "Tension Climbing",
       "published": "2026-11-20T17:00:39+00:00",
-      "description": "Official channel upload. Watch the original for details."
+      "description": "Official channel upload. Watch the original for details.",
+      "live": false
     },
     {
       "id": "AH315a5F8-g",
