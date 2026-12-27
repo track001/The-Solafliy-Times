@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-27T06:57:25.932257+00:00",
+  "updated": "2026-12-27T08:32:45.937669+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -13,10 +13,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Hezbollah's top military commander targeted in air strike, Israel says",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1MaXJsR2JiV01mZUJBUkUzQVJsVVd0eFdVWmFtRmNHbVJSbERJNkY5YXN5cUVJRFZaZW5kQnY5b0hYWk1zUXpKVWFnbDFpSTFEd2hRYWVqUTJRZUk?oc=5",
-          "source": "BBC",
-          "published": "2026-12-27T00:38:41+00:00"
+          "title": "Israeli military kills Hezbollah commander, group says",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTVZPdlpqOEhIWTVOcWEtaGw1SmxFSlBjeEtHZFctNUdETGdiVkJMaF9HTWlnMnBPeGNyNWhkWXhBeTVjNFJkdmZXY1hOQ0kxZEdidEJlaGZmWTV2NHlyRjBqWEY5RTAxT3ViNkdyWXA3TEw1M1kyZWprM0pGRnBhTlU3S09RbWpDalVBZW8zR0FKY0sxUC1waU5pOUlPNHg2OV95RUoxNHpUSEFWbHc?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-27T06:09:21+00:00"
         }
       ]
     },
@@ -41,5 +41,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-27T06:57:25.932257+00:00"
+  "attemptedAt": "2026-12-27T08:32:45.937669+00:00"
 }
