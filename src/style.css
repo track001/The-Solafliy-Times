@@ -642,3 +642,14 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
 .edition-app .compact-masthead .admin-inbox-launch svg{flex:none}
 .edition-app .compact-masthead .masthead-account-actions>button:is(:hover,:focus-visible,[aria-expanded=true]){background:color-mix(in srgb,var(--masthead-tone) 23%,#19171e);border-color:var(--masthead-tone);box-shadow:0 0 9px color-mix(in srgb,var(--masthead-tone) 25%,transparent)}
 @media(max-width:719px){.edition-app .compact-masthead .masthead-account{grid-column:1/-1;margin-left:0;width:100%}.edition-app .compact-masthead .masthead-account-actions>button{min-height:44px;padding:7px 10px}}
+
+/* Related reporting is stacked for readable publisher names and long headlines. */
+.coverage-group{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0;margin:10px 0}
+.coverage-group>b{font-size:.83rem;line-height:1.4;color:#9fe2c3}
+.coverage-link{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;box-sizing:border-box;width:100%;min-width:0;padding:11px 12px;border:1px solid #80c9ad44;border-radius:10px;background:#ffffff06;color:inherit;text-decoration:none;line-height:1.5}
+.coverage-link:hover,.coverage-link:focus-visible{background:#ffffff0d;text-decoration:none}
+.coverage-link:focus-visible{outline:2px solid #9fe2c3;outline-offset:2px}
+.coverage-link .coverage-publisher{color:#9fe2c3;font-size:.75rem;font-weight:700;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.coverage-link .coverage-headline{font-size:.9rem;line-height:1.5;min-width:0;overflow-wrap:anywhere}
+.coverage-link .coverage-meta{font-size:.72rem;line-height:1.4;opacity:.8;min-width:0;overflow-wrap:anywhere}
+.coverage-group>span{font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}

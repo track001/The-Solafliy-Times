@@ -1,5 +1,6 @@
 import React from 'react';
 import ThinkThrough from './ThinkThrough.jsx';
+import {uniqueCoverage} from './coverageIdentity.js';
 import {displayProse,displayTitle} from './editorialTypography.js';
 
 // Hand-checked arguments. A background essay is never evidence that a news event occurred.
@@ -231,7 +232,7 @@ function getReading(){
 function Link({item}){
  const stamp=item.published||item.date;
  const date=stamp&&Number.isFinite(Date.parse(stamp))?new Date(stamp).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
- return <><a href={item.url} target="_blank" rel="noopener noreferrer">{headline(item)}</a><small style={{display:'block'}}>{[item.author!==item.source&&item.author,item.source,date].filter(Boolean).join(' · ')}</small></>;
+ return <a className="coverage-link" href={item.url} target="_blank" rel="noopener noreferrer"><strong className="coverage-publisher">{item.source||item.publisher||'Source'}</strong><span className="coverage-headline">{headline(item)}</span>{(date||item.author&&item.author!==item.source)&&<small className="coverage-meta">{[item.author!==item.source&&item.author,date].filter(Boolean).join(' · ')}</small>}</a>;
 }
 export default function StoryConnections({item,extra=empty,children}){
  const [reading,setReading]=React.useState({});
@@ -241,25 +242,27 @@ export default function StoryConnections({item,extra=empty,children}){
  const data=React.useMemo(()=>analyze(item,extra.length?[...extra,...(rows||[])]:rows||[]),[item,extra,rows]);
  const {pair,voice,source,why,question,answer,detail,limited}=data;
  const pairedDetail=pair&&evidence(pair.link.description||pair.link.summary);
- const posts=(reading[item.url]||empty).filter(post=>{
+ const posts=uniqueCoverage((reading[item.url]||empty).filter(post=>{
   const age=Date.now()-Date.parse(post.published);
   return valid(post)&&age>=0&&age<=30*86400000&&post.url!==pair?.link.url&&post.url!==voice?.[2];
- });
+ }),[item,pair?.link]);
+ const additional=uniqueCoverage(Array.isArray(item.sources)?item.sources:[],[item,pair?.link,...posts]).filter(valid);
  const from=clean(item.source||'Source');
 
  return <div style={{overflowWrap:'anywhere',minWidth:0}}>
  <details className="article-why"><summary><strong>Why it matters</strong>{posts.length>0&&<small> · Fresh perspectives</small>}</summary>
  <p><small>{limited?'Source limits':source?'From the source':'Editorial context'}</small><br/>{displayProse(why)}</p>
  {valid(item)&&<small><a href={item.url} target="_blank" rel="noopener noreferrer">Original · {item.source||'Read the report'}</a></small>}
- {pair&&<p><b>{pair.shared?'Shared topic · '+pair.shared:'Read alongside'}</b><br/><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</p>}
- {posts.map(post=><p key={post.url} className="recent-perspective">
-  <b>Perspective · {post.subject}</b><br/><Link item={post}/>
+ {pair&&<div className="coverage-group"><b>{pair.shared?'Shared topic · '+pair.shared:'Read alongside'}</b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</div>}
+ {!!additional.length&&<div className="coverage-group"><b>Additional coverage ({additional.length})</b>{additional.map(source=><Link key={source.url} item={source}/>)}</div>}
+ {posts.map(post=><div key={post.url} className="recent-perspective coverage-group">
+  <b>Perspective · {post.subject}</b><Link item={post}/>
   {post.subtitle&&<span>“{post.subtitle}”</span>}
- </p>)}
+ </div>)}
  {voice&&<div style={{margin:'12px 0',padding:12,border:'1px solid currentColor',borderRadius:14}}><strong>Background · {voice[0]}</strong><p>{voice[3]}</p><a href={voice[2]} target="_blank" rel="noopener noreferrer">{voice[1]}</a></div>}
  {children}
  </details>
- <ThinkThrough title={item.title} id={item.url} question={question} context={why} answer={answer} evidence={pair?<p style={{fontSize:'0.92em'}}><b>Compare with </b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</p>:detail&&<p style={{fontSize:'0.92em'}}><b>{from} · </b>{detail}</p>}/>
+ <ThinkThrough title={item.title} id={item.url} question={question} context={why} answer={answer} evidence={pair?<div className="coverage-group"><b>Compare with</b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</div>:detail&&<p style={{fontSize:'0.92em'}}><b>{from} · </b>{detail}</p>}/>
  </div>;
 }
 
