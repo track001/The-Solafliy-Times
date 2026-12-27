@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-21T07:03:02.432055+00:00",
-  "updated": "2026-12-26T17:58:14.396419+00:00",
+  "updated": "2026-12-27T06:57:23.920213+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -16,13 +16,26 @@
     ],
     "Chess": [
       {
-        "title": "World Rapid Championship - Live!",
-        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
+        "title": "World Rapid Open: Sarana sole leader with perfect score",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-open-1",
         "source": "ChessBase",
-        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
+        "date": "Sun, 27 Dec 2026 01:05:00 GMT",
         "lane": "",
-        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
-        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
+        "description": "Alexey Sarana emerged as the sole leader after five rounds of play at the World Rapid Championship in Istanbul. The Serbian grandmaster defeated Arjun Erigaisi and Fabiano Caruana in successive rounds to end the day on a perfect 5/5. Two surprise contenders, Leon Livaic and Aldiyar Ansat, stand half a point behind, while defending champion Magnus Carlsen is among 13 players sharing fourth place on 4/5. | Photo: FIDE / Michal Walusza",
+        "summary": "Alexey Sarana emerged as the sole leader after five rounds of play at the World Rapid Championship in Istanbul. The Serbian grandmaster defeated Arjun Erigaisi…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Women's World Rapid: Tan, Dzagnidze, Song and Mkrtchyan lead",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-women-1",
+        "source": "ChessBase",
+        "date": "Sat, 26 Dec 2026 23:55:00 GMT",
+        "lane": "",
+        "description": "Four players share the lead after the first day of the Women's World Rapid Championship in Istanbul. Top seed Tan Zhongyi (pictured) is joined by Nana Dzagnidze, Song Yuxin and Mariam Mkrtchyan on a perfect 4/4. Particularly impressive was the performance of Armenia's Mkrtchyan, who defeated four higher-rated opponents, including two-time world rapid champion Humpy Koneru. Six players stand half a point behind the leaders. | Photo: FIDE / Michal Walusza",
+        "summary": "Four players share the lead after the first day of the Women's World Rapid Championship in Istanbul. Top seed Tan Zhongyi (pictured) is joined by…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -192,6 +205,19 @@
         "lane": "",
         "description": "How do you manage your time, play for a win when a draw is not enough, or defend a seemingly lost position? In his video course *Practical Tips for the Tournament Player*, Slovak grandmaster Ján Markoš explores the difficult decisions players face at the board – decisions that an engine cannot make for them. Tournament player and trainer Lukas Köpl reviews the first volume of the course.",
         "summary": "How do you manage your time, play for a win when a draw is not enough, or defend a seemingly lost position? In his video…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "World Rapid Championship - Live!",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
+        "source": "ChessBase",
+        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
+        "lane": "",
+        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
+        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -964,21 +990,6 @@
         }
       },
       {
-        "title": "From a trading hypothesis to a test",
-        "url": "https://www.quantstart.com/articles/Beginners-Guide-to-Quantitative-Trading/",
-        "source": "QuantStart",
-        "category": "Quantitative Finance",
-        "lane": "",
-        "summary": "A research process starts with a testable hypothesis, then evaluates signals, realistic trading costs, and risk. Positive historical returns alone do not establish robustness.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Strategy research",
-          "takeaway": "A research process starts with a testable hypothesis, then evaluates signals, realistic trading costs, and risk. Positive historical returns alone do not establish robustness.",
-          "question": "What realistic costs would you include in an initial simulation?"
-        }
-      },
-      {
         "title": "Probability distributions and tail risk",
         "url": "https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html",
         "source": "SciPy",
@@ -1021,6 +1032,21 @@
           "concept": "Generalization",
           "takeaway": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
           "question": "What could cause the training and test losses to diverge?"
+        }
+      },
+      {
+        "title": "Backtesting without look-ahead bias",
+        "url": "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I/",
+        "source": "QuantStart",
+        "category": "Quantitative Finance",
+        "lane": "",
+        "summary": "A backtest is unreliable when a decision uses information that would not yet have existed. Optimization bias can also make a weak strategy appear convincing.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Research design",
+          "takeaway": "A backtest is unreliable when a decision uses information that would not yet have existed. Optimization bias can also make a weak strategy appear convincing.",
+          "question": "How would you build a chronological train, validation, and test split?"
         }
       }
     ],
@@ -1080,21 +1106,6 @@
         }
       },
       {
-        "title": "What an FFT window actually does",
-        "url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html",
-        "source": "SciPy",
-        "category": "Digital Signal Processing",
-        "lane": "Applied DSP",
-        "summary": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Frequency resolution",
-          "takeaway": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
-          "question": "Why might two close tones disappear into the same spectral peak?"
-        }
-      },
-      {
         "title": "Why second-order sections matter",
         "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html",
         "source": "SciPy",
@@ -1122,6 +1133,21 @@
           "concept": "Phase and latency",
           "takeaway": "Forward-backward filtering cancels phase distortion by using future as well as past samples. That makes it appropriate for offline analysis, not a causal streaming filter.",
           "question": "How would you handle the same phase requirement in a live system?"
+        }
+      },
+      {
+        "title": "ADC resolution and the ideal SNR limit",
+        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
+        "source": "Analog Devices",
+        "category": "Digital Signal Processing",
+        "lane": "Hardware & FPGA",
+        "summary": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Quantization",
+          "takeaway": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
+          "question": "How much ideal SNR does one additional bit provide?"
         }
       }
     ],
@@ -1181,21 +1207,6 @@
         }
       },
       {
-        "title": "Clock domains and safe crossings",
-        "url": "https://docs.amd.com/api/khub/documents/du8QRxSeuzL5M3yxyVRWNA/content",
-        "source": "AMD Vivado documentation",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Clock-domain crossing",
-          "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
-          "question": "Why is synchronizing every bit independently not enough for a data bus?"
-        }
-      },
-      {
         "title": "How shift registers move data",
         "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/",
         "source": "All About Circuits",
@@ -1223,6 +1234,21 @@
           "concept": "Mixed signal",
           "takeaway": "The smallest ideal quantization step depends on input range and bit depth. Higher resolution cannot compensate for excess analog noise or an overdriven input.",
           "question": "What voltage is one LSB for a 12-bit converter with a 4.096 V range?"
+        }
+      },
+      {
+        "title": "The analog front end before digital processing",
+        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
+        "source": "Analog Devices",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Data acquisition",
+          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
+          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
         }
       }
     ],
@@ -1301,6 +1327,19 @@
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "The Year in Sport Climbing: 2026’s Biggest Sends",
+        "url": "https://gripped.com/profiles/the-year-in-sport-climbing-2026s-biggest-sends/",
+        "source": "Gripped",
+        "date": "Sat, 26 Dec 2026 22:01:54 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Here are the top ascents of the year, including 5.15c and 5.15d repeats and first ascents</p>\n<p>The post <a href=\"https://gripped.com/profiles/the-year-in-sport-climbing-2026s-biggest-sends/\">The Year in Sport Climbing: 2026&#8217;s Biggest Sends</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Here are the top ascents of the year, including 5.15c and 5.15d repeats and first ascents The post The Year in Sport Climbing: 2026’s Biggest…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "New 740-metre Ice Climb Adventure in Greece",
         "url": "https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/",
@@ -1419,19 +1458,6 @@
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "Michaela Kiersch Sending Juneru V15",
-        "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
-        "source": "Gripped",
-        "date": "Mon, 21 Dec 2026 19:54:06 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>The American climber sent the Spanish problem in a single session on her 32nd birthday</p>\n<p>The post <a href=\"https://gripped.com/news/michaela-kiersch-sending-juneru-v15/\">Michaela Kiersch Sending Juneru V15</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "The American climber sent the Spanish problem in a single session on her 32nd birthday The post Michaela Kiersch Sending Juneru V15 appeared first on…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
         "title": "Top CBJ Stories of 2026",
         "url": "https://climbingbusinessjournal.com/top-cbj-stories-of-2026/",
         "source": "Climbing Business Journal",
@@ -1543,6 +1569,19 @@
         "lane": "Culture & industry",
         "description": "<p>CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week&#8230; &#160; Marketing Manager, Demand &#38; Lifecycle Sender One Los Angeles, CA &#8220;This hands-on role is for you if you enjoy building, launching, testing, and optimizing campaigns across paid search, paid social, email, SMS, and [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/manage-demand-lifecycle-marketing-with-sender-one-climbing-jobs-weekly-2026-december-18/\">Manage Demand &#038; Lifecycle Marketing with Sender One &#8211; Climbing Jobs Weekly 2026 December 18</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… Marketing Manager, Demand &…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Michaela Kiersch Sending Juneru V15",
+        "url": "https://gripped.com/news/michaela-kiersch-sending-juneru-v15/",
+        "source": "Gripped",
+        "date": "Mon, 21 Dec 2026 19:54:06 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>The American climber sent the Spanish problem in a single session on her 32nd birthday</p>\n<p>The post <a href=\"https://gripped.com/news/michaela-kiersch-sending-juneru-v15/\">Michaela Kiersch Sending Juneru V15</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "The American climber sent the Spanish problem in a single session on her 32nd birthday The post Michaela Kiersch Sending Juneru V15 appeared first on…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -2393,21 +2432,6 @@
         }
       },
       {
-        "title": "From tokens to model outputs",
-        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Inference",
-          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
-          "question": "Where could tokenization introduce errors?"
-        }
-      },
-      {
         "title": "What a benchmark cannot tell you",
         "url": "https://developers.google.com/machine-learning/crash-course",
         "source": "Google ML Crash Course",
@@ -2420,6 +2444,21 @@
           "concept": "Evaluation",
           "takeaway": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
           "question": "When would recall be more informative than overall accuracy?"
+        }
+      },
+      {
+        "title": "Understanding the limits of language models",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter1/10",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Reliability",
+          "takeaway": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
+          "question": "How could you evaluate whether an answer is grounded in its source?"
         }
       }
     ]
@@ -2440,14 +2479,6 @@
         "start": "2026-12-07",
         "end": "2026-12-28",
         "recurring": true,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
-        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
-        "city": "Colorado Springs",
-        "start": "2026-12-26",
-        "end": "2026-12-26",
-        "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
@@ -2523,16 +2554,16 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
-        "city": "Colorado Springs",
+        "title": "Summit Chess Monthly Open (January)",
+        "city": "Golden",
         "start": "2027-01-23",
         "end": "2027-01-23",
         "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "Summit Chess Monthly Open (January)",
-        "city": "Golden",
+        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
+        "city": "Colorado Springs",
         "start": "2027-01-23",
         "end": "2027-01-23",
         "recurring": false,
@@ -2715,10 +2746,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-26T17:58:15.087450+00:00",
+    "updated": "2026-12-27T06:57:25.767098+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-26T17:57:44.072876+00:00",
+  "chessNewsUpdated": "2026-12-27T06:56:48.429915+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [

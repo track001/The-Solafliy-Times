@@ -208,6 +208,28 @@
         "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       }
     ],
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-open-1": [
+      {
+        "author": "Lichess",
+        "published": "2026-12-24T16:50:46.840000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+      }
+    ],
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-1": [
+      {
+        "author": "Lichess",
+        "published": "2026-12-24T16:50:46.840000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+      }
+    ],
     "https://gripped.com/news/connor-herson-climbs-new-5-14c-trad-route-sang-froid/": [
       {
         "author": "Denis Lejeune",
@@ -338,6 +360,26 @@
         "subtitle": "",
         "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
         "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
+      }
+    ],
+    "https://www.quantstart.com/articles/Successful-Backtesting-of-Algorithmic-Trading-Strategies-Part-I/": [
+      {
+        "author": "Lorelie Esplanada",
+        "published": "2026-12-21T12:02:05+00:00",
+        "source": "AlgoSeek",
+        "subject": "Backtesting",
+        "subtitle": "",
+        "title": "How to Choose Historical Tick Data for Backtesting",
+        "url": "https://algoseek.com/blog/data-guides/how-to-choose-historical-tick-data-for-backtesting/"
+      },
+      {
+        "author": "Quant Beckman",
+        "published": "2026-12-01T14:43:56+00:00",
+        "source": "Quant Beckman",
+        "subject": "Backtesting",
+        "subtitle": "BACKTESTING SERIES - Volume IV",
+        "title": "Backtesting - Building your backtesting pipeline",
+        "url": "https://www.quantbeckman.com/p/backtesting-building-your-backtesting"
       }
     ]
   }
