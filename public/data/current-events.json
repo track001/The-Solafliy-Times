@@ -1,22 +1,22 @@
 {
   "status": "collected",
-  "updated": "2026-12-27T08:46:12.448906+00:00",
+  "updated": "2026-12-27T18:24:54.980035+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Hezbollah's top military commander killed in Israeli air strike",
+      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
       "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
       "source": "BBC",
-      "published": "2026-12-27T06:48:17+00:00",
+      "published": "2026-12-27T17:51:10+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Israeli military kills Hezbollah commander, group says",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTVZPdlpqOEhIWTVOcWEtaGw1SmxFSlBjeEtHZFctNUdETGdiVkJMaF9HTWlnMnBPeGNyNWhkWXhBeTVjNFJkdmZXY1hOQ0kxZEdidEJlaGZmWTV2NHlyRjBqWEY5RTAxT3ViNkdyWXA3TEw1M1kyZWprM0pGRnBhTlU3S09RbWpDalVBZW8zR0FKY0sxUC1waU5pOUlPNHg2OV95RUoxNHpUSEFWbHc?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-27T06:09:21+00:00"
+          "title": "Israel says it targets Hezbollah official in the first strike near the Lebanese capital in months",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRTB5bnEwSXBpRGFBSy1fVkFqZ2Z1QnB3N0NSNnFHVGJITlBiTlk3T0w2OFdyY2lQWEdkdVhyQ1kzb1pSNC1ZNGdZTXpJX3dLQnFMN2diZmFTVUFGZXRUX1pMQ1V0M2NfLTJLS3MwaDZRWjZhdXNaQzVnSy1XY3IySk1Rb29XX3RrRG1V?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-27T05:47:00+00:00"
         }
       ]
     },
@@ -41,5 +41,5 @@
       "responses": []
     }
   ],
-  "attemptedAt": "2026-12-27T08:46:12.448906+00:00"
+  "attemptedAt": "2026-12-27T18:24:54.980035+00:00"
 }
