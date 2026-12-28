@@ -22,36 +22,7 @@
         "url": "https://blog.janestreet.com/ml-compilers-at-js/"
       }
     ],
-    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
-      {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      },
-      {
-        "author": "",
-        "published": "2026-12-27T11:54:04+00:00",
-        "source": "Simon Willison’s Weblog",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Endings and Beginnings",
-        "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/"
-      }
-    ],
     "https://en.chessbase.com/post/istanbul-prepares-for-a-spectacular-end-to-the-chess-year": [
-      {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
-      },
       {
         "author": "Daaim Shabazz",
         "published": "2026-12-27T14:00:03+00:00",
@@ -60,18 +31,18 @@
         "subtitle": "",
         "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
         "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
+      },
+      {
+        "author": "Lichess",
+        "published": "2026-12-24T16:50:46.840000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       }
     ],
     "https://en.chessbase.com/post/nikita-vitiugov-interview-post-wch-2026": [
-      {
-        "author": "",
-        "published": "2026-12-14T15:31:36+00:00",
-        "source": "Chess.com Articles",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
-        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
-      },
       {
         "author": "Lichess",
         "published": "2026-12-10T21:05:08.141000+00:00",
@@ -80,6 +51,15 @@
         "subtitle": "",
         "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
         "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
+      },
+      {
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-carlsen-abdusattorov": [
@@ -95,6 +75,15 @@
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-qf-underdogs": [
       {
+        "author": "Lichess",
+        "published": "2026-12-10T21:05:08.141000+00:00",
+        "source": "Lichess Blog",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
+        "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
+      },
+      {
         "author": "",
         "published": "2026-12-14T15:31:36+00:00",
         "source": "Chess.com Articles",
@@ -102,7 +91,9 @@
         "subtitle": "",
         "title": "Philidor's Advice To Gukesh, Sindarov, And You",
         "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
-      },
+      }
+    ],
+    "https://en.chessbase.com/post/speed-chess-ch-2026-round-of-16": [
       {
         "author": "Lichess",
         "published": "2026-12-10T21:05:08.141000+00:00",
@@ -111,9 +102,7 @@
         "subtitle": "",
         "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
         "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
-      }
-    ],
-    "https://en.chessbase.com/post/speed-chess-ch-2026-round-of-16": [
+      },
       {
         "author": "",
         "published": "2026-12-04T14:16:05+00:00",
@@ -122,15 +111,6 @@
         "subtitle": "",
         "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
         "url": "https://www.chess.com/article/view/chess-rating-is-important"
-      },
-      {
-        "author": "Lichess",
-        "published": "2026-12-10T21:05:08.141000+00:00",
-        "source": "Lichess Blog",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
-        "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-carlsen-vs-abdusattorov": [
@@ -157,15 +137,6 @@
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-sindarov-vs-firouzja": [
       {
-        "author": "",
-        "published": "2026-12-14T15:31:36+00:00",
-        "source": "Chess.com Articles",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
-        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
-      },
-      {
         "author": "Lichess",
         "published": "2026-12-10T21:05:08.141000+00:00",
         "source": "Lichess Blog",
@@ -173,19 +144,19 @@
         "subtitle": "",
         "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
         "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
+      },
+      {
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
       }
     ],
     "https://en.chessbase.com/post/tata-steel-chess-2027-lineup": [
       {
-        "author": "",
-        "published": "2026-12-14T15:31:36+00:00",
-        "source": "Chess.com Articles",
-        "subject": "Sindarov",
-        "subtitle": "",
-        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
-        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
-      },
-      {
         "author": "Lichess",
         "published": "2026-12-10T21:05:08.141000+00:00",
         "source": "Lichess Blog",
@@ -193,18 +164,18 @@
         "subtitle": "",
         "title": "WCC 2026 Round 13: GM Javokhir Sindarov Is the 19th Undisputed World Champion",
         "url": "https://lichess.org/@/Lichess/blog/wcc-2026-round-13-gm-javokhir-sindarov-is-the-19th-undisputed-world-champion/6L0CDv1W"
+      },
+      {
+        "author": "",
+        "published": "2026-12-14T15:31:36+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Sindarov",
+        "subtitle": "",
+        "title": "Philidor's Advice To Gukesh, Sindarov, And You",
+        "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-live": [
-      {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
-      },
       {
         "author": "Daaim Shabazz",
         "published": "2026-12-27T14:00:03+00:00",
@@ -213,17 +184,26 @@
         "subtitle": "",
         "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
         "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
+      },
+      {
+        "author": "Lichess",
+        "published": "2026-12-24T16:50:46.840000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-my-best-move": [
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       },
       {
         "author": "Lichess",
@@ -237,14 +217,25 @@
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-1": [
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       },
+      {
+        "author": "Lichess",
+        "published": "2026-12-24T16:50:46.840000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+      }
+    ],
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-open-2": [
       {
         "author": "Daaim Shabazz",
         "published": "2026-12-27T14:00:03+00:00",
@@ -253,17 +244,6 @@
         "subtitle": "",
         "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
         "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
-      }
-    ],
-    "https://en.chessbase.com/post/world-rapid-blitz-2026-open-2": [
-      {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
       },
       {
         "author": "Lichess",
@@ -277,6 +257,15 @@
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-1": [
       {
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
+      },
+      {
         "author": "Lichess",
         "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
@@ -284,27 +273,9 @@
         "subtitle": "",
         "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
         "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
-      },
-      {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-2": [
-      {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
-      },
       {
         "author": "Daaim Shabazz",
         "published": "2026-12-27T14:00:03+00:00",
@@ -313,6 +284,15 @@
         "subtitle": "",
         "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
         "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
+      },
+      {
+        "author": "Lichess",
+        "published": "2026-12-24T16:50:46.840000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       }
     ],
     "https://gripped.com/news/connor-herson-climbs-new-5-14c-trad-route-sang-froid/": [
@@ -388,6 +368,26 @@
         "subtitle": "",
         "title": "Endings and Beginnings",
         "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/"
+      }
+    ],
+    "https://openai.com/index/openai-safety-cases-update": [
+      {
+        "author": "Casey Newton",
+        "published": "2026-12-16T01:45:46+00:00",
+        "source": "Platformer",
+        "subject": "OpenAI",
+        "subtitle": "PLUS: Gemini adds an agent",
+        "title": "OpenAI's Skydive feels like the future",
+        "url": "https://www.platformer.news/openais-skydive-feels-like-the-future/"
+      },
+      {
+        "author": "Alberto Romero",
+        "published": "2026-12-15T17:47:02+00:00",
+        "source": "The Algorithmic Bridge",
+        "subject": "OpenAI",
+        "subtitle": "The diminishing returns of intelligence",
+        "title": "Why Making ChatGPT 1,000x Smarter Won’t Solve OpenAI’s Problems",
+        "url": "https://www.thealgorithmicbridge.com/p/why-making-chatgpt-1000x-smarter"
       }
     ],
     "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf": [
