@@ -3,6 +3,31 @@
   "updated": "2026-12-28T07:56:02.628377+00:00",
   "stories": [
     {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Trump announces U.S. military strikes on Cuba",
+      "summary": "President Trump announced U.S. military strikes on Cuba, marking a significant escalation in relations between the two countries. Independent confirmation of the administration’s claims remains limited.",
+      "source": "Reuters",
+      "published": "2026-12-28T07:17:35+00:00",
+      "url": "https://www.reuters.com/world/americas/trump-says-us-military-launched-precision-strike-against-cuba-2026-12-28/",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "World reacts to US military strikes on Cuba announced by Trump",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRmVYNVFNdGxFY1oxZkZ6R2w0MlFkaFRjUjBWblVVbDdER2o4eWZtZmpNcmRNY0Z1cE5uTEYyTzRnX18ydTlNaEU2eXVERWc5bTdldnhNRFhRNktsSnJWalJIdHNaZHY1VmZhMHZPY3BySXBSbndwQUxSTnpKTFhQNV9CTHI1aERqZXVKNlM5a1RUa1c0Q2JKNW1uaWZySW1NV0tyNjNZQlJkSWY2Znc?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T09:16:38+00:00"
+        },
+        {
+          "label": "U.S. response",
+          "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
+          "source": "BBC",
+          "published": "2026-12-27T08:33:11+00:00"
+        }
+      ]
+    },
+    {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Funeral held for Hezbollah commander killed in Israeli strike",

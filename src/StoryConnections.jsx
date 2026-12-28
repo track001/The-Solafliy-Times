@@ -1,5 +1,6 @@
 import React from 'react';
 import ThinkThrough from './ThinkThrough.jsx';
+import {currentEventContext,completeExcerpt} from './currentEventContext.js';
 import {uniqueCoverage} from './coverageIdentity.js';
 import {displayProse,displayTitle} from './editorialTypography.js';
 
@@ -183,7 +184,7 @@ function connection(item,edition){
 function evidence(value){
  const text=clean(value).replace(/\s+The post .*$/i,'').trim();
  if(!text||/^(?:A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)|source details unavailable|read more|open the original)/i.test(text))return '';
- return (text.match(/^.{15,195}?[.!?](?=\s|$)/u)?.[0]||(text.length>180?text.slice(0,180).replace(/\s+\S*$/,'')+'…':text)).trim();
+ return completeExcerpt(text);
 }
 const chessPractice=guides.find(row=>row[4]==='chess'&&row[0].test('Gashimov'));
 const angles=[
@@ -198,12 +199,15 @@ const angles=[
 export function analyze(item,edition=[]){
  const title=headline(item),detail=evidence(item.description||item.summary||item.excerpt);
  const pair=connection(item,edition);
+ const current=currentEventContext(item);
  const guide=guides.find(([re,,,,,guard])=>re.test(title)&&(!guard||guard.test(title+' '+clean(item.summary))));
  const angle=guide||(/chessbase|chess\.com|lichess/i.test(item.source||'')?chessPractice:null)||angles.find(([re])=>re.test(title+' '+(item.source||'')));
  const source=item.whyItMattersSource==='source'&&clean(item.whyItMatters);
  const focus=title.split(/\s+[-|]\s+/)[0].split(/\s+/).slice(0,14).join(' ');
  const number=detail.match(/(?:^|\s)(\d[\d,.]*(?:%|x|×)?(?:\s+[a-zA-Z]{3,14})?)/)?.[1];
  let why=pair?.why||source||angle?.[1],question=pair?.q||angle?.[2],answer=pair?.answer||angle?.[3];
+ if(current?.sources?.length||(!why&&current)){({why,question,answer}=current);}
+
  if(!why&&number){
   why='The figure “'+number+'” gives this story a sense of scale. Its interpretation changes with the time window and the population being counted.';
   question='Which comparison would put “'+number+'” in perspective?';
@@ -212,7 +216,7 @@ export function analyze(item,edition=[]){
  if(!question&&item.learningBrief?.kind==='study')question=clean(item.learningBrief.question);
  if(!why&&pair?.shared)why='These reports overlap on '+pair.shared+'. Compare the dates and the people involved before treating them as two accounts of the same event.';
  const limited=!why;
- return {pair,voice:voices[angle?.[4]],source:!!source&&!pair?.why,limited,focus,detail,
+ return {pair,voice:voices[angle?.[4]],source:!!source&&!pair?.why&&!current?.sources?.length,limited,focus,detail,current,
   why:why||'The supplied text gives no clear consequence beyond the headline. Open the original for the full account.',
   question:question||(detail?'What can you support from the excerpt about “'+focus+'”?':'What would you need from the original reporting on “'+focus+'”?'),
   answer:answer||(detail?'The source gives this detail: “'+detail+'” A broader conclusion about who benefits or what caused it needs additional reporting.':'Only the headline is available. Check the original for the event, its date, and the people directly affected before drawing a conclusion.')};
@@ -240,7 +244,7 @@ export default function StoryConnections({item,extra=empty,children}){
  const [rows,setRows]=React.useState(null);
  React.useEffect(()=>{let active=true;getEdition().then(data=>{if(active)setRows(data)});return()=>{active=false}},[]);
  const data=React.useMemo(()=>analyze(item,extra.length?[...extra,...(rows||[])]:rows||[]),[item,extra,rows]);
- const {pair,voice,source,why,question,answer,detail,limited}=data;
+ const {pair,voice,source,why,question,answer,detail,limited,current}=data;
  const pairedDetail=pair&&evidence(pair.link.description||pair.link.summary);
  const posts=uniqueCoverage((reading[item.url]||empty).filter(post=>{
   const age=Date.now()-Date.parse(post.published);
@@ -253,6 +257,7 @@ export default function StoryConnections({item,extra=empty,children}){
  <details className="article-why"><summary><strong>Why it matters</strong>{posts.length>0&&<small> · Fresh perspectives</small>}</summary>
  <p><small>{limited?'Source limits':source?'From the source':'Editorial context'}</small><br/>{displayProse(why)}</p>
  {valid(item)&&<small><a href={item.url} target="_blank" rel="noopener noreferrer">Original · {item.source||'Read the report'}</a></small>}
+ {current?.sources?.map(x=><div key={x.url} style={{margin:'8px 0',fontSize:13,lineHeight:1.5}}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.source} · {x.title}</a></div>)}
  {pair&&<div className="coverage-group"><b>{pair.shared?'Shared topic · '+pair.shared:'Read alongside'}</b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</div>}
  {!!additional.length&&<div className="coverage-group"><b>Additional coverage ({additional.length})</b>{additional.map(source=><Link key={source.url} item={source}/>)}</div>}
  {posts.map(post=><div key={post.url} className="recent-perspective coverage-group">
@@ -262,7 +267,7 @@ export default function StoryConnections({item,extra=empty,children}){
  {voice&&<div style={{margin:'12px 0',padding:12,border:'1px solid currentColor',borderRadius:14}}><strong>Background · {voice[0]}</strong><p>{voice[3]}</p><a href={voice[2]} target="_blank" rel="noopener noreferrer">{voice[1]}</a></div>}
  {children}
  </details>
- <ThinkThrough title={item.title} id={item.url} question={question} context={why} answer={answer} evidence={pair?<div className="coverage-group"><b>Compare with</b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</div>:detail&&<p style={{fontSize:'0.92em'}}><b>{from} · </b>{detail}</p>}/>
+ <ThinkThrough title={item.title} id={item.url} question={question} context={why} answer={answer} evidence={current?null:pair?<div className="coverage-group"><b>Compare with</b><Link item={pair.link}/>{pairedDetail&&pairedDetail!==detail&&<span>{pairedDetail}</span>}</div>:detail&&<p style={{fontSize:'0.92em'}}><b>{from} · </b>{detail}</p>}/>
  </div>;
 }
 

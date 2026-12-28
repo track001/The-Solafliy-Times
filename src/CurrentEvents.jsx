@@ -18,28 +18,64 @@ const tones = {
 };
 const validLink = value => { try {return new URL(value).protocol === 'https:';} catch {return false;} };
 
-export default function CurrentEvents() {
+const MAX_STORIES = 5;
+function useCurrentEvents() {
   const [data,setData] = useState(null);
   const [failed,setFailed] = useState(false);
   useEffect(() => {
     let alive = true;
-    fetch(import.meta.env.BASE_URL + 'data/current-events.json', {cache:'no-cache'})
-      .then(response => {if(!response.ok) throw new Error('Feed unavailable'); return response.json();})
-      .then(value => {if(!Array.isArray(value.stories)) throw new Error('Invalid feed'); if(alive) setData(value);})
-      .catch(() => {if(alive) setFailed(true);});
-    return () => {alive = false;};
+    let pending = false;
+    const load = async () => {
+      if (pending) return;
+      pending = true;
+      try {
+        const response = await fetch(import.meta.env.BASE_URL + 'data/current-events.json', {cache:'no-store'});
+        if(!response.ok) throw new Error('Feed unavailable');
+        const value = await response.json();
+        if(!Array.isArray(value.stories)) throw new Error('Invalid feed');
+        if(alive) { setData(value); setFailed(false); }
+      } catch { if(alive) setFailed(true); }
+      finally { pending = false; }
+    };
+    load();
+    const timer = window.setInterval(load, 10 * 60 * 1000);
+    window.addEventListener('focus',load);
+    return () => {alive = false; window.clearInterval(timer); window.removeEventListener('focus',load);};
   }, []);
   const now = Date.now();
-  const stories = (data?.stories || []).filter(story => validLink(story.url) && Number.isFinite(Date.parse(story.published)) && now - Date.parse(story.published) <= 7 * DAY && Date.parse(story.published) <= now + DAY).slice(0,3);
-  const fresh = data?.updated && now - Date.parse(data.updated) < 2 * DAY && data.status !== 'retained';
+  const stories = (data?.stories || []).filter(story => validLink(story.url) && Number.isFinite(Date.parse(story.published)) && now - Date.parse(story.published) <= 4 * DAY && Date.parse(story.published) <= now + DAY).slice(0,MAX_STORIES);
+  const fresh = !failed && data?.updated && now - Date.parse(data.updated) < 2 * DAY && data.status !== 'retained';
+  return {data,failed,stories,fresh};
+}
+
+export function CurrentEventsBrief({onOpen}) {
+  const {data,failed,stories,fresh} = useCurrentEvents();
+  return <section className="panel" aria-label="Current events briefing" style={{margin:'0 0 18px',padding:'clamp(14px, 2vw, 24px)',minWidth:0}}>
+    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
+      <h2 style={{margin:0}}>Current Events</h2>
+      <button type="button" onClick={onOpen} style={{minHeight:44}}>All current events</button>
+    </div>
+    {data?.updated && <p className="muted" style={{fontSize:12,margin:'6px 0 8px'}}>Last collected: {dateLabel(data.updated)}</p>}
+    {data && !fresh && <p role="status" className="muted">Latest refresh delayed; showing recent reports.</p>}
+    {!data ? <p role="status">{failed?'Current events temporarily unavailable.':'Loading current events…'}</p> : !stories.length ? <p role="status">No recent qualifying reports.</p> : <div style={{display:'grid',gap:0}}>
+      {stories.map((story,index)=><article key={story.url} style={{minWidth:0,padding:'12px 0',borderTop:index?'1px solid #8883':'0'}}>
+        <div className="muted" style={{fontSize:12,lineHeight:1.5,marginBottom:4,overflowWrap:'anywhere'}}>{story.region} · {story.source} · {dateLabel(story.published)}</div>
+        <a href={story.url} target="_blank" rel="noopener noreferrer" style={{fontWeight:600,fontSize:'1rem',lineHeight:1.5,display:'inline-block',overflowWrap:'anywhere'}}>{displayTitle(story.title)}</a>
+      </article>)}
+    </div>}
+  </section>;
+}
+
+export default function CurrentEvents() {
+  const {data,failed,stories,fresh} = useCurrentEvents();
   return <section aria-label="Current events" style={{maxWidth:1000,margin:'16px auto 28px'}}>
     <header style={{marginBottom:16}}>
       <h2 style={{margin:'0 0 6px'}}>Current Events</h2>
-      <p style={{margin:'0 0 8px',opacity:.85}}>A concise look at United States policy, Middle East developments, and international affairs. Up to three distinct stories, with context rather than speculation.</p>
+      <p style={{margin:'0 0 8px',opacity:.85}}>A concise look at United States policy, Middle East developments, and international affairs. Up to five distinct stories, with context rather than speculation.</p>
       <p className="muted" style={{fontSize:12,margin:0}}>Morning and evening editions · {data?.updated ? 'Last collected: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
     </header>
     {data && !fresh && <p className="panel" role="status" style={{padding:12,fontSize:13}}>The latest refresh is unavailable or delayed. Recent reports are shown with their original dates.</p>}
-    {failed ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>
+    {failed && !data ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>
       {stories.map(story => {
         const tone = tones[story.kind] || tones.watch;
         return <article className="panel" key={story.url} style={{margin:0,padding:'16px 18px'}}>
@@ -48,7 +84,7 @@ export default function CurrentEvents() {
             <span className="muted">{story.region}</span>
           </div>
           <h3 className="current-story-title" style={{fontSize:'1.1rem',lineHeight:1.4,margin:'0 0 8px'}}>{displayTitle(story.title)}</h3>
-          <div className="current-events-context" style={{padding:'10px 12px',background:tone.color+'10',border:'1px solid '+tone.color+'33',borderRadius:9,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
+          <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
           </div>
@@ -65,8 +101,8 @@ function Responses({story}){
  const official=linked.filter(x=>x!==social)
  const pick=social?[...official.slice(0,1),social]:official.slice(0,2)
  if(!pick.length)return null;
- return <ul>
- {pick.map(x=><li key={x.url}><b>{x.label}</b> · <a href={x.url} target="_blank" rel="noreferrer">{x.title}</a> ({x.source}{x===social?', not a poll':''})</li>)}
-
- </ul>
+ return <div aria-label="Related reporting" style={{marginTop:14,display:'grid',gap:8,minWidth:0}}>
+ <div style={{fontSize:12,fontWeight:700,opacity:.85}}>Related reporting</div>
+ {pick.map(x=><a key={x.url} href={x.url} target="_blank" rel="noopener noreferrer" style={{display:'grid',gap:4,minWidth:0,border:'1px solid #8884',borderRadius:9,padding:'9px 10px',textDecoration:'none',overflowWrap:'anywhere',lineHeight:1.45}}><span className="muted" style={{fontSize:12}}>{x.label} · {x.source}{x===social?' · not a poll':''}</span><span style={{fontSize:14,fontWeight:500}}>{displayTitle(x.title)}</span></a>)}
+ </div>
 }
