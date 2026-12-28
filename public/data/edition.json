@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-28T21:04:05.639332+00:00",
+  "updated": "2026-12-28T21:17:39.038607+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "ChessBase in Istanbul (1+2): Cats, temples, chess players",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-vlog-2",
+        "source": "ChessBase",
+        "date": "Mon, 28 Dec 2026 21:35:00 GMT",
+        "lane": "",
+        "description": "ChessBase has sent a team to Istanbul. Naturally, we did not want to miss the World Rapid and Blitz Championships. Join Arne Kaehler for a look behind the scenes and hear what the players have to say. There will be plenty more impressions to share today, on the final and decisive day of the World Rapid Championship.",
+        "summary": "ChessBase has sent a team to Istanbul. Naturally, we did not want to miss the World Rapid and Blitz Championships. Join Arne Kaehler for a…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "World Rapid Championship - Live!",
         "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
@@ -2600,19 +2613,19 @@
         }
       },
       {
-        "title": "Bringing real-time security oversight to AI agents",
-        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-        "source": "Google DeepMind",
-        "date": "2026-12-22T14:02:46+00:00",
+        "title": "An update on OpenAI’s approach to safety cases",
+        "url": "https://openai.com/index/openai-safety-cases-update",
+        "source": "OpenAI",
+        "date": "2026-12-22T12:00:00+00:00",
         "lane": "",
-        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
+        "summary": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
         "category": "AI & Emerging Technology",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "article",
           "concept": "Reliability and safety",
-          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
+          "evidence": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
           "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
           "question": "What failure case would you intentionally include in a test suite?"
         }
@@ -2942,10 +2955,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-28T21:04:07.053857+00:00",
+    "updated": "2026-12-28T21:17:40.446164+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-28T21:03:31.636350+00:00",
+  "chessNewsUpdated": "2026-12-28T21:17:04.418009+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
