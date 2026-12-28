@@ -15,6 +15,6 @@ export function DesktopScale(){
   const next=initializeDesktopScale(event.target.value);
   setValue(next);try{localStorage.setItem(SCALE_KEY,next)}catch{}
  }
- return <div className="sol-desktop-scale"><label htmlFor="sol-desktop-scale">Desktop display size</label><select id="sol-desktop-scale" value={value} onChange={choose}>{SCALE_OPTIONS.map(scale=><option key={scale} value={scale}>{scale}%{scale==='85'?' (default)':''}</option>)}</select><small>Saved on this browser. Mobile stays at its normal size. For an accurate scale, set browser zoom to 100%.</small></div>
+ return <div className="sol-desktop-scale"><label htmlFor="sol-desktop-scale">Desktop reading density</label><select id="sol-desktop-scale" value={value} onChange={choose}>{SCALE_OPTIONS.map(scale=><option key={scale} value={scale}>{scale}%{scale==='85'?' (default)':''}</option>)}</select><small>Saved on this browser. Adjusts reading text and spacing; controls and mobile stay at their normal size.</small></div>
 }
 
