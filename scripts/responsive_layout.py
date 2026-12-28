@@ -879,7 +879,7 @@ def check_auth_navigation(browser, url, width=390, masthead=False):
             flow["pair"]=True
             page.evaluate("window.dispatchEvent(new Event('focus'))")
             expect(term).to_have_value("Spring 2027")
-            edition=page.locator("details.feed-disclosure").filter(has=page.get_by_text("Edition details & ceremony countdown",exact=True))
+            edition=page.locator("details.feed-disclosure").filter(has=page.get_by_text("Edition Overview",exact=True))
             expect(edition).to_have_count(1)
             if edition.get_attribute("open") is None:
                 edition.locator(":scope > summary").click()
@@ -1345,6 +1345,7 @@ def main():
                         navigate(page, "Feed" if TI else "Overview")
                         check_nav_disclosure(page)
                         if not TI:
+                            expect(page.locator("details.feed-disclosure > summary")).to_have_text("Edition Overview")
                             expect(page.locator(".overview-metrics")).not_to_contain_text("commencement")
                             expect(page.get_by_label("Graduation term")).to_have_count(0)
                             check_uat_navigation(page,width)
