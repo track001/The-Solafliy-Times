@@ -91,3 +91,11 @@ test('a suitable local student lead is shown first where available',()=>{
  assert.equal(priorityJobs([longTerm,local],day)[0].url,local.url);
  assert.equal(priorityJobs([longTerm,{...local,fitBand:'stretch'}],day)[0].url,longTerm.url);
 });
+
+test('default Washington shortlist is balanced without hiding explicitly searched employers',()=>{
+ const rows=Array.from({length:9},(_,i)=>row(i,'Seattle, WA','Electrical Engineer I '+i,{company:'SpaceX',score:99}));
+ rows.push(row(10,'Seattle, WA','FPGA Engineer I',{company:'Astronics'}),row(11,'Seattle, WA','RF Engineer I',{company:'Impinj'}),row(12,'Seattle, WA','DSP Engineer I',{company:'Helion'}));
+ const ranked=rankJobs(rows,day);const list=careerGroups(ranked,{region:'WA'})[0].rows;
+ assert.equal(list.filter(j=>j.company==='SpaceX').length,2);assert.equal(new Set(list.slice(0,4).map(j=>j.company)).size,4);
+ assert.equal(careerGroups(ranked,{region:'WA',query:'SpaceX'})[0].rows.length,9);
+});

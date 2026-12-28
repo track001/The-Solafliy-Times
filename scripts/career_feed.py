@@ -36,11 +36,18 @@ SKILLS={'DSP':r'\bdsp\b|signal processing','RF':r'\brf\b|radio frequency','FPGA'
 SENIOR=r'\b(senior|sr\.?|principal|staff|lead|manager|director|chief|architect|executive|head of|engineer iii|engineer iv|level [345])\b'
 EARLY=r'\b(entry.level|junior|jr\.?|associate|early career|new grad(?:uate)?|graduate engineer|graduate hardware|graduate fpga|engineer i(?!i)|level 1|university graduate|intern(?:ship)?|co.op)\b'
 YEAR=r'\b(\d{1,2})(?:\s*(?:[-–—]|to)\s*\d{1,2})?\+?\s*(?:or more\s+)?(?:years?|yrs?)\b'
+if __package__:
+    from .career_history import track_discoveries, employer_rounds
+else:
+    from career_history import track_discoveries, employer_rounds
+
 BOARDS=[('andurilindustries','Anduril'),('spacex','SpaceX'),('rocketlab','Rocket Lab'),('vast','Vast'),('astranis','Astranis'),('impulsespace','Impulse Space'),('trueanomalyinc','True Anomaly'),('k2space','K2 Space'),('ursa-major','Ursa Major'),('ursamajor','Ursa Major'),('helionenergy','Helion'),('stokespace','Stoke Space'),('ionq','IonQ'),('quantinuum','Quantinuum'),('boom','Boom Supersonic'),('dlrgroup','DLR Group'),('imc','IMC Trading'),('drweng','DRW'),('hudsonrivertrading','Hudson River Trading'),('agilityrobotics','Agility Robotics')]
+BOARDS += [('astronicscorporation','Astronics'),('impinjexternal','Impinj')]
 LEVER=[('loftorbital','Loft Orbital'),('cesiumastro','CesiumAstro'),('orbitfab','Orbit Fab'),('ispace','ispace'),('capellaspace','Capella Space'),('quantinuum','Quantinuum')]
+LEVER += [('lumotive','Lumotive'),('kapta-space','Kapta Space')]
 ASHBY=[('helion','Helion'),('crusoe','Crusoe'),('stoke-space','Stoke Space'),('apex-technology-inc','Apex'),('katalyst-space-technologies','Katalyst Space Technologies'),('leolabs','LeoLabs')]
 WORKDAY=[('ngc','wd1','Northrop_Grumman_External_Site','Northrop Grumman'),('boeing','wd1','EXTERNAL_CAREERS','Boeing'),('blueorigin','wd5','BlueOrigin','Blue Origin'),('rtx','wd5','RTX','RTX'),('l3harris','wd5','L3Harris','L3Harris'),('leidos','wd5','External','Leidos'),('motorolasolutions','wd5','Careers','Motorola Solutions')]
-CITIES=['Colorado Springs','Denver','Boulder','Seattle','Bellevue','Redmond','Chicago']
+CITIES=['Colorado Springs','Denver','Boulder','Seattle','Bellevue','Redmond','Everett','Kent','Renton','Kirkland','Bothell','Tacoma','Chicago']
 PROFILES={'Anduril':'Defense technology and autonomous systems.','SpaceX':'Launch, spacecraft and satellite communications.','Blue Origin':'Launch vehicles and space systems.','IonQ':'Quantum computing systems.','Loft Orbital':'Satellite platforms and mission integration.','Helion':'Fusion-energy engineering.','Optiver':'Technology-driven trading and low-latency hardware.','IMC Trading':'Electronic trading and hardware systems.','DLR Group':'Integrated architecture and engineering design.','Ursa Major':'Propulsion systems.','Crusoe':'Energy and computing infrastructure.','Northrop Grumman':'Aerospace and defense systems.','Boeing':'Aerospace, avionics and defense engineering.','RTX':'Aerospace and defense technology.'}
 
 def regions_for(loc,mode=''):
@@ -439,7 +446,7 @@ def select(jobs,today=None):
         for cat,_ in TRACKS:
             for step in ['Internship / co-op','Graduate / entry level','Early-career professional']:
                 rows=sorted((j for j in unique.values() if state in j['states'] and j['track']==cat and j['stage']==step),key=lambda j:job_order(j,today))
-                for j in rows[:12]:out.setdefault(j['url'],j)
+                for j in employer_rounds(rows)[:12]:out.setdefault(j['url'],j)
     return sorted(out.values(),key=lambda j:job_order(j,today))
 
 def legacy_rows(old):
@@ -479,6 +486,7 @@ def collect_careers(old):
     if not all(ok for ok,_ in results):
         for j in legacy_rows(old):
             if live_enough(j,today) and clean_url(j['url']) not in closed:jobs.setdefault(clean_url(j['url']),j)
-    return dict(version=VERSION,jobs=select(jobs.values(),today),checked=sum(ok for ok,_ in results),total=len(results),
+    selected,history=track_discoveries(select(jobs.values(),today),old,today)
+    return dict(version=VERSION,jobs=selected,discoveryHistory=history,checked=sum(ok for ok,_ in results),total=len(results),
                 updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),collectionNote='Public employer postings and recently researched individual leads. Local employer checks run every edition. Confirm graduation, clearance, work authorization and application status; indexed leads need verification. Restricted boards are targeted search links, not automated imports.')
 

@@ -91,10 +91,19 @@ export function rankJobs(jobs,today=dateStamp()){
  .sort((a,b)=>Number(studentTiming(a).status==='mismatch')-Number(studentTiming(b).status==='mismatch')||(BAND_ORDER[fitOf(a).band]??3)-(BAND_ORDER[fitOf(b).band]??3)||((Number(b.profileScore)||fitOf(b).score)+locationBonus(b)+.5*urgency(b)-(b.leadType==='indexed'?4:0))-((Number(a.profileScore)||fitOf(a).score)+locationBonus(a)+.5*urgency(a)-(a.leadType==='indexed'?4:0))||String(b.posted||b.checked||'').localeCompare(String(a.posted||a.checked||''))||a.company.localeCompare(b.company)||a.title.localeCompare(b.title))
  .filter(j=>{const key=[j.company,j.title,regionsOf(j).sort().join(',')].join('|').toLowerCase();const urlKey=jobIdentity(j.url);if(seenURL.has(urlKey)||seenRole.has(key))return false;seenURL.add(urlKey);seenRole.add(key);return true});
 }
+// Keep the best suitable role per employer ahead of repeat listings. Do not fill a shortlist with one company.
+export function diverseShortlist(rows,limit=10){
+ const employer=j=>String(j.company||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+ const counts=new Map(),selected=[];
+ const eligible=rows.filter(j=>studentTiming(j).status!=='mismatch');
+ for(const round of [0,1])for(const j of eligible){const k=employer(j);if(selected.includes(j)||(counts.get(k)||0)!==round)continue;selected.push(j);counts.set(k,round+1);if(selected.length===limit)return selected;}
+ return selected;
+}
 export function careerGroups(ranked,{view='location',region='All',track='All specialties',stage='All stages',query='',savedOnly=false,saved={}}={}){
  const q=query.trim().toLowerCase();
+ const choose=rows=>q||savedOnly?rows.slice(0,10):diverseShortlist(rows);
  const filtered=ranked.filter(j=>(region==='All'||regionsOf(j).includes(region))&&(track==='All specialties'||specialty(j)===track)&&(stage==='All stages'||stageOf(j)===stage)&&(!savedOnly||saved[savedJobId(j,saved)])&&(!q||[j.title,j.company,j.location,specialty(j),...(j.skills||[])].join(' ').toLowerCase().includes(q)));
- return (view==='location'?REGIONS.filter(([key])=>region==='All'||key===region).map(([key,label])=>({key,label,rows:filtered.filter(j=>regionsOf(j).includes(key)).slice(0,10)})):TRACKS.filter(key=>track==='All specialties'||key===track).map(key=>({key,label:key,rows:filtered.filter(j=>specialty(j)===key).slice(0,10)})));
+ return (view==='location'?REGIONS.filter(([key])=>region==='All'||key===region).map(([key,label])=>({key,label,rows:choose(filtered.filter(j=>regionsOf(j).includes(key)))})):TRACKS.filter(key=>track==='All specialties'||key===track).map(key=>({key,label:key,rows:choose(filtered.filter(j=>specialty(j)===key))})));
 }
 // Older editions may still be cached while a fresh collector run is building.
 const monthNames=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
