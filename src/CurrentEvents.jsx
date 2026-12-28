@@ -1,3 +1,4 @@
+import {useReadingProgress,ReadingFilter,ReadingActions} from './ReadingProgress.jsx';
 import {ChipStoryContext,isChipThread,elapsedLabel} from './StoryContext.jsx';
 import {priorityBriefing,extraPriorityLabel} from './briefPriority.js';
 import {ChevronDown} from 'lucide-react';
@@ -84,7 +85,7 @@ function BriefStory({entry,data,stories,lead=false}){
    <div className="priority-brief-context">
     {story.summary&&<p>{displayProse(story.summary)}</p>}
     {!isChipThread(story)&&story.editorial?.why&&<p><strong>Why it matters:</strong> {displayProse(story.editorial.why)}</p>}
-    <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a>
+    <a href={story.url} target="_blank" rel="noopener noreferrer">Read original source</a><ReadingActions item={story}/>
     <ChipStoryContext story={story}/><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/>
    </div>
   </details>
@@ -93,7 +94,8 @@ function BriefStory({entry,data,stories,lead=false}){
 
 export function CurrentEventsBrief({onOpen}) {
  const {data,stories,fresh}=useCurrentEvents();
- const entries=priorityBriefing(stories);
+ const reading=useReadingProgress();
+ const entries=priorityBriefing(stories.filter(reading.visible));
  if(!entries.length)return null;
  const [lead,...remaining]=entries;
  return <section className="panel priority-brief" aria-label="Current events briefing">
@@ -107,15 +109,16 @@ export function CurrentEventsBrief({onOpen}) {
 
 export default function CurrentEvents() {
   const {data,failed,stories,fresh} = useCurrentEvents();
+ const reading=useReadingProgress(),visibleStories=stories.filter(reading.visible);
   return <section aria-label="Current events" style={{maxWidth:1000,margin:'16px auto 28px'}}>
     <header style={{marginBottom:16}}>
       <h2 style={{margin:'0 0 6px'}}>Current Events</h2>
       <p style={{margin:'0 0 8px',opacity:.85}}>Major developments in international security, government policy, technology, and critical infrastructure. Ranked by significance and recency, not speculation.</p>
       <p className="muted" style={{fontSize:12,margin:0}}>Current events checked every two hours, plus morning and evening editions · {data?.updated ? 'Last updated: ' + dateLabel(data.updated) : 'Awaiting feed'}</p>
-    </header>
+    <ReadingFilter/></header>
     {data && !fresh && <p className="panel" role="status" style={{padding:12,fontSize:13}}>The latest refresh is unavailable or delayed. Recent reports are shown with their original dates.</p>}
-    {failed && !data ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !stories.length ? <p className="panel" role="status">No recent qualifying reports are available. Check original sources for the latest reporting.</p> : <div style={{display:'grid',gap:12}}>
-      {stories.map(story => {
+    {failed && !data ? <p className="panel" role="status">Current Events is temporarily unavailable. Check back after the next edition.</p> : !data ? <p role="status">Loading the briefing…</p> : !visibleStories.length ? <p className="panel" role="status">{stories.length?"No new unread reports in this edition.":"No recent qualifying reports are available. Check original sources for the latest reporting."}</p> : <div style={{display:'grid',gap:12}}>
+      {visibleStories.map(story => {
         const tone = tones[story.kind] || tones.watch;
         return <article className="panel" key={story.url} style={{margin:0,padding:'16px 18px'}}>
           <div style={{display:'flex',gap:'6px 14px',flexWrap:'wrap',alignItems:'center',fontSize:12,marginBottom:8}}>
@@ -126,7 +129,7 @@ export default function CurrentEvents() {
           <div className="current-events-context" style={{minWidth:0,margin:'10px 0 12px'}}>{story.summary&&!/^A (?:United States policy or government|diplomatic|civilian or humanitarian|significant emergency|regional security)/i.test(story.summary)&&<p>{displayProse(story.summary)}</p>}<ChipStoryContext story={story}/><StoryConnections item={story} extra={stories}><Responses story={story}/></StoryConnections><StoryTimeline story={story} history={[...stories,...(Array.isArray(data?.history)?data.history:[])]}/></div><PlainTerms text={story.title+' '+(story.summary||'')}/><div style={{display:'flex',flexWrap:'wrap',alignItems:'baseline',gap:'8px 16px',fontSize:13}}>
             <span className="muted">{story.source} · {dateLabel(story.published)}</span>
             <a href={story.url} target="_blank" rel="noopener noreferrer">Read source</a>
-          </div>
+          </div><ReadingActions item={story}/>
         </article>;
       })}
     </div>}

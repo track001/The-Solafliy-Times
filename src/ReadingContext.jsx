@@ -1,3 +1,4 @@
+import {ReadingActions} from './ReadingProgress.jsx';
 import StoryConnections,{clean} from './StoryConnections.jsx';
 import PlainTerms from './PlainTerms.jsx';
 import React from 'react';
@@ -12,5 +13,6 @@ export default function ReadingContext({item,topic,sourceLink=false}){
   {!!r.highlights.length&&<details className="compact-disclosure"><summary>Source highlights</summary><ul>{r.highlights.map((v,i)=><li key={i}>{clean(v)}</li>)}</ul></details>}
   {r.preprint&&<small className="muted">Preprint: findings have not necessarily completed peer review.</small>}
   {sourceLink&&item.url&&<p><a href={item.url} target="_blank" rel="noreferrer">Read original source</a></p>}
+ <ReadingActions item={item}/>
  </div>;
 }

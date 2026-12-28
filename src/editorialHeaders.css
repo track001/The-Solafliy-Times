@@ -202,3 +202,40 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .edition-app .gaming-news .story-meta strong{font-size:14px}
 .edition-app .gaming-news .story-meta .game-source{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:719px){.edition-app .edition-story:has(.article-reading-context)>button.save-star{inset:17px 12px auto auto}.edition-app .edition-story:has(.article-reading-context)>a .story-meta{padding-right:48px}}
+
+/* Newspaper front page: a single aligned reading column, no oversized nested cards. */
+.edition-app[data-topic="Overview"] > :is(.edition-status,.feed-disclosure,.section-guide,.feature-discovery,.priority-brief,.brief-layout,.pair-recommendations,.reading-filter){width:100%;max-width:940px;margin-inline:auto!important;box-sizing:border-box;min-width:0}
+.edition-app[data-topic="Overview"] .brief-layout{gap:9px;margin-block:10px 14px}
+.edition-app[data-topic="Overview"] .brief-layout>.brief-panel,.edition-app[data-topic="Overview"]>.priority-brief{padding:16px 18px!important;border-radius:10px;border-color:#b7a28b45;box-sizing:border-box;min-width:0}
+.edition-app[data-topic="Overview"] .brief-layout .eyebrow{font-size:11px;margin:0 0 4px;letter-spacing:.11em}
+.edition-app[data-topic="Overview"] .brief-layout h2{font-family:Georgia,serif;font-weight:600;line-height:1.2;margin:2px 0 8px}
+.edition-app[data-topic="Overview"] .brief-heading{align-items:baseline;gap:8px}
+.edition-app[data-topic="Overview"] .brief-learning{gap:5px;margin-bottom:8px}
+.edition-app[data-topic="Overview"] .brief-learning button{padding:5px 8px;min-height:32px}
+.edition-app[data-topic="Overview"] .brief-row{padding:12px 0;gap:8px;grid-template-columns:minmax(0,1fr) 36px;min-width:0}
+.edition-app[data-topic="Overview"] .brief-row .brief-topic{margin:0 0 4px;background:transparent;border:0;padding:0;font-size:12px;min-height:28px;text-align:left}
+.edition-app[data-topic="Overview"] .brief-row .brief-title{font-size:max(16px,calc(20px * var(--reading-density,1)))!important;line-height:1.43;margin:3px 0 5px;display:block}
+.edition-app[data-topic="Overview"] .brief-row>div>small{margin:0 0 8px;font-size:12px}
+.edition-app[data-topic="Overview"] .brief-row .article-reading-context{max-width:none;width:100%;font-size:16px;line-height:1.7}
+.edition-app[data-topic="Overview"] .brief-row .reading-excerpt{max-width:78ch;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid #b7a28b35;line-height:1.7}
+.edition-app[data-topic="Overview"] .brief-row .reading-label{font-size:12px;margin:0 0 3px;font-weight:600}
+.edition-app[data-topic="Overview"] .brief-row .article-reading-context :is(details.article-why,details.article-question,details.compact-disclosure,details.mobile-disclosure){margin:3px 0!important;padding:0!important;border:0;border-top:1px solid #b7a28b35;border-radius:0;background:transparent!important;box-shadow:none}
+.edition-app[data-topic="Overview"] .brief-row .article-reading-context :is(details.article-why,details.article-question,details.compact-disclosure,details.mobile-disclosure)>summary{padding:8px 2px;min-height:36px;font-size:14px;line-height:1.45}
+.edition-app[data-topic="Overview"] .brief-row .article-reading-context :is(details.article-why,details.article-question,details.compact-disclosure,details.mobile-disclosure)[open]>summary{margin-bottom:6px;border-bottom:0}
+.edition-app[data-topic="Overview"] .brief-row .article-reading-context :is(details.article-why,details.article-question,details.compact-disclosure,details.mobile-disclosure)>:not(summary){margin:6px 4px;max-width:78ch}
+.edition-app[data-topic="Overview"] .brief-layout .feed-compact-list a{text-decoration:none;font-weight:600}
+.edition-app[data-topic="Overview"] .brief-layout .feed-compact-list small{display:block;margin-top:3px;font-weight:400}
+.edition-app[data-topic="Overview"] .brief-layout .feed-compact-more,.edition-app[data-topic="Overview"]>.feed-disclosure{margin-block:8px!important;padding:0!important;background:transparent!important;border:0;border-top:1px solid #b7a28b45;border-radius:0;box-shadow:none}
+.edition-app[data-topic="Overview"] :is(.feed-compact-more,.feed-disclosure)>summary{box-sizing:border-box;padding:9px 3px;min-height:36px;line-height:1.45}
+.edition-app[data-topic="Overview"] :is(.feed-compact-more,.feed-disclosure)[open]>:not(summary){margin-block:8px}
+.edition-app[data-topic="Overview"] .brief-panel>button:last-child{margin-top:5px;min-height:36px;font-size:13px;background:transparent;padding:6px 10px}
+@media(max-width:719px){.edition-app[data-topic="Overview"] .brief-layout>.brief-panel,.edition-app[data-topic="Overview"]>.priority-brief{padding:12px!important}.edition-app[data-topic="Overview"] .brief-row{grid-template-columns:minmax(0,1fr) 32px;gap:5px}.edition-app[data-topic="Overview"] :is(.feed-compact-more,.feed-disclosure)>summary,.edition-app[data-topic="Overview"] .brief-row .article-reading-context :is(details.article-why,details.article-question,details.compact-disclosure,details.mobile-disclosure)>summary,.edition-app[data-topic="Overview"] .brief-learning button,.edition-app[data-topic="Overview"] .brief-panel>button:last-child{min-height:44px}.edition-app[data-topic="Overview"] .brief-row .brief-title{font-size:17px!important}}
+
+/* Reading status is account-scoped and independent of the bookmark. */
+.reading-filter,.reading-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0;font-size:12px;color:var(--muted,#bdb1b7)}
+.reading-filter{justify-content:space-between;margin:10px 0;padding:5px 0;border-bottom:1px solid #aaa3}
+.reading-actions{margin-top:9px}
+.reading-filter button,.reading-actions button{font:inherit;color:inherit;padding:5px 9px;min-height:32px;background:transparent;border:1px solid #aaa4;border-radius:6px;white-space:normal}
+.reading-filter button:hover,.reading-actions button:hover,.reading-filter button:focus-visible,.reading-actions button:focus-visible{color:inherit;border-color:currentColor;background:#ffffff0a}
+.reading-state{color:#a2cfb7;font-size:12px}
+@media(max-width:719px){.reading-filter button,.reading-actions button{min-height:44px}.reading-filter{gap:4px 8px}}
