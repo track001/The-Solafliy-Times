@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-28T07:56:00.606176+00:00",
+  "updated": "2026-12-28T10:44:27.985226+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -71,19 +71,6 @@
         "lane": "",
         "description": "Excitement is building ahead of the 54th International Dortmund Chess Days: from 8 to 15 August 2027, the Sparkassen Chess Trophy will once again welcome chess players from Germany and abroad to Dortmund. The two major open tournaments will feature a significantly increased prize fund totalling 25,000 euros, a higher participant capacity – 440 participants – and an exceptional new venue.",
         "summary": "Excitement is building ahead of the 54th International Dortmund Chess Days: from 8 to 15 August 2027, the Sparkassen Chess Trophy will once again welcome…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "World Rapid Championship - Live!",
-        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
-        "source": "ChessBase",
-        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
-        "lane": "",
-        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
-        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -214,6 +201,32 @@
         "lane": "",
         "description": "Emanuel Lasker was born on Christmas Eve, 1868. Perhaps this explains his generosity towards Johann Hermann Bauer, whom he presented with two beautifully gift-wrapped bishops at the Amsterdam tournament of 1889. Our Radio ChessBase Christmas Special celebrates one of the most famous combinations in chess history with Christmas carols, rap and a touch of electro swing. And we take you behind the scenes of a rather unusual musical production.",
         "summary": "Emanuel Lasker was born on Christmas Eve, 1868. Perhaps this explains his generosity towards Johann Hermann Bauer, whom he presented with two beautifully gift-wrapped bishops…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Brandon Jacobson scores 9/10 to obtain clear victory in Sitges",
+        "url": "https://en.chessbase.com/post/sunway-sitges-2026-final-report",
+        "source": "ChessBase",
+        "date": "Thu, 24 Dec 2026 20:26:00 GMT",
+        "lane": "",
+        "description": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The 23-year-old US grandmaster won all five of his games following the rest day, beating three fellow GMs in the final three rounds. Jules Moussard secured third place after prevailing in a three-player blitz playoff. | Photo: Sunway Chess Festival",
+        "summary": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "World Rapid Championship - Live!",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
+        "source": "ChessBase",
+        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
+        "lane": "",
+        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
+        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -409,19 +422,6 @@
         "lane": "",
         "description": "GM Magnus Carlsen defeated GM Nodirbek Abdusattorov 12.5-10.5 in the Speed Chess Championship XI Quarterfinals to secure his spot in the Live Finals, which take place in London on February 5-7. Carlsen earned $11,576.09, while Abdusattorov made $3...",
         "summary": "GM Magnus Carlsen defeated GM Nodirbek Abdusattorov 12.5-10.5 in the Speed Chess Championship XI Quarterfinals to secure his spot in the Live Finals, which take…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Brandon Jacobson scores 9/10 to obtain clear victory in Sitges",
-        "url": "https://en.chessbase.com/post/sunway-sitges-2026-final-report",
-        "source": "ChessBase",
-        "date": "Thu, 24 Dec 2026 20:26:00 GMT",
-        "lane": "",
-        "description": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The 23-year-old US grandmaster won all five of his games following the rest day, beating three fellow GMs in the final three rounds. Jules Moussard secured third place after prevailing in a three-player blitz playoff. | Photo: Sunway Chess Festival",
-        "summary": "Brandon Jacobson claimed outright victory at the Sunway Sitges Open, scoring an impressive 9/10 to finish a full point ahead of Ukraine's Volodymyr Vetoshko. The…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -2239,6 +2239,13 @@
     ],
     "Gaming": [
       {
+        "title": "Rocket League: the Unreal Engine 6 version is expected to launch in Beta in early 2027 - Instant Gaming News",
+        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVXRYcFpNX1ZtRnFkLWd6b2toX2tmTUZDNlhQcmY1WUFmOUl2cEt0QW1icVJmb2hSODBkVncyVURGeG1GWlVyUTNhTTZTLW56SXNKOGx0MTRlQ01WbUNhcVRleGVVR1BRaGhqNDNYS2NqZHdLSVR4ZWhYcmpGSlJTTEprSVFUWlNuenpMeVVFcTRiN0lKZzZtQXFNX2VmVzg4RFZZOUVIZms3SGxWRnVUYUxydENIaGtYa25wai1qT2RsV2Q2eVRaV2JQOGE4a2hn?oc=5",
+        "source": "Instant Gaming News",
+        "game": "Rocket League",
+        "date": "2026-12-28T09:12:37+00:00"
+      },
+      {
         "title": "Middle-earth Arrives on the Pitch in Rocket League x The Lord of the Rings - Rocket League ®",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQN0VUXzhwRkMyWFdNc1Vib3hQd3VrSVVuOHBCTlQ0UXJsOGV5N3NQdXJOYnFxWmluWTlIRFVvMVVJc3hVZ3lucWxoZjlOX1RaaENQbktRZXktTllBbWdnV1ZBWmFvZkhUOU13S3JzS1gxUzRCVy1CalU4NDNjVDNxbk1GSkt1d0FsMUZtOEVWQVhvbG56d1R3M0NqX2VaX3RzLV8xV3hscUdULTRx?oc=5",
         "source": "Rocket League ®",
@@ -2276,13 +2283,6 @@
         "source": "Esports.gg",
         "game": "Rocket League",
         "date": "2026-12-20T17:42:13+00:00"
-      },
-      {
-        "title": "Holiday collabs hit Rocket League: Kung Fu Panda, Hololive, Doctor Doom, and great cars - Esports.gg",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAxdlFzZG45ckpfSW1oeVVNS3dpNFVQc29qOE0zbFM5bzc3RENWclpySGlVSGR0TjdUQmwzblFNbVgyeUlDejFCakRTRmhRY2ZyWl9rOGJNZVo2RzFfZ1ZnV0ZkWVN0TXVyamF5V09EZjIxR05tUDJBSjRrYjgzdw?oc=5",
-        "source": "Esports.gg",
-        "game": "Rocket League",
-        "date": "2026-12-20T16:21:40+00:00"
       },
       {
         "title": "Street Brawl Hotfix - 12-19-2026",
@@ -2548,19 +2548,19 @@
         }
       },
       {
-        "title": "An update on OpenAI’s approach to safety cases",
-        "url": "https://openai.com/index/openai-safety-cases-update",
-        "source": "OpenAI",
-        "date": "2026-12-22T12:00:00+00:00",
+        "title": "Bringing real-time security oversight to AI agents",
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "source": "Google DeepMind",
+        "date": "2026-12-22T14:02:46+00:00",
         "lane": "",
-        "summary": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
+        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
         "category": "AI & Emerging Technology",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "article",
           "concept": "Reliability and safety",
-          "evidence": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
+          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
           "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
           "question": "What failure case would you intentionally include in a test suite?"
         }
@@ -2890,10 +2890,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-28T07:56:02.351865+00:00",
+    "updated": "2026-12-28T10:44:29.346283+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-28T07:53:16.771867+00:00",
+  "chessNewsUpdated": "2026-12-28T10:43:57.331710+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [

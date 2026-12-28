@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-28T07:56:02.628377+00:00",
+  "updated": "2026-12-28T10:44:29.574414+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -26,6 +26,16 @@
           "published": "2026-12-27T08:33:11+00:00"
         }
       ]
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+      "source": "BBC",
+      "published": "2026-12-27T23:05:52+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+      "responses": []
     },
     {
       "region": "Middle East & Gulf",
@@ -54,17 +64,7 @@
       "published": "2026-12-25T01:21:15+00:00",
       "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
       "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-      "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
-      "source": "BBC",
-      "published": "2026-12-27T23:05:52+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
-      "responses": []
     }
   ],
-  "attemptedAt": "2026-12-28T07:56:02.628377+00:00"
+  "attemptedAt": "2026-12-28T10:44:29.574414+00:00"
 }
