@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-28T22:31:27.295283+00:00",
+  "updated": "2026-12-28T22:45:56.815369+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -63,6 +63,13 @@
           "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1aTXN1RjRXX19CS1M2amhlNF9jLXRtNzhnOGFZRHpZNlBsZ1J5X2VEV290Q0hOV282RnZTb1h1cWxhYTBrSWo2RG53V292ZENkcDVNMGo4b1RYYVk?oc=5",
           "source": "BBC",
           "published": "2026-12-27T08:33:11+00:00"
+        },
+        {
+          "label": "Reported position",
+          "title": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T11:44:03+00:00"
         }
       ]
     },
@@ -357,5 +364,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-28T22:31:27.295283+00:00"
+  "attemptedAt": "2026-12-28T22:45:56.815369+00:00"
 }
