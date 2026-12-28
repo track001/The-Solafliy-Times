@@ -252,3 +252,15 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .article-learning-toggle:focus-within{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
 .article-learning-sections>[hidden]{display:none!important}
 @media(max-width:700px){.article-learning-toggle{min-height:44px;font-size:13px}.learning-sections-preference>label{min-height:44px}.article-learning-sections{margin:5px 0}}
+
+/* Frosted reading panels: retain wallpaper and accent gradients, but not behind legible text. */
+.edition-app[data-topic="Overview"] .brief-layout>.brief-panel{
+  background-color:rgba(34,33,39,.90)!important;
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.edition-app[data-topic="Overview"] .brief-layout>.brief-panel :is(.muted,.brief-row>div>small){color:#c7c4cb}
+.edition-app[data-topic="Overview"]>.feed-disclosure[open]{
+  background:rgba(34,33,39,.90)!important;padding:12px 15px!important;border:1px solid #b7a28b45;border-radius:10px;
+}
+@media(max-width:719px){.edition-app[data-topic="Overview"] .brief-layout>.brief-panel{-webkit-backdrop-filter:none;backdrop-filter:none}}
