@@ -882,7 +882,7 @@ def check_auth_navigation(browser, url, width=390, masthead=False):
             edition=page.locator("details.feed-disclosure").filter(has=page.get_by_text("Edition details & ceremony countdown",exact=True))
             expect(edition).to_have_count(1)
             if edition.get_attribute("open") is None:
-                edition.locator("summary").click()
+                edition.locator(":scope > summary").click()
             expect(term).to_be_visible()
             term.select_option("Summer 2027")
             expect(page.locator(".overview-metrics")).to_contain_text("Dec 17, 2027")
