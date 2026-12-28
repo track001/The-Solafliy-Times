@@ -575,3 +575,12 @@ export const canManagePlaces=()=>request('/rest/v1/rpc/household_list_editor','P
 
 export const checkLegStatus=({number,date,from,to})=>request('/functions/v1/newspaper-leg-status','POST',{number,date,from,to})
 
+
+// Private recommendations: sender and recipient are resolved and enforced by the database.
+export const recommendationAccess=()=>request('/rest/v1/rpc/newspaper_recommendation_access','POST',{});
+export const listRecommendations=()=>request('/rest/v1/newspaper_recommendations?select=id,sender_id,recipient_id,kind,title,url,note,status,sent_at&order=sent_at.desc&limit=200');
+export const sendRecommendation=({kind,title,url,note})=>request('/rest/v1/newspaper_recommendations','POST',{kind,title,url,note});
+export function updateRecommendation(id,status){
+ if(!/^[0-9a-f-]{36}$/i.test(id)||!['inbox','saved','archived'].includes(status))throw Error('Invalid recommendation');
+ return request('/rest/v1/newspaper_recommendations?id=eq.'+encodeURIComponent(id),'PATCH',{status});
+}
