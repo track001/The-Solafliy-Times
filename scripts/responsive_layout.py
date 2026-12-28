@@ -1375,6 +1375,20 @@ def main():
                         try:
                             navigate(page, route)
                             check_width(page, f"{width}px {route}")
+                            # New readers start with learning aids hidden; an article override must stay local.
+                            learning = page.locator(".article-learning-toggle:visible input[type=checkbox]")
+                            if learning.count():
+                                first_learning = learning.first
+                                expect(first_learning).not_to_be_checked()
+                                first_learning.check()
+                                expect(first_learning).to_be_checked()
+                                group = page.locator(".article-learning-sections:has(.article-learning-toggle input:checked)").first
+                                expect(group.locator(":scope > div")).to_be_visible()
+                                if learning.count() > 1:
+                                    expect(learning.nth(1)).not_to_be_checked()
+                                first_learning.uncheck()
+                                expect(first_learning).not_to_be_checked()
+                                check_width(page, f"{width}px article learning preference")
                             reading_cards = page.locator(".edition-news.compact-news > .edition-story:has(.article-reading-context)")
                             if reading_cards.count() and reading_cards.first.is_visible():
                                 card = reading_cards.first
@@ -1385,6 +1399,9 @@ def main():
                                 if star.count() and meta.count():
                                     assert star.evaluate("el=>getComputedStyle(el).position") == "absolute", "Bookmark consumed its own row"
                                     assert abs(star.bounding_box()["y"]-meta.bounding_box()["y"])<14, "Bookmark and article header are not aligned"
+                                card_learning = card.locator(".article-learning-toggle input")
+                                expect(card_learning).not_to_be_checked()
+                                card_learning.check()
                                 why = card.locator("details.article-why").first
                                 if why.count():
                                     expect(why.locator("summary")).to_be_visible()
@@ -1393,6 +1410,7 @@ def main():
                                     expect(why).to_have_attribute("open", "")
                                     check_width(page, f"{width}px expanded reading")
                                     why.locator("summary").click()
+                                card_learning.uncheck()
 
                             if route in ("Climbing","Competition Climbing"):
                                 local = page.locator(".shared-comp-filters").get_by_role("checkbox",name="Colorado only")
