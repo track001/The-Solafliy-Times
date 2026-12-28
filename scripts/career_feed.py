@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 
-VERSION=5
+VERSION=6
 GRAD_MONTH=(2027,5)  # Expected undergraduate graduation; not a completed degree.
 REGIONS={
  'COS':r'\b(?:Colorado Springs|Manitou Springs|Monument|Fountain|Falcon|Peyton|Black Forest|Woodland Park|Security-Widefield|Fort Carson|Peterson|Schriever|Air Force Academy|USAFA)\b',
