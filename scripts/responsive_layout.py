@@ -1345,7 +1345,7 @@ def main():
                         navigate(page, "Feed" if TI else "Overview")
                         check_nav_disclosure(page)
                         if not TI:
-                            expect(page.locator("details.feed-disclosure > summary")).to_have_text("Edition Overview")
+                            expect(page.locator("details.feed-disclosure:has(.overview-metrics) > summary")).to_have_text("Edition Overview")
                             expect(page.locator(".overview-metrics")).not_to_contain_text("commencement")
                             expect(page.get_by_label("Graduation term")).to_have_count(0)
                             check_uat_navigation(page,width)
