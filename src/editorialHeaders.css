@@ -264,3 +264,8 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
   background:rgba(34,33,39,.90)!important;padding:12px 15px!important;border:1px solid #b7a28b45;border-radius:10px;
 }
 @media(max-width:719px){.edition-app[data-topic="Overview"] .brief-layout>.brief-panel{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Preserve newspaper title case independently of font and reading density. */
+.edition-app[data-topic] :is(h1,h2,h3,h4,h5,h6,.brief-headline,.brief-title,.current-story-title,.feed-compact-list a):not([data-case=original], [contenteditable=true]){text-transform:capitalize}
+.edition-app[data-topic] :is(h1,h2,h3,h4,h5,h6,.brief-headline,.brief-title,.current-story-title,.feed-compact-list a)[data-case=original],
+.edition-app[data-topic] :is(h1,h2,h3,h4,h5,h6) :is(code,kbd,pre,small,input,textarea,[data-case=original]){text-transform:none}
