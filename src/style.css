@@ -675,3 +675,13 @@ dialog.home-glass .utility-line{padding:5px 0;border-top:1px solid #ffffff1f}
  .sol-desktop-scale small{color:var(--muted, #b7bdca);font-size:11px;line-height:1.4}
 }
 
+
+/* Keep the desktop masthead and actual briefing headings in sync with density. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ html[data-sol-desktop-scale] .edition-app .edition-hero:not(.edition-hero-compact) h1{font-size:clamp(38px,calc(6.3vw * var(--reading-density,1)),calc(86px * var(--reading-density,1)))!important}
+ html[data-sol-desktop-scale] .edition-app .edition-hero-compact h1{font-size:clamp(26px,calc(3.8vw * var(--reading-density,1)),calc(50px * var(--reading-density,1)))!important}
+ html[data-sol-desktop-scale] .edition-app .edition-hero .dedication{font-size:max(12px,calc(14px * var(--reading-density,1)))!important}
+ html[data-sol-desktop-scale]:not([data-sol-desktop-scale="100"]) .edition-app :is(.brief-heading h2,.brief-panel h2,.feed-disclosure h2){font-size:clamp(15px,calc(2.2vw * var(--reading-density,1)),calc(25px * var(--reading-density,1)))!important}
+ html[data-sol-desktop-scale]:not([data-sol-desktop-scale="100"]) .edition-app :is(.career-card-head h3,.stream-brief h3,.brief-title,.brief-headline,.current-story-title,.edition-story h3){font-size:max(13px,calc(16px * var(--reading-density,1)))!important}
+ html[data-sol-desktop-scale]:not([data-sol-desktop-scale="100"]) .edition-app :is(.brief-panel,.stream-brief,.current-events-panel,.feed-disclosure,.edition-story) p{font-size:max(13px,calc(15px * var(--reading-density,1)))!important}
+}
