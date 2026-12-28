@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-28T20:25:47.866192+00:00",
+  "updated": "2026-12-28T20:39:20.708886+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -2268,18 +2268,18 @@
     ],
     "Speedcubing": [
       {
-        "title": "50 years later, Rubik’s Cube is still spinning | story | Kids News - CBC",
-        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZ3p4SVAyT1hmcUNkTzdjVTRWN1RvSnB4c0JET21WQklRWWlzQjJxVlhFUHI4TGMyaEdkN0VTNlZ4Y1F5YW00anA0QzhsSXhjUmtsV19CUUdEblc3Tnh6b2JaeHpydkU0VkRiQnJGdWx2NGg5TWYzSmYtY2NPZnM2OEJIaw?oc=5",
-        "source": "CBC",
-        "date": "2026-12-28T18:56:57+00:00",
-        "summary": "50 years later, Rubik’s Cube is still spinning | story | Kids News CBC"
-      },
-      {
         "title": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes - San Mateo Daily Journal",
         "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNSVB0aEZPeGVqNnZPeEVWOUFZaC1YOEJkOGY4dlRBUHplMm1OaFNDRVFFSDUtRHJaTWFHS2pjRVZZNTVEbS1kaTVMZzNwTmNqeFEyODhnX2ZqcUxTT1Z5ZUR4VExqbkJycXRJWDBfTngxOGE5elFZSDRiSnBoZ1BZLVVkVTB6Y2hWTWpSV05YVzBoZndpajBvWTMxQ1VxODJDaEk3T3J4TFM1SlZ0Z3lwLWxacG1CNTI4SjUtT25KT3Y2Z1lud2RUMWNaUC14bi03VmQ3VDAtenEyV2tEZVNLSUVTWHRTaVZ0LWZVWFFxV3hUenNzc21mUkxBSG52UjNJMWFvNHpsX2FnblU4S2tJak5FanVpQQ?oc=5",
         "source": "San Mateo Daily Journal",
         "date": "2026-12-28T13:30:00+00:00",
         "summary": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes San Mateo Daily Journal"
+      },
+      {
+        "title": "50 years later, Rubik’s Cube is still spinning | story | Kids News - CBC",
+        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZ3p4SVAyT1hmcUNkTzdjVTRWN1RvSnB4c0JET21WQklRWWlzQjJxVlhFUHI4TGMyaEdkN0VTNlZ4Y1F5YW00anA0QzhsSXhjUmtsV19CUUdEblc3Tnh6b2JaeHpydkU0VkRiQnJGdWx2NGg5TWYzSmYtY2NPZnM2OEJIaw?oc=5",
+        "source": "CBC",
+        "date": "2026-12-28T11:26:57+00:00",
+        "summary": "50 years later, Rubik’s Cube is still spinning | story | Kids News CBC"
       },
       {
         "title": "Louisiana Championship 2026 - World Cube Association",
@@ -2942,10 +2942,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-28T20:25:49.241130+00:00",
+    "updated": "2026-12-28T20:39:22.344224+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-28T20:25:17.489295+00:00",
+  "chessNewsUpdated": "2026-12-28T20:38:46.021221+00:00",
   "careerFeed": {
     "version": 5,
     "jobs": [
