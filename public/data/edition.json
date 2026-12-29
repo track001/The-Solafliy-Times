@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-29T05:26:24.080617+00:00",
+  "updated": "2026-12-29T08:01:22.381786+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -2307,6 +2307,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "French Championship 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOLWFqaTlUYmVONGFOMlROeGc0NjVQYmdkakJLUi1rYk9xSDlZaWhfY1d3cDVZMC1aX0JzbGRiUE1uUFkyVFpQZjJ0cURvZHRUSjdJOWN4dmx5OXdfQm11UF9kQ1M3NXlnWmdiM3ZsenBtcG5nTzBDaVhvdjg5dDVieFdUa3V1LTlf?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-28T22:30:26+00:00",
+        "summary": "French Championship 2027 World Cube Association"
+      },
+      {
         "title": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes - San Mateo Daily Journal",
         "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNSVB0aEZPeGVqNnZPeEVWOUFZaC1YOEJkOGY4dlRBUHplMm1OaFNDRVFFSDUtRHJaTWFHS2pjRVZZNTVEbS1kaTVMZzNwTmNqeFEyODhnX2ZqcUxTT1Z5ZUR4VExqbkJycXRJWDBfTngxOGE5elFZSDRiSnBoZ1BZLVVkVTB6Y2hWTWpSV05YVzBoZndpajBvWTMxQ1VxODJDaEk3T3J4TFM1SlZ0Z3lwLWxacG1CNTI4SjUtT25KT3Y2Z1lud2RUMWNaUC14bi03VmQ3VDAtenEyV2tEZVNLSUVTWHRTaVZ0LWZVWFFxV3hUenNzc21mUkxBSG52UjNJMWFvNHpsX2FnblU4S2tJak5FanVpQQ?oc=5",
         "source": "San Mateo Daily Journal",
@@ -2314,18 +2321,11 @@
         "summary": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes San Mateo Daily Journal"
       },
       {
-        "title": "50 years later, Rubik’s Cube is still spinning | story | Kids News - CBC",
-        "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZ3p4SVAyT1hmcUNkTzdjVTRWN1RvSnB4c0JET21WQklRWWlzQjJxVlhFUHI4TGMyaEdkN0VTNlZ4Y1F5YW00anA0QzhsSXhjUmtsV19CUUdEblc3Tnh6b2JaeHpydkU0VkRiQnJGdWx2NGg5TWYzSmYtY2NPZnM2OEJIaw?oc=5",
-        "source": "CBC",
-        "date": "2026-12-28T12:44:53+00:00",
-        "summary": "50 years later, Rubik’s Cube is still spinning | story | Kids News CBC"
-      },
-      {
-        "title": "Louisiana Championship 2026 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSUJkS3hNQ004Y3JXOGFDcC1Tenc2SmJ2b0VzalYtSHBDZzcxbHdtRjNCbXlUMm5jNjc5SFpRV2JMdjVIUldXZmRiaWJoVm5qTzhDWFNFQU1FM0RVN2xUZWszTHc4WE9oUS1QYktVMkR0QnByWUxJZ3VtWlctcGN6VTFKeXdTRDFQRmJaOFR0ajZEbXQ0bEZhNDBRVHZzTWx2ZW0yU0hpMU1tbHJDd0tYSW1VTDNFY2FIaVZZc3dnQ0k2UEo1UEE?oc=5",
+        "title": "Pi Day FMC 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5xLVBtNHduMGVvdmhCTXZWcmZ4T1JwdlM0U3ByTmRGanF1Q1ZzSGF5dkNNOVl5ME9SLVJiMW42aWRDamhZbi0yMFJkb0NWUjFVdW04OVYwdmRHWGtYcUlaWXlEdnY2dnZ4WEtKT0RzZw?oc=5",
         "source": "World Cube Association",
-        "date": "2026-12-27T16:40:21+00:00",
-        "summary": "Louisiana Championship 2026 World Cube Association"
+        "date": "2026-12-28T13:26:42+00:00",
+        "summary": "Pi Day FMC 2027 World Cube Association"
       }
     ],
     "Gaming": [
@@ -2639,19 +2639,19 @@
         }
       },
       {
-        "title": "An update on OpenAI’s approach to safety cases",
-        "url": "https://openai.com/index/openai-safety-cases-update",
-        "source": "OpenAI",
-        "date": "2026-12-22T12:00:00+00:00",
+        "title": "Bringing real-time security oversight to AI agents",
+        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+        "source": "Google DeepMind",
+        "date": "2026-12-22T14:02:46+00:00",
         "lane": "",
-        "summary": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
+        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
         "category": "AI & Emerging Technology",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "article",
           "concept": "Reliability and safety",
-          "evidence": "Safety case approval times Sep 1 - Dec 10, 2026 Pausing experiments with large teams of agents When we announced our Navier–Stokes result…",
+          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
           "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
           "question": "What failure case would you intentionally include in a test suite?"
         }
@@ -2973,69 +2973,13 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-29T05:26:25.696834+00:00",
+    "updated": "2026-12-29T08:01:24.804158+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-29T05:25:48.899434+00:00",
+  "chessNewsUpdated": "2026-12-29T07:58:42.884740+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
-      {
-        "title": "Graduate FPGA Engineer (2027 Start - Chicago)",
-        "company": "Optiver",
-        "location": "Chicago, IL",
-        "url": "https://www.optiver.com/join-us/jobs/technology/chicago/graduate-fpga-engineer-2027-start-chicago",
-        "about": "Design high-speed FPGA and network infrastructure for low-latency electronic trading; includes graduate training and mentorship.",
-        "requirements": [
-          "EE, computer engineering or related degree; graduation December 2026–June 2027.",
-          "Hands-on FPGA or ASIC digital design; VHDL, Verilog or SystemVerilog."
-        ],
-        "skills": [
-          "FPGA",
-          "ASIC",
-          "Digital logic",
-          "VHDL",
-          "Verilog",
-          "Low latency",
-          "Networking"
-        ],
-        "salary": "$200,000 base salary",
-        "workplace": "Not specified",
-        "source": "Employer posting · dated review",
-        "leadType": "direct",
-        "verified": "2026-12-17",
-        "checked": "2026-12-17",
-        "experience": [],
-        "preferredExperience": [],
-        "requiredYears": null,
-        "clearance": [],
-        "explicitCautions": [
-          "Graduation window December 2026–June 2027; confirm eligibility and FPGA experience"
-        ],
-        "state": "IL",
-        "states": [
-          "IL"
-        ],
-        "track": "FPGA / Digital Design",
-        "stage": "Graduate / entry level",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Graduation window December 2026–June 2027; confirm eligibility and FPGA experience",
-          "Confirm graduation/start-date eligibility"
-        ],
-        "studentTiming": {
-          "status": "aligned",
-          "label": "2027 graduate pathway",
-          "reason": "Advertised graduation window includes May 2027; confirm the exact start date."
-        },
-        "matchedSkills": [
-          "FPGA",
-          "Digital logic",
-          "Verilog"
-        ],
-        "profileScore": 105
-      },
       {
         "company": "SARA",
         "title": "EM/RF Test Engineer (I-II) - 1737",
@@ -3106,6 +3050,62 @@
         ]
       },
       {
+        "title": "Graduate FPGA Engineer (2027 Start - Chicago)",
+        "company": "Optiver",
+        "location": "Chicago, IL",
+        "url": "https://www.optiver.com/join-us/jobs/technology/chicago/graduate-fpga-engineer-2027-start-chicago",
+        "about": "Design high-speed FPGA and network infrastructure for low-latency electronic trading; includes graduate training and mentorship.",
+        "requirements": [
+          "EE, computer engineering or related degree; graduation December 2026–June 2027.",
+          "Hands-on FPGA or ASIC digital design; VHDL, Verilog or SystemVerilog."
+        ],
+        "skills": [
+          "FPGA",
+          "ASIC",
+          "Digital logic",
+          "VHDL",
+          "Verilog",
+          "Low latency",
+          "Networking"
+        ],
+        "salary": "$200,000 base salary",
+        "workplace": "Not specified",
+        "source": "Employer posting · dated review",
+        "leadType": "direct",
+        "verified": "2026-12-17",
+        "checked": "2026-12-17",
+        "experience": [],
+        "preferredExperience": [],
+        "requiredYears": null,
+        "clearance": [],
+        "explicitCautions": [
+          "Graduation window December 2026–June 2027; confirm eligibility and FPGA experience"
+        ],
+        "state": "IL",
+        "states": [
+          "IL"
+        ],
+        "track": "FPGA / Digital Design",
+        "stage": "Graduate / entry level",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Graduation window December 2026–June 2027; confirm eligibility and FPGA experience",
+          "Confirm graduation/start-date eligibility"
+        ],
+        "studentTiming": {
+          "status": "aligned",
+          "label": "2027 graduate pathway",
+          "reason": "Advertised graduation window includes May 2027; confirm the exact start date."
+        },
+        "matchedSkills": [
+          "FPGA",
+          "Digital logic",
+          "Verilog"
+        ],
+        "profileScore": 105
+      },
+      {
         "title": "ASIC Validation Engineer (Silicon Engineering)",
         "company": "SpaceX",
         "location": "Redmond, WA",
@@ -3161,7 +3161,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-22",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3235,7 +3235,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-07-14",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3312,7 +3312,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3383,7 +3383,7 @@
         "salary": "",
         "posted": "2026-05-13",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3452,7 +3452,7 @@
         "salary": "",
         "posted": "2026-06-11",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3532,7 +3532,7 @@
         "salary": "",
         "posted": "2026-10-31",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3610,7 +3610,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-14",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3683,7 +3683,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3887,7 +3887,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3955,7 +3955,7 @@
         "salary": "$45 – $75 per hour",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4022,7 +4022,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4083,7 +4083,7 @@
         "salary": "$35 – $65 per hour",
         "posted": "2026-08-25",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4157,7 +4157,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-21",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4225,7 +4225,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4298,7 +4298,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4372,7 +4372,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4508,7 +4508,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4585,7 +4585,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4652,7 +4652,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-30",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4708,7 +4708,7 @@
         "salary": "$35 – $65 per hour",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4768,7 +4768,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-06",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4818,7 +4818,7 @@
         "salary": "",
         "posted": "2026-12-14",
         "deadline": "2027-03-14",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4875,7 +4875,7 @@
         "salary": "$150,000 to $250,000",
         "posted": "2025-06-13",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4932,7 +4932,7 @@
         "salary": "$35 – $75",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5068,7 +5068,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-08",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5140,7 +5140,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5157,79 +5157,6 @@
           "C",
           "Python",
           "Electrical test"
-        ],
-        "profileScore": 90
-      },
-      {
-        "title": "Test Engineer - Electric Propulsion, Satellites (Starlink)",
-        "company": "SpaceX",
-        "location": "Redmond, WA",
-        "state": "WA",
-        "states": [
-          "WA"
-        ],
-        "workplace": "Not specified",
-        "url": "https://boards.greenhouse.io/spacex/jobs/8929324002?gh_jid=8929324002",
-        "track": "Systems / Test",
-        "stage": "Early-career professional",
-        "source": "Employer careers · Greenhouse",
-        "about": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of&nbsp;enabling human life on Mars. TEST ENGINEER – ELECTRIC PROPULSION, SATELLITES (STARLINK) The Electric Propulsion Test Engineer is responsible for ensuring the electric thrusters that propel Starlink satellites and their associated components have been tested and qualified to function in flight conditions. Our engineers specialize in test desi",
-        "companyDescription": "Launch, spacecraft and satellite communications.",
-        "requirements": [
-          "BASIC QUALIFICATIONS:",
-          "Bachelor’s degree in mechanical engineering, electrical engineering, aerospace engineering, physics, or related STEM field.",
-          "1+ years of hands-on hardware experience (experience from internships, clubs or other hands-on extra-curricular activities qualifies)",
-          "PREFERRED SKILLS AND EXPERIENCE:",
-          "Master’s degree in mechanical or aerospace engineering or equivalent experience",
-          "Experience in production and test systems",
-          "Hands on test and production facility, factory, or laboratory experience",
-          "Hardware automation software experience, including DAQ setup and instrumentation networking with logic controllers",
-          "Mechanical aptitude and experience",
-          "Knowledge and/or experience in aerospace structural or mechanical or propulsion systems assembly and testing",
-          "Experience using test instrumentation and control components",
-          "Physical effort including sitting or standing for extended periods of time, lifting and carrying weight such as materials or equipment (up to 25 lbs. unassisted)"
-        ],
-        "experience": [
-          "1+ years of hands-on hardware experience (experience from internships, clubs or other hands-on extra-curricular activities qualifies)"
-        ],
-        "preferredExperience": [],
-        "requiredYears": 1,
-        "clearance": [
-          "ITAR",
-          "U.S. citizen"
-        ],
-        "skills": [
-          "C",
-          "MATLAB",
-          "Python",
-          "C/C++",
-          "Electrical test",
-          "Systems integration",
-          "Networking",
-          "Low latency",
-          "Control systems"
-        ],
-        "salary": "$100,000.00 - $135,000.00",
-        "posted": "2026-11-04",
-        "deadline": "",
-        "checked": "2026-12-28",
-        "leadType": "direct",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Full-time or experience requirements are not clearly aligned with current student status."
-        ],
-        "studentTiming": {
-          "status": "postgrad",
-          "label": "Post-graduation / experience check",
-          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
-        },
-        "matchedSkills": [
-          "C",
-          "MATLAB",
-          "Python",
-          "Electrical test",
-          "Control systems"
         ],
         "profileScore": 90
       },
@@ -5285,6 +5212,79 @@
         ]
       },
       {
+        "title": "Test Engineer - Electric Propulsion, Satellites (Starlink)",
+        "company": "SpaceX",
+        "location": "Redmond, WA",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "Not specified",
+        "url": "https://boards.greenhouse.io/spacex/jobs/8929324002?gh_jid=8929324002",
+        "track": "Systems / Test",
+        "stage": "Early-career professional",
+        "source": "Employer careers · Greenhouse",
+        "about": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of&nbsp;enabling human life on Mars. TEST ENGINEER – ELECTRIC PROPULSION, SATELLITES (STARLINK) The Electric Propulsion Test Engineer is responsible for ensuring the electric thrusters that propel Starlink satellites and their associated components have been tested and qualified to function in flight conditions. Our engineers specialize in test desi",
+        "companyDescription": "Launch, spacecraft and satellite communications.",
+        "requirements": [
+          "BASIC QUALIFICATIONS:",
+          "Bachelor’s degree in mechanical engineering, electrical engineering, aerospace engineering, physics, or related STEM field.",
+          "1+ years of hands-on hardware experience (experience from internships, clubs or other hands-on extra-curricular activities qualifies)",
+          "PREFERRED SKILLS AND EXPERIENCE:",
+          "Master’s degree in mechanical or aerospace engineering or equivalent experience",
+          "Experience in production and test systems",
+          "Hands on test and production facility, factory, or laboratory experience",
+          "Hardware automation software experience, including DAQ setup and instrumentation networking with logic controllers",
+          "Mechanical aptitude and experience",
+          "Knowledge and/or experience in aerospace structural or mechanical or propulsion systems assembly and testing",
+          "Experience using test instrumentation and control components",
+          "Physical effort including sitting or standing for extended periods of time, lifting and carrying weight such as materials or equipment (up to 25 lbs. unassisted)"
+        ],
+        "experience": [
+          "1+ years of hands-on hardware experience (experience from internships, clubs or other hands-on extra-curricular activities qualifies)"
+        ],
+        "preferredExperience": [],
+        "requiredYears": 1,
+        "clearance": [
+          "ITAR",
+          "U.S. citizen"
+        ],
+        "skills": [
+          "C",
+          "MATLAB",
+          "Python",
+          "C/C++",
+          "Electrical test",
+          "Systems integration",
+          "Networking",
+          "Low latency",
+          "Control systems"
+        ],
+        "salary": "$100,000.00 - $135,000.00",
+        "posted": "2026-11-04",
+        "deadline": "",
+        "checked": "2026-12-29",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Full-time or experience requirements are not clearly aligned with current student status."
+        ],
+        "studentTiming": {
+          "status": "postgrad",
+          "label": "Post-graduation / experience check",
+          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
+        },
+        "matchedSkills": [
+          "C",
+          "MATLAB",
+          "Python",
+          "Electrical test",
+          "Control systems"
+        ],
+        "profileScore": 90
+      },
+      {
         "title": "Electrical Engineer",
         "company": "Helion",
         "location": "Everett, WA",
@@ -5323,7 +5323,7 @@
         "salary": "$165K – $200K",
         "posted": "2026-02-26",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5382,7 +5382,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5491,7 +5491,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-10-21",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5512,13 +5512,13 @@
       {
         "title": "Embedded Software Engineer, Laser Mesh Routing (Starlink)",
         "company": "SpaceX",
-        "location": "Redmond, WA",
+        "location": "Bellevue, WA",
         "state": "WA",
         "states": [
           "WA"
         ],
         "workplace": "Not specified",
-        "url": "https://boards.greenhouse.io/spacex/jobs/8849599002?gh_jid=8849599002",
+        "url": "https://boards.greenhouse.io/spacex/jobs/8852118002?gh_jid=8852118002",
         "track": "Embedded / Firmware",
         "stage": "Early-career professional",
         "source": "Employer careers · Greenhouse",
@@ -5556,7 +5556,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-10-22",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5573,7 +5573,8 @@
           "Hardware interfaces",
           "Embedded systems"
         ],
-        "profileScore": 88
+        "profileScore": 88,
+        "newSince": "2026-12-29"
       },
       {
         "title": "Embedded Software Engineer, OS/Platform  (Starlink)",
@@ -5621,7 +5622,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-27",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5693,7 +5694,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-07-21",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5765,7 +5766,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-05-27",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5831,7 +5832,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-10-19",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5895,7 +5896,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5953,7 +5954,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-23",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6014,7 +6015,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6124,7 +6125,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-10-13",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6188,7 +6189,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-12-28",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6247,7 +6248,7 @@
         "salary": "$103,776 – $155,664",
         "posted": "2026-10-20",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6313,7 +6314,7 @@
         "salary": "",
         "posted": "2026-10-21",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6372,7 +6373,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6424,7 +6425,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6487,7 +6488,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-11",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6555,7 +6556,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6701,7 +6702,7 @@
         "salary": "",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6762,7 +6763,7 @@
         "salary": "$130,000.00 - $165,000.00",
         "posted": "2026-08-17",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6813,7 +6814,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6873,7 +6874,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6931,7 +6932,7 @@
         "salary": "$116,352 – $174,528",
         "posted": "2026-10-15",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7047,7 +7048,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-07-14",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7112,7 +7113,7 @@
         "salary": "$70,000-$110,000",
         "posted": "2026-01-14",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7177,7 +7178,7 @@
         "salary": "$125,000.00 - $150,000.00",
         "posted": "2026-11-25",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -7241,7 +7242,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-06-25",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -7303,7 +7304,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-19",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7362,7 +7363,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7421,7 +7422,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-16",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7476,7 +7477,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-12-07",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7573,7 +7574,7 @@
         "salary": "$113,952 – $170,298",
         "posted": "2026-10-13",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7621,7 +7622,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-06",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7673,7 +7674,7 @@
         "salary": "$42.00 – $75.60 per hour • Multiple Ranges",
         "posted": "2026-10-20",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7743,7 +7744,7 @@
         "salary": "",
         "posted": "2026-12-01",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -7816,7 +7817,7 @@
         "salary": "$114,000- $152,000",
         "posted": "2026-11-09",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -7958,7 +7959,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8015,7 +8016,7 @@
         "salary": "$79,293 - $118,940 per year",
         "posted": "2026-12-16",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8067,7 +8068,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-01",
         "deadline": "",
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8144,155 +8145,155 @@
     ],
     "discoveryHistory": {
       "optiver|www.optiver.com/join-us/jobs/technology/chicago/graduate-fpga-engineer-2027-start-chicago": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "sara|workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602582&lang=en_US": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8997366002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8632894002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8858650002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "anduril|greenhouse:5136925007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "anduril|greenhouse:5148101007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "anduril|greenhouse:5281150007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8696490002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8931507002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "keysighttechnologies|jobs.keysight.com/external/jobs/55077": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8742211002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8856971002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/10eb4e64-8f2d-473f-a53a-1dc53e90f1d6": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/076e1129-ec52-4ee7-9219-dabb0541dd17": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8731514002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8925605002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8945159002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8975383002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "caci|www.caci.jobs/colorado-springs-co/radio-frequencyelectrical-engineer-i/E80BCAA81EE94E0BA630ABC6C7F20D02/job": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8928728002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8698729002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8965841002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/0f594320-1dba-406e-93c9-97c8396297ef": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/35c4e10c-ec77-46dd-b587-e847c9618a29": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "bridgerspaxton|bridgerspaxtonconsultingengineersinc.applytojob.com/apply/oaUThNyZim/Entry-Level-Electrical-Engineer": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "drw|greenhouse:6981628": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/489116f1-7611-4c12-949e-b03bfc36b333": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "keysighttechnologies|jobs.keysight.com/external/jobs/54664": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8930411002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8698331002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8929324002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "sara|workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "helion|jobs.ashbyhq.com/helion/48b798be-5137-4d66-9b1b-473c9c92c0a7": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/88fb99dc-26b8-4937-92a9-b8d13ce4e0f0": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Electrical-Engineer-I---Early-Career--2027-Starts-_R71330": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/278bdf33-85f0-49ab-a448-567e7e362ca2": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8849599002": {
@@ -8300,23 +8301,23 @@
         "newSince": ""
       },
       "spacex|greenhouse:8752935002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8642056002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8565155002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8893540002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8676957002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8563212002": {
@@ -8336,161 +8337,165 @@
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/8e4c450e-a3f3-413c-94af-f91478519530": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8970010002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "loftorbital|jobs.lever.co/loftorbital/82b97af9-b18a-4862-b56c-58906e0605e9": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/ae99a34d-b5cc-44de-88ce-2aebe6874d0b": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/1b197484-45f1-4dc4-b72e-cccf3f5b5fcc": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/66c87244-dfdc-49d1-ada6-6d21a1d315ef": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "loftorbital|jobs.lever.co/loftorbital/ebb8394b-f7cb-43c4-a138-145009fa2a52": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "l3harris|jobs.l3harris.com/job/Colorado-Springs-Associate%2C-Systems-Engineering-%28Colorado-Springs%2C-CO%29-CO-80916/1380241100": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8692102002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8977587002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "farnsworthgroup|simplify.jobs/p/f29d2b11-4b07-48c5-a067-20356e8cde89/Electrical-Engineer-Intern": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "dlrgroup|greenhouse:5441041008": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "dlrgroup|greenhouse:5486589008": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8719857002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/6ef12308-4d4e-4dc9-859b-0e1f0f2ba4a7": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8943765002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "crusoe|jobs.ashbyhq.com/Crusoe/0403cd2a-1e93-40b3-b686-948e81cd229b": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8629248002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "trueanomaly|greenhouse:5023871007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8962680002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8605055002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8950289002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8945735002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8945237002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8973368002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "ionq|greenhouse:6284037004": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "anduril|greenhouse:5312979007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "anduril|greenhouse:5206535007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "anduril|greenhouse:5326946007": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:8676210002": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "helion|jobs.ashbyhq.com/helion/bfb14f68-c80a-4c07-8552-4c9bf5bed413": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "optiver|www.optiver.com/join-us/jobs/technology/chicago/fpga-engineer-intern-summer-2027-chicago": {
-        "lastSeen": "2026-12-28",
+        "lastSeen": "2026-12-29",
         "newSince": ""
       },
       "spacex|greenhouse:9001002002": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-28"
+        "lastSeen": "2026-12-29"
       },
       "shieldai|jobs.ashbyhq.com/shield/7990d2bf-d608-4f43-9336-7f49572463a0": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-28"
+        "lastSeen": "2026-12-29"
       },
       "shieldai|jobs.ashbyhq.com/shield/605f94de-34e5-44e0-90b0-a500255fb2d5": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-28"
+        "lastSeen": "2026-12-29"
       },
       "helion|jobs.ashbyhq.com/helion/cf7afcbb-f9ba-4bb8-82e8-eedc8ce31876": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-28"
+        "lastSeen": "2026-12-29"
       },
       "astronics|greenhouse:4556466009": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-28"
+        "lastSeen": "2026-12-29"
+      },
+      "spacex|greenhouse:8852118002": {
+        "newSince": "2026-12-29",
+        "lastSeen": "2026-12-29"
       }
     },
-    "checked": 43,
+    "checked": 50,
     "total": 184,
-    "updated": "2026-12-28T23:19:41.672241+00:00",
+    "updated": "2026-12-29T08:01:22.381531+00:00",
     "collectionNote": "Public employer postings and recently researched individual leads. Local employer checks run every edition. Confirm graduation, clearance, work authorization and application status; indexed leads need verification. Restricted boards are targeted search links, not automated imports."
   }
 }
