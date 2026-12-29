@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-29T18:06:20.643400+00:00",
+  "updated": "2026-12-29T20:41:22.411241+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -112,7 +112,7 @@
           "title": "Trump calls Taiwan part of China in social media post",
           "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T14:38:41+00:00"
+          "published": "2026-12-28T08:51:02+00:00"
         },
         {
           "label": "Reported position",
@@ -189,36 +189,79 @@
     },
     {
       "region": "Europe",
-      "kind": "cyber",
-      "title": "Google says hacker stole code of two Gemini AI models in data breach",
+      "kind": "policy",
+      "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-29T17:09:15+00:00",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-29T15:53:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ1FDRmQ1X3ljeS1GOE5faTVfNHNyTmpMSkRreHB0Z1pUcURGSnBEdjdpaE9QT3BxeHJJWUJpZHVWd2JQUl9IRDRkTmJlV25RT1R0OERzN1FRaWNQS3g2aWlOZ0tRUC1xamt5R01uc3ZVOFRaSmNyd2h2RjZYd1hJVVFmNDdhdUNnSDFMRTFNSW1IWXprZnN3cw?oc=5",
-      "responses": []
+      "published": "2026-12-29T19:06:50+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "UN chief Guterres condemns US strikes on Cuba, calls for de-escalation",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaDJ0UjRMeFFVZWRBWlBPRmF1XzNoZ3VWcEd1OF9iZExxeTlqeHB3MGwzZDNibmRBeGt3ZC1TTzNsVk9ucWVRenQwZTNXUTRUekl4VDNieGZ3d0hTZldPMmNJSS0tems2cmtuYWhKejFtWGZzdVlrV21hY1RCX1FRNzlfUEpEVUhnOW9OaFVicnBmT0RGOFF4d2NvdXhON3BEUjJWbm1kT1pHRWdfNGJSX0dFbw?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T15:46:05+00:00"
+        }
+      ]
     },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Seafarers Suffer Deadliest Month Since March as Iran Steps Up Strikes",
+      "title": "'Stop being a bully': Americans protest overnight against Cuba strikes",
       "summary": "",
-      "source": "The Wall Street Journal",
-      "published": "2026-12-29T15:21:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZTdOQk1QQkV0YUZQbFRBYVVwcHhJNDVMNlFackNmR3hPbGhJc25DdTNSVlByZHJUalVMdGgzMElaVmJKd2NVaElRckp3WGhZV0NESWxhUmkyMTRXSURUTzZ6MVY2QTZlMzJmTEdGSndyQi00ZnItTUVmYUk2bUlaSVYyMFBOcmQtekMtNFNoNXZjR1pNVHlYcExkR3JxY2R4VlZad2ZwdGwzSzRiYTZ6cUhfQ0lJcTQ?oc=5",
+      "source": "BBC",
+      "published": "2026-12-29T19:03:56+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9WcWVDeE10bkI0U1E2OTNVc2YxSS1ZdHludFhFVF9TMTJMTjlnV1FHZVRlZndEb2Uxd3hHRlBOWndXMDlrc0Y5M2I3ODNER3JNZUFLTnp0R1M?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "China 'strongly condemns' US strike on Cuba, urges immediate stop to military operations",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZjNTWkpsNU5yZnBubFl5SnRUMHhYTGpTSzczTmtpMzlKclg2SVFvME9uY1pPZFlJZVFtd0tQZDVaWkhXTWoxUDFxeE1TTTJRb2l1TUIxRUtjbjc5VFR6cmYxWkpMRFRrVVdIa0FzdDNhSXFEaGp1aTZfYzVaYmZsaWdOY0tFZzlWZnpxUG5wbDVJZzllZWczTlhTc3pic21nWWVVNUJmUHowNWpmS0dYYVVkWEUwdWdJdUNEMnQyS182NkV5R1E?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T11:46:14+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-29T18:57:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5",
       "responses": []
     }
   ],
   "history": [
+    {
+      "region": "Europe",
+      "kind": "policy",
+      "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-29T19:06:50+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "'Stop being a bully': Americans protest overnight against Cuba strikes",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-29T19:03:56+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9WcWVDeE10bkI0U1E2OTNVc2YxSS1ZdHludFhFVF9TMTJMTjlnV1FHZVRlZndEb2Uxd3hHRlBOWndXMDlrc0Y5M2I3ODNER3JNZUFLTnp0R1M?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-29T18:57:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5"
+    },
     {
       "region": "Europe",
       "kind": "cyber",
@@ -373,5 +416,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-29T18:06:20.643400+00:00"
+  "attemptedAt": "2026-12-29T20:41:22.411241+00:00"
 }

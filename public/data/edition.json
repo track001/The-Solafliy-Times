@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-29T08:01:22.381786+00:00",
+  "updated": "2026-12-29T20:41:20.861970+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,58 @@
       }
     ],
     "Chess": [
+      {
+        "title": "Chess rules in practice: Learning from common mistakes – Part 1",
+        "url": "https://en.chessbase.com/post/chess-rules-in-practice-part-1",
+        "source": "ChessBase",
+        "date": "Tue, 29 Dec 2026 19:30:00 GMT",
+        "lane": "",
+        "description": "When breaches of the rules occur during the World Chess Championship match between Javokhir Sindarov and Gukesh Dommaraju, they are perhaps worth a closer look. Gerhard Bertagnolli is one of the best-known chess arbiters. In this first instalment of our new series, he explains what the new world champion did wrong when claiming a draw by threefold repetition. The experienced arbiter also explains, of course, how to make such a claim correctly. | Photo: Michal Walusza",
+        "summary": "When breaches of the rules occur during the World Chess Championship match between Javokhir Sindarov and Gukesh Dommaraju, they are perhaps worth a closer look.…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "World Rapid Championship - Live!",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
+        "source": "ChessBase",
+        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
+        "lane": "",
+        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
+        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "ChessBase Christmas Puzzles 3",
+        "url": "https://en.chessbase.com/post/chessbase-christmas-puzzles-6",
+        "source": "ChessBase",
+        "date": "Tue, 29 Dec 2026 11:45:00 GMT",
+        "lane": "",
+        "description": "Our Christmas Puzzle Week continues, with a selection of studies taken from the British CHESS Magazine. You can solve them on the diagrams, with an engine defending – and refuting any incorrect lines you might enter. You can also analyse at length without the engine interfering. There is also an amusing little piece on Henry VIII using chess to avoiding consummating his marriage.",
+        "summary": "Our Christmas Puzzle Week continues, with a selection of studies taken from the British CHESS Magazine. You can solve them on the diagrams, with an…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Pranav Venkatesh crowned world rapid champion at 20",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-open-3",
+        "source": "ChessBase",
+        "date": "Tue, 29 Dec 2026 11:05:00 GMT",
+        "lane": "",
+        "description": "Pranav Venkatesh became the first Indian player since Viswanathan Anand to win the World Rapid Championship. The 20-year-old grandmaster scored three consecutive victories to finish outright first on 10/13 points in Istanbul, beating compatriot Praggnanandhaa Rameshbabu in the final round. Defending champion Magnus Carlsen and Alexey Sarana took silver and bronze respectively, finishing half a point behind the winner. | Photo: FIDE / Michal Walusza",
+        "summary": "Pranav Venkatesh became the first Indian player since Viswanathan Anand to win the World Rapid Championship. The 20-year-old grandmaster scored three consecutive victories to finish…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Lei Tingjie beats Kateryna Lagno to win Women's World Rapid Championship",
         "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-women-3",
@@ -58,19 +110,6 @@
         "lane": "",
         "description": "ChessBase has sent a team to Istanbul. Naturally, we did not want to miss the World Rapid and Blitz Championships. Join Arne Kaehler for a look behind the scenes and hear what the players have to say. There will be plenty more impressions to share today, on the final and decisive day of the World Rapid Championship.",
         "summary": "ChessBase has sent a team to Istanbul. Naturally, we did not want to miss the World Rapid and Blitz Championships. Join Arne Kaehler for a…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "World Rapid Championship - Live!",
-        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-live",
-        "source": "ChessBase",
-        "date": "Sat, 26 Dec 2026 11:50:00 GMT",
-        "lane": "",
-        "description": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid chess, with Magnus Carlsen and Aleksandra Goryachkina defending their titles in the open and women's sections respectively. Five rounds in the open and four in the women's section are scheduled for Saturday. | Follow the action live, starting at 12.00 CET (6.00 ET, 16.30 IST) | Photo: Lennart Ootes / FIDE",
-        "summary": "The World Rapid and Blitz Championships are taking place from 26 to 30 December in Istanbul, Türkiye. The first three days are devoted to rapid…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1132,39 +1171,39 @@
     ],
     "Quantitative Finance": [
       {
-        "title": "How Fair Can Auto-Deleveraging Be Without Increasing Risk?",
-        "url": "https://arxiv.org/abs/2612.40535",
+        "title": "State-Conditional Trading Behavior Across Onchain Execution Identities",
+        "url": "https://arxiv.org/abs/2612.41768",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-29T00:00:00-05:00",
         "lane": "",
         "category": "Quantitative Finance",
-        "summary": "Holding the exchange's risk fixed in each market, we obtain a Gini coefficient of 0.02 on the realized price path, and 0.03 and…",
+        "summary": "The class model improves held-out log score by 0.108 nats per swap in the development pool and passes a pre-specified test in three…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Market microstructure",
+          "evidence": "The class model improves held-out log score by 0.108 nats per swap in the development pool and passes a pre-specified test in three…",
+          "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
+          "question": "How would you model an order that is only partially filled?"
+        }
+      },
+      {
+        "title": "Deep Reinforcement Learning Framework for Diversified Portfolio Management Across Global Equity Markets",
+        "url": "https://arxiv.org/abs/2605.17307",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-29T00:00:00-05:00",
+        "lane": "",
+        "category": "Quantitative Finance",
+        "summary": "Five configurations, which differ in the reward formulation, the policy structure (flat or hierarchical Dirichlet), the portfolio constraints and the temporal encoder (LSTM…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Risk and uncertainty",
-          "evidence": "Holding the exchange's risk fixed in each market, we obtain a Gini coefficient of 0.02 on the realized price path, and 0.03 and…",
+          "evidence": "Five configurations, which differ in the reward formulation, the policy structure (flat or hierarchical Dirichlet), the portfolio constraints and the temporal encoder (LSTM…",
           "context": "An average return hides the distribution of outcomes. Drawdowns, tail exposure, and dependence between positions are separate risks.",
           "question": "Which metric captures losses that an average return misses?"
-        }
-      },
-      {
-        "title": "Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals",
-        "url": "https://arxiv.org/abs/2612.34649",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-23T00:00:00-05:00",
-        "lane": "",
-        "category": "Quantitative Finance",
-        "summary": "Using 7.36 million trades in yen, euro, and gold perpetuals that share one reference architecture on one venue, we compare execution prices with…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Research design",
-          "evidence": "Using 7.36 million trades in yen, euro, and gold perpetuals that share one reference architecture on one venue, we compare execution prices with…",
-          "context": "Separate parameter tuning from evaluation. Time-ordered holdouts and transaction costs help expose strategies that only fit historical noise.",
-          "question": "What data would you keep untouched until the final test?"
         }
       },
       {
@@ -1230,57 +1269,39 @@
     ],
     "Digital Signal Processing": [
       {
-        "title": "Marrying Delay-Doppler Waveforms and Parallel Computing: Zak-OTFS on GPUs",
-        "url": "https://arxiv.org/abs/2612.40039",
+        "title": "Multi-Beam GRIN Luneburg Lens Antenna for Millimeter-Wave Radar Sensing",
+        "url": "https://arxiv.org/abs/2612.41605",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-29T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "In this article, we examine the OTFS receiver pipeline from a computational perspective and compare it with conventional orthogonal frequency-division multiplexing (OFDM) under…",
+        "summary": "The proposed TLL introduces fabrication-aware non-radial volumetric phase control to reorganize this composite response into predefined sensing sectors while also improving adjacent-channel isolation…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "evidence": "In this article, we examine the OTFS receiver pipeline from a computational perspective and compare it with conventional orthogonal frequency-division multiplexing (OFDM) under…",
+          "evidence": "The proposed TLL introduces fabrication-aware non-radial volumetric phase control to reorganize this composite response into predefined sensing sectors while also improving adjacent-channel isolation…",
           "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
           "question": "What assumption about timing or phase is most important here?"
         }
       },
       {
-        "title": "Multitaper spectral analysis for tensor networks",
-        "url": "https://arxiv.org/abs/2612.40057",
+        "title": "Track-Gated Mismatched Filtering for Weak-Target Detection in AFDM Vehicular ISAC",
+        "url": "https://arxiv.org/abs/2612.42673",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-29T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "Multitaper spectral analysis (MSA) reduces the variance of a noisy signal's estimated power spectrum by averaging spectral power estimates from several well-concentrated tapers…",
+        "summary": "With 512-symbol 16-QAM blocks, the loss is reduced from 2.3 to 0.45 dB, and a target 26 dB weaker than the strong one,…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Frequency analysis",
-          "evidence": "Multitaper spectral analysis (MSA) reduces the variance of a noisy signal's estimated power spectrum by averaging spectral power estimates from several well-concentrated tapers…",
-          "context": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
-          "question": "How would doubling the observation window change the frequency bins?"
-        }
-      },
-      {
-        "title": "Implementing FM De-modulators with DSP",
-        "url": "https://www.dsprelated.com/showarticle/1824.php",
-        "source": "DSPRelated",
-        "date": "2026-12-19T18:27:25+00:00",
-        "lane": "Applied DSP",
-        "summary": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
-        "category": "Digital Signal Processing",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Signals and systems",
-          "evidence": "Abstract Frequency modulation (FM) is an analog communication method in which the instantaneous frequency of a carrier wave is modulated with a real…",
-          "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
-          "question": "What assumption about timing or phase is most important here?"
+          "concept": "Filter design",
+          "evidence": "With 512-symbol 16-QAM blocks, the loss is reduced from 2.3 to 0.45 dB, and a target 26 dB weaker than the strong one,…",
+          "context": "Compare attenuation, phase response, latency, and arithmetic cost before deciding which filter is suitable for real-time use.",
+          "question": "Would you trade a sharper transition band for more delay?"
         }
       },
       {
@@ -1327,43 +1348,58 @@
           "takeaway": "A Butterworth design has a maximally flat passband. Increasing order steepens its transition, but numerical stability and implementation cost also matter.",
           "question": "Compare the frequency response of a second-order and sixth-order low-pass filter."
         }
+      },
+      {
+        "title": "What an FFT window actually does",
+        "url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html",
+        "source": "SciPy",
+        "category": "Digital Signal Processing",
+        "lane": "Applied DSP",
+        "summary": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Frequency resolution",
+          "takeaway": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
+          "question": "Why might two close tones disappear into the same spectral peak?"
+        }
       }
     ],
     "Electrical Engineering": [
       {
-        "title": "HiVa-GRPO: Calibrated Hints and Harder Variants for Reinforcement Learning of Verilog Generation",
-        "url": "https://arxiv.org/abs/2612.40506",
+        "title": "HuffEdge: A Resource-Efficient FPGA Accelerator for Memory-Bound LLM Inference via Entropy-Aware Quantization and Huffman Coding",
+        "url": "https://arxiv.org/abs/2612.42346",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-29T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "It improves every model we apply it to: three other recent Verilog models trained with RL or preference optimization gain 1.9 to 4.7…",
+        "summary": "In our experiment on Llama-3.2-1B, the average encoded weight length is 3.08 bits, cutting the amount of weight storage and data transfer between…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Digital design",
-          "evidence": "It improves every model we apply it to: three other recent Verilog models trained with RL or preference optimization gain 1.9 to 4.7…",
+          "evidence": "In our experiment on Llama-3.2-1B, the average encoded weight length is 3.08 bits, cutting the amount of weight storage and data transfer between…",
           "context": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
           "question": "What would you verify after synthesis besides functional correctness?"
         }
       },
       {
-        "title": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
-        "url": "https://arxiv.org/abs/2612.40642",
+        "title": "CircomVis: Visual Debugging of Zero-Knowledge Circuits through Hierarchical Abstraction",
+        "url": "https://arxiv.org/abs/2612.43162",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-29T00:00:00-05:00",
         "lane": "",
         "category": "Electrical Engineering",
-        "summary": "For Qwen3.5-0.8B image-text inference (CL512), our FP8 path improves decoding throughput by 6.7% over native QNN FP16 at comparable accuracy.",
+        "summary": "CircomVis context improved Hit@1 for all three evaluated models, while effects on Coverage@3 varied by model.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Hardware tradeoffs",
-          "evidence": "For Qwen3.5-0.8B image-text inference (CL512), our FP8 path improves decoding throughput by 6.7% over native QNN FP16 at comparable accuracy.",
-          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
+          "concept": "Analog and mixed signal",
+          "evidence": "CircomVis context improved Hit@1 for all three evaluated models, while effects on Coverage@3 varied by model.",
+          "context": "Noise, bandwidth, linearity, and input range all influence how much useful information reaches the digital system.",
+          "question": "Which nonideality would be most visible on an oscilloscope?"
         }
       },
       {
@@ -1432,21 +1468,21 @@
     ],
     "The Human Element": [
       {
+        "title": "The Best Greater Good Articles of 2026",
+        "url": "https://greatergood.berkeley.edu/article/item/the_best_greater_good_articles_of_2026",
+        "source": "Greater Good Science Center",
+        "date": "2026-12-29T16:46:00+00:00",
+        "description": "Here are the 20 most popular Greater Good articles from the past year, according to Google Analytics, followed by our staff’s nominations for the…",
+        "summary": "Here are the 20 most popular Greater Good articles from the past year, according to Google Analytics, followed by our staff’s nominations for the…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "How a word for loneliness became a rallying point for misogyny - The Conversation",
         "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUElmZnlPR3V3aUNDcVdmems3RzRTMGFiaEtQeFViUE5ueEJuVU82MTNOaW5uZzhLYnZ5VGlvMHNETHBFNXNPYS0ybUhteEQ2NGV4YWYxNFJsNlNvUzYxV2w2VEd5ZEQxRDNPdlpLZUhQM0ZVWV9ISS1vN3FENW1ZTFhIYkt4czNRaTRfblVSWk5Idl9xV3FJX0h6X2d1dw?oc=5",
         "source": "The Conversation",
         "date": "2026-12-28T18:42:23+00:00",
         "description": "How a word for loneliness became a rallying point for misogyny The Conversation",
         "summary": "How a word for loneliness became a rallying point for misogyny The Conversation",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Lessons in Realistic Optimism From Young Activists",
-        "url": "https://greatergood.berkeley.edu/article/item/lessons_in_realistic_optimism_from_young_activists",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-28T12:12:00+00:00",
-        "description": "At a time when many people are worried about the future of U.S. democracy, the environment, social justice, and the well-being of younger generations,…",
-        "summary": "At a time when many people are worried about the future of U.S. democracy, the environment, social justice, and the well-being of younger generations,…",
         "summaryType": "Publisher description"
       },
       {
@@ -1477,6 +1513,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "Lessons in Realistic Optimism From Young Activists",
+        "url": "https://greatergood.berkeley.edu/article/item/lessons_in_realistic_optimism_from_young_activists",
+        "source": "Greater Good Science Center",
+        "date": "2026-12-28T12:12:00+00:00",
+        "description": "At a time when many people are worried about the future of U.S. democracy, the environment, social justice, and the well-being of younger generations,…",
+        "summary": "At a time when many people are worried about the future of U.S. democracy, the environment, social justice, and the well-being of younger generations,…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Ho ho help. How to get through family Christmas gatherings without conflict - The Conversation",
         "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUTM4b19rYjk4ZnhmVDlta3VuZXRnZklGdkUzUmozMmFsLWNJNEM3TTR6N1RVcU1RWGkxTV9ZSUJCTVlwNjR2SDlvSWhLX3ZwTmdNUk84c3RtejczSTktU25WNU5nMFVNbko1bk85em92bEV5c3BmQU9kQWp6alk0cktMNTVzRjU5RkdnRFdmdzlPNjhBOFZZY0Q5MmpyMEpDUE1NbHJYeDl4VGZnemc?oc=5",
         "source": "The Conversation",
@@ -1493,18 +1538,22 @@
         "description": "At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help…",
         "summary": "At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help…",
         "summaryType": "Publisher description"
-      },
-      {
-        "title": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships - The Conversation",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWkdldFVZRk9XTUlaMG5rOElVbHE5cEdTaURKOHZyLTJlajVIZTg0TTN2djE0YlJwd2ttQTRkYjdfYnI5UlFaSThMTlh0QnhydFdLRlBLanVybUhtcEcxOGZrSnVNc2MwN3NDbURqc0Y0N1E3eUR0VnUzMTVaZWtXeVJ3Y1ZLOXNtUlR0Z3RPT0w5ZHFOdGI1MVNRbHJRXzFmRWJZTkdxTjRjbEw2RGI5bUJNbktOZXB3dHVNT0p4OFUtb1NfYmhZSlJ3NTdhc0xq?oc=5",
-        "source": "The Conversation",
-        "date": "2026-12-23T12:27:43+00:00",
-        "description": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
-        "summary": "Is ‘the ick’ a fatal flaw or just a phase? What psychology says about sudden repulsion in relationships The Conversation",
-        "summaryType": "Publisher description"
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "Open Air, Likely the World’s First 5.15, Has Only Been Repeated Once in 30 Years",
+        "url": "https://gripped.com/news/open-air-likely-the-worlds-first-5-15-has-only-been-repeated-once-in-32-years/",
+        "source": "Gripped",
+        "date": "Tue, 29 Dec 2026 14:54:25 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>30 years after its first ascent and Open Air has only been repeated once. It's considered by many to be the world's first 5.15</p>\n<p>The post <a href=\"https://gripped.com/news/open-air-likely-the-worlds-first-5-15-has-only-been-repeated-once-in-32-years/\">Open Air, Likely the World&#8217;s First 5.15, Has Only Been Repeated Once in 30 Years</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "30 years after its first ascent and Open Air has only been repeated once. It's considered by many to be the world's first 5.15 The…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "15-Year-Old Bayes Wilder Climbs 5.15a in Utah",
         "url": "https://gripped.com/news/15-year-old-bayes-wilder-climbs-5-15a-in-utah/",
@@ -1623,13 +1672,26 @@
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "This Is Pepa Šindel’s Hardest First Ascent",
-        "url": "https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/",
-        "source": "Gripped",
-        "date": "Tue, 22 Dec 2026 18:24:05 +0000",
+        "title": "The Top CBJ Podcast of 2026 for Gym Operators",
+        "url": "https://climbingbusinessjournal.com/leading-the-worlds-largest-climbing-gym-chain-cbj-podcast-with-anne-worley-moelter/",
+        "source": "Climbing Business Journal",
+        "date": "Tue, 29 Dec 2026 16:00:19 +0000",
         "lane": "Culture & industry",
-        "description": "<p>Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia</p>\n<p>The post <a href=\"https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/\">This Is Pepa Šindel&#8217;s Hardest First Ascent</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia The post This Is Pepa Šindel’s Hardest First Ascent appeared first on Gripped Magazine .",
+        "description": "<p>Heading into 2026, I found myself wearing a new hat: regular podcast host. When I took over CBJ almost 8 years ago, it was never my intention to get in front of the camera. I did enough of that in my youth, and while I’ve got a big mouth, during my tenure I’ve been pleased [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/leading-the-worlds-largest-climbing-gym-chain-cbj-podcast-with-anne-worley-moelter/\">The Top CBJ Podcast of 2026 for Gym Operators</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Heading into 2026, I found myself wearing a new hat: regular podcast host. When I took over CBJ almost 8 years ago, it was never…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Ropes and Bouldering Gym Opening in Alabama for Family and Community",
+        "url": "https://climbingbusinessjournal.com/ropes-and-bouldering-gym-opening-in-alabama-for-family-and-community/",
+        "source": "Climbing Business Journal",
+        "date": "Tue, 29 Dec 2026 15:44:18 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>The Hanger Climbing Prattville, Alabama Specs: Founded by Jered Jones and father-son duo Steve and C.J. Walter, The Hanger Climbing is expected to open in mid-2027 in Prattville, Alabama. The three founders had been working together for about five years before deciding to open a gym. “We just happened to be at lunch one day, [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ropes-and-bouldering-gym-opening-in-alabama-for-family-and-community/\">Ropes and Bouldering Gym Opening in Alabama for Family and Community</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "The Hanger Climbing Prattville, Alabama Specs: Founded by Jered Jones and father-son duo Steve and C.J. Walter, The Hanger Climbing is expected to open in…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1727,6 +1789,32 @@
         "summaryStatus": "Source text retrieved"
       },
       {
+        "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
+        "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
+        "source": "Climbing Business Journal",
+        "date": "Sat, 19 Dec 2026 03:48:57 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "This Is Pepa Šindel’s Hardest First Ascent",
+        "url": "https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/",
+        "source": "Gripped",
+        "date": "Tue, 22 Dec 2026 18:24:05 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia</p>\n<p>The post <a href=\"https://gripped.com/news/this-is-pepa-sindels-hardest-first-ascent/\">This Is Pepa Šindel&#8217;s Hardest First Ascent</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Šindel established RataChug 5.15a, the hardest line in Krpcovo, Slovakia The post This Is Pepa Šindel’s Hardest First Ascent appeared first on Gripped Magazine .",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "LA28 Selects EP CLIMBING as LA28 Preferred Supplier for the Olympic and Paralympic Games",
         "url": "https://climbingbusinessjournal.com/la28-selects-ep-climbing-as-la28-preferred-supplier-for-the-olympic-and-paralympic-games/",
         "source": "Climbing Business Journal",
@@ -1747,19 +1835,6 @@
         "lane": "Culture & industry",
         "description": "<p>News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the culmination of over 15 years of passion, shaping, and a relentless obsession with design. A Demanding Label Evaluated by independent international routesetters on material quality, product diversity and technical sophistication; [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/artline-achieves-platinum-status/\">Artline Achieves Platinum Status</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "News that truly warms the heart! For the 2027-2028 season, the international federation World Climbing has awarded Artline its highest level of international recognition, the…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
-        "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
-        "source": "Climbing Business Journal",
-        "date": "Sat, 19 Dec 2026 03:48:57 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
-        "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -2307,11 +2382,18 @@
     ],
     "Speedcubing": [
       {
-        "title": "French Championship 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOLWFqaTlUYmVONGFOMlROeGc0NjVQYmdkakJLUi1rYk9xSDlZaWhfY1d3cDVZMC1aX0JzbGRiUE1uUFkyVFpQZjJ0cURvZHRUSjdJOWN4dmx5OXdfQm11UF9kQ1M3NXlnWmdiM3ZsenBtcG5nTzBDaVhvdjg5dDVieFdUa3V1LTlf?oc=5",
+        "title": "Wolfpack Wednesday NC VI 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdTJwQTQwUTJjdlQzSi1TQThqcFBZUmVXQkowdzBmb2xiREg2OFAwMGlVblM0bURSdk1xaThWbTBjUDVDQzFFSTRZN2UwUHlXOTRRWUJqcG1sUkRJNmdHY0t5T0VhWDNOd2hIWEFic1RNSlRMMXkyZ3U2TEdVNFR3Wg?oc=5",
         "source": "World Cube Association",
-        "date": "2026-12-28T22:30:26+00:00",
-        "summary": "French Championship 2027 World Cube Association"
+        "date": "2026-12-29T13:55:36+00:00",
+        "summary": "Wolfpack Wednesday NC VI 2027 World Cube Association"
+      },
+      {
+        "title": "Rankings - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1VblRMai1DSGVzSF9xSktWWWVEeFU3MV9RQ0ZOX2stTTVlY1lOVXpzdFUtdW1iQ3JvX0xfSElZNjBIZEdBTTQwQWVvSkczMzV3dXJKM2xZV0Ewb2JxemZMLXZnUnVVS21pRjUyV2gteUQ?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-29T11:34:52+00:00",
+        "summary": "Rankings World Cube Association"
       },
       {
         "title": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes - San Mateo Daily Journal",
@@ -2319,13 +2401,6 @@
         "source": "San Mateo Daily Journal",
         "date": "2026-12-28T13:30:00+00:00",
         "summary": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes San Mateo Daily Journal"
-      },
-      {
-        "title": "Pi Day FMC 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5xLVBtNHduMGVvdmhCTXZWcmZ4T1JwdlM0U3ByTmRGanF1Q1ZzSGF5dkNNOVl5ME9SLVJiMW42aWRDamhZbi0yMFJkb0NWUjFVdW04OVYwdmRHWGtYcUlaWXlEdnY2dnZ4WEtKT0RzZw?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-28T13:26:42+00:00",
-        "summary": "Pi Day FMC 2027 World Cube Association"
       }
     ],
     "Gaming": [
@@ -2344,6 +2419,13 @@
         "date": "2026-12-28T00:02:05+00:00"
       },
       {
+        "title": "Rocket League Ranks in Order & MMR Explained - Dot Esports",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWnF6U2RrS0h0aWxWR2VabUxDeFhfMERYcUtnem1kYXhuQWZnU2poVFhaQ3hkRll2bHhOYVhQeWhvMmxKQWNKMTNkQ1lCV0thREtmSlIzWlY1enNuaFdya3lucTNOOGY4WGMwU1pnNHUtYTdab0dTbnR5RW4wTUpQRi1BV1NSRXlyZldPeW9ubUVGdw?oc=5",
+        "source": "Dot Esports",
+        "game": "Rocket League",
+        "date": "2026-12-27T08:00:00+00:00"
+      },
+      {
         "title": "The Broker Arrives for the Holidays...",
         "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463753014",
         "source": "Steam · Official announcements",
@@ -2360,13 +2442,6 @@
         "date": "2026-12-22T19:57:44+00:00",
         "summary": "The latest headache for Roblox and CEO David Baszucki alleges that despite its promises, the platform \"made deliberate design choices that prioritized user interaction and…",
         "summaryType": "Publisher description"
-      },
-      {
-        "title": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist - Polygon.com",
-        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5xcnRONEpROUwzZ1RpeFZKRTk4MmdjX29JSGRuNW9heVBaZ0pkWnFuRmJRUm10Y0pZUGFSYmRKa2kwSFowcloyRGsyWVdmWkF2d1V1U3U2clBfTjFwbEdhdXd3czlrb0dMNkRnc2FGUGR3Mko4cE9CUVg5TQ?oc=5",
-        "source": "Polygon.com",
-        "game": "Rocket League",
-        "date": "2026-12-20T21:03:51+00:00"
       },
       {
         "title": "The ultimate list of all Rocket League crossovers (2026, updated) - Esports.gg",
@@ -2973,10 +3048,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-29T08:01:24.804158+00:00",
+    "updated": "2026-12-29T20:41:22.183292+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-29T07:58:42.884740+00:00",
+  "chessNewsUpdated": "2026-12-29T20:40:53.524328+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
