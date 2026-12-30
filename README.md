@@ -10,52 +10,67 @@
 
 ## Why I Built This
 
-I made The Solafliy Times as a gift for Cameron. It started with the idea of giving him his own little newspaper for the things he likes to look up, from chess and speedcubing to electrical engineering and cars. It gradually became a place for all sorts of things we enjoy doing together, too.
+I made this newspaper for Cameron because I thought it would be fun to have a little corner of the internet for the things he likes to learn about. It started with electrical engineering, climbing, speedcubing, and chess, and gradually grew to include some of the things we enjoy doing together.
 
-I had a lot of fun finding ways to bring his interests into the things I enjoy building. I wanted him to have somewhere to learn something new, work through a chess position, find a job to keep an eye on, or simply see what the puppies are up to that day.
+As someone who likes learning by actually working through a problem, I wanted to include more than articles. There's a chess lab, an algorithm trainer, little engineering simulations, and a place to collect things to come back to later.
 
 ## What's in His Newspaper?
 
 | Section | What I Included |
 | --- | --- |
-| Electrical Engineering and Digital Signal Processing | Research, hardware, signal processing, circuits, and engineering concepts with practical exercises. |
-| Learning and ENGR 3040 | Engineering pathways, memory exercises for months and train routes, and a course desk with linked resources, assignments, and study tools. |
-| Quantitative Finance | Probability, trading technology, quantitative practice, and Jane Street puzzles. |
-| Chess and Speedcubing | Tournament and competition news, chess analysis, game review, and algorithm practice. |
-| Competition Climbing | Follow competitions, registration dates, outdoor climbing news, and crag forecasts to plan our next session. |
-| The Garage | Vehicle research, recalls, reference material, and interactive automotive diagnostics and engineering labs. |
-| Career | Internships, co-ops, and early-career engineering opportunities, with location, skills, and timing preferences. |
-| The Human Element | Readings on communication and relationships, with personal reflection and check-in tools. |
-| Current Events, Weather, and Flight Tracker | Dated reporting, forecasts, world clocks, and aviation information; individual travel records are private. |
-| Daily Games, Piano, Whiteboard, Restaurants, and Streaming | A place to play, practice, plan meals, and find something to watch. |
+| Engineering & Learning | Electrical engineering, signal processing, engineering career paths, course resources, and interactive practice. |
+| Chess & Speedcubing | Game review, chess news, and cube algorithm practice. |
+| Climbing & Weather | Competition calendars, climbing news, and outdoor crag forecasts. |
+| Career & Quant Finance | Early-career engineering opportunities, finance concepts, and puzzles. |
+| My Desk & Everyday Tools | Saved articles, study plans, a whiteboard, piano, games, recipes, and a shared grocery list for permitted accounts. |
+| Current Events & The Human Element | News in context, reading exercises, and reflections on communication and relationships. |
 
 ## Some of My Favorite Little Details
 
-The screenshots and short animation clips here are from the public newspaper, without signing in.
+These previews were captured from the public newspaper without signing in.
 
-### A Newspaper Tour and Special Occasions
+### The Newspaper Tour
 
-![The public illustrated newspaper tour, first slide](docs/readme/newspaper-tour.jpg)
+![The public illustrated newspaper tour](docs/readme/newspaper-tour.jpg)
 
-I wanted opening his newspaper for the first time to feel a little more like opening a present than logging into another website. I made a seven-stop illustrated tour to show him around, from choosing his own tabs and saving articles to finding the chess lab, sharing a sketch, and getting back to his favorite tools. Select **Replay Newspaper Tour** in Help to revisit it whenever you like. There's also a searchable feature directory for finding a tool without having to go through the whole tour again.
-
-I also made a separate **Christmas 2026 Slideshow** for the occasion. There's a snowy sled ride, two little puppies opening presents, a photo montage, and even an animated cups-and-balls magic trick. I had a lot of fun thinking through the small details in each scene. **Replay Christmas 2026 Slideshow** is available in Help for authorized accounts without resetting the first-visit tour. Its personal photo collection is loaded only for permitted accounts.
+I wanted opening his newspaper to feel a bit like opening a present. The illustrated tour takes you through seven stops, from customizing the navigation to using the chess lab. I also made a separate Christmas 2026 slideshow with little animated scenes for the occasion. The public tour can be replayed from Help; the personal slideshow is account-restricted.
 
 ### The Maltese Puppy Meadow
 
 ![The animated puppy meadow on a winter evening](docs/readme/puppies.gif)
 
-In **The Human Element**, there's a little quiet corner with a white Maltese puppy and an apricot puppy. The meadow changes with the selected city's weather, seasons, and local time. They can play with a squishy duck, stop to watch the fish, skate when the pond freezes, and settle down for a nap. The personal version also includes Howie and little activities inspired by things we like to do together.
+Open The Human Element to find the puppies. Their little world changes with the selected city's weather and time of day. They play with their squishy duck, watch the fish, skate on the pond when it freezes, and fall asleep together. I love changing the activities and adding little details over time.
 
-I also wanted his newspaper to have a personality of its own, so there are illustrated backgrounds, fireflies, rain, racing cars, and optional game-inspired animations. There's an original caterpillar arcade with shields, bosses, optional music, and account-based saved runs and leaderboard scores. TRON Telemetry is a separate Rainmeter desktop widget project.
+![The puppies having a snack together](docs/readme/puppy-snack.gif)
 
-### Finding a Good Day to Climb Outside
+*A winter snack break with Howie nearby.*
 
-This is one of my favorite practical additions. Open **Weather, then Climbing** to compare crags in Colorado, Texas, New Mexico, Washington, California, and Utah rather than guessing from the nearest city's forecast. I included rock types, typical climbing seasons, temperature, humidity, dew point spread, wind gusts, recent precipitation, and promising daylight windows over the next 72 hours. There are also guidebook and access links, plus a private map list for saved climbing spots.
+### A Good Day to Climb
 
-I wanted it to help answer the question, "Where should we go climbing this weekend?" Granite and sandstone don't dry the same way, so the forecasts account for recent wetting and flag areas where access needs to be checked. These are planning suggestions, not a determination that the rock is safe or an area is open. Always check conditions and closures before heading out.
+We can compare outdoor climbing conditions across six states in Weather, then Climbing. The forecasts consider rock type, recent rain, humidity, and other conditions, with suggested climbing windows and access links. It's a helpful way to plan a session, not a guarantee that the rock is dry or an area is open.
 
-## Reading the Newspaper
+### Learning by Doing
+
+I especially enjoyed building practice tools that connect what Cameron studies to things he likes doing. The cube trainer, chess lab, and engineering exercises are some of my favorite examples. There's also a private desk for study material, saved opportunities, and personal notes.
+
+![A chess endgame exercise in the newspaper's chess lab](docs/readme/chess-board.jpg)
+
+*An endgame to work through with the move analysis tools.*
+
+![The speedcubing algorithm trainer stepping through a case](docs/readme/cube-motion.gif)
+
+*The cube's stickers change as you work through the turns.*
+
+## How It Works
+
+The newspaper is built with React, Vite, Python, GitHub Actions, and Supabase. Public news and research are collected on a schedule, organized by subject, and published on GitHub Pages. Readers can browse the public sections without signing in; account features have their own access controls.
+
+For people interested in the engineering behind the project, the details below cover the collection schedule, database permissions, maintenance, and the individual tools.
+
+<details>
+<summary>More About the Newspaper's Features</summary>
+
+### Reading the Newspaper
 
 - **Feed:** Start with the daily briefing rather than scrolling through every subject. A compact Current Events panel brings recent, consequential developments to the front when they qualify. Expand the other priority stories, or visit the complete section for more coverage.
 - **Follow a story:** Look at publication dates, earlier developments, and related sources to understand how a story changed over time. Original links stay with the reporting. Older background is not presented as a new event.
@@ -63,7 +78,7 @@ I wanted it to help answer the question, "Where should we go climbing this weeke
 - **Reading history:** Mark a story as read or not interested to clear it from the regular feed. Show read and dismissed items to revisit or restore them. Signed-in choices are saved to the account, while guest choices stay in the browser. Saving a story is a separate action.
 - **Appearance:** Choose which tabs you want close at hand, and adjust desktop reading density to 80%, 85%, 90%, or 100%. The default is 85%. Density stays in the browser, with mobile layouts and interactive controls retaining their normal sizing. Appearance choices are separate from account data.
 
-## My Desk
+### My Desk
 
 I tend to find things I want to come back to throughout the day. My Desk is where I keep them, whether it's an interesting article, a job to look into later, or something I want to practice.
 
@@ -73,13 +88,13 @@ I tend to find things I want to come back to throughout the day. My Desk is wher
 - In the private recommendations inbox, approved partners can send an article or job link with a note. The recipient can save it to My Desk or archive it without cluttering the regular briefing.
 - Open the whiteboard, piano practice tools, and daily puzzle shelf. Publisher-hosted games open at their original sites, and the newspaper tracks completion rather than hosting copies of those games.
 
-### Recipes Together
+#### Recipes Together
 
 I love having our recipes somewhere I can find them again without scrolling through a dozen open tabs. Look through them by ingredient, date added, or time, then send the ingredients you need straight to the shared grocery list. Matching entries are checked so we don't end up with the same thing twice.
 
 Choose **Open Printer Friendly** to read the saved recipe in a simple, in-newspaper view. When a private PDF archive is available, **Open PDF in New Tab** opens that copy through the browser's PDF viewer. The archive is requested from Supabase only for an authorized account and is not a public repository asset. Publisher print links remain available where recognized; a publisher's framing restrictions are respected. Missing PDF copies do not prevent you from reading the saved recipe.
 
-### Career and Job Watch
+#### Career and Job Watch
 
 I would rather find a few jobs worth applying to than a list of twenty variations of the same role. Career separates locations, specialties, and relevant experience, with links back to the original employer. Save roles to track your applications, adjust the search preferences, or limit recommendations from a company you are not interested in. Job Preferences lets you undo that choice at any time.
 
@@ -87,7 +102,7 @@ The collector tries to vary employers across ranked results. A red **NEW** label
 
 Job Watch is optional. You can choose multiple title phrases, locations, excluded terms, and a notification interval independently of the browsing search. Background checks run on a 15-minute schedule through Supabase, subject to provider availability. The first check establishes a quiet baseline instead of sending a flood of old vacancies. Notifications can be tested or disabled per device. On iPhone and iPad, add the newspaper to the Home Screen and open it as a web app before subscribing.
 
-### Notes on Career, Competitions, and Puzzles
+#### Notes on Career, Competitions, and Puzzles
 
 Career prioritizes student-compatible internships, co-ops, and early-career roles, with Colorado Springs, Denver Metro, Seattle/Bellevue, and Chicago Metro as geographic groups. Each region, engineering specialty, and career-stage pool retains up to twelve leads; the interface displays up to ten per group. Graduation windows, experience, clearance, and explicit deadlines are considered. Résumé parsing runs locally. Recent reviewed leads may be retained for up to 14 days during an outage.
 
@@ -97,13 +112,18 @@ Jane Street uses the official puzzle and archive pages, with a historical browse
 
 Human Element separates evergreen readings from dated reporting, keeping private reflections separate from the public selection. Speedcubing likewise draws on multiple sources. Publisher outages may leave a dated or empty digest.
 
-### Toolbelt
+#### Toolbelt
 
 I kept the quick tools for the little tasks that interrupt studying or working: editing PDFs, filling forms, comparing documents, converting files, OCR, cropping photos, creating transparent PNGs, generating QR codes, writing Markdown or LaTeX, formatting JSON, generating passwords, and converting units. There are also source lookup tools, recipe import, Job Watch, and public television links.
 
 The Craft suite provides larger open-source editors for photo, vector, film, PDF, document, presentation, spreadsheet, design, sound, and CAD work. The quick editors remain available, particularly on smaller screens. Local file editors do not upload documents by default. An explicit share, external editor, or connected service has its own access rules. PDF conversions and OCR have limitations, so review exported files before relying on them.
 
-## How It Works
+</details>
+
+<details>
+<summary>Technical Overview, Security, and Maintenance</summary>
+
+### Architecture and Collection
 
 When I build a tool, I like to understand what happens between clicking a button and seeing the result. Open Technical Overview to follow an ordinary action through the system, from saving an article to publishing an edition.
 
@@ -126,7 +146,7 @@ Full collection is scheduled at **01:00 and 13:00 UTC**, or 6 AM and 6 PM Mounta
 
 The front-page priority filter looks for dated, consequential developments from the last 48 hours, rather than elevating every opinion piece or trending headline. The complete Current Events section is separate. This is a scheduled newspaper, not an emergency notification service or live newswire. When a source cannot be refreshed, the last dated records may be retained, and unavailable data should be marked as such rather than invented.
 
-## Account Access and Privacy
+### Account Access and Privacy
 
 Anyone can browse the public reading sections. Personal features require an approved sign-in; some have narrower household or owner permissions. Google confirms who signed in, but that is only the first step. Supabase and database policies separately check which records the account can access. Browser tokens are kept in tab session storage, with renewal and a 12-hour application session limit. Optional Google permissions can expire independently.
 
@@ -138,7 +158,7 @@ Anyone can browse the public reading sections. Personal features require an appr
 
 For the fuller account and release policies, see [Security & Privacy](public/privacy.html) and [Security Documentation](SECURITY.md). A passing automated check is useful evidence, but it is not a security certification or a guarantee that every possible attack has been covered.
 
-## Development and Maintenance
+### Development and Maintenance
 
 The current application banner is **v1.1.1 · Feature Freeze**. I am prioritizing reliability, usability, and security while scheduled editions continue. This README describes the current repository implementation as of December 30, 2026; check [Actions](https://github.com/track001/The-Solafliy-Times/actions) for the actual deployment result.
 
@@ -184,5 +204,7 @@ The ten Craft releases are PhotoCraft, VectorCraft, FilmCraft, PdfCraft, WordCra
 <summary>Release Notes and Editorial Standards</summary>
 
 Reader-facing notices live in `src/developmentNotes.js`. Major changes receive a dated note; routine fixes and private feedback stay in their appropriate channels. Follow [AGENTS.md](AGENTS.md) for editorial voice, source attribution, accessibility, and design rules. Source titles, personal entries, and technical identifiers are preserved. Explain what a tool or story means in practical terms, without inventing evidence or unnecessary formal language.
+
+</details>
 
 </details>
