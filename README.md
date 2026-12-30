@@ -6,9 +6,9 @@
 
 ## Why I Built This
 
-I made The Solafliy Times for Cameron. I wanted somewhere he could follow the things he enjoys learning about, find opportunities after school, spend a few minutes solving a puzzle, or come back to things we had talked about together.
+I made The Solafliy Times as a gift for Cameron. It started with the idea of giving him his own little newspaper for the things he likes to look up, from chess and speedcubing to electrical engineering and cars. It gradually became a place for all sorts of things we enjoy doing together, too.
 
-The newspaper ended up becoming a way for me to combine my interests in software, engineering, and teaching with his interests in electrical engineering, chess, speedcubing, climbing, and cars. I wanted it to be just as useful to check a headline in the morning as it was to sit down and work through a difficult concept.
+I had a lot of fun finding ways to bring his interests into the things I enjoy building. I wanted him to have somewhere to learn something new, work through a chess position, find a job to keep an eye on, or simply see what the puppies are up to that day.
 
 ## What's in His Newspaper?
 
@@ -18,16 +18,32 @@ The newspaper ended up becoming a way for me to combine my interests in software
 | Learning and ENGR 3040 | Engineering pathways, memory exercises for months and train routes, and a course desk with linked resources, assignments, and study tools. |
 | Quantitative Finance | Probability, trading technology, quantitative practice, and Jane Street puzzles. |
 | Chess and Speedcubing | Tournament and competition news, chess analysis, game review, and algorithm practice. |
-| Competition Climbing | Reviewed upcoming events, registration links, competition coverage, and outdoor climbing news. |
+| Competition Climbing | Follow competitions, registration dates, outdoor climbing news, and crag forecasts to plan our next session. |
 | The Garage | Vehicle research, recalls, reference material, and interactive automotive diagnostics and engineering labs. |
 | Career | Internships, co-ops, and early-career engineering opportunities, with location, skills, and timing preferences. |
 | The Human Element | Readings on communication and relationships, with personal reflection and check-in tools. |
 | Current Events, Weather, and Flight Tracker | Dated reporting, forecasts, world clocks, and aviation information; individual travel records are private. |
 | Daily Games, Piano, Whiteboard, Restaurants, and Streaming | A place to play, practice, plan meals, and find something to watch. |
 
-The newspaper has its own appearance, including illustrated backgrounds, fireflies, rain, racing cars, and optional game-inspired animations. There is also an original caterpillar arcade with shield and boss mechanics, optional music, and account-based saved runs and leaderboard scores. TRON Telemetry is a separate Rainmeter desktop widget project rather than part of the web application's runtime.
+## Some of My Favorite Little Details
 
-The searchable feature directory and replayable newspaper tour help readers find their way around without changing first-visit completion. Authorized personal experiences and reminders are kept out of the public sections.
+### A Newspaper Tour and Special Occasions
+
+I wanted opening his newspaper for the first time to feel a little more like opening a present than logging into another website. I made a seven-stop illustrated tour to show him around, from choosing his own tabs and saving articles to finding the chess lab, sharing a sketch, and getting back to his favorite tools. Select **Replay Newspaper Tour** in Help to revisit it whenever you like. There's also a searchable feature directory for finding a tool without having to go through the whole tour again.
+
+I also made a separate **Christmas 2026 Slideshow** for the occasion. There's a snowy sled ride, two little puppies opening presents, a photo montage, and even an animated cups-and-balls magic trick. I had a lot of fun thinking through the small details in each scene. **Replay Christmas 2026 Slideshow** is available in Help for authorized accounts without resetting the first-visit tour. Its personal photo collection is loaded only for permitted accounts.
+
+### The Maltese Puppy Meadow
+
+In **The Human Element**, there's a little quiet corner with a white Maltese puppy and an apricot puppy. The meadow changes with the selected city's weather, seasons, and local time. They can play with a squishy duck, stop to watch the fish, skate when the pond freezes, and settle down for a nap. The personal version also includes Howie and little activities inspired by things we like to do together.
+
+I also wanted his newspaper to have a personality of its own, so there are illustrated backgrounds, fireflies, rain, racing cars, and optional game-inspired animations. There's an original caterpillar arcade with shields, bosses, optional music, and account-based saved runs and leaderboard scores. TRON Telemetry is a separate Rainmeter desktop widget project.
+
+### Finding a Good Day to Climb Outside
+
+This is one of my favorite practical additions. Open **Weather, then Climbing** to compare crags in Colorado, Texas, New Mexico, Washington, California, and Utah rather than guessing from the nearest city's forecast. I included rock types, typical climbing seasons, temperature, humidity, dew point spread, wind gusts, recent precipitation, and promising daylight windows over the next 72 hours. There are also guidebook and access links, plus a private map list for saved climbing spots.
+
+I wanted it to help answer the question, "Where should we go climbing this weekend?" Granite and sandstone don't dry the same way, so the forecasts account for recent wetting and flag areas where access needs to be checked. These are planning suggestions, not a determination that the rock is safe or an area is open. Always check conditions and closures before heading out.
 
 ## Reading the Newspaper
 
@@ -39,7 +55,7 @@ The searchable feature directory and replayable newspaper tour help readers find
 
 ## My Desk
 
-I wanted the newspaper to be useful beyond the morning read. My Desk is a place to return to the things you saved, keep track of applications and learning, and open everyday tools.
+I tend to find things I want to come back to throughout the day. My Desk is where I keep them, whether it's an interesting article, a job to look into later, or something I want to practice.
 
 - Save stories, job opportunities, and study material, organize sections, and search saved items.
 - Connect Google Calendar or Tasks if you want them in the same workspace. Sign-in alone does not grant access to either service.
@@ -49,7 +65,7 @@ I wanted the newspaper to be useful beyond the morning read. My Desk is a place 
 
 ### Recipes Together
 
-Look through saved recipes by ingredient, date added, or time. Select the ingredients you need and send them to the shared grocery list. The list checks for matching entries to avoid adding the same ingredient twice.
+I love having our recipes somewhere I can find them again without scrolling through a dozen open tabs. Look through them by ingredient, date added, or time, then send the ingredients you need straight to the shared grocery list. Matching entries are checked so we don't end up with the same thing twice.
 
 Choose **Open Printer Friendly** to read the saved recipe in a simple, in-newspaper view. When a private PDF archive is available, **Open PDF in New Tab** opens that copy through the browser's PDF viewer. The archive is requested from Supabase only for an authorized account and is not a public repository asset. Publisher print links remain available where recognized; a publisher's framing restrictions are respected. Missing PDF copies do not prevent you from reading the saved recipe.
 
