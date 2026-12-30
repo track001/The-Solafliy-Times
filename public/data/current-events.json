@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T09:17:28.099284+00:00",
+  "updated": "2026-12-30T09:30:53.845085+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -93,10 +93,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump Calls Cuba Strike “Phase One” as Officials Question the Drone Rationale",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRDBPYWFIbUpseHNZdWhrbHZkUktISjJ1TVdtVktORzdWTExOOElITk16djlhWWcyWU1aZnJGZ0lpaGNYdlhjcUo2TGdJa3ZwNGNtREpKd1hRMEdCXy1HX1BNeUlEdmpDVHRBTlVYWG5yR1hjZEdwRTMzQ0VLVEFlZ3Mtcl9Kcl9tUW1PMnF6QlF5U1ptNVVudWN2Sm14RkVSNlo1bkhvZVBpbHNiMWJZ?oc=5",
-          "source": "The Wall Street Journal",
-          "published": "2026-12-28T23:14:00+00:00"
+          "title": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T11:44:03+00:00"
         },
         {
           "label": "Online discussion",
@@ -136,7 +136,7 @@
       "responses": []
     },
     {
-      "region": "Americas",
+      "region": "Europe",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
@@ -202,7 +202,7 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Europe",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
@@ -373,5 +373,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T09:17:28.099284+00:00"
+  "attemptedAt": "2026-12-30T09:30:53.845085+00:00"
 }
