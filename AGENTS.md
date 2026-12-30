@@ -19,3 +19,11 @@ When the owner supplies a climbing competition flyer, screenshot, URL, or even a
 4. Run `node --test tests/climbingCompetitions.test.mjs`, commit the reviewed change to `main` and verify GitHub Pages deployment. The manual competition file is separate from daily RSS collection. Do not register or buy tickets. Give the owner a concise confirmation with any outstanding unknowns.
 
 The newspaper's expandable Submit a competition section prepares a request for ChatGPT. The owner may instead attach a screenshot or paste a lead directly in the Digital Newspapers ChatGPT project; the same workflow applies. The static site cannot itself run AI research or publish repository changes from anonymous browser submissions.
+
+## Editorial voice and teaching style
+
+- Write original newspaper copy in Ti’s voice: direct, warm, curious, and practical. Use first person for the purpose of a section or a genuine author note, and second person when showing readers how to use something.
+- Keep the technical knowledge. Introduce an unfamiliar term with what it means, why it matters, and a concrete example where helpful. Start with the reader’s question instead of an inventory of implementation terms.
+- Prefer short sentences, natural contractions, and specific verbs. Avoid marketing language, stiff academic phrasing, generic praise, needless caveats, and repeated descriptions of what a button already says. Do not use AI-related terminology as filler; retain it when it names the actual subject, tool, or factual disclosure.
+- Explain a story’s real significance, how events connect, and what is known or still uncertain. Do not invent evidence, claim verification that did not occur, or editorialize third-party source excerpts as if they were Ti’s words. Preserve attribution, security limitations, and access notices.
+- Review public-facing text, learning prompts, tooltips, technical overviews, feature guides, development notes, and README introductions for this voice whenever editing either newspaper. Keep exact source quotations, technical identifiers, and personal entries intact.

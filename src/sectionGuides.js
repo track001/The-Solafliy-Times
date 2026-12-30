@@ -45,12 +45,12 @@ export const SECTION_GUIDES={
     "Weekly picks and monthly Michelin features rotate separately. Check the restaurant for current hours and reservations."
   ],
   "The Human Element": [
-    "Make room for relationships, communication, and everyday life alongside engineering.",
+    "I wanted a place to think about relationships and communication alongside all the engineering and news.",
     "Read a story, use the check-in, or visit the puppies. Expand the scene to choose activities or put them down for a nap.",
     "Readings follow the news editions. The scene and clocks respond to time and weather."
   ],
   "Speedcubing": [
-    "Connect competition results with hands-on algorithm practice.",
+    "Follow competitions and make time to practice the algorithms yourself.",
     "Pick an algorithm and step through the simulator to track what moves and what stays in place.",
     "Practice runs on demand. Competition news follows the paper’s editions."
   ],
@@ -120,9 +120,9 @@ export const SECTION_GUIDES={
     "Drawing is immediate. Account saves and posts need a connection."
   ],
   "Technical Overview": [
-    "See how the newspaper collects stories, publishes editions, and protects personal records.",
-    "Follow the architecture diagram or open Tech Stack to see how sign-in, storage, and publishing fit together.",
-    "The guide changes with the software. Workflow history shows individual publication results."
+    "I put this here for anyone curious about what happens underneath the newspaper, from the news collector to account privacy.",
+    "Start with an action you know, like saving a story, then open Tech Stack to see how the browser and database work together.",
+    "The guide explains the design. Check the workflow history for the results of a specific update."
   ],
   "Saved": [
     "Keep articles, job applications, notes, and plans in one place.",
