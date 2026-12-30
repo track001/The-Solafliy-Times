@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-29T20:41:20.861970+00:00",
+  "updated": "2026-12-30T07:47:51.742256+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,32 @@
       }
     ],
     "Chess": [
+      {
+        "title": "World Blitz Open: Niemann leads ahead of Gurel and Xiong",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-open-4",
+        "source": "ChessBase",
+        "date": "Wed, 30 Dec 2026 06:25:00 GMT",
+        "lane": "",
+        "description": "Hans Niemann emerged as the sole leader after 13 rounds of play at the World Blitz Championship in Istanbul. The US grandmaster scored 10½ points, half a point more than Ediz Gurel and Jeffery Xiong. Top seeds Magnus Carlsen and Arjun Erigaisi share fourth place on 9½ points. Six more rounds of Swiss will be played on Wednesday before the top four advance to the knockout stage. | Photo: FIDE / Rafal Oleksiewicz",
+        "summary": "Hans Niemann emerged as the sole leader after 13 rounds of play at the World Blitz Championship in Istanbul. The US grandmaster scored 10½ points,…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "ChessBase in Istanbul (3) – The first champions emerge",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-vlog-3",
+        "source": "ChessBase",
+        "date": "Tue, 29 Dec 2026 23:00:00 GMT",
+        "lane": "",
+        "description": "ChessBase was, of course, on the spot as Lei Tingjie and Pranav Venkatesh claimed their world titles. Hear the newly crowned champions' first reactions here. The action in Istanbul continues with the World Blitz Championship on Tuesday and Wednesday - and Arne Kaehler will once again be catching up with the players! | Photo: Nils Rohde",
+        "summary": "ChessBase was, of course, on the spot as Lei Tingjie and Pranav Venkatesh claimed their world titles. Hear the newly crowned champions' first reactions here.…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Chess rules in practice: Learning from common mistakes – Part 1",
         "url": "https://en.chessbase.com/post/chess-rules-in-practice-part-1",
@@ -1171,19 +1197,19 @@
     ],
     "Quantitative Finance": [
       {
-        "title": "State-Conditional Trading Behavior Across Onchain Execution Identities",
-        "url": "https://arxiv.org/abs/2612.41768",
+        "title": "TickSSM 4: Bounded-Drive Oscillatory State Space Models for Full Limit Order Book Microstructure Forecasting",
+        "url": "https://arxiv.org/abs/2612.47039",
         "source": "arXiv · Preprint",
-        "date": "2026-12-29T00:00:00-05:00",
+        "date": "2026-12-30T00:00:00-05:00",
         "lane": "",
         "category": "Quantitative Finance",
-        "summary": "The class model improves held-out log score by 0.108 nats per swap in the development pool and passes a pre-specified test in three…",
+        "summary": "We introduce TickSSM 4, a compact L2+trade model family (Nano 178.6K, Micro 389.0K, and Base 1.43M requiring 11.4 to 72.0 KB of O(1)…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Market microstructure",
-          "evidence": "The class model improves held-out log score by 0.108 nats per swap in the development pool and passes a pre-specified test in three…",
+          "evidence": "We introduce TickSSM 4, a compact L2+trade model family (Nano 178.6K, Micro 389.0K, and Base 1.43M requiring 11.4 to 72.0 KB of O(1)…",
           "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
           "question": "How would you model an order that is only partially filled?"
         }
@@ -1204,21 +1230,6 @@
           "evidence": "Five configurations, which differ in the reward formulation, the policy structure (flat or hierarchical Dirichlet), the portfolio constraints and the temporal encoder (LSTM…",
           "context": "An average return hides the distribution of outcomes. Drawdowns, tail exposure, and dependence between positions are separate risks.",
           "question": "Which metric captures losses that an average return misses?"
-        }
-      },
-      {
-        "title": "Measuring generalization instead of fit",
-        "url": "https://developers.google.com/machine-learning/crash-course",
-        "source": "Google ML Crash Course",
-        "category": "Quantitative Finance",
-        "lane": "",
-        "summary": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Generalization",
-          "takeaway": "A low training loss is not evidence of generalization. Evaluate on data held out from fitting, and preserve time order when observations have temporal dependence.",
-          "question": "What could cause the training and test losses to diverge?"
         }
       },
       {
@@ -1265,58 +1276,58 @@
           "takeaway": "A probability distribution describes possible outcomes, not just their average. Comparing empirical tails with model assumptions can identify risk that a normal approximation misses.",
           "question": "Which sample quantile would you examine for rare large losses?"
         }
+      },
+      {
+        "title": "Working with a normal distribution",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html",
+        "source": "SciPy",
+        "category": "Quantitative Finance",
+        "lane": "",
+        "summary": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Statistical modeling",
+          "takeaway": "The normal distribution is specified by its mean and standard deviation. Its convenience does not establish that actual financial returns follow a normal distribution.",
+          "question": "What does a histogram or quantile plot reveal that the mean cannot?"
+        }
       }
     ],
     "Digital Signal Processing": [
       {
-        "title": "Multi-Beam GRIN Luneburg Lens Antenna for Millimeter-Wave Radar Sensing",
-        "url": "https://arxiv.org/abs/2612.41605",
+        "title": "STAR-FIM: Simultaneously Transmitting and Reflecting Flexible Intelligent Metasurfaces for Wireless Communications",
+        "url": "https://arxiv.org/abs/2612.45456",
         "source": "arXiv · Preprint",
-        "date": "2026-12-29T00:00:00-05:00",
+        "date": "2026-12-30T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "The proposed TLL introduces fabrication-aware non-radial volumetric phase control to reorganize this composite response into predefined sensing sectors while also improving adjacent-channel isolation…",
+        "summary": "With 30 elements, one transmit antenna, and a maximum displacement of half a wavelength, the proposed design reduces the required power by 2.56…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "evidence": "The proposed TLL introduces fabrication-aware non-radial volumetric phase control to reorganize this composite response into predefined sensing sectors while also improving adjacent-channel isolation…",
+          "evidence": "With 30 elements, one transmit antenna, and a maximum displacement of half a wavelength, the proposed design reduces the required power by 2.56…",
           "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
           "question": "What assumption about timing or phase is most important here?"
         }
       },
       {
-        "title": "Track-Gated Mismatched Filtering for Weak-Target Detection in AFDM Vehicular ISAC",
-        "url": "https://arxiv.org/abs/2612.42673",
+        "title": "CoopFFT: Bounded-Work Scheduling for FFT-Based Spectral Analysis in Real-Time Audio",
+        "url": "https://arxiv.org/abs/2612.45562",
         "source": "arXiv · Preprint",
-        "date": "2026-12-29T00:00:00-05:00",
+        "date": "2026-12-30T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "With 512-symbol 16-QAM blocks, the loss is reduced from 2.3 to 0.45 dB, and a target 26 dB weaker than the strong one,…",
+        "summary": "The method combines a resumable radix-2 FFT with incremental windowing, spectrum reconstruction, and smoothing.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Filter design",
-          "evidence": "With 512-symbol 16-QAM blocks, the loss is reduced from 2.3 to 0.45 dB, and a target 26 dB weaker than the strong one,…",
-          "context": "Compare attenuation, phase response, latency, and arithmetic cost before deciding which filter is suitable for real-time use.",
-          "question": "Would you trade a sharper transition band for more delay?"
-        }
-      },
-      {
-        "title": "ADC resolution and the ideal SNR limit",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
-        "source": "Analog Devices",
-        "category": "Digital Signal Processing",
-        "lane": "Hardware & FPGA",
-        "summary": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Quantization",
-          "takeaway": "For an ideal N-bit ADC and a full-scale sine wave, the quantization-limited SNR is approximately 6.02N + 1.76 dB. Real circuits add other sources of error.",
-          "question": "How much ideal SNR does one additional bit provide?"
+          "concept": "Frequency analysis",
+          "evidence": "The method combines a resumable radix-2 FFT with incremental windowing, spectrum reconstruction, and smoothing.",
+          "context": "A finite observation window changes the spectrum: leakage and frequency resolution depend on the window and record length.",
+          "question": "How would doubling the observation window change the frequency bins?"
         }
       },
       {
@@ -1363,9 +1374,42 @@
           "takeaway": "A finite record can spread a tone across FFT bins. Window choice trades a wider main lobe for lower sidelobes, changing what nearby tones you can distinguish.",
           "question": "Why might two close tones disappear into the same spectral peak?"
         }
+      },
+      {
+        "title": "Why second-order sections matter",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfilt.html",
+        "source": "SciPy",
+        "category": "Digital Signal Processing",
+        "lane": "Hardware & FPGA",
+        "summary": "Cascaded second-order sections help avoid numerical errors associated with direct high-order IIR transfer functions. This is particularly relevant when precision is limited.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Numerical precision",
+          "takeaway": "Cascaded second-order sections help avoid numerical errors associated with direct high-order IIR transfer functions. This is particularly relevant when precision is limited.",
+          "question": "What happens when you quantize coefficients more aggressively?"
+        }
       }
     ],
     "Electrical Engineering": [
+      {
+        "title": "VigenFlow: A Full-Stack DiT Framework for Ryzen AI NPUs",
+        "url": "https://arxiv.org/abs/2612.45582",
+        "source": "arXiv · Preprint",
+        "date": "2026-12-30T00:00:00-05:00",
+        "lane": "",
+        "category": "Electrical Engineering",
+        "summary": "For FLUX.2-klein-4B editing with 1024 x 1024 input and output images, we measured an E2E latency of 17.71 s.",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Hardware tradeoffs",
+          "evidence": "For FLUX.2-klein-4B editing with 1024 x 1024 input and output images, we measured an E2E latency of 17.71 s.",
+          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
+          "question": "What measurement would distinguish a design limit from a layout problem?"
+        }
+      },
       {
         "title": "HuffEdge: A Resource-Efficient FPGA Accelerator for Memory-Bound LLM Inference via Entropy-Aware Quantization and Huffman Coding",
         "url": "https://arxiv.org/abs/2612.42346",
@@ -1385,24 +1429,6 @@
         }
       },
       {
-        "title": "CircomVis: Visual Debugging of Zero-Knowledge Circuits through Hierarchical Abstraction",
-        "url": "https://arxiv.org/abs/2612.43162",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-29T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "CircomVis context improved Hit@1 for all three evaluated models, while effects on Coverage@3 varied by model.",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Analog and mixed signal",
-          "evidence": "CircomVis context improved Hit@1 for all three evaluated models, while effects on Coverage@3 varied by model.",
-          "context": "Noise, bandwidth, linearity, and input range all influence how much useful information reaches the digital system.",
-          "question": "Which nonideality would be most visible on an oscilloscope?"
-        }
-      },
-      {
         "title": "Synaptics Launches Ultra-Low-Power Dual-Frequency GNSS IC",
         "url": "https://www.embedded.com/synaptics-launches-ultra-low-power-dual-frequency-gnss-ic/",
         "source": "Embedded",
@@ -1418,21 +1444,6 @@
           "evidence": "has introduced the SYN4780, a dual-frequency global navigation satellite system (GNSS) IC designed for wearables and other battery-powered devices.",
           "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
           "question": "What measurement would distinguish a design limit from a layout problem?"
-        }
-      },
-      {
-        "title": "The analog front end before digital processing",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
-        "source": "Analog Devices",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Data acquisition",
-          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
-          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
         }
       },
       {
@@ -1464,9 +1475,33 @@
           "takeaway": "Asynchronous signals can cause metastability. A synchronizer is appropriate for some single-bit signals, while multi-bit data often needs a handshake or asynchronous FIFO.",
           "question": "Why is synchronizing every bit independently not enough for a data bus?"
         }
+      },
+      {
+        "title": "How shift registers move data",
+        "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/",
+        "source": "All About Circuits",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Sequential logic",
+          "takeaway": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
+          "question": "How many clock edges does an eight-stage serial register need to fill?"
+        }
       }
     ],
     "The Human Element": [
+      {
+        "title": "The Best Greater Good Articles of 2026 - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdmwwbVVpU1ZkVElGNUV2ZFFXQ1BvS2FIWW9oRjVCTkg4aGlGbnd4ZC1TZU1lbUx0S3M2S0h1aXQ3azNQM3dXZmxlZUdkVG5VTnhwWGJtaUlDWHFCR0FYMlpvU0pZZG5WQUdVNy0zVEpRQnFDanRPSzhtdUJRTkkxT2ktLWVfeHJEOGtQQQ?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-29T19:18:18+00:00",
+        "description": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
+        "summary": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
       {
         "title": "The Best Greater Good Articles of 2026",
         "url": "https://greatergood.berkeley.edu/article/item/the_best_greater_good_articles_of_2026",
@@ -1477,21 +1512,12 @@
         "summaryType": "Publisher description"
       },
       {
-        "title": "How a word for loneliness became a rallying point for misogyny - The Conversation",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUElmZnlPR3V3aUNDcVdmems3RzRTMGFiaEtQeFViUE5ueEJuVU82MTNOaW5uZzhLYnZ5VGlvMHNETHBFNXNPYS0ybUhteEQ2NGV4YWYxNFJsNlNvUzYxV2w2VEd5ZEQxRDNPdlpLZUhQM0ZVWV9ISS1vN3FENW1ZTFhIYkt4czNRaTRfblVSWk5Idl9xV3FJX0h6X2d1dw?oc=5",
+        "title": "‘I’m booorrrred!’ How parents can approach this big feeling during school holidays - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNTkhvTmo2VXkxWTQxTTdORU1tU1JhUTU1eUw3a25vVDhaaU1LWHFpSFpSUGdmNEtNaGlmWnpGdlh2aTRaUFR5aWFSZVgzZVJEaWY5LXZIOWgxMkNsUVNWanczR2NfQ29XUzRrZnpGOUk0QTI2cXJDZzhlck9xY3BSc05wd3ctMHdLTlh6WFl5d2JzZDZSNkhBY2hOXy1zbjJyNmZVZFNOZmZqeXJLTXlReTlUMA?oc=5",
         "source": "The Conversation",
-        "date": "2026-12-28T18:42:23+00:00",
-        "description": "How a word for loneliness became a rallying point for misogyny The Conversation",
-        "summary": "How a word for loneliness became a rallying point for misogyny The Conversation",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Can You Get Happier and More Resilient in One Month? - Greater Good: The Science of a Meaningful Life",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTUhWVGZYUDFmQTJteVpzMnZ5eGtuZS15TEl0T0VST3l2M1lqV3ZhbFpLbXdHM29KYVhyTzJNS2RRSU9aa18zNm01Q2RvYm5zV21CUk56TFVwOUZIbW5SRmhoZUUyLV9zcW5IelFvZ3V1emliaHQxYXdoaTgzeGt3bXZwek8wZ1hmbHJNa29nNEUzaEFRZ2J1Mmw5ZVJBZw?oc=5",
-        "source": "Greater Good: The Science of a Meaningful Life",
-        "date": "2026-12-23T23:14:04+00:00",
-        "description": "Can You Get Happier and More Resilient in One Month? Greater Good: The Science of a Meaningful Life",
-        "summary": "Can You Get Happier and More Resilient in One Month? Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-28T18:44:27+00:00",
+        "description": "‘I’m booorrrred!’ How parents can approach this big feeling during school holidays The Conversation",
+        "summary": "‘I’m booorrrred!’ How parents can approach this big feeling during school holidays The Conversation",
         "summaryType": "Publisher description"
       },
       {
@@ -1513,6 +1539,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "How a word for loneliness became a rallying point for misogyny - The Conversation",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUElmZnlPR3V3aUNDcVdmems3RzRTMGFiaEtQeFViUE5ueEJuVU82MTNOaW5uZzhLYnZ5VGlvMHNETHBFNXNPYS0ybUhteEQ2NGV4YWYxNFJsNlNvUzYxV2w2VEd5ZEQxRDNPdlpLZUhQM0ZVWV9ISS1vN3FENW1ZTFhIYkt4czNRaTRfblVSWk5Idl9xV3FJX0h6X2d1dw?oc=5",
+        "source": "The Conversation",
+        "date": "2026-12-28T18:42:23+00:00",
+        "description": "How a word for loneliness became a rallying point for misogyny The Conversation",
+        "summary": "How a word for loneliness became a rallying point for misogyny The Conversation",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Lessons in Realistic Optimism From Young Activists",
         "url": "https://greatergood.berkeley.edu/article/item/lessons_in_realistic_optimism_from_young_activists",
         "source": "Greater Good Science Center",
@@ -1522,25 +1557,29 @@
         "summaryType": "Publisher description"
       },
       {
-        "title": "Ho ho help. How to get through family Christmas gatherings without conflict - The Conversation",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUTM4b19rYjk4ZnhmVDlta3VuZXRnZklGdkUzUmozMmFsLWNJNEM3TTR6N1RVcU1RWGkxTV9ZSUJCTVlwNjR2SDlvSWhLX3ZwTmdNUk84c3RtejczSTktU25WNU5nMFVNbko1bk85em92bEV5c3BmQU9kQWp6alk0cktMNTVzRjU5RkdnRFdmdzlPNjhBOFZZY0Q5MmpyMEpDUE1NbHJYeDl4VGZnemc?oc=5",
-        "source": "The Conversation",
-        "date": "2026-12-23T19:11:14+00:00",
-        "description": "Ho ho help. How to get through family Christmas gatherings without conflict The Conversation",
-        "summary": "Ho ho help. How to get through family Christmas gatherings without conflict The Conversation",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Can You Get Happier and More Resilient in One Month?",
-        "url": "https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-23T16:12:00+00:00",
-        "description": "At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help…",
-        "summary": "At the start of a new year, many people—myself included—think about setting goals and making resolutions to guide and motivate the year. To help…",
+        "title": "Can You Get Happier and More Resilient in One Month? - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTUhWVGZYUDFmQTJteVpzMnZ5eGtuZS15TEl0T0VST3l2M1lqV3ZhbFpLbXdHM29KYVhyTzJNS2RRSU9aa18zNm01Q2RvYm5zV21CUk56TFVwOUZIbW5SRmhoZUUyLV9zcW5IelFvZ3V1emliaHQxYXdoaTgzeGt3bXZwek8wZ1hmbHJNa29nNEUzaEFRZ2J1Mmw5ZVJBZw?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-23T23:14:04+00:00",
+        "description": "Can You Get Happier and More Resilient in One Month? Greater Good: The Science of a Meaningful Life",
+        "summary": "Can You Get Happier and More Resilient in One Month? Greater Good: The Science of a Meaningful Life",
         "summaryType": "Publisher description"
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "Turkish Delights: Sport Climbing in Antalya",
+        "url": "https://gripped.com/profiles/turkish-delights-sport-climbing-in-antalya/",
+        "source": "Gripped",
+        "date": "Wed, 30 Dec 2026 01:40:20 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Here's everything you need to know about sport climbing in Antalya, Turkey, including Geyikbayırı and Çitdibi</p>\n<p>The post <a href=\"https://gripped.com/profiles/turkish-delights-sport-climbing-in-antalya/\">Turkish Delights: Sport Climbing in Antalya</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Here's everything you need to know about sport climbing in Antalya, Turkey, including Geyikbayırı and Çitdibi The post Turkish Delights: Sport Climbing in Antalya appeared…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Open Air, Likely the World’s First 5.15, Has Only Been Repeated Once in 30 Years",
         "url": "https://gripped.com/news/open-air-likely-the-worlds-first-5-15-has-only-been-repeated-once-in-32-years/",
@@ -1653,19 +1692,6 @@
         "lane": "Culture & industry",
         "description": "<p>Seb Bouin closes out 2026 by climbing what is now the hardest rock climb in Asia</p>\n<p>The post <a href=\"https://gripped.com/news/seb-bouin-makes-first-ascent-of-kairos-5-15c-in-china/\">Seb Bouin Makes First Ascent of Kairos 5.15c in China</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "Seb Bouin closes out 2026 by climbing what is now the hardest rock climb in Asia The post Seb Bouin Makes First Ascent of Kairos…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Canadian Chic Scott Worked with Clint Eastwood on The Eiger Sanction",
-        "url": "https://gripped.com/news/canadian-chic-scott-worked-with-clint-eastwood-on-the-eiger-sanction/",
-        "source": "Gripped",
-        "date": "Thu, 24 Dec 2026 02:35:55 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Order of Canada recipient, Chic Scott, worked behind the scenes with the safety crew and climbing doubles</p>\n<p>The post <a href=\"https://gripped.com/news/canadian-chic-scott-worked-with-clint-eastwood-on-the-eiger-sanction/\">Canadian Chic Scott Worked with Clint Eastwood on The Eiger Sanction</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Order of Canada recipient, Chic Scott, worked behind the scenes with the safety crew and climbing doubles The post Canadian Chic Scott Worked with Clint…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1796,6 +1822,19 @@
         "lane": "Culture & industry",
         "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Canadian Chic Scott Worked with Clint Eastwood on The Eiger Sanction",
+        "url": "https://gripped.com/news/canadian-chic-scott-worked-with-clint-eastwood-on-the-eiger-sanction/",
+        "source": "Gripped",
+        "date": "Thu, 24 Dec 2026 02:35:55 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Order of Canada recipient, Chic Scott, worked behind the scenes with the safety crew and climbing doubles</p>\n<p>The post <a href=\"https://gripped.com/news/canadian-chic-scott-worked-with-clint-eastwood-on-the-eiger-sanction/\">Canadian Chic Scott Worked with Clint Eastwood on The Eiger Sanction</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Order of Canada recipient, Chic Scott, worked behind the scenes with the safety crew and climbing doubles The post Canadian Chic Scott Worked with Clint…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -2382,25 +2421,25 @@
     ],
     "Speedcubing": [
       {
+        "title": "The Weekend Wrap: December 25-27, 2026",
+        "url": "https://www.speedcubersdigest.com/p/speedcubing-weekend-wrap-december-25-2026",
+        "source": "Speedcuber's Digest",
+        "date": "2026-12-30T01:01:04+00:00",
+        "summary": "Yiheng Wang wins with a 3.96 in Zhengzhou, where just 0.03 separates second and fourth. David Montenegro wins his third straight title in Panama."
+      },
+      {
+        "title": "IV Summer Kube Vitória 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4tZlBxZGpOT2dMSmNKaFUtdTZiV3JDNVNoTTFONEFCYU5YbTFENlhyQXBlcGNQZldYM1ZrNlJVSmswMExOenhBYWxkZ2NkT3JZV2xWS2JIVGRhUG9URmRHU0xwdlJaNm00WDZ6NlRPOWVyM3JlSEVxQ0FRZFlnZw?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-29T17:55:03+00:00",
+        "summary": "IV Summer Kube Vitória 2027 World Cube Association"
+      },
+      {
         "title": "Wolfpack Wednesday NC VI 2027 - World Cube Association",
         "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdTJwQTQwUTJjdlQzSi1TQThqcFBZUmVXQkowdzBmb2xiREg2OFAwMGlVblM0bURSdk1xaThWbTBjUDVDQzFFSTRZN2UwUHlXOTRRWUJqcG1sUkRJNmdHY0t5T0VhWDNOd2hIWEFic1RNSlRMMXkyZ3U2TEdVNFR3Wg?oc=5",
         "source": "World Cube Association",
         "date": "2026-12-29T13:55:36+00:00",
         "summary": "Wolfpack Wednesday NC VI 2027 World Cube Association"
-      },
-      {
-        "title": "Rankings - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1VblRMai1DSGVzSF9xSktWWWVEeFU3MV9RQ0ZOX2stTTVlY1lOVXpzdFUtdW1iQ3JvX0xfSElZNjBIZEdBTTQwQWVvSkczMzV3dXJKM2xZV0Ewb2JxemZMLXZnUnVVS21pRjUyV2gteUQ?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-29T11:34:52+00:00",
-        "summary": "Rankings World Cube Association"
-      },
-      {
-        "title": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes - San Mateo Daily Journal",
-        "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNSVB0aEZPeGVqNnZPeEVWOUFZaC1YOEJkOGY4dlRBUHplMm1OaFNDRVFFSDUtRHJaTWFHS2pjRVZZNTVEbS1kaTVMZzNwTmNqeFEyODhnX2ZqcUxTT1Z5ZUR4VExqbkJycXRJWDBfTngxOGE5elFZSDRiSnBoZ1BZLVVkVTB6Y2hWTWpSV05YVzBoZndpajBvWTMxQ1VxODJDaEk3T3J4TFM1SlZ0Z3lwLWxacG1CNTI4SjUtT25KT3Y2Z1lud2RUMWNaUC14bi03VmQ3VDAtenEyV2tEZVNLSUVTWHRTaVZ0LWZVWFFxV3hUenNzc21mUkxBSG52UjNJMWFvNHpsX2FnblU4S2tJak5FanVpQQ?oc=5",
-        "source": "San Mateo Daily Journal",
-        "date": "2026-12-28T13:30:00+00:00",
-        "summary": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes San Mateo Daily Journal"
       }
     ],
     "Gaming": [
@@ -2678,90 +2717,39 @@
     ],
     "AI & Emerging Technology": [
       {
-        "title": "Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4",
-        "url": "https://arxiv.org/abs/2612.39772",
+        "title": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+        "url": "https://arxiv.org/abs/2612.45397",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-30T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization…",
+        "summary": "We compare AdamW, Muon, Shampoo, and sampled-Fisher K-FAC on Transformer and Mamba-2 language models with about 150M and 300M parameters.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Model architecture",
-          "evidence": "We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization…",
+          "evidence": "We compare AdamW, Muon, Shampoo, and sampled-Fisher K-FAC on Transformer and Mamba-2 language models with about 150M and 300M parameters.",
           "context": "Architecture controls how information travels through a model. Training data, parameter count, and inference settings complicate comparisons between models.",
           "question": "What would a controlled ablation tell you?"
         }
       },
       {
-        "title": "Quantized Tensor-Train Compressed Neural Operators for 3D Extended-Magnetohydrodynamics Simulation",
-        "url": "https://arxiv.org/abs/2612.39875",
+        "title": "Financial Time-Series Generation: A Systematic Survey of Taxonomy, Evaluation, Datasets, and Open Challenges",
+        "url": "https://arxiv.org/abs/2612.45402",
         "source": "arXiv · Preprint",
-        "date": "2026-12-25T00:00:00-05:00",
+        "date": "2026-12-30T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "For 3D data, the spectral weights of each block nevertheless dominate the model size, because they grow with the cube of the number…",
+        "summary": "In this systematic survey, we review 131 studies from 2021 to early 2026 to bridge the gap between machine learning capabilities and econometric…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Inference efficiency",
-          "evidence": "For 3D data, the spectral weights of each block nevertheless dominate the model size, because they grow with the cube of the number…",
-          "context": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
-          "question": "Would you compare time to first token or sustained throughput?"
-        }
-      },
-      {
-        "title": "Bringing real-time security oversight to AI agents",
-        "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-        "source": "Google DeepMind",
-        "date": "2026-12-22T14:02:46+00:00",
-        "lane": "",
-        "summary": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Reliability and safety",
-          "evidence": "Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: - 4x…",
-          "context": "A model that performs well on ordinary prompts can still misbehave with adversarial inputs or unfamiliar data. Independent verification and limited tool permissions matter.",
-          "question": "What failure case would you intentionally include in a test suite?"
-        }
-      },
-      {
-        "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-        "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-        "source": "Hugging Face",
-        "date": "2026-12-18T00:00:00+00:00",
-        "lane": "",
-        "summary": "At step 120, the model used 28% fewer output tokens per solved attempt than the base model, but its average score fell by…",
-        "category": "AI & Emerging Technology",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
           "concept": "Model evaluation",
-          "evidence": "At step 120, the model used 28% fewer output tokens per solved attempt than the base model, but its average score fell by…",
+          "evidence": "In this systematic survey, we review 131 studies from 2021 to early 2026 to bridge the gap between machine learning capabilities and econometric…",
           "context": "A benchmark measures performance under a particular test protocol. Contamination, task selection, and compute budgets can make comparisons misleading.",
           "question": "Which independent test would give you confidence in the reported result?"
-        }
-      },
-      {
-        "title": "How language models learn representations",
-        "url": "https://huggingface.co/learn/llm-course/chapter1/8",
-        "source": "Hugging Face Course",
-        "category": "AI & Emerging Technology",
-        "lane": "",
-        "summary": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Training",
-          "takeaway": "A model learns statistical patterns through its training objective. The same pretrained representations can be adapted to a downstream task, but performance depends on the task and data.",
-          "question": "What would you compare when deciding whether to fine-tune a model?"
         }
       },
       {
@@ -2778,19 +2766,56 @@
           "takeaway": "Attention weights relationships between token representations, allowing the model to use context when producing a prediction. Its computational cost depends on the sequence and implementation.",
           "question": "How does the meaning of a token change with its surrounding words?"
         }
+      },
+      {
+        "title": "From tokens to model outputs",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter2/2",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Inference",
+          "takeaway": "Model pipelines combine preprocessing, a forward pass, and postprocessing. Understanding each stage helps diagnose failures that may not originate in the network itself.",
+          "question": "Where could tokenization introduce errors?"
+        }
+      },
+      {
+        "title": "What a benchmark cannot tell you",
+        "url": "https://developers.google.com/machine-learning/crash-course",
+        "source": "Google ML Crash Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Evaluation",
+          "takeaway": "Good evaluation isolates unseen data and uses metrics that reflect the real task. A single accuracy score can obscure errors on rare classes or important subgroups.",
+          "question": "When would recall be more informative than overall accuracy?"
+        }
+      },
+      {
+        "title": "Understanding the limits of language models",
+        "url": "https://huggingface.co/learn/llm-course/en/chapter1/10",
+        "source": "Hugging Face Course",
+        "category": "AI & Emerging Technology",
+        "lane": "",
+        "summary": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Reliability",
+          "takeaway": "Language models produce predictions based on learned patterns, not a guaranteed database of facts. Their outputs require verification when correctness matters.",
+          "question": "How could you evaluate whether an answer is grounded in its source?"
+        }
       }
     ]
   },
   "chessCalendar": {
     "events": [
-      {
-        "title": "Denver Chess Club – DCC December Tuesdays 2026",
-        "city": "Denver",
-        "start": "2026-12-01",
-        "end": "2026-12-29",
-        "recurring": true,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
       {
         "title": "Balanced Rook Blitz (USCF Rated)",
         "city": "Colorado Springs",
@@ -2864,16 +2889,16 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "Summit Chess Monthly Open (January)",
-        "city": "Golden",
+        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
+        "city": "Colorado Springs",
         "start": "2027-01-23",
         "end": "2027-01-23",
         "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
-        "city": "Colorado Springs",
+        "title": "Summit Chess Monthly Open (January)",
+        "city": "Golden",
         "start": "2027-01-23",
         "end": "2027-01-23",
         "recurring": false,
@@ -3048,10 +3073,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-29T20:41:22.183292+00:00",
+    "updated": "2026-12-30T07:47:53.147722+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-29T20:40:53.524328+00:00",
+  "chessNewsUpdated": "2026-12-30T07:45:16.401915+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
@@ -3236,7 +3261,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-22",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3269,7 +3294,7 @@
           "WA"
         ],
         "workplace": "Not specified",
-        "url": "https://boards.greenhouse.io/spacex/jobs/8632894002?gh_jid=8632894002",
+        "url": "https://boards.greenhouse.io/spacex/jobs/8996194002?gh_jid=8996194002",
         "track": "FPGA / Digital Design",
         "stage": "Early-career professional",
         "source": "Employer careers · Greenhouse",
@@ -3307,10 +3332,10 @@
           "ASIC",
           "Digital logic"
         ],
-        "salary": "$125,000.00 - $145,000.00",
-        "posted": "2026-07-14",
+        "salary": "$140,000.00 - $165,000.00",
+        "posted": "2026-12-29",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3330,7 +3355,8 @@
           "Python",
           "Digital logic"
         ],
-        "profileScore": 102
+        "profileScore": 102,
+        "newSince": "2026-12-30"
       },
       {
         "title": "FPGA/ASIC Design Engineer (Silicon Engineering)",
@@ -3387,7 +3413,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3458,7 +3484,7 @@
         "salary": "",
         "posted": "2026-05-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3527,7 +3553,7 @@
         "salary": "",
         "posted": "2026-06-11",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3558,7 +3584,7 @@
           "DEN"
         ],
         "workplace": "Not specified",
-        "url": "https://boards.greenhouse.io/andurilindustries/jobs/5281150007?gh_jid=5281150007",
+        "url": "https://boards.greenhouse.io/andurilindustries/jobs/5340370007?gh_jid=5340370007",
         "track": "FPGA / Digital Design",
         "stage": "Early-career professional",
         "source": "Employer careers · Greenhouse",
@@ -3605,9 +3631,9 @@
           "Digital logic"
         ],
         "salary": "",
-        "posted": "2026-10-31",
+        "posted": "2026-12-29",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3631,7 +3657,8 @@
           "Electrical test",
           "Digital logic"
         ],
-        "profileScore": 99
+        "profileScore": 99,
+        "newSince": "2026-12-30"
       },
       {
         "title": "New Graduate Engineer, Electrical - '26/'27 (Starlink)",
@@ -3685,7 +3712,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-14",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3758,7 +3785,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3962,7 +3989,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4030,7 +4057,7 @@
         "salary": "$45 – $75 per hour",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4097,7 +4124,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4158,7 +4185,7 @@
         "salary": "$35 – $65 per hour",
         "posted": "2026-08-25",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4232,7 +4259,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-21",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4300,7 +4327,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4373,7 +4400,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4447,7 +4474,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4583,7 +4610,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4660,7 +4687,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4727,7 +4754,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-30",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4783,7 +4810,7 @@
         "salary": "$35 – $65 per hour",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4843,7 +4870,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-06",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4893,7 +4920,7 @@
         "salary": "",
         "posted": "2026-12-14",
         "deadline": "2027-03-14",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4950,7 +4977,7 @@
         "salary": "$150,000 to $250,000",
         "posted": "2025-06-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5089,6 +5116,57 @@
         ]
       },
       {
+        "company": "SARA",
+        "title": "STEM Intern - 1740",
+        "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US",
+        "about": "Hands-on technology research and development. Flexible hours and student/recent-graduate pathways; request electrical engineering assignments that fit documented skills.",
+        "companyDescription": "Defense research, prototyping and technical development.",
+        "location": "Colorado Springs, CO",
+        "workplace": "On-site",
+        "source": "Employer ADP application link + employer-sourced listing (MovoJobs / Built In)",
+        "requirements": [
+          "Electrical engineering, physics, computer engineering or CS students. Undergraduate junior level or within two years of graduation, or graduated within the past year.",
+          "GPA above 2.75; US citizenship and ability to obtain and maintain DoD clearance.",
+          "Specific technical requirements vary by placement."
+        ],
+        "skills": [],
+        "salary": "$20–$25/hr",
+        "requiredYears": null,
+        "experience": [],
+        "preferredExperience": [],
+        "clearance": [
+          "US citizenship; eligible for DoD clearance"
+        ],
+        "explicitCautions": [
+          "Confirm specific EE/FPGA assignment and schedule."
+        ],
+        "checked": "2026-12-17",
+        "leadType": "indexed",
+        "stage": "Internship / co-op",
+        "deadline": "2026-12-31",
+        "posted": "2026-12-15",
+        "referenceUrl": "https://www.builtincolorado.com/job/stem-intern-1740/12813650",
+        "localSource": true,
+        "employerPage": false,
+        "track": "Electrical / Hardware",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Confirm specific EE/FPGA assignment and schedule."
+        ],
+        "studentTiming": {
+          "status": "aligned",
+          "label": "Student-compatible opportunity",
+          "reason": "Student placement before or around graduation; confirm the schedule fits coursework."
+        },
+        "matchedSkills": [],
+        "profileScore": 91,
+        "state": "COS",
+        "states": [
+          "COS"
+        ]
+      },
+      {
         "title": "Electrical Hardware Engineer - Optical, Satellites (Starlink)",
         "company": "SpaceX",
         "location": "Redmond, WA",
@@ -5143,7 +5221,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-08",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5215,7 +5293,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5234,57 +5312,6 @@
           "Electrical test"
         ],
         "profileScore": 90
-      },
-      {
-        "company": "SARA",
-        "title": "STEM Intern - 1740",
-        "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US",
-        "about": "Hands-on technology research and development. Flexible hours and student/recent-graduate pathways; request electrical engineering assignments that fit documented skills.",
-        "companyDescription": "Defense research, prototyping and technical development.",
-        "location": "Colorado Springs, CO",
-        "workplace": "On-site",
-        "source": "Employer ADP application link + employer-sourced listing (MovoJobs / Built In)",
-        "requirements": [
-          "Electrical engineering, physics, computer engineering or CS students. Undergraduate junior level or within two years of graduation, or graduated within the past year.",
-          "GPA above 2.75; US citizenship and ability to obtain and maintain DoD clearance.",
-          "Specific technical requirements vary by placement."
-        ],
-        "skills": [],
-        "salary": "$20–$25/hr",
-        "requiredYears": null,
-        "experience": [],
-        "preferredExperience": [],
-        "clearance": [
-          "US citizenship; eligible for DoD clearance"
-        ],
-        "explicitCautions": [
-          "Confirm specific EE/FPGA assignment and schedule."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Internship / co-op",
-        "deadline": "2026-12-31",
-        "posted": "2026-12-15",
-        "referenceUrl": "https://www.builtincolorado.com/job/stem-intern-1740/12813650",
-        "localSource": true,
-        "employerPage": false,
-        "track": "Electrical / Hardware",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Confirm specific EE/FPGA assignment and schedule."
-        ],
-        "studentTiming": {
-          "status": "aligned",
-          "label": "Student-compatible opportunity",
-          "reason": "Student placement before or around graduation; confirm the schedule fits coursework."
-        },
-        "matchedSkills": [],
-        "profileScore": 91,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
       },
       {
         "title": "Test Engineer - Electric Propulsion, Satellites (Starlink)",
@@ -5338,7 +5365,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5398,7 +5425,7 @@
         "salary": "$165K – $200K",
         "posted": "2026-02-26",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5457,7 +5484,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5566,7 +5593,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-10-21",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5631,7 +5658,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-10-22",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5697,7 +5724,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-27",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5769,7 +5796,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-07-21",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5841,7 +5868,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-05-27",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5907,7 +5934,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-10-19",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5971,7 +5998,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6029,7 +6056,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-23",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6090,7 +6117,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6200,7 +6227,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-10-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6264,7 +6291,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-12-28",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6323,7 +6350,7 @@
         "salary": "$103,776 – $155,664",
         "posted": "2026-10-20",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6389,7 +6416,7 @@
         "salary": "",
         "posted": "2026-10-21",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6448,7 +6475,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6500,7 +6527,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6563,7 +6590,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-11",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6631,7 +6658,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6777,7 +6804,7 @@
         "salary": "",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6838,7 +6865,7 @@
         "salary": "$130,000.00 - $165,000.00",
         "posted": "2026-08-17",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6889,7 +6916,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6949,7 +6976,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7007,7 +7034,7 @@
         "salary": "$116,352 – $174,528",
         "posted": "2026-10-15",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7123,7 +7150,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-07-14",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7188,7 +7215,7 @@
         "salary": "$70,000-$110,000",
         "posted": "2026-01-14",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7253,7 +7280,7 @@
         "salary": "$125,000.00 - $150,000.00",
         "posted": "2026-11-25",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -7317,7 +7344,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-06-25",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -7379,7 +7406,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-19",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7438,7 +7465,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7497,7 +7524,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-16",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7552,7 +7579,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-12-07",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7649,7 +7676,7 @@
         "salary": "$113,952 – $170,298",
         "posted": "2026-10-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7697,7 +7724,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-06",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7749,7 +7776,7 @@
         "salary": "$42.00 – $75.60 per hour • Multiple Ranges",
         "posted": "2026-10-20",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7819,7 +7846,7 @@
         "salary": "",
         "posted": "2026-12-01",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -7850,7 +7877,7 @@
           "DEN"
         ],
         "workplace": "Not specified",
-        "url": "https://boards.greenhouse.io/andurilindustries/jobs/5206535007?gh_jid=5206535007",
+        "url": "https://boards.greenhouse.io/andurilindustries/jobs/5317805007?gh_jid=5317805007",
         "track": "Electrical / Hardware",
         "stage": "Early-career professional",
         "source": "Employer careers · Greenhouse",
@@ -7890,9 +7917,9 @@
           "Networking"
         ],
         "salary": "$114,000- $152,000",
-        "posted": "2026-11-09",
+        "posted": "2026-12-29",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -7912,7 +7939,8 @@
           "Python",
           "Electrical test"
         ],
-        "profileScore": 87
+        "profileScore": 87,
+        "newSince": "2026-12-30"
       },
       {
         "title": "Failure Analysis & Supplier Quality Engineer (Electronics/PCBA)",
@@ -8034,7 +8062,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8063,7 +8091,7 @@
           "WA"
         ],
         "workplace": "Not specified",
-        "url": "https://job-boards.greenhouse.io/astronicscorporation/jobs/4556466009",
+        "url": "https://job-boards.greenhouse.io/astronicscorporation/jobs/4506241009",
         "track": "Electrical / Hardware",
         "stage": "Early-career professional",
         "source": "Employer careers · Greenhouse",
@@ -8089,9 +8117,9 @@
           "Electrical test"
         ],
         "salary": "$79,293 - $118,940 per year",
-        "posted": "2026-12-16",
+        "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8108,7 +8136,7 @@
           "Electrical test"
         ],
         "profileScore": 76,
-        "newSince": "2026-12-28"
+        "newSince": "2026-12-30"
       },
       {
         "title": "Integration and Test Engineer",
@@ -8143,7 +8171,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-01",
         "deadline": "",
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8220,15 +8248,15 @@
     ],
     "discoveryHistory": {
       "optiver|www.optiver.com/join-us/jobs/technology/chicago/graduate-fpga-engineer-2027-start-chicago": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "sara|workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602582&lang=en_US": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8997366002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8632894002": {
@@ -8236,15 +8264,15 @@
         "newSince": ""
       },
       "spacex|greenhouse:8858650002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "anduril|greenhouse:5136925007": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "anduril|greenhouse:5148101007": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "anduril|greenhouse:5281150007": {
@@ -8252,123 +8280,123 @@
         "newSince": ""
       },
       "spacex|greenhouse:8696490002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8931507002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "keysighttechnologies|jobs.keysight.com/external/jobs/55077": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8742211002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8856971002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/10eb4e64-8f2d-473f-a53a-1dc53e90f1d6": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/076e1129-ec52-4ee7-9219-dabb0541dd17": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8731514002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8925605002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8945159002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8975383002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "caci|www.caci.jobs/colorado-springs-co/radio-frequencyelectrical-engineer-i/E80BCAA81EE94E0BA630ABC6C7F20D02/job": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8928728002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8698729002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8965841002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/0f594320-1dba-406e-93c9-97c8396297ef": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/35c4e10c-ec77-46dd-b587-e847c9618a29": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "bridgerspaxton|bridgerspaxtonconsultingengineersinc.applytojob.com/apply/oaUThNyZim/Entry-Level-Electrical-Engineer": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "drw|greenhouse:6981628": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/489116f1-7611-4c12-949e-b03bfc36b333": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "keysighttechnologies|jobs.keysight.com/external/jobs/54664": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8930411002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8698331002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8929324002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "sara|workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "helion|jobs.ashbyhq.com/helion/48b798be-5137-4d66-9b1b-473c9c92c0a7": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/88fb99dc-26b8-4937-92a9-b8d13ce4e0f0": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Electrical-Engineer-I---Early-Career--2027-Starts-_R71330": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/278bdf33-85f0-49ab-a448-567e7e362ca2": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8849599002": {
@@ -8376,23 +8404,23 @@
         "newSince": ""
       },
       "spacex|greenhouse:8752935002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8642056002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8565155002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8893540002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8676957002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8563212002": {
@@ -8412,115 +8440,115 @@
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/8e4c450e-a3f3-413c-94af-f91478519530": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8970010002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "loftorbital|jobs.lever.co/loftorbital/82b97af9-b18a-4862-b56c-58906e0605e9": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/ae99a34d-b5cc-44de-88ce-2aebe6874d0b": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/1b197484-45f1-4dc4-b72e-cccf3f5b5fcc": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/66c87244-dfdc-49d1-ada6-6d21a1d315ef": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "loftorbital|jobs.lever.co/loftorbital/ebb8394b-f7cb-43c4-a138-145009fa2a52": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "l3harris|jobs.l3harris.com/job/Colorado-Springs-Associate%2C-Systems-Engineering-%28Colorado-Springs%2C-CO%29-CO-80916/1380241100": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8692102002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8977587002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "farnsworthgroup|simplify.jobs/p/f29d2b11-4b07-48c5-a067-20356e8cde89/Electrical-Engineer-Intern": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "dlrgroup|greenhouse:5441041008": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "dlrgroup|greenhouse:5486589008": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8719857002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/6ef12308-4d4e-4dc9-859b-0e1f0f2ba4a7": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8943765002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "crusoe|jobs.ashbyhq.com/Crusoe/0403cd2a-1e93-40b3-b686-948e81cd229b": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8629248002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "trueanomaly|greenhouse:5023871007": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8962680002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8605055002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8950289002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8945735002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8945237002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8973368002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "ionq|greenhouse:6284037004": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "anduril|greenhouse:5312979007": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "anduril|greenhouse:5206535007": {
@@ -8528,36 +8556,36 @@
         "newSince": ""
       },
       "anduril|greenhouse:5326946007": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:8676210002": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "helion|jobs.ashbyhq.com/helion/bfb14f68-c80a-4c07-8552-4c9bf5bed413": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "optiver|www.optiver.com/join-us/jobs/technology/chicago/fpga-engineer-intern-summer-2027-chicago": {
-        "lastSeen": "2026-12-29",
+        "lastSeen": "2026-12-30",
         "newSince": ""
       },
       "spacex|greenhouse:9001002002": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-29"
+        "lastSeen": "2026-12-30"
       },
       "shieldai|jobs.ashbyhq.com/shield/7990d2bf-d608-4f43-9336-7f49572463a0": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-29"
+        "lastSeen": "2026-12-30"
       },
       "shieldai|jobs.ashbyhq.com/shield/605f94de-34e5-44e0-90b0-a500255fb2d5": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-29"
+        "lastSeen": "2026-12-30"
       },
       "helion|jobs.ashbyhq.com/helion/cf7afcbb-f9ba-4bb8-82e8-eedc8ce31876": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-29"
+        "lastSeen": "2026-12-30"
       },
       "astronics|greenhouse:4556466009": {
         "newSince": "2026-12-28",
@@ -8565,12 +8593,28 @@
       },
       "spacex|greenhouse:8852118002": {
         "newSince": "2026-12-29",
-        "lastSeen": "2026-12-29"
+        "lastSeen": "2026-12-30"
+      },
+      "spacex|greenhouse:8996194002": {
+        "newSince": "2026-12-30",
+        "lastSeen": "2026-12-30"
+      },
+      "anduril|greenhouse:5340370007": {
+        "newSince": "2026-12-30",
+        "lastSeen": "2026-12-30"
+      },
+      "anduril|greenhouse:5317805007": {
+        "newSince": "2026-12-30",
+        "lastSeen": "2026-12-30"
+      },
+      "astronics|greenhouse:4506241009": {
+        "newSince": "2026-12-30",
+        "lastSeen": "2026-12-30"
       }
     },
-    "checked": 50,
+    "checked": 39,
     "total": 184,
-    "updated": "2026-12-29T08:01:22.381531+00:00",
+    "updated": "2026-12-30T07:47:51.742061+00:00",
     "collectionNote": "Public employer postings and recently researched individual leads. Local employer checks run every edition. Confirm graduation, clearance, work authorization and application status; indexed leads need verification. Restricted boards are targeted search links, not automated imports."
   }
 }

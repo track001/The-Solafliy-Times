@@ -1,16 +1,5 @@
 {
   "byUrl": {
-    "https://apnews.com/article/c71d4ef00d5decd2a4ab04734edd265d": [
-      {
-        "author": "",
-        "published": "2026-12-09T00:00:00+00:00",
-        "source": "Jane Street Tech Blog",
-        "subject": "AI hardware",
-        "subtitle": "",
-        "title": "We're building a new ML compilers team at Jane Street, and we're hiring!",
-        "url": "https://blog.janestreet.com/ml-compilers-at-js/"
-      }
-    ],
     "https://arxiv.org/abs/2612.42346": [
       {
         "author": "",
@@ -33,46 +22,26 @@
         "url": "https://theclimbingdoctor.com/paraclimbing-its-evolution-and-impact/"
       }
     ],
-    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": [
+    "https://developers.google.com/machine-learning/crash-course": [
       {
-        "author": "Caroline De Cock",
-        "published": "2026-12-28T21:10:31+00:00",
-        "source": "Techdirt",
-        "subject": "AI agents",
+        "author": "Eric Hörst",
+        "published": "2026-12-26T10:51:56+00:00",
+        "source": "Training for Climbing",
+        "subject": "Model evaluation",
         "subtitle": "",
-        "title": "Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It",
-        "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/"
-      },
-      {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      }
-    ],
-    "https://docs.scipy.org/doc/scipy/tutorial/stats/probability_distributions.html": [
-      {
-        "author": "Elisabetta Basilico, PhD, CFA",
-        "published": "2026-12-16T16:00:00+00:00",
-        "source": "Alpha Architect",
-        "subject": "Tail risk",
-        "subtitle": "",
-        "title": "Investors Hate Tail Risk Beta…Thanks Captain Obvious",
-        "url": "https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/"
+        "title": "Push Muscle and Leg Training – How Strong Is Strong Enough For Climbing?",
+        "url": "https://trainingforclimbing.com/push-muscle-and-leg-training-how-strong-is-strong-enough-for-climbing/"
       }
     ],
     "https://en.chessbase.com/post/istanbul-prepares-for-a-spectacular-end-to-the-chess-year": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -220,12 +189,12 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-live": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -240,12 +209,12 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-my-best-move": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -260,12 +229,12 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-1": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -280,12 +249,12 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-2": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -300,12 +269,32 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-3": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+      },
+      {
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
+      }
+    ],
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-open-4": [
+      {
+        "author": "Lichess",
+        "published": "2026-12-29T01:33:57.302000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -320,6 +309,26 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-vlog-2": [
       {
         "author": "Lichess",
+        "published": "2026-12-29T01:33:57.302000+00:00",
+        "source": "Lichess Blog",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+      },
+      {
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
+      }
+    ],
+    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-1": [
+      {
+        "author": "Lichess",
         "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
@@ -337,35 +346,15 @@
         "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
-    "https://en.chessbase.com/post/world-rapid-blitz-2026-women-1": [
-      {
-        "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
-        "source": "Lichess Blog",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
-      },
-      {
-        "author": "Daaim Shabazz",
-        "published": "2026-12-27T14:00:03+00:00",
-        "source": "The Chess Drum",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
-        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
-      }
-    ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-2": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -380,12 +369,12 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-3": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -441,46 +430,15 @@
         "url": "https://explorersweb.com/two-tough-mixed-climbs-in-the-alps/"
       }
     ],
-    "https://huggingface.co/blog/qwen4-harness-adapters": [
-      {
-        "author": "Caroline De Cock",
-        "published": "2026-12-28T21:10:31+00:00",
-        "source": "Techdirt",
-        "subject": "AI agents",
-        "subtitle": "",
-        "title": "Who Let The Dogs Out? Why Every AI Agent Needs Someone To Answer For It",
-        "url": "https://www.techdirt.com/2026/12/28/who-let-the-dogs-out-why-every-ai-agent-needs-someone-to-answer-for-it/"
-      },
-      {
-        "author": "App Economy Insights",
-        "published": "2026-12-15T13:02:36+00:00",
-        "source": "App Economy Insights",
-        "subject": "AI agents",
-        "subtitle": "How AI is rewriting the economics of enterprise software",
-        "title": "Who Pays for AI Agents?",
-        "url": "https://www.appeconomyinsights.com/p/who-pays-for-ai-agents"
-      }
-    ],
-    "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf": [
-      {
-        "author": "",
-        "published": "2026-12-12T08:00:00+00:00",
-        "source": "All About Circuits",
-        "subject": "Signal quantization",
-        "subtitle": "Digitally linearizable companding approximates the μ-law curve with eight linear segments, letting simple digital logic convert 14-bit linear PCM into compact 8-bit codes.",
-        "title": "Understanding the Digital Implementation of Companding Laws for PCM Systems",
-        "url": "https://www.allaboutcircuits.com/technical-articles/understanding-the-digital-implementation-of-companding-laws-for-pcm-systems/"
-      }
-    ],
     "https://www.chess.com/news/view/2026-fide-world-rapid-chess-championship-day-1": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -495,12 +453,12 @@
     "https://www.chess.com/news/view/2026-fide-world-rapid-chess-championship-day-2": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -537,12 +495,12 @@
     "https://www.chess.com/news/view/2026-world-rapid-blitz-championships-carlsen-fields": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -557,12 +515,12 @@
     "https://www.chess.com/news/view/pranav-lei-tingjie-win-2026-fide-world-rapid-chess-championships": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -614,17 +572,6 @@
         "subtitle": "BACKTESTING SERIES - Volume IV",
         "title": "Backtesting - Building your backtesting pipeline",
         "url": "https://www.quantbeckman.com/p/backtesting-building-your-backtesting"
-      }
-    ],
-    "https://www.reuters.com/world/asia-pacific/singapore-prosecutors-say-they-have-informed-megaspeed-intent-press-charges-2026-12-28/": [
-      {
-        "author": "Austin Lyons",
-        "published": "2026-12-15T23:33:44+00:00",
-        "source": "Chipstrat",
-        "subject": "Nvidia",
-        "subtitle": "How much of Nvidia's run came from industry tailwinds, and why those tailwinds are fading",
-        "title": "Peak Nvidia?",
-        "url": "https://newsletter.chipstrat.com/p/peak-nvidia"
       }
     ]
   }
