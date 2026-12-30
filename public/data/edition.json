@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-30T07:47:51.742256+00:00",
+  "updated": "2026-12-30T09:17:26.447546+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -2421,6 +2421,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "Larchmont Evens 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA3LVo3V2g5RHNoeVBDcHRocFdxOG9aU3N0VFh4NG5WZkZ3azRMQVVNUlAxQzUzZzl0cThPUVRMai1jSTUtYmRxUEwxYVdzbTRJRlh4dzAwWERHa0pKbGxYVkVKdDZsN093YWZwc1JUNzFOU2ExaG9V?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-30T03:29:18+00:00",
+        "summary": "Larchmont Evens 2027 World Cube Association"
+      },
+      {
         "title": "The Weekend Wrap: December 25-27, 2026",
         "url": "https://www.speedcubersdigest.com/p/speedcubing-weekend-wrap-december-25-2026",
         "source": "Speedcuber's Digest",
@@ -2428,18 +2435,11 @@
         "summary": "Yiheng Wang wins with a 3.96 in Zhengzhou, where just 0.03 separates second and fourth. David Montenegro wins his third straight title in Panama."
       },
       {
-        "title": "IV Summer Kube Vitória 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4tZlBxZGpOT2dMSmNKaFUtdTZiV3JDNVNoTTFONEFCYU5YbTFENlhyQXBlcGNQZldYM1ZrNlJVSmswMExOenhBYWxkZ2NkT3JZV2xWS2JIVGRhUG9URmRHU0xwdlJaNm00WDZ6NlRPOWVyM3JlSEVxQ0FRZFlnZw?oc=5",
+        "title": "Empire State Winter 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9mUEFSbnluMDlLX1JqV0d0cDI1b09pZ0RWS25RMm5FOGtWb3hFZE81Mm5yR2VFM2ZJaURuZTlQY0JtSXBJdTU0ai00a044Q0VyeEV3cFBPWTE4UHZFR3hLVUhCeDVWTzVxY1l3cWdLUjc3djRpRFYwNkNocw?oc=5",
         "source": "World Cube Association",
-        "date": "2026-12-29T17:55:03+00:00",
-        "summary": "IV Summer Kube Vitória 2027 World Cube Association"
-      },
-      {
-        "title": "Wolfpack Wednesday NC VI 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdTJwQTQwUTJjdlQzSi1TQThqcFBZUmVXQkowdzBmb2xiREg2OFAwMGlVblM0bURSdk1xaThWbTBjUDVDQzFFSTRZN2UwUHlXOTRRWUJqcG1sUkRJNmdHY0t5T0VhWDNOd2hIWEFic1RNSlRMMXkyZ3U2TEdVNFR3Wg?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-29T13:55:36+00:00",
-        "summary": "Wolfpack Wednesday NC VI 2027 World Cube Association"
+        "date": "2026-12-29T19:26:36+00:00",
+        "summary": "Empire State Winter 2027 World Cube Association"
       }
     ],
     "Gaming": [
@@ -3073,10 +3073,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-30T07:47:53.147722+00:00",
+    "updated": "2026-12-30T09:17:27.879598+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-30T07:45:16.401915+00:00",
+  "chessNewsUpdated": "2026-12-30T09:17:00.257123+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [

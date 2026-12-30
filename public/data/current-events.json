@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T07:47:53.389508+00:00",
+  "updated": "2026-12-30T09:17:28.099284+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -36,6 +36,16 @@
           "published": "2026-12-29T20:31:34+00:00"
         }
       ]
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T07:53:18+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5",
+      "responses": []
     },
     {
       "region": "Middle East & Gulf",
@@ -126,35 +136,26 @@
       "responses": []
     },
     {
-      "region": "Europe",
+      "region": "Americas",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
       "source": "Reuters",
       "published": "2026-12-29T23:30:25+00:00",
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQM0syYWZpV2VyNFJiQ0p6bWRDbzhrQ0tsb2ZxbGJMZXdRWmEzQ0lDTFVqenJoXzhqZnVZck1oaERUVFByLXdCeEJMOUMzTU15dVdORUtoSUlkcDhWT0dzaDAyaEJQbGZyd2poT3NIM2kzeEM1SGpSTTJiaHRLZFlSUTdJc3hoOWVSWDNyY2hlX3YtY243cTV5ckdmcXl5Y1BRdzB3d3k4VGk4UG9TNDZILTNvNkd6MG13LURUYWNGWTlxVjFhSFMtUkR1dw?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "UN chief Guterres condemns US strikes on Cuba, calls for de-escalation",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaDJ0UjRMeFFVZWRBWlBPRmF1XzNoZ3VWcEd1OF9iZExxeTlqeHB3MGwzZDNibmRBeGt3ZC1TTzNsVk9ucWVRenQwZTNXUTRUekl4VDNieGZ3d0hTZldPMmNJSS0tems2cmtuYWhKejFtWGZzdVlrV21hY1RCX1FRNzlfUEpEVUhnOW9OaFVicnBmT0RGOFF4d2NvdXhON3BEUjJWbm1kT1pHRWdfNGJSX0dFbw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T15:46:05+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Google says hacker stole code of two Gemini AI models in data breach",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-29T22:13:28+00:00",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
       "responses": []
     }
   ],
   "history": [
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-30T07:53:18+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5"
+    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
@@ -201,7 +202,7 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5"
     },
     {
-      "region": "Europe",
+      "region": "Americas",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
@@ -372,5 +373,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T07:47:53.389508+00:00"
+  "attemptedAt": "2026-12-30T09:17:28.099284+00:00"
 }
