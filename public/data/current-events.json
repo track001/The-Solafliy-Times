@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-30T09:44:40.819268+00:00",
+  "updated": "2026-12-30T09:58:47.120861+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -136,7 +136,7 @@
       "responses": []
     },
     {
-      "region": "Americas",
+      "region": "Europe",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
@@ -202,7 +202,7 @@
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Europe",
       "kind": "policy",
       "title": "Sherritt chief hopes US will lift sanctions on Cuba mine soon, shares soar",
       "summary": "",
@@ -373,5 +373,5 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "attemptedAt": "2026-12-30T09:44:40.819268+00:00"
+  "attemptedAt": "2026-12-30T09:58:47.120861+00:00"
 }
