@@ -4,6 +4,10 @@
 
 [Read the Newspaper](https://track001.github.io/The-Solafliy-Times/) · [GitHub Actions](https://github.com/track001/The-Solafliy-Times/actions) · [The Ti Times](https://track001.github.io/The-Ti-Times/)
 
+![The Solafliy Times, public desktop edition](docs/readme/newspaper.jpg)
+
+*The newspaper before signing in.*
+
 ## Why I Built This
 
 I made The Solafliy Times as a gift for Cameron. It started with the idea of giving him his own little newspaper for the things he likes to look up, from chess and speedcubing to electrical engineering and cars. It gradually became a place for all sorts of things we enjoy doing together, too.
@@ -27,13 +31,19 @@ I had a lot of fun finding ways to bring his interests into the things I enjoy b
 
 ## Some of My Favorite Little Details
 
+The screenshots and short animation clips here are from the public newspaper, without signing in.
+
 ### A Newspaper Tour and Special Occasions
+
+![The public illustrated newspaper tour, first slide](docs/readme/newspaper-tour.jpg)
 
 I wanted opening his newspaper for the first time to feel a little more like opening a present than logging into another website. I made a seven-stop illustrated tour to show him around, from choosing his own tabs and saving articles to finding the chess lab, sharing a sketch, and getting back to his favorite tools. Select **Replay Newspaper Tour** in Help to revisit it whenever you like. There's also a searchable feature directory for finding a tool without having to go through the whole tour again.
 
 I also made a separate **Christmas 2026 Slideshow** for the occasion. There's a snowy sled ride, two little puppies opening presents, a photo montage, and even an animated cups-and-balls magic trick. I had a lot of fun thinking through the small details in each scene. **Replay Christmas 2026 Slideshow** is available in Help for authorized accounts without resetting the first-visit tour. Its personal photo collection is loaded only for permitted accounts.
 
 ### The Maltese Puppy Meadow
+
+![The animated puppy meadow on a winter evening](docs/readme/puppies.gif)
 
 In **The Human Element**, there's a little quiet corner with a white Maltese puppy and an apricot puppy. The meadow changes with the selected city's weather, seasons, and local time. They can play with a squishy duck, stop to watch the fish, skate when the pond freezes, and settle down for a nap. The personal version also includes Howie and little activities inspired by things we like to do together.
 
