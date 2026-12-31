@@ -1,9 +1,27 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T05:56:30.758035+00:00",
+  "updated": "2026-12-31T06:29:35.790510+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Kim Rebukes U.S. for Strike on Cuba but Praises Trump",
+      "summary": "",
+      "source": "The Wall Street Journal",
+      "published": "2026-12-31T06:28:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDBBUUZmWUNzbFZqbjJScDliSW94T0drX0JFeExCR1pROV81UEJvZzhjdTc5Z3F1TTR3aFY2Y3V2bGhwak9ELTFuRUhWblNvb0JLZlpRb2drS1p5TE9CX0tuWGRsaWp6aWcxcnlQVkdkZzcyb1l5UGg3VmhZelkwUlJKYndYamVabzNnSm52SUpvTGN3dFFB?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-31T04:35:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Europe",
       "kind": "security",
       "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
       "summary": "",
@@ -38,6 +56,16 @@
       ]
     },
     {
+      "region": "Africa",
+      "kind": "security",
+      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+      "source": "BBC",
+      "published": "2026-12-31T04:03:45+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
       "region": "United States",
       "kind": "disaster",
       "title": "Earthquake of magnitude 6.1 strikes south of Indonesia's Java, GFZ says",
@@ -68,7 +96,7 @@
       "responses": []
     },
     {
-      "region": "United States",
+      "region": "Europe",
       "kind": "cyber",
       "title": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
       "summary": "",
@@ -76,39 +104,20 @@
       "published": "2026-12-30T22:08:45+00:00",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5",
       "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-30T22:00:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
-      "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
-      "source": "BBC",
-      "published": "2026-12-30T21:03:27+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "U.S. response",
-          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-30T17:11:43+00:00"
-        }
-      ]
     }
   ],
   "history": [
     {
       "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Kim Rebukes U.S. for Strike on Cuba but Praises Trump",
+      "summary": "",
+      "source": "The Wall Street Journal",
+      "published": "2026-12-31T06:28:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDBBUUZmWUNzbFZqbjJScDliSW94T0drX0JFeExCR1pROV81UEJvZzhjdTc5Z3F1TTR3aFY2Y3V2bGhwak9ELTFuRUhWblNvb0JLZlpRb2drS1p5TE9CX0tuWGRsaWp6aWcxcnlQVkdkZzcyb1l5UGg3VmhZelkwUlJKYndYamVabzNnSm52SUpvTGN3dFFB?oc=5"
+    },
+    {
+      "region": "Europe",
       "kind": "security",
       "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
       "summary": "",
@@ -124,6 +133,15 @@
       "source": "Associated Press",
       "published": "2026-12-31T04:35:00+00:00",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5"
+    },
+    {
+      "region": "Africa",
+      "kind": "security",
+      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+      "source": "BBC",
+      "published": "2026-12-31T04:03:45+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "United States",
@@ -162,7 +180,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQelY3ekpEWW5ONGNwVEZyalMzcEJRVVJveXhOSXJKZV96VC1aTm82a3cydGdSZ0NJV182SEt0LURKR0haRm9GVzJNeTNqUVV3TkZoYmNiNlNuZm84U01kWFpvdHptUnFSek9qNEd0VTdvaHhBMHRaLUVTeGZJLW5PeWdZRk5GLTZESFAxeDNPemxHTGFlSjhmMVRyTFZRWElPNFQtTVRCUi1LMjhZZHFhd1VMTUZTcnpwcXUxazBZTWFjWVE?oc=5"
     },
     {
-      "region": "United States",
+      "region": "Europe",
       "kind": "cyber",
       "title": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say",
       "summary": "",
@@ -570,6 +588,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T05:56:30.758035+00:00",
-  "attemptedAt": "2026-12-31T05:56:30.758035+00:00"
+  "localCheckedAt": "2026-12-31T06:29:35.790510+00:00",
+  "attemptedAt": "2026-12-31T06:29:35.790510+00:00"
 }
