@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-31T20:35:23.621529+00:00",
+  "updated": "2026-12-31T23:42:35.912291+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -2684,6 +2684,13 @@
     ],
     "Speedcubing": [
       {
+        "title": "Metro Manila Championship 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN2dYZzlzelNCM1ZMVl91dEEwaks2eGkydGQ1OFpvYmJwXzVydi11QlVTd2xielZ2ZEZDbFRjMlFFaWhsXzdqdjNybk5JLVFYUGhDc2hSTEhYY3VzaUJBSk1HZUxZZG1RVVJwOXlpRmlObG9IM0k2V08wRjgwR0trbG03YlhqNjFiU1lvZkZLVVRtVGduQjh0eUZxVHNRamFOV0lEdg?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-31T17:14:20+00:00",
+        "summary": "Metro Manila Championship 2027 World Cube Association"
+      },
+      {
         "title": "Our 15 Most-Viewed Articles of 2026",
         "url": "https://www.speedcubersdigest.com/p/our-15-most-viewed-articles-of-2026",
         "source": "Speedcuber's Digest",
@@ -2696,29 +2703,22 @@
         "source": "World Cube Association",
         "date": "2026-12-31T01:26:57+00:00",
         "summary": "Wolfpack Wednesday NC IX 2027 World Cube Association"
-      },
-      {
-        "title": "A Mitsubishi robot set an incredible record for speed-solving a Rubik's Cube - www.unian.info",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbUQzWW5VeGJNTXN0alVWN2JURnQ0WEJua3dUTFlSTmtOcERWOHhOM05tV2JkN1V1RWF0WVdzV0x1TjJTNXo4MzBoZkNrUE1pcDRoWWd4R1lucjBOY3NHV0w2SG11QVpreG4zMkxDMjI2NHYtYXpDVzY1MlVoYXVVVFZFTW11LVlqNFQ5ZS0yR29Ob1Q4VHJoVTRHQXE?oc=5",
-        "source": "www.unian.info",
-        "date": "2026-12-30T16:23:00+00:00",
-        "summary": "A Mitsubishi robot set an incredible record for speed-solving a Rubik's Cube www.unian.info"
       }
     ],
     "Gaming": [
+      {
+        "title": "RLCS Club Championship 2027 - Kick-Off - RL - Viewership, Overview, Prize Pool - Esports Charts",
+        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9JOHM0TTZQTDRteXZXVVB0WjdKREFBS0phdVlOYVl0dHJjNjdiUFpTSWpqRFRYWDM5enVjclFQTVB5bU52UFRMeGZPVWpaREROSV82RXlZT2NEeWtHRzN1cHBfbHVzN1I4WE5RRkV1bTdYTG9Qbzgw?oc=5",
+        "source": "Esports Charts",
+        "game": "Rocket League",
+        "date": "2026-12-31T05:10:44+00:00"
+      },
       {
         "title": "Watch EWC - Rocket League 2026 - Day 2 Live Stream Online | DAZN US - DAZN",
         "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPekhsWlZIcjc3dk1kR1QycEN0Sjl3VVRzVnd6RzRPeU5HaUN3d1RISFY5aWgxcmFGRmwxV0RCeFJDOGluakJyMDJOb3M3dGhFbjB4MWhYOUJmemlWZWZhandyeFEyb0Q0bjdWamIyQjFQem1sOTJtaldaYUd1MkhoRllDdEpJTUV1Tjdv?oc=5",
         "source": "DAZN",
         "game": "Rocket League",
         "date": "2026-12-30T09:03:04+00:00"
-      },
-      {
-        "title": "RLCS Club Championship 2027 - Kick-Off - RL - Viewership, Overview, Prize Pool - Esports Charts",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9JOHM0TTZQTDRteXZXVVB0WjdKREFBS0phdVlOYVl0dHJjNjdiUFpTSWpqRFRYWDM5enVjclFQTVB5bU52UFRMeGZPVWpaREROSV82RXlZT2NEeWtHRzN1cHBfbHVzN1I4WE5RRkV1bTdYTG9Qbzgw?oc=5",
-        "source": "Esports Charts",
-        "game": "Rocket League",
-        "date": "2026-12-30T05:11:04+00:00"
       },
       {
         "title": "Rocket League: the Unreal Engine 6 version is expected to launch in Beta in early 2027 - Instant Gaming News",
@@ -3336,10 +3336,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-31T20:35:24.317228+00:00",
+    "updated": "2026-12-31T23:42:37.217584+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-31T20:34:55.061588+00:00",
+  "chessNewsUpdated": "2026-12-31T23:42:08.711729+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [

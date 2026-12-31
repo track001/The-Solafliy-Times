@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T20:56:52.694089+00:00",
+  "updated": "2026-12-31T23:42:37.478029+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -29,13 +29,76 @@
       }
     },
     {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuban military increases Havana presence days after Trump ordered strikes",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T21:35:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY084bEZ4R3hsTnpLOHVBZ0RKVV91WHZkYXdkQnVTMjRVZ0lmajFESVJGVlo4SS1ZWTQySmU1LUlxYzdCZ19YMGhJalpEU1d2ZEMyME1XRlNWMFRnRF9lc0xoTWNjQlliYjhQYmxCUEFjRWFlMVdqVUIyR29hUFlEaThBOXNIQ08wNHllbDZ0ZmhpTHhONVE?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T09:14:31+00:00"
+        }
+      ]
+    },
+    {
       "region": "Europe",
+      "kind": "security",
+      "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T21:13:56+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T09:14:31+00:00"
+        },
+        {
+          "label": "Online discussion",
+          "title": "Judge says paid access to Trump's social media posts likely unconstitutional",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQa09WQ0VIbUFmRk5JZUE0VzRGaHNlNDVoU3RvS3NUM1NvY0R5QXRSZXBKcF9wS084NUlWOVNWUzJHeG9mMkdMbXZxTlZ1cVpQMTRERWdNQXR5VUxKT2t4enVEQmUtMC1hRG1PTmQ5TU9zY2w1V1VodzhrYV9nU0dEUkVfdEhQbEIwTmg0eDEyQ1Y3a1ZxdUZWNHdGM0tIbk43cWVmVTJRdGV6SzRmZnhmN2JodThnZVdiUHBlMHBZZHVJOFU?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T22:09:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+      "source": "BBC",
+      "published": "2026-12-31T21:12:28+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "diplomacy",
-      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-      "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
+      "title": "Congo and rebel groups agree to one-month ceasefire for delivery of humanitarian aid",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T20:29:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSDRlbHB5cDhoTVdtMTBQU3lYbXpCdWNnekFoMWRLYzBRV3pmbXVSRFNKbm1KRGV5aUZZSkp4QTVjS0QyRHVESGtMX2xyMHZjVExMRWJTV0ZxZzZhUzkxeDkxazdTc1ZTbTVMY2V0bzJ2cjBETWk2YjFOZzAtRUxuNWZsR3ZhaWpKTWNCcDlab3p6ejFGWVUyMS16bFIwajhPYm1xZmx4SFhURi1xMVVR?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "diplomacy",
+      "title": "Russia-Ukraine war: New year ceasefire appears to hold",
+      "summary": "",
       "source": "BBC",
       "published": "2026-12-31T20:15:31+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
       "responses": [
         {
           "label": "U.S. response",
@@ -47,93 +110,12 @@
       ]
     },
     {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Oil surges 7% as Trump weighs resuming Iran strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T20:03:15+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Cuba releases opposition activist detained after US strike but places him under house arrest",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T19:30:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUo1cXJWb0p3V25OSWZ0b1JGZFhRUWd6X0RLZmpwM05HUHp1S3NuYnlVTmdyNS1ENXAtQUFGdDREUjlKVW9aUVJfYjgwZ012ZU9lQi1idlRKYVVwY3BYQnpobWhLV1NnOWswbUZBQmprdEY3X0wtdHBZQWpOajFKbU81ZlA2dVoxbU5JUF9GUG9MLTdCTjNSTFNIOFYxQVdaa0w1WWg5Yw?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
-        }
-      ]
-    },
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T19:17:32+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjlFdWVRTVlieEZvZXZ2bEwxUm55ZVN6S2lJZ0MwR0VXWXA3b2pVMmhKNHl2VnZLMW1DMk1YWWVhWElpV1BxbDcxckU5dTZTdkRuVzVSYnQ1WklVakI5SGpDSUNWR3N3eEo2WFo2UGV5TEEwa1pkaUN6dFM0bHNiaXJ0Y0gxSDdjUVE5eUJmNDNBZk5sYkptaUczN2FTYzEyUW56WkZ3aW83MHdiWTBmeUctYw?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
-        },
-        {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Hackers breached Datadog system and accessed sensitive data, The Information reports",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T18:32:35+00:00",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "security",
-      "title": "Home security footage captures US strike on Cuba",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T18:17:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORFN1SGVlcjZnNFZNYzlzZ2NkVXMxeEkxRXJLYU1XRGRXU0Z4U29DV1F2eFVIRFRmVXUwVXFwTVVWWWNMekwxMUxhRkFvMW1hVkRacVpUZ0prWkFaNjhxRXpYTmIzTzEzUzJSVE15YXV2Rm5ubHJ1SklfSFpnbTR5MVh5bDV4N0t3VmlOQ0o0QVdpM3NjajkzTDIxUUpVUTg3a2MxUHp3UmdOWVk4b0tuX3RxZVh0X3hsZUhFckY4Y3RDREVPODFKeG1lOEZ1TzFJS2V6XzNyelA?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
-        }
-      ]
-    },
-    {
       "region": "United States",
       "kind": "diplomacy",
       "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-31T12:52:18+00:00",
+      "published": "2026-12-31T20:06:10+00:00",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5",
       "responses": [
         {
@@ -155,12 +137,67 @@
           "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
           "source": "Associated Press",
-          "published": "2026-12-30T10:16:00+00:00"
+          "published": "2026-12-30T10:47:47+00:00"
         }
       ]
+    },
+    {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Hackers breached Datadog system and accessed sensitive data, The Information reports",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T18:32:35+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5",
+      "responses": []
     }
   ],
   "history": [
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuban military increases Havana presence days after Trump ordered strikes",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T21:35:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY084bEZ4R3hsTnpLOHVBZ0RKVV91WHZkYXdkQnVTMjRVZ0lmajFESVJGVlo4SS1ZWTQySmU1LUlxYzdCZ19YMGhJalpEU1d2ZEMyME1XRlNWMFRnRF9lc0xoTWNjQlliYjhQYmxCUEFjRWFlMVdqVUIyR29hUFlEaThBOXNIQ08wNHllbDZ0ZmhpTHhONVE?oc=5"
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T21:13:56+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+      "source": "BBC",
+      "published": "2026-12-31T21:12:28+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Congo and rebel groups agree to one-month ceasefire for delivery of humanitarian aid",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T20:29:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSDRlbHB5cDhoTVdtMTBQU3lYbXpCdWNnekFoMWRLYzBRV3pmbXVSRFNKbm1KRGV5aUZZSkp4QTVjS0QyRHVESGtMX2xyMHZjVExMRWJTV0ZxZzZhUzkxeDkxazdTc1ZTbTVMY2V0bzJ2cjBETWk2YjFOZzAtRUxuNWZsR3ZhaWpKTWNCcDlab3p6ejFGWVUyMS16bFIwajhPYm1xZmx4SFhURi1xMVVR?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "diplomacy",
+      "title": "Russia-Ukraine war: New year ceasefire appears to hold",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T20:15:31+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5"
+    },
     {
       "region": "Europe",
       "kind": "diplomacy",
@@ -169,6 +206,15 @@
       "source": "BBC",
       "published": "2026-12-31T20:15:31+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "United States",
+      "kind": "diplomacy",
+      "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T20:06:10+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
     },
     {
       "region": "Middle East & Gulf",
@@ -196,15 +242,6 @@
       "source": "Reuters",
       "published": "2026-12-31T19:17:32+00:00",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjlFdWVRTVlieEZvZXZ2bEwxUm55ZVN6S2lJZ0MwR0VXWXA3b2pVMmhKNHl2VnZLMW1DMk1YWWVhWElpV1BxbDcxckU5dTZTdkRuVzVSYnQ1WklVakI5SGpDSUNWR3N3eEo2WFo2UGV5TEEwa1pkaUN6dFM0bHNiaXJ0Y0gxSDdjUVE5eUJmNDNBZk5sYkptaUczN2FTYzEyUW56WkZ3aW83MHdiWTBmeUctYw?oc=5"
-    },
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T18:49:11+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5"
     },
     {
       "region": "Europe",
@@ -261,24 +298,6 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbzVuc1JieGJKbnh1bDRyU0M4blUtSG1GcFNuN0JXak1fRDZUTTJLUjhqUHJ4bGZmTVB6NGVDbUdIOFlfLTZuSTRUakIyYU9zNEthWTRKTUs4THlkcmlmTk9BT1N2OEt3WnA3VVRITFpHTklqVThISTdPRmtBZ1d2N0NIRENKMUNuVTBLU09wTHpSMFNIb0lPYWZBQ3F4THVWZUZTM0ZESnFoUEl0Z1pCU0lrdU9ORTEweGF0RnpjRTc?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
-      "kind": "diplomacy",
-      "title": "Russia-Ukraine war: New year ceasefire appears to hold",
-      "summary": "",
-      "source": "BBC",
-      "published": "2026-12-31T14:55:56+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5"
-    },
-    {
-      "region": "United States",
-      "kind": "diplomacy",
-      "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T12:52:18+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
-    },
-    {
       "region": "Europe",
       "kind": "policy",
       "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
@@ -295,15 +314,6 @@
       "source": "Reuters",
       "published": "2026-12-31T09:19:34+00:00",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVTNOUThscVJTUW8tVzVuOXFORmlYUVBqTldWX01YVHVJYmpVWGYwcFdmN3VaVXRrWXpFZEQtbFdtNzZSeTE0Zm5DM2k5VXNyczZkd3VmdmE1LXdtcEQxYUxGYTZWVWIzRFpaSUhSa0d6VktSU01CYmhYR0Vuc29reHhnd3JhT0ZQOGpqRzZzcldxMHlkbUMxbFoyUHBMM200Unl6NVJualpReExsZDRzdEMyNG9ubkhBMmJuWg?oc=5"
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-      "source": "BBC",
-      "published": "2026-12-31T08:35:33+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss"
     },
     {
       "region": "Europe",
@@ -792,18 +802,8 @@
       "url": "https://apnews.com/article/c9e2cf6aa5d50855eb8328f43faa74f7"
     }
   ],
-  "localStories": [
-    {
-      "title": "3 injured after vehicle crashes into Wheat Ridge store",
-      "source": "9NEWS",
-      "published": "2026-12-28T22:09:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZmlvcTQ3SHNXVGdZV2wwZUVUdkFtS0pTMWVudmNTU09jMmhvSURvYWxxRy1xUjlXTEFkSjVtRk1XWWhydFFMMDlnN21qX2pqcEYycWtQTk5fenNWMFdjb2pKWnlHMXhZWTFCRTYwNFl1RmdWdFNtUkFmWW5zLU5lV1BzQXRCcV9yWW96T2djLXNGaWZXSFNIRzVJei13ZHg4TlBvVTU3N0hPTURndHl3ZnRDeTdMYmlrZndV?oc=5",
-      "rank": 3,
-      "kind": "Major incident",
-      "summary": ""
-    }
-  ],
+  "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T20:56:52.694089+00:00",
-  "attemptedAt": "2026-12-31T20:56:52.694089+00:00"
+  "localCheckedAt": "2026-12-31T23:42:37.478029+00:00",
+  "attemptedAt": "2026-12-31T23:42:37.478029+00:00"
 }
