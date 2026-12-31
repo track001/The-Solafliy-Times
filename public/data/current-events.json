@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T19:29:04.275209+00:00",
+  "updated": "2026-12-31T19:42:02.260704+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -29,30 +29,20 @@
       }
     },
     {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Hackers breached Datadog system and accessed sensitive data, The Information reports",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T18:32:35+00:00",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5",
-      "responses": []
-    },
-    {
       "region": "United States",
       "kind": "security",
       "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-31T17:41:57+00:00",
+      "published": "2026-12-31T18:49:11+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
+          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T11:44:03+00:00"
+          "published": "2026-12-28T09:14:31+00:00"
         },
         {
           "label": "U.S. response",
@@ -71,7 +61,35 @@
       ]
     },
     {
+      "region": "Europe",
+      "kind": "cyber",
+      "title": "Hackers breached Datadog system and accessed sensitive data, The Information reports",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T18:32:35+00:00",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5",
+      "responses": []
+    },
+    {
       "region": "Americas",
+      "kind": "security",
+      "title": "Home security footage captures US strike on Cuba",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T18:17:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORFN1SGVlcjZnNFZNYzlzZ2NkVXMxeEkxRXJLYU1XRGRXU0Z4U29DV1F2eFVIRFRmVXUwVXFwTVVWWWNMekwxMUxhRkFvMW1hVkRacVpUZ0prWkFaNjhxRXpYTmIzTzEzUzJSVE15YXV2Rm5ubHJ1SklfSFpnbTR5MVh5bDV4N0t3VmlOQ0o0QVdpM3NjajkzTDIxUUpVUTg3a2MxUHp3UmdOWVk4b0tuX3RxZVh0X3hsZUhFckY4Y3RDREVPODFKeG1lOEZ1TzFJS2V6XzNyelA?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T20:31:34+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "diplomacy",
       "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
       "summary": "",
@@ -139,19 +157,18 @@
       "published": "2026-12-31T10:46:36+00:00",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5",
       "responses": []
-    },
-    {
-      "region": "Europe",
-      "kind": "cyber",
-      "title": "Italy's Brunello Cucinelli says data stolen in cyberattack, receives payment demand",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T09:19:34+00:00",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOVTNOUThscVJTUW8tVzVuOXFORmlYUVBqTldWX01YVHVJYmpVWGYwcFdmN3VaVXRrWXpFZEQtbFdtNzZSeTE0Zm5DM2k5VXNyczZkd3VmdmE1LXdtcEQxYUxGYTZWVWIzRFpaSUhSa0d6VktSU01CYmhYR0Vuc29reHhnd3JhT0ZQOGpqRzZzcldxMHlkbUMxbFoyUHBMM200Unl6NVJualpReExsZDRzdEMyNG9ubkhBMmJuWg?oc=5",
-      "responses": []
     }
   ],
   "history": [
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T18:49:11+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5"
+    },
     {
       "region": "Europe",
       "kind": "cyber",
@@ -162,16 +179,16 @@
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5"
     },
     {
-      "region": "United States",
+      "region": "Americas",
       "kind": "security",
-      "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
+      "title": "Home security footage captures US strike on Cuba",
       "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T17:41:57+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5"
+      "source": "Associated Press",
+      "published": "2026-12-31T18:17:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORFN1SGVlcjZnNFZNYzlzZ2NkVXMxeEkxRXJLYU1XRGRXU0Z4U29DV1F2eFVIRFRmVXUwVXFwTVVWWWNMekwxMUxhRkFvMW1hVkRacVpUZ0prWkFaNjhxRXpYTmIzTzEzUzJSVE15YXV2Rm5ubHJ1SklfSFpnbTR5MVh5bDV4N0t3VmlOQ0o0QVdpM3NjajkzTDIxUUpVUTg3a2MxUHp3UmdOWVk4b0tuX3RxZVh0X3hsZUhFckY4Y3RDREVPODFKeG1lOEZ1TzFJS2V6XzNyelA?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Asia & Pacific",
       "kind": "diplomacy",
       "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
       "summary": "",
@@ -759,6 +776,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T19:29:04.275209+00:00",
-  "attemptedAt": "2026-12-31T19:29:04.275209+00:00"
+  "localCheckedAt": "2026-12-31T19:42:02.260704+00:00",
+  "attemptedAt": "2026-12-31T19:42:02.260704+00:00"
 }
