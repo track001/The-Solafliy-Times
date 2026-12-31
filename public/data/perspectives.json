@@ -13,6 +13,15 @@
     ],
     "https://developers.google.com/machine-learning/crash-course": [
       {
+        "author": "",
+        "published": "2026-12-31T23:33:36+00:00",
+        "source": "Simon Willison’s Weblog",
+        "subject": "Model evaluation",
+        "subtitle": "",
+        "title": "Grok 5 and River-1-Base",
+        "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      },
+      {
         "author": "Eric Hörst",
         "published": "2026-12-26T10:51:56+00:00",
         "source": "Training for Climbing",
