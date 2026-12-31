@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T05:44:10.126786+00:00",
+  "updated": "2026-12-31T05:56:30.758035+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -58,7 +58,7 @@
       "responses": []
     },
     {
-      "region": "United States",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Some cargo, charter flights return to Havana after US military strikes",
       "summary": "",
@@ -78,7 +78,7 @@
       "responses": []
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Americas",
       "kind": "security",
       "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
       "summary": "",
@@ -144,7 +144,7 @@
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRmh0RTVPN2N6VF95Rm55SlJkX09fd2dDZllrV3RUZlVheDJQSVB5QlZHMzkteFBrNkxBd21jX0M3RXZzNlBJT0tNV2lwTEFJQ0pNRGtqZWZHMEtHSUlTdVl1UXFkVDRrUGFSUjB2a0YwVGhJcHFxT0F6WDNYRzBibndkRWlLa0tJRWJGZmMwRlIxOXRmUmhKaHpGZmJZM2MxRVlTRFV6VWVsd25IYzI4NmRVbi0wM3FMb3FDMnU4NzBjeG5u?oc=5"
     },
     {
-      "region": "United States",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Some cargo, charter flights return to Havana after US military strikes",
       "summary": "",
@@ -171,7 +171,7 @@
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Americas",
       "kind": "security",
       "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
       "summary": "",
@@ -570,6 +570,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T05:44:10.126786+00:00",
-  "attemptedAt": "2026-12-31T05:44:10.126786+00:00"
+  "localCheckedAt": "2026-12-31T05:56:30.758035+00:00",
+  "attemptedAt": "2026-12-31T05:56:30.758035+00:00"
 }
