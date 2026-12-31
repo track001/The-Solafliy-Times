@@ -215,6 +215,38 @@ def check_garage(browser, url, width, check_width, navigate):
                 assert json.loads(rows[key])["jobs"][0]["title"]=="Fixture oil change"
                 assert json.loads(rows[key])["wishlist"][0]["title"]=="Fixture car"
                 check_width(page,f"{width}px Garage wishlist")
+                g.get_by_role("button",name="Sell a Vehicle",exact=True).click()
+                expect(g.get_by_label("Choose a vehicle")).to_have_value("fixture-car-b")
+                g.get_by_label("Purchase price ($)",exact=True).fill("3500")
+                g.get_by_label("Expected sale price ($)",exact=True).fill("6800")
+                g.get_by_label("Odometer (mi)",exact=True).fill("100000")
+                g.get_by_text("Actual expenses & receipts",exact=True).click()
+                g.get_by_role("button",name="Add expense").click()
+                g.get_by_label("Actual paid ($)",exact=True).fill("875")
+                expect(g.get_by_text("$2,425.00",exact=True)).to_be_visible()
+                check_width(page,f"{width}px resale expenses")
+                g.get_by_role("button",name="Market & Offers").click()
+                g.get_by_role("button",name="Add valuation or offer").click()
+                g.get_by_label("Type",exact=True).select_option("Purchase offer")
+                g.get_by_label("Amount ($)",exact=True).fill("6200")
+                expect(g.get_by_text("Highest active purchase offer:",exact=False)).to_be_visible()
+                check_width(page,f"{width}px resale offers")
+                g.get_by_role("button",name="Parts & Repairs").click()
+                g.get_by_role("button",name="Add parts quote").click()
+                g.get_by_label("Parts subtotal ($)",exact=True).fill("100")
+                g.get_by_label("Shipping ($)",exact=True).first.fill("20")
+                expect(g.get_by_text("Cash outlay: $120.00",exact=True)).to_be_visible()
+                check_width(page,f"{width}px resale parts")
+                g.get_by_role("button",name="Listing & Sale").click()
+                g.get_by_label("Work completed",exact=True).fill("Replaced a fixture part")
+                assert "Replaced a fixture part" in g.get_by_label("Listing draft",exact=True).input_value()
+                g.get_by_role("button",name="Save changes",exact=True).click()
+                expect(g.get_by_text("Saved to your account.",exact=True)).to_be_visible()
+                resale_key="solafliy:garage-resale-v1:fixture-car-b"
+                assert json.loads(rows[resale_key])["details"]["mileage"]=="100000"
+                assert page.evaluate("(key)=>localStorage.getItem(key)",resale_key) is None
+                check_width(page,f"{width}px resale listing")
+
                 page.reload(wait_until="domcontentloaded")
                 page.locator("main[data-topic]").wait_for()
                 navigate(page, "The Garage")
@@ -229,6 +261,8 @@ def check_garage(browser, url, width, check_width, navigate):
                 expect(card.get_by_text("Friend",exact=True)).to_be_visible()
                 card.get_by_text("Vehicle notes",exact=True).click()
                 expect(card.get_by_text("QA note revised",exact=True)).to_be_visible()
+                g.get_by_role("button",name="Sell a Vehicle",exact=True).click()
+                expect(g.get_by_label("Odometer (mi)",exact=True)).to_have_value("100000")
                 for access in ("reader","unrelated"):
                     g.get_by_role("button",name="Quick Diagnosis").click()
                     g.get_by_role("button",name="My garage").click()
@@ -240,6 +274,9 @@ def check_garage(browser, url, width, check_width, navigate):
                     else:
                         expect(g.get_by_text("This garage is private.",exact=False).first).to_be_visible()
                         expect(g.get_by_role("region",name="Saved vehicles")).to_have_count(0)
+                    g.get_by_role("button",name="Sell a Vehicle",exact=True).click()
+                    expect(g.get_by_text("Resale projects are available to the vehicle account owner only.",exact=True)).to_be_visible()
+                    expect(g.get_by_label("Odometer (mi)",exact=True)).to_have_count(0)
                 page.get_by_role("button",name="Sign out",exact=True).first.click()
                 expect(page.get_by_role("button",name="Sign in with Google",exact=True)).to_be_visible()
                 navigate(page, "The Garage")
@@ -259,6 +296,10 @@ def check_garage(browser, url, width, check_width, navigate):
                 g.get_by_role("button",name="Compare & wishlist").click()
                 expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
                 check_width(page,f"{width}px Garage comparison")
+                g.get_by_role("button",name="Sell a Vehicle",exact=True).click()
+                expect(g.get_by_role("button",name="Sign in",exact=True)).to_be_visible()
+                expect(g.get_by_label("Odometer (mi)",exact=True)).to_have_count(0)
+                assert not seed_requests
         finally:
             context.close()
     print(f"PASS {width}px Garage search, lab, comparison, and private records",flush=True)

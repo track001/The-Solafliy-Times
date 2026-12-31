@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'src/Garage.jsx'
+      - 'src/GarageResale.jsx'
+      - 'src/garageResale*'
+      - 'tests/garage-resale.test.mjs'
       - 'src/garageLogic.js'
       - 'src/garage.css'
       - 'src/accountStorage.js'
@@ -27,6 +30,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm ci
+      - run: node --test tests/garage-resale.test.mjs
       - run: npm run build
       - run: |
           python -m pip install --disable-pip-version-check --no-input playwright==1.62.0
