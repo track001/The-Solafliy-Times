@@ -240,10 +240,18 @@ def check_garage(browser, url, width, check_width, navigate):
                 g.get_by_role("button",name="Listing & Sale").click()
                 g.get_by_label("Work completed",exact=True).fill("Replaced a fixture part")
                 assert "Replaced a fixture part" in g.get_by_label("Listing draft",exact=True).input_value()
+                g.get_by_text("Selling checklist",exact=True).click()
+                g.get_by_role("checkbox",name="Check the title and any loan payoff",exact=True).check()
                 g.get_by_role("button",name="Save changes",exact=True).click()
                 expect(g.get_by_text("Saved to your account.",exact=True)).to_be_visible()
                 resale_key="solafliy:garage-resale-v1:fixture-car-b"
-                assert json.loads(rows[resale_key])["details"]["mileage"]=="100000"
+                saved_resale=json.loads(rows[resale_key])
+                assert saved_resale["details"]["mileage"]=="100000"
+                assert saved_resale["expenses"][0]["cost"]=="875"
+                assert saved_resale["offers"][0]["price"]=="6200" and saved_resale["offers"][0]["kind"]=="Purchase offer"
+                assert saved_resale["parts"][0]["shipping"]=="20" and saved_resale["parts"][0]["price"]=="100"
+                assert saved_resale["notes"]["repairs"]=="Replaced a fixture part"
+                assert saved_resale["checklist"]
                 assert page.evaluate("(key)=>localStorage.getItem(key)",resale_key) is None
                 check_width(page,f"{width}px resale listing")
 
@@ -263,6 +271,17 @@ def check_garage(browser, url, width, check_width, navigate):
                 expect(card.get_by_text("QA note revised",exact=True)).to_be_visible()
                 g.get_by_role("button",name="Sell a Vehicle",exact=True).click()
                 expect(g.get_by_label("Odometer (mi)",exact=True)).to_have_value("100000")
+                g.get_by_text("Actual expenses & receipts",exact=True).click()
+                expect(g.get_by_label("Actual paid ($)",exact=True)).to_have_value("875")
+                g.get_by_role("button",name="Market & Offers").click()
+                expect(g.get_by_label("Amount ($)",exact=True)).to_have_value("6200")
+                g.get_by_role("button",name="Parts & Repairs").click()
+                expect(g.get_by_label("Parts subtotal ($)",exact=True)).to_have_value("100")
+                g.get_by_role("button",name="Listing & Sale").click()
+                expect(g.get_by_label("Work completed",exact=True)).to_have_value("Replaced a fixture part")
+                g.get_by_text("Selling checklist",exact=True).click()
+                expect(g.get_by_role("checkbox",name="Check the title and any loan payoff",exact=True)).to_be_checked()
+                print(f"PASS {width}px resale form, expenses, offer, shipping quote, repair notes, checklist and reload",flush=True)
                 for access in ("reader","unrelated"):
                     g.get_by_role("button",name="Quick Diagnosis").click()
                     g.get_by_role("button",name="My garage").click()
