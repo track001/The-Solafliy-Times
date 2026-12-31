@@ -157,6 +157,7 @@ export async function readBulkVehicle(v,kind,signal){
   const exact=data?.[key]||(alias&&data?.[v.year+'|'+alias]);
   if(exact)return exact;
  }catch{}
+ if(kind==='recalls'&&!signal?.aborted){try{const snapshot=await fetchPublic(new URL('data/garage-recall-reviewed.json',document.baseURI).href,signal);return snapshot?.[vehicleCacheKey(v)]||null}catch{}}
  if(kind==='epa'&&!signal?.aborted){try{const snapshot=await fetchPublic(new URL('data/garage-epa-snapshot.json',document.baseURI).href,signal);return snapshot?.vehicles?.[vehicleCacheKey(v)]||null}catch{}}
  return null;
 }
