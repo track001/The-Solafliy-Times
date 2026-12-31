@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T20:21:09.544744+00:00",
+  "updated": "2026-12-31T20:35:24.549689+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "United States",
       "kind": "security",
       "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
       "summary": "",
@@ -57,17 +57,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
+          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T11:44:03+00:00"
-        },
-        {
-          "label": "U.S. response",
-          "title": "US asked Iran for direct talks, says senior Iranian official",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWThzMHpGdDNFNk5uaENJbVgwem5GNGNqRlJXa3JmaGdpOUd1S0ZDM2daN2tLMmRaVEI2a0JMeHVzai16azBfLTRTQUo0Rmh6d0Q0YkxpU212dlJ4RmhMbnA5LWZzTXFjTU8xUEZ0TDFTTmZuU2FfcUZzYUxlTGJLaGItYTAyS3IyRzZkNW9WbVJuVkZHdVlsRWUxdW9GWlhEekNPMHpXUFp3TmNjakE?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-27T20:25:00+00:00"
+          "published": "2026-12-28T09:14:31+00:00"
         },
         {
           "label": "Online discussion",
@@ -108,6 +101,16 @@
     },
     {
       "region": "Americas",
+      "kind": "security",
+      "title": "'This is no way to live': Cubans call for change after US strikes",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T17:51:20+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KNlpZZlZlV3hZekZCblR5dzJZMXM3WlMtXzdzMV8xVkhnUUlVU042cnY5eFBOeUZCZmdJci1LcGozYUwyT1JvamdyZkdRRUU3cElpUHZyajQ?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -155,16 +158,6 @@
           "published": "2026-12-30T10:16:00+00:00"
         }
       ]
-    },
-    {
-      "region": "Europe",
-      "kind": "policy",
-      "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T10:46:36+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5",
-      "responses": []
     }
   ],
   "history": [
@@ -178,7 +171,7 @@
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "United States",
       "kind": "security",
       "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
       "summary": "",
@@ -205,6 +198,15 @@
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxORFN1SGVlcjZnNFZNYzlzZ2NkVXMxeEkxRXJLYU1XRGRXU0Z4U29DV1F2eFVIRFRmVXUwVXFwTVVWWWNMekwxMUxhRkFvMW1hVkRacVpUZ0prWkFaNjhxRXpYTmIzTzEzUzJSVE15YXV2Rm5ubHJ1SklfSFpnbTR5MVh5bDV4N0t3VmlOQ0o0QVdpM3NjajkzTDIxUUpVUTg3a2MxUHp3UmdOWVk4b0tuX3RxZVh0X3hsZUhFckY4Y3RDREVPODFKeG1lOEZ1TzFJS2V6XzNyelA?oc=5"
     },
     {
+      "region": "Americas",
+      "kind": "security",
+      "title": "'This is no way to live': Cubans call for change after US strikes",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T17:51:20+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KNlpZZlZlV3hZekZCblR5dzJZMXM3WlMtXzdzMV8xVkhnUUlVU042cnY5eFBOeUZCZmdJci1LcGozYUwyT1JvamdyZkdRRUU3cElpUHZyajQ?oc=5"
+    },
+    {
       "region": "Asia & Pacific",
       "kind": "diplomacy",
       "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
@@ -214,7 +216,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -784,6 +786,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T20:21:09.544744+00:00",
-  "attemptedAt": "2026-12-31T20:21:09.544744+00:00"
+  "localCheckedAt": "2026-12-31T20:35:24.549689+00:00",
+  "attemptedAt": "2026-12-31T20:35:24.549689+00:00"
 }
