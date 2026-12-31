@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-31T10:08:47.132365+00:00",
+  "updated": "2026-12-31T19:15:05.237759+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,45 @@
       }
     ],
     "Chess": [
+      {
+        "title": "British schoolgirl, 11, wins Silver at World Blitz Championship",
+        "url": "https://en.chessbase.com/post/british-schoolgirl-11-wins-silver-at-world-blitz-championship",
+        "source": "ChessBase",
+        "date": "Thu, 31 Dec 2026 17:00:00 GMT",
+        "lane": "",
+        "description": "The chess world has been left stunned after a schoolgirl from Harrow became the youngest player ever to win a medal at a senior individual world chess championship. England’s Bodhana Sivanandan took silver at the FIDE Women’s World Blitz Championship 2026 in Istanbul. This girl is just 11 years old! She dominated a 150-player field of the world's best players. | Press release by the English Chess Federation – Photo: Rafal Oleksiewicz/FIDE.",
+        "summary": "The chess world has been left stunned after a schoolgirl from Harrow became the youngest player ever to win a medal at a senior individual…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Women's World Blitz: Zhu Jiner wins after beating 11-year-old Bodhana Sivanandan in the final",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5",
+        "source": "ChessBase",
+        "date": "Thu, 31 Dec 2026 16:00:00 GMT",
+        "lane": "",
+        "description": "At the age of 11, Bodhana Sivanandan participate in Women's World Blitz Championship for the first time in her career and immediately found herself among the frontrunners! In the first phase of the tournament, the English youngster finished second behind Zhu Jiner, thus qualifying for the knockout stage. In the semifinals, she defeated Lu Miaoyi by a score of 2½–½. Sivanandan's run only came to an end in the final against Zhu Jiner, who won the match 3–1 to become the 2026 women's world blitz champion! | Photo: FIDE / Rafal Oleksiewicz",
+        "summary": "At the age of 11, Bodhana Sivanandan participate in Women's World Blitz Championship for the first time in her career and immediately found herself among…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "ChessBase Christmas Puzzles 4",
+        "url": "https://en.chessbase.com/post/chessbase-christmas-puzzles-5",
+        "source": "ChessBase",
+        "date": "Thu, 31 Dec 2026 12:00:00 GMT",
+        "lane": "",
+        "description": "Alois Wotawa was a chess composer with a passion for artistic and intellectual beauty, revelling in unexpected tactical ideas and ingenious combinations. In our little selection you can try to figure some out – and see how a world champion solves one of the examples we have chosen.",
+        "summary": "Alois Wotawa was a chess composer with a passion for artistic and intellectual beauty, revelling in unexpected tactical ideas and ingenious combinations. In our little…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Magnus Carlsen wins tenth World Blitz Championship title, his fifth in a row",
         "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-open-5",
@@ -1284,32 +1323,6 @@
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Lazavik, Kollars and Navara claim European titles in Portugal",
-        "url": "https://en.chessbase.com/post/european-rapid-blitz-chess960-championships-2026",
-        "source": "ChessBase",
-        "date": "Mon, 14 Dec 2026 23:55:00 GMT",
-        "lane": "",
-        "description": "Denis Lazavik, Dmitrij Kollars and David Navara claimed gold medals at the European Rapid, Blitz and Fischer Random Chess Championships, held in Portimão, Portugal. Lazavik finished a half-point ahead of the field in the rapid, while Kollars and Navara took first place on tiebreaks in the blitz and Fischer Random events respectively. Alexandra Kosteniuk, Stavroula Tsolakidou and Aleksandra Maltsevskaya topped the women's standings in the three tournaments. | Pictured: Giga Quaparadze, Denis Lazavik and Shant Sargsyan | Photo: Portuguese Chess Federation",
-        "summary": "Denis Lazavik, Dmitrij Kollars and David Navara claimed gold medals at the European Rapid, Blitz and Fischer Random Chess Championships, held in Portimão, Portugal. Lazavik…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Celebrate The Holiday Season With Daily Puzzle's 12 Days Of Checkmate",
-        "url": "https://www.chess.com/news/view/announcing-12-days-of-checkmate-2026",
-        "source": "Chess.com",
-        "date": "Mon, 14 Dec 2026 06:00:00 -0800",
-        "lane": "",
-        "description": "We&#39;re excited to announce the 12 Days of Checkmate, a festive Daily Puzzle series you&#39;ll truly love, running December 14 through 25. Over 12 days, you&#39;ll solve 12 checkmate puzzles, each one move longer than the day before. It all starts with a ma...",
-        "summary": "We're excited to announce the 12 Days of Checkmate, a festive Daily Puzzle series you'll truly love, running December 14 through 25. Over 12 days,…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
       }
     ],
     "Quantitative Finance": [
@@ -1510,6 +1523,24 @@
     ],
     "Electrical Engineering": [
       {
+        "title": "Embedded.com: Top 10 Products of 2026",
+        "url": "https://www.embedded.com/embedded-com-top-10-products-of-2026/",
+        "source": "Embedded",
+        "date": "2026-12-31T13:00:00+00:00",
+        "lane": "",
+        "summary": "The top 10 products highlight AI's role in hardware and software development and the need to reduce development complexity in embedded systems.",
+        "category": "Electrical Engineering",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Embedded systems",
+          "evidence": "The top 10 products highlight AI's role in hardware and software development and the need to reduce development complexity in embedded systems.",
+          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
+          "question": "Which interrupt or interface could become the bottleneck?"
+        }
+      },
+      {
         "title": "Scale as You Need: An Energy-Efficient NPU with Runtime-Scalable Quality Across the Full Datapath",
         "url": "https://arxiv.org/abs/2612.48007",
         "source": "arXiv · Preprint",
@@ -1592,21 +1623,6 @@
           "takeaway": "A shift register moves stored bits on clock edges. Cascading stages creates predictable cycle latency and allows serial-to-parallel or parallel-to-serial conversion.",
           "question": "How many clock edges does an eight-stage serial register need to fill?"
         }
-      },
-      {
-        "title": "Designing around ADC quantization",
-        "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
-        "source": "Analog Devices",
-        "category": "Electrical Engineering",
-        "lane": "",
-        "summary": "The smallest ideal quantization step depends on input range and bit depth. Higher resolution cannot compensate for excess analog noise or an overdriven input.",
-        "summaryType": "Editorial study note",
-        "learningBrief": {
-          "kind": "study",
-          "concept": "Mixed signal",
-          "takeaway": "The smallest ideal quantization step depends on input range and bit depth. Higher resolution cannot compensate for excess analog noise or an overdriven input.",
-          "question": "What voltage is one LSB for a 12-bit converter with a 4.096 V range?"
-        }
       }
     ],
     "The Human Element": [
@@ -1684,6 +1700,32 @@
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "Six Tips to Prepare for a Successful Climbing Trip",
+        "url": "https://gripped.com/profiles/six-tips-to-prepare-for-a-successful-climbing-trip-2/",
+        "source": "Gripped",
+        "date": "Thu, 31 Dec 2026 18:01:49 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Do these six things in the lead up to your next climbing trip to make the most out of your visit</p>\n<p>The post <a href=\"https://gripped.com/profiles/six-tips-to-prepare-for-a-successful-climbing-trip-2/\">Six Tips to Prepare for a Successful Climbing Trip</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Do these six things in the lead up to your next climbing trip to make the most out of your visit The post Six Tips…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "The Deadliest Himalayan Avalanches Since 2020",
+        "url": "https://gripped.com/news/the-deadliest-himalayan-avalanches-since-2020/",
+        "source": "Gripped",
+        "date": "Thu, 31 Dec 2026 14:05:11 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Over 60 people have died after an avalanche struck a village in Indian-administered Kashmir today</p>\n<p>The post <a href=\"https://gripped.com/news/the-deadliest-himalayan-avalanches-since-2020/\">The Deadliest Himalayan Avalanches Since 2020</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Over 60 people have died after an avalanche struck a village in Indian-administered Kashmir today The post The Deadliest Himalayan Avalanches Since 2020 appeared first…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Solo Mountaineer Has Reached Camp Two on Everest",
         "url": "https://gripped.com/news/solo-mountaineer-has-reached-camp-two-on-everest/",
@@ -1789,26 +1831,39 @@
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "The Year in Sport Climbing: 2026’s Biggest Sends",
-        "url": "https://gripped.com/profiles/the-year-in-sport-climbing-2026s-biggest-sends/",
-        "source": "Gripped",
-        "date": "Sat, 26 Dec 2026 22:01:54 +0000",
+        "title": "Manage Programming for Mesa Rim in San Diego – Climbing Jobs Weekly 2026 December 31",
+        "url": "https://climbingbusinessjournal.com/manage-programming-for-mesa-rim-in-san-diego-climbing-jobs-weekly-2026-december-31/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 31 Dec 2026 18:39:37 +0000",
         "lane": "Culture & industry",
-        "description": "<p>Here are the top ascents of the year, including 5.15c and 5.15d repeats and first ascents</p>\n<p>The post <a href=\"https://gripped.com/profiles/the-year-in-sport-climbing-2026s-biggest-sends/\">The Year in Sport Climbing: 2026&#8217;s Biggest Sends</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "Here are the top ascents of the year, including 5.15c and 5.15d repeats and first ascents The post The Year in Sport Climbing: 2026’s Biggest…",
+        "description": "<p>CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week&#8230; DREAM JOB OF THE WEEK: PROGRAM MANAGER Mesa Rim San Diego, CA &#8220;You effectively harness your skills and experience to execute Mesa Rim’s industry-leading Climbing Programs vision and you guide, inspire, and develop your [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/manage-programming-for-mesa-rim-in-san-diego-climbing-jobs-weekly-2026-december-31/\">Manage Programming for Mesa Rim in San Diego &#8211; Climbing Jobs Weekly 2026 December 31</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "CBJ hosts the most active job board for climbing businesses and organizations. Below are the latest posts from this past week… DREAM JOB OF THE…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
       },
       {
-        "title": "New 740-metre Ice Climb Adventure in Greece",
-        "url": "https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/",
-        "source": "Gripped",
-        "date": "Sat, 26 Dec 2026 14:52:10 +0000",
+        "title": "Climb Insider: setter stuff and happy new year",
+        "url": "https://climbingbusinessjournal.com/climb-insider-setter-stuff-and-happy-new-year/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 31 Dec 2026 18:17:53 +0000",
         "lane": "Culture & industry",
-        "description": "<p>The multi-pitch WI5 M3+ is the first of its kind in the area. The climbers waited years for conditions to line up just right</p>\n<p>The post <a href=\"https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/\">New 740-metre Ice Climb Adventure in Greece</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "The multi-pitch WI5 M3+ is the first of its kind in the area. The climbers waited years for conditions to line up just right The…",
+        "description": "<p>Just a few thoughts A few things for setters below &#8211; scissor lift beta, a conversation with an industry veteran, bit of inspo, and a certification event coming to Tennessee. Wishing you a festive and safe New Years Eve tonight, and a 2027 filled with climbing! &#160; Culture &#38; Industry A Better Climbing New Year’s [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/climb-insider-setter-stuff-and-happy-new-year/\">Climb Insider: setter stuff and happy new year</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Just a few thoughts A few things for setters below – scissor lift beta, a conversation with an industry veteran, bit of inspo, and a…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "25 New Climbing Products and Services for Winter 2026",
+        "url": "https://climbingbusinessjournal.com/25-new-climbing-products-and-services-for-winter-2026/",
+        "source": "Climbing Business Journal",
+        "date": "Thu, 31 Dec 2026 17:52:29 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>This season’s Buyer’s Guide has a slew of software upgrades to help you and your gym work smarter in 2027. AI support built directly into your POS software, support with running climbing teams and birthday parties, a retention tool for rewarding small milestones…Plus, there’s plenty of fresh equipment for your retail area or personal kit [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/25-new-climbing-products-and-services-for-winter-2026/\">25 New Climbing Products and Services for Winter 2026</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "This season’s Buyer’s Guide has a slew of software upgrades to help you and your gym work smarter in 2027. AI support built directly into…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1906,6 +1961,45 @@
         "summaryStatus": "Source text retrieved"
       },
       {
+        "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
+        "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
+        "source": "Climbing Business Journal",
+        "date": "Sat, 19 Dec 2026 03:48:57 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
+        "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "The Year in Sport Climbing: 2026’s Biggest Sends",
+        "url": "https://gripped.com/profiles/the-year-in-sport-climbing-2026s-biggest-sends/",
+        "source": "Gripped",
+        "date": "Sat, 26 Dec 2026 22:01:54 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Here are the top ascents of the year, including 5.15c and 5.15d repeats and first ascents</p>\n<p>The post <a href=\"https://gripped.com/profiles/the-year-in-sport-climbing-2026s-biggest-sends/\">The Year in Sport Climbing: 2026&#8217;s Biggest Sends</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Here are the top ascents of the year, including 5.15c and 5.15d repeats and first ascents The post The Year in Sport Climbing: 2026’s Biggest…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "New 740-metre Ice Climb Adventure in Greece",
+        "url": "https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/",
+        "source": "Gripped",
+        "date": "Sat, 26 Dec 2026 14:52:10 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>The multi-pitch WI5 M3+ is the first of its kind in the area. The climbers waited years for conditions to line up just right</p>\n<p>The post <a href=\"https://gripped.com/news/new-740-metre-ice-climb-adventure-in-greece/\">New 740-metre Ice Climb Adventure in Greece</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "The multi-pitch WI5 M3+ is the first of its kind in the area. The climbers waited years for conditions to line up just right The…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
         "title": "Movement Gym Harlem workers strike for a fifth day",
         "url": "https://climbingbusinessjournal.com/movement-gym-harlem-workers-strike-for-a-fifth-day/",
         "source": "Climbing Business Journal",
@@ -1926,19 +2020,6 @@
         "lane": "Culture & industry",
         "description": "<p>Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will retire from day-to-day operations on December 31, 2026. Jeffery Bowling, a 30-year Touchstone veteran and most recently Senior Director, becomes CEO. Melvin will remain on the board of directors. Mark [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/touchstone-climbing-co-founder-mark-melvin-retires-jeffery-bowling-named-ceo/\">Touchstone Climbing Co-Founder Mark Melvin Retires; Jeffery Bowling Named CEO</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "Touchstone stays independent and climber-owned as a Public Benefit Corporation BERKELEY, CA — December 18, 2026 — Touchstone Climbing co-founder and CEO Mark Melvin will…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Ice climbing’s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9",
-        "url": "https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/",
-        "source": "Climbing Business Journal",
-        "date": "Sat, 19 Dec 2026 03:48:57 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
-        "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -2603,25 +2684,25 @@
     ],
     "Speedcubing": [
       {
+        "title": "Our 15 Most-Viewed Articles of 2026",
+        "url": "https://www.speedcubersdigest.com/p/our-15-most-viewed-articles-of-2026",
+        "source": "Speedcuber's Digest",
+        "date": "2026-12-31T17:01:50+00:00",
+        "summary": "From record-breaking solves to the future of Clock, here's what Speedcuber’s Digest readers viewed most during our first year."
+      },
+      {
+        "title": "Wolfpack Wednesday NC IX 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSzF5WERkQWJZb2xqLXltX2FyNU43RjZoSFMyeTMyZW5zdlFDSXNZY05meXVWTkxjVF9DUTAybEd0ZFZ4QkpkTDFCN21HVG5yYlhLOHJJMmdlTDVVS0hZUXFmNVpZaVZfUDFOUmZVbTl0TFhIRVFqLTlqVnBPaFJ6ag?oc=5",
+        "source": "World Cube Association",
+        "date": "2026-12-31T01:26:57+00:00",
+        "summary": "Wolfpack Wednesday NC IX 2027 World Cube Association"
+      },
+      {
         "title": "A Mitsubishi robot set an incredible record for speed-solving a Rubik's Cube - www.unian.info",
         "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNbUQzWW5VeGJNTXN0alVWN2JURnQ0WEJua3dUTFlSTmtOcERWOHhOM05tV2JkN1V1RWF0WVdzV0x1TjJTNXo4MzBoZkNrUE1pcDRoWWd4R1lucjBOY3NHV0w2SG11QVpreG4zMkxDMjI2NHYtYXpDVzY1MlVoYXVVVFZFTW11LVlqNFQ5ZS0yR29Ob1Q4VHJoVTRHQXE?oc=5",
         "source": "www.unian.info",
         "date": "2026-12-30T16:23:00+00:00",
         "summary": "A Mitsubishi robot set an incredible record for speed-solving a Rubik's Cube www.unian.info"
-      },
-      {
-        "title": "Iowa Quiet Championship 2026 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxONjVCLXRBd1BaZ2tmR2NPQXE1d3dGSHo5a1ZHR2liYXAzZ19tNzV6alBzNkJySnhIZ0NsM0MwQWxtT283YzBwMkUwLTRZZVB3dFh5dExPVlNWWHNIY3ZrTDh5ZzN6SmRBUmxKOVhGc29fQ0Z2TmRWX2I2RUVwNU9aRWc1a2tIRkNwbVhsSU1DaVNwOGJEU0E?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-30T13:27:48+00:00",
-        "summary": "Iowa Quiet Championship 2026 World Cube Association"
-      },
-      {
-        "title": "Robot solves Rubik's Cube in record-breaking 0.081 seconds - Female First",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPMjhyajFWSlpzWGFCa2J0VXJwa3JUMHhzN1lsS2lHam9ZT3dpd1NjZkx6cWpBR05xOWtaS0pMZTUxd2EwcHA2YnNZNUlvLTk4QXZOa0tqTlBwekJRUl91bWlTZlI1RG5vQk9ZdnNWbHF5eWoyWHVOSTZYQ25BWTlZNEZNYlBtS09QWS1JbEZBMDdyZ3lIZFJlVG0xQkVfZFZ2eXQ3dGtlUQ?oc=5",
-        "source": "Female First",
-        "date": "2026-12-30T09:44:29+00:00",
-        "summary": "Robot solves Rubik's Cube in record-breaking 0.081 seconds Female First"
       }
     ],
     "Gaming": [
@@ -3255,10 +3336,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-31T10:08:47.951064+00:00",
+    "updated": "2026-12-31T19:15:06.848841+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-31T10:08:21.234984+00:00",
+  "chessNewsUpdated": "2026-12-31T19:14:31.154162+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
