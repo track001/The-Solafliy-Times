@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T20:35:24.549689+00:00",
+  "updated": "2026-12-31T20:56:52.694089+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -47,27 +47,55 @@
       ]
     },
     {
-      "region": "United States",
+      "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
+      "title": "Oil surges 7% as Trump weighs resuming Iran strikes",
       "summary": "",
       "source": "Reuters",
-      "published": "2026-12-31T18:49:11+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+      "published": "2026-12-31T20:03:15+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuba releases opposition activist detained after US strike but places him under house arrest",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T19:30:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUo1cXJWb0p3V25OSWZ0b1JGZFhRUWd6X0RLZmpwM05HUHp1S3NuYnlVTmdyNS1ENXAtQUFGdDREUjlKVW9aUVJfYjgwZ012ZU9lQi1idlRKYVVwY3BYQnpobWhLV1NnOWswbUZBQmprdEY3X0wtdHBZQWpOajFKbU81ZlA2dVoxbU5JUF9GUG9MLTdCTjNSTFNIOFYxQVdaa0w1WWg5Yw?oc=5",
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T09:14:31+00:00"
+          "published": "2026-12-29T11:56:36+00:00"
+        }
+      ]
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T19:17:32+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjlFdWVRTVlieEZvZXZ2bEwxUm55ZVN6S2lJZ0MwR0VXWXA3b2pVMmhKNHl2VnZLMW1DMk1YWWVhWElpV1BxbDcxckU5dTZTdkRuVzVSYnQ1WklVakI5SGpDSUNWR3N3eEo2WFo2UGV5TEEwa1pkaUN6dFM0bHNiaXJ0Y0gxSDdjUVE5eUJmNDNBZk5sYkptaUczN2FTYzEyUW56WkZ3aW83MHdiWTBmeUctYw?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T11:56:36+00:00"
         },
         {
           "label": "Online discussion",
-          "title": "Judge says paid access to Trump's social media posts likely unconstitutional",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQa09WQ0VIbUFmRk5JZUE0VzRGaHNlNDVoU3RvS3NUM1NvY0R5QXRSZXBKcF9wS084NUlWOVNWUzJHeG9mMkdMbXZxTlZ1cVpQMTRERWdNQXR5VUxKT2t4enVEQmUtMC1hRG1PTmQ5TU9zY2w1V1VodzhrYV9nU0dEUkVfdEhQbEIwTmg0eDEyQ1Y3a1ZxdUZWNHdGM0tIbk43cWVmVTJRdGV6SzRmZnhmN2JodThnZVdiUHBlMHBZZHVJOFU?oc=5",
+          "title": "Trump calls Taiwan part of China in social media post",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
           "source": "Reuters",
-          "published": "2026-12-29T22:09:00+00:00"
+          "published": "2026-12-28T08:51:02+00:00"
         }
       ]
     },
@@ -100,35 +128,7 @@
       ]
     },
     {
-      "region": "Americas",
-      "kind": "security",
-      "title": "'This is no way to live': Cubans call for change after US strikes",
-      "summary": "",
-      "source": "BBC",
-      "published": "2026-12-31T17:51:20+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KNlpZZlZlV3hZekZCblR5dzJZMXM3WlMtXzdzMV8xVkhnUUlVU042cnY5eFBOeUZCZmdJci1LcGozYUwyT1JvamdyZkdRRUU3cElpUHZyajQ?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Trump's Cuba strikes open new chapter with no clear endgame",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T16:51:25+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPT2YwT0RGRW5zc3l0QjF5c1JSazhYQlN0WTFpUXBoMzlId09lUnM0cndNaUZMay04YXJtZkdLa2JrZko0NjVtaHJGWUxockxjd25YcFZmd1phUkREU0tvZU9mYlNFVzM5eXBiM0JFU0J0UHBrOXRTelVKOEpFVElBTEdTNWo3NVpjMmZWY0d5X0pZaVV4WTlpMklRZHB4UkZTRTRMUU9B?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "diplomacy",
       "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
       "summary": "",
@@ -169,6 +169,33 @@
       "source": "BBC",
       "published": "2026-12-31T20:15:31+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Oil surges 7% as Trump weighs resuming Iran strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T20:03:15+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "Cuba releases opposition activist detained after US strike but places him under house arrest",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T19:30:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUo1cXJWb0p3V25OSWZ0b1JGZFhRUWd6X0RLZmpwM05HUHp1S3NuYnlVTmdyNS1ENXAtQUFGdDREUjlKVW9aUVJfYjgwZ012ZU9lQi1idlRKYVVwY3BYQnpobWhLV1NnOWswbUZBQmprdEY3X0wtdHBZQWpOajFKbU81ZlA2dVoxbU5JUF9GUG9MLTdCTjNSTFNIOFYxQVdaa0w1WWg5Yw?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "From solar power to alleged spying: Trump strikes threaten China-Cuba ties",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T19:17:32+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdjlFdWVRTVlieEZvZXZ2bEwxUm55ZVN6S2lJZ0MwR0VXWXA3b2pVMmhKNHl2VnZLMW1DMk1YWWVhWElpV1BxbDcxckU5dTZTdkRuVzVSYnQ1WklVakI5SGpDSUNWR3N3eEo2WFo2UGV5TEEwa1pkaUN6dFM0bHNiaXJ0Y0gxSDdjUVE5eUJmNDNBZk5sYkptaUczN2FTYzEyUW56WkZ3aW83MHdiWTBmeUctYw?oc=5"
     },
     {
       "region": "United States",
@@ -243,22 +270,13 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5"
     },
     {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "diplomacy",
       "title": "China's Xi calls for peaceful Taiwan ties as Trump remarks stir concern",
       "summary": "",
       "source": "Reuters",
       "published": "2026-12-31T12:52:18+00:00",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Oil prices up 6% after report that US is weighing new Iran strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T11:37:34+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
     },
     {
       "region": "Europe",
@@ -786,6 +804,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T20:35:24.549689+00:00",
-  "attemptedAt": "2026-12-31T20:35:24.549689+00:00"
+  "localCheckedAt": "2026-12-31T20:56:52.694089+00:00",
+  "attemptedAt": "2026-12-31T20:56:52.694089+00:00"
 }
