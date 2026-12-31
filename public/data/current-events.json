@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T09:47:30.469803+00:00",
+  "updated": "2026-12-31T10:08:48.304047+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -59,10 +59,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T09:14:31+00:00"
+          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-31T04:35:00+00:00"
         }
       ]
     },
@@ -74,6 +74,16 @@
       "source": "BBC",
       "published": "2026-12-31T08:16:11+00:00",
       "url": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T07:45:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
       "responses": []
     },
     {
@@ -98,31 +108,6 @@
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
           "source": "Associated Press",
           "published": "2026-12-30T10:16:00+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "security",
-      "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T04:35:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Trump Calls Cuba Strike “Phase One” as Officials Question the Drone Rationale",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRDBPYWFIbUpseHNZdWhrbHZkUktISjJ1TVdtVktORzdWTExOOElITk16djlhWWcyWU1aZnJGZ0lpaGNYdlhjcUo2TGdJa3ZwNGNtREpKd1hRMEdCXy1HX1BNeUlEdmpDVHRBTlVYWG5yR1hjZEdwRTMzQ0VLVEFlZ3Mtcl9Kcl9tUW1PMnF6QlF5U1ptNVVudWN2Sm14RkVSNlo1bkhvZVBpbHNiMWJZ?oc=5",
-          "source": "The Wall Street Journal",
-          "published": "2026-12-28T23:14:00+00:00"
-        },
-        {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
         }
       ]
     },
@@ -173,6 +158,15 @@
       "source": "BBC",
       "published": "2026-12-31T08:16:11+00:00",
       "url": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T07:45:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
     },
     {
       "region": "Europe",
@@ -691,6 +685,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T09:47:30.469803+00:00",
-  "attemptedAt": "2026-12-31T09:47:30.469803+00:00"
+  "localCheckedAt": "2026-12-31T10:08:48.304047+00:00",
+  "attemptedAt": "2026-12-31T10:08:48.304047+00:00"
 }
