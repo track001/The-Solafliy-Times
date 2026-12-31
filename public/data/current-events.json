@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T07:50:25.172745+00:00",
+  "updated": "2026-12-31T08:02:57.764282+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -39,7 +39,7 @@
       "responses": []
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Americas",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -82,7 +82,17 @@
       ]
     },
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2026-12-31T04:35:12+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
       "summary": "",
@@ -91,18 +101,18 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
       "responses": [
         {
-          "label": "Online discussion",
-          "title": "Trump calls Taiwan part of China in social media post",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-28T08:51:02+00:00"
-        },
-        {
           "label": "Reported position",
           "title": "Trump says US struck military targets in Cuba, destroyed weapons",
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
           "source": "Reuters",
           "published": "2026-12-28T09:14:31+00:00"
+        },
+        {
+          "label": "Online discussion",
+          "title": "Trump calls Taiwan part of China in social media post",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNYmtYd0VrRldMdk5kbUp0cUlrallhUE92N0lQdlppX0lHc1luZnN2YnBJZ3dUVG5lNzg0QWItaU50d1dkb3ZYMFRpNzlxeDJPUGlGQ1NOMVJxanVUX3pxeWJuQS0wMldYSEV6MTVYamN0TVZ0ZkFyeFdXV3FsS1VJT2FNdkdwNUJHZVpXQzYzYkFRbTREX1RWblJ6dw?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T08:51:02+00:00"
         }
       ]
     },
@@ -117,23 +127,13 @@
       "responses": []
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
       "source": "Reuters",
       "published": "2026-12-31T00:47:46+00:00",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRmh0RTVPN2N6VF95Rm55SlJkX09fd2dDZllrV3RUZlVheDJQSVB5QlZHMzkteFBrNkxBd21jX0M3RXZzNlBJT0tNV2lwTEFJQ0pNRGtqZWZHMEtHSUlTdVl1UXFkVDRrUGFSUjB2a0YwVGhJcHFxT0F6WDNYRzBibndkRWlLa0tJRWJGZmMwRlIxOXRmUmhKaHpGZmJZM2MxRVlTRFV6VWVsd25IYzI4NmRVbi0wM3FMb3FDMnU4NzBjeG5u?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Some cargo, charter flights return to Havana after US military strikes",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-30T23:57:08+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5",
       "responses": []
     }
   ],
@@ -148,7 +148,7 @@
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Americas",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -184,7 +184,7 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
     },
     {
-      "region": "Europe",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Oil prices up nearly 4% following report that US is weighing new Iran strikes",
       "summary": "",
@@ -193,7 +193,7 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
       "summary": "",
@@ -211,7 +211,7 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -664,6 +664,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T07:50:25.172745+00:00",
-  "attemptedAt": "2026-12-31T07:50:25.172745+00:00"
+  "localCheckedAt": "2026-12-31T08:02:57.764282+00:00",
+  "attemptedAt": "2026-12-31T08:02:57.764282+00:00"
 }
