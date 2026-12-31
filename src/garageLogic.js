@@ -152,8 +152,12 @@ export async function readBulkVehicle(v,kind,signal){
  try{
   const data=await fetchPublic(new URL('data/garage-bulk/'+kind+'/'+v.year+'.json',document.baseURI).href,signal);
   const key=vehicleCacheKey(v),aliasMap={'ford|mustang mach-e':'ford|mustang mach e','gmc|sierra 2500 hd':'gmc|sierra 2500','gmc|sierra 3500 hd':'gmc|sierra 3500'};
-  const alias=kind==='epa'?null:aliasMap[key.split('|').slice(1).join('|')];
+  const epaAliases={'ford|f-150':'ford|f150','chevrolet|silverado 1500':'chevrolet|silverado'};
+  const alias=(kind==='epa'?epaAliases:aliasMap)[key.split('|').slice(1).join('|')];
   const exact=data?.[key]||(alias&&data?.[v.year+'|'+alias]);
-  return exact||null;
- }catch{return null}
+  if(exact)return exact;
+ }catch{}
+ if(kind==='epa'&&!signal?.aborted){try{const snapshot=await fetchPublic(new URL('data/garage-epa-snapshot.json',document.baseURI).href,signal);return snapshot?.vehicles?.[vehicleCacheKey(v)]||null}catch{}}
+ return null;
 }
+

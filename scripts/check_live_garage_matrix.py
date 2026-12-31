@@ -37,7 +37,11 @@ def check(width):
     if kind=='epa' and card.get_by_label('EPA configuration').count():
      card.get_by_label('EPA configuration').select_option(index=1)
      expect(card.get_by_text('Loading specifications…')).to_have_count(0,timeout=30000)
-     actual[kind]='available' if card.locator('.garage-specs').count() else 'unavailable'
+     actual[kind]='available' if card.locator('.garage-specs').count() and card.get_by_text('Combined MPG',exact=True).count()+card.get_by_text('Combined MPGe',exact=True).count() else 'unavailable'
+    elif kind=='epa' and (year,make,model) in {('2019','Ram','2500'),('2020','GMC','Sierra 2500 HD')}:
+     expect(card.locator('[data-epa-not-rated=true]')).to_be_visible()
+     expect(card.get_by_role('link',name='Source for saved data')).to_have_attribute('href','https://www.fueleconomy.gov/FeG/which_tested.shtml')
+     actual[kind]='documented exemption'
     else:actual[kind]='available' if ' returned' in msg else 'unavailable'
    assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1')
    out.append((f'{year} {make} {model}',actual));print(width,out[-1],flush=True)
@@ -46,5 +50,6 @@ if __name__=='__main__':
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
   results=list(pool.map(check,(390,1440)))
  # A provider outage is a failed acceptance check, NOT a pass. Existing site may still publish.
- gaps=[(width,name,status) for width,rows in zip((390,1440),results) for name,status in rows if any(v!='available' for v in status.values())]
+ gaps=[(width,name,status) for width,rows in zip((390,1440),results) for name,status in rows if any(v not in ('available','documented exemption') for v in status.values())]
  if gaps:raise SystemExit(f'Garage source acceptance incomplete: {len(gaps)} vehicle/viewport cases with unavailable sources.')
+

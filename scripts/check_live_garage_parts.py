@@ -31,7 +31,13 @@ def check(browser, width):
         g.get_by_label("AutoZone / retail total ($)").fill("150")
         g.get_by_label("Yard tax, fees, travel, etc. ($)").fill("10")
         expect(g.get_by_text("Yard costs $60.01 less (40%)")).to_be_visible()
-        expect(g.get_by_role("link",name="Open yard inventory").nth(1)).to_have_attribute("href","https://littletonupullit.com/vehicle-inventory")
+        for provider, label, href in (
+            ("Littleton U-Pull-It", "Open yard inventory", "https://littletonupullit.com/vehicle-inventory"),
+            ("U-Pull-&-Pay", "Open yard inventory", "https://www.upullandpay.com/locations/colorado/colorado-springs/"),
+            ("RockAuto", "Shop RockAuto", "https://www.rockauto.com/en/catalog/"),
+        ):
+            card = g.locator(".garage-provider").filter(has=page.get_by_role("heading",name=provider,exact=True))
+            expect(card.get_by_role("link",name=label,exact=True)).to_have_attribute("href",href)
         g.get_by_label("Yard region").select_option("springs")
         expect(g.get_by_text("Littleton U-Pull-It",exact=True)).to_have_count(0)
         expect(g.get_by_role("button",name="Continue to private repair record")).to_have_count(0)
@@ -58,3 +64,4 @@ if __name__=="__main__":
             for width in (390,1440): check(browser,width)
         finally:
             browser.close()
+
