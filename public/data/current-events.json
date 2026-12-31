@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T19:54:09.788771+00:00",
+  "updated": "2026-12-31T20:21:09.544744+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -29,6 +29,24 @@
       }
     },
     {
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+      "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
+      "source": "BBC",
+      "published": "2026-12-31T20:15:31+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "responses": [
+        {
+          "label": "U.S. response",
+          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-30T17:11:43+00:00"
+        }
+      ]
+    },
+    {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
@@ -39,10 +57,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+          "title": "Cuba's Diaz-Canel rejects US justification for strike, says military ready to respond",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXVUNXNncHN3TVFaSUo2MWFzM0ZfT0RqbDVjaWRVVDUzTURGQ3o4R0dtV3B1RktOV01UQWxzLWx4MVQ2eERoT24yUnRCdktQaDhXX3B2ZnFscXFlRWNRck5oQVhNS3dRX3o5bElMcTk0VE9qSVNzZDFBSDAzbzlQUElyOHdzaE95MUlnRjRFQ05SeDhMTUNLUzZYMmlONGJTU01IcWhMUGpNWGZaaG44YUFmN0tCbzdvWlZ0aTdhaGNpVmFZekE?oc=5",
           "source": "Reuters",
-          "published": "2026-12-28T09:14:31+00:00"
+          "published": "2026-12-28T11:44:03+00:00"
         },
         {
           "label": "U.S. response",
@@ -71,7 +89,7 @@
       "responses": []
     },
     {
-      "region": "Americas",
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "Home security footage captures US strike on Cuba",
       "summary": "",
@@ -81,25 +99,15 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Title US strike on Cuba violated international law, UN secretary general says",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYX3VKMmQxZjR2Yk1qMnhndnkyTmlDejV0YWFIUjNLb3QzYnJTNlpPWV82V2RBcjBDZ0x2Z0xYNFpscWRveXpKWUtCcnU4Qnl1UEdJUGh3SF9oOUE?oc=5",
-          "source": "BBC",
-          "published": "2026-12-29T15:33:38+00:00"
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T11:56:36+00:00"
         }
       ]
     },
     {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T17:40:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
-      "responses": []
-    },
-    {
-      "region": "United States",
+      "region": "Americas",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -109,10 +117,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-31T04:35:00+00:00"
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T11:56:36+00:00"
         }
       ]
     },
@@ -134,10 +142,10 @@
         },
         {
           "label": "Reported position",
-          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-31T04:35:00+00:00"
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-29T11:56:36+00:00"
         },
         {
           "label": "U.S. response",
@@ -149,7 +157,7 @@
       ]
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "policy",
       "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
       "summary": "",
@@ -160,6 +168,15 @@
     }
   ],
   "history": [
+    {
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+      "summary": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said.",
+      "source": "BBC",
+      "published": "2026-12-31T20:15:31+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
@@ -179,7 +196,7 @@
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "Asia & Pacific",
       "kind": "security",
       "title": "Home security footage captures US strike on Cuba",
       "summary": "",
@@ -197,7 +214,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
     },
     {
-      "region": "United States",
+      "region": "Americas",
       "kind": "security",
       "title": "Trump's Cuba strikes open new chapter with no clear endgame",
       "summary": "",
@@ -243,15 +260,6 @@
     },
     {
       "region": "Europe",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
-      "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
-      "source": "BBC",
-      "published": "2026-12-31T11:25:36+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "region": "Middle East & Gulf",
       "kind": "policy",
       "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
       "summary": "",
@@ -776,6 +784,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T19:54:09.788771+00:00",
-  "attemptedAt": "2026-12-31T19:54:09.788771+00:00"
+  "localCheckedAt": "2026-12-31T20:21:09.544744+00:00",
+  "attemptedAt": "2026-12-31T20:21:09.544744+00:00"
 }

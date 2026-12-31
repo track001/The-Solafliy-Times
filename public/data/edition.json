@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2026-12-31T19:54:08.680155+00:00",
+  "updated": "2026-12-31T20:21:07.802227+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -1627,21 +1627,21 @@
     ],
     "The Human Element": [
       {
+        "title": "The Science of Habits So Small They Stick - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVDZDMVJreHlJZjI5ZWtqeXh1aldqNXlzWGh6LTlKZGlLcUpsckdBQ1g4RlVQcV9ZSGwyX2o0R2pGQnZvUlBnNlZmY0hQTUxybHl0VVo5c2VneUtFRktFdmtTa25JWlZyRlY3Z2RKeTU1RnB2TG9KTGQ2QnA1Z3Z4b1dnMmlXM05nZDVUR3E4RUF5UQ?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-31T18:36:31+00:00",
+        "description": "The Science of Habits So Small They Stick Greater Good: The Science of a Meaningful Life",
+        "summary": "The Science of Habits So Small They Stick Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "Ten Inspiring Signs of Progress from 2026",
         "url": "https://greatergood.berkeley.edu/article/item/ten_inspiring_signs_of_progress_from_2026",
         "source": "Greater Good Science Center",
         "date": "2026-12-30T13:38:00+00:00",
         "description": "Conflict. Crisis. Scandal. Given what appears on our TVs and newsfeeds, it might not feel like 2026 was a year in which much progress…",
         "summary": "Conflict. Crisis. Scandal. Given what appears on our TVs and newsfeeds, it might not feel like 2026 was a year in which much progress…",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "The Best Greater Good Articles of 2026 - Greater Good: The Science of a Meaningful Life",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdmwwbVVpU1ZkVElGNUV2ZFFXQ1BvS2FIWW9oRjVCTkg4aGlGbnd4ZC1TZU1lbUx0S3M2S0h1aXQ3azNQM3dXZmxlZUdkVG5VTnhwWGJtaUlDWHFCR0FYMlpvU0pZZG5WQUdVNy0zVEpRQnFDanRPSzhtdUJRTkkxT2ktLWVfeHJEOGtQQQ?oc=5",
-        "source": "Greater Good: The Science of a Meaningful Life",
-        "date": "2026-12-29T19:18:18+00:00",
-        "description": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
-        "summary": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
         "summaryType": "Publisher description"
       },
       {
@@ -1672,6 +1672,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "The Best Greater Good Articles of 2026 - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdmwwbVVpU1ZkVElGNUV2ZFFXQ1BvS2FIWW9oRjVCTkg4aGlGbnd4ZC1TZU1lbUx0S3M2S0h1aXQ3azNQM3dXZmxlZUdkVG5VTnhwWGJtaUlDWHFCR0FYMlpvU0pZZG5WQUdVNy0zVEpRQnFDanRPSzhtdUJRTkkxT2ktLWVfeHJEOGtQQQ?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-29T19:18:18+00:00",
+        "description": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
+        "summary": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "The Best Greater Good Articles of 2026",
         "url": "https://greatergood.berkeley.edu/article/item/the_best_greater_good_articles_of_2026",
         "source": "Greater Good Science Center",
@@ -1687,15 +1696,6 @@
         "date": "2026-12-28T18:42:23+00:00",
         "description": "How a word for loneliness became a rallying point for misogyny The Conversation",
         "summary": "How a word for loneliness became a rallying point for misogyny The Conversation",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Lessons in Realistic Optimism From Young Activists",
-        "url": "https://greatergood.berkeley.edu/article/item/lessons_in_realistic_optimism_from_young_activists",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-28T12:12:00+00:00",
-        "description": "At a time when many people are worried about the future of U.S. democracy, the environment, social justice, and the well-being of younger generations,…",
-        "summary": "At a time when many people are worried about the future of U.S. democracy, the environment, social justice, and the well-being of younger generations,…",
         "summaryType": "Publisher description"
       }
     ],
@@ -3336,10 +3336,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2026-12-31T19:54:09.626050+00:00",
+    "updated": "2026-12-31T20:21:09.345992+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2026-12-31T19:53:38.631473+00:00",
+  "chessNewsUpdated": "2026-12-31T20:20:36.979200+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
