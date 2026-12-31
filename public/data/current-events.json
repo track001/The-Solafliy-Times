@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T09:36:53.486975+00:00",
+  "updated": "2026-12-31T09:47:30.469803+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -41,7 +41,7 @@
     {
       "region": "Americas",
       "kind": "security",
-      "title": "Cubans tell BBC in Havana they want want lives to improve but question whether US strikes will help",
+      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
       "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
       "source": "BBC",
       "published": "2026-12-31T08:35:33+00:00",
@@ -150,7 +150,7 @@
     {
       "region": "Americas",
       "kind": "security",
-      "title": "Cubans tell BBC in Havana they want want lives to improve but question whether US strikes will help",
+      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
       "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
       "source": "BBC",
       "published": "2026-12-31T08:35:33+00:00",
@@ -691,6 +691,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T09:36:53.486975+00:00",
-  "attemptedAt": "2026-12-31T09:36:53.486975+00:00"
+  "localCheckedAt": "2026-12-31T09:47:30.469803+00:00",
+  "attemptedAt": "2026-12-31T09:47:30.469803+00:00"
 }
