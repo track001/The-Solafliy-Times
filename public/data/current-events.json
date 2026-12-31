@@ -1,7 +1,17 @@
 {
   "status": "collected",
-  "updated": "2026-12-31T06:29:35.790510+00:00",
+  "updated": "2026-12-31T06:41:29.420906+00:00",
   "stories": [
+    {
+      "region": "Africa",
+      "kind": "security",
+      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+      "source": "BBC",
+      "published": "2026-12-31T06:32:41+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
@@ -13,10 +23,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-31T04:35:00+00:00"
+          "title": "Trump says US struck military targets in Cuba, destroyed weapons",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZUlYV21tZ0x2RDN1emFjVVpmVWsxMFFEdkVrcDFVSTBPMF9VOUpYRERFTlhnaGdKcTVMRlBzbkFHOW5rNmdOMzNpZ1NEbDFSUTBkM3NNMzQxTDJ5bnNWUXpYV19tTVIzN0JPQXpVbjR2QWlZLVJHNnh6anFsbWVnQi16cEFPb1ZtWGJjTDcxM1g1eTc1SklkajV4S0hjTW1PaDBlZmJ6WFo?oc=5",
+          "source": "Reuters",
+          "published": "2026-12-28T09:14:31+00:00"
         }
       ]
     },
@@ -56,16 +66,6 @@
       ]
     },
     {
-      "region": "Africa",
-      "kind": "security",
-      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
-      "source": "BBC",
-      "published": "2026-12-31T04:03:45+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-      "responses": []
-    },
-    {
       "region": "United States",
       "kind": "disaster",
       "title": "Earthquake of magnitude 6.1 strikes south of Indonesia's Java, GFZ says",
@@ -76,7 +76,7 @@
       "responses": []
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -108,6 +108,15 @@
   ],
   "history": [
     {
+      "region": "Africa",
+      "kind": "security",
+      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+      "source": "BBC",
+      "published": "2026-12-31T06:32:41+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
+    },
+    {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Kim Rebukes U.S. for Strike on Cuba but Praises Trump",
@@ -135,15 +144,6 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5"
     },
     {
-      "region": "Africa",
-      "kind": "security",
-      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-      "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
-      "source": "BBC",
-      "published": "2026-12-31T04:03:45+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss"
-    },
-    {
       "region": "United States",
       "kind": "disaster",
       "title": "Earthquake of magnitude 6.1 strikes south of Indonesia's Java, GFZ says",
@@ -153,7 +153,7 @@
       "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "Europe",
       "kind": "cyber",
       "title": "Australia's Woolworths loses $647 million in sales to cyberattacks, recovery underway",
       "summary": "",
@@ -588,6 +588,6 @@
     }
   ],
   "localStatus": "collected",
-  "localCheckedAt": "2026-12-31T06:29:35.790510+00:00",
-  "attemptedAt": "2026-12-31T06:29:35.790510+00:00"
+  "localCheckedAt": "2026-12-31T06:41:29.420906+00:00",
+  "attemptedAt": "2026-12-31T06:41:29.420906+00:00"
 }
