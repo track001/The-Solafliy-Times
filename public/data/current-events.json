@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2027-01-01T01:22:53.899774+00:00",
+  "updated": "2027-01-01T01:54:13.934689+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -46,22 +46,22 @@
         },
         {
           "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
+          "title": "Trump has formally notified Congress of Cuba strikes, calls attack 'limited, measured, planned'",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNelNmUGZnNV9DQjlPWDZjTEJaWF9uRlNIcHVMckV4bWdBWnBfNDE1a2Jxa21WYVg5bTItYkZoZUhjLWNHODRPTnhfUkVMLUNoOUk3LWozaFVuTnU5ZEZtb0Vvd20xTUJXV1dOalBWdVJBM2xkMjlkOGxpMHk5M0ZqbktiYlAyWXBYX01adlVnUQ?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-31T04:35:00+00:00"
         },
         {
           "label": "U.S. response",
           "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
           "source": "Associated Press",
-          "published": "2026-12-30T10:47:47+00:00"
+          "published": "2026-12-30T10:16:00+00:00"
         }
       ]
     },
     {
-      "region": "Asia & Pacific",
+      "region": "Americas",
       "kind": "security",
       "title": "Cuba signals potential for dialogue after US strikes as Havana sees increased military presence",
       "summary": "",
@@ -104,14 +104,22 @@
       ]
     },
     {
-      "region": "Americas",
+      "region": "Asia & Pacific",
       "kind": "security",
-      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-      "source": "BBC",
-      "published": "2026-12-31T21:12:28+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-      "responses": []
+      "title": "Cuba releases opposition activist detained after US strike but places him under house arrest",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T21:03:29+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUo1cXJWb0p3V25OSWZ0b1JGZFhRUWd6X0RLZmpwM05HUHp1S3NuYnlVTmdyNS1ENXAtQUFGdDREUjlKVW9aUVJfYjgwZ012ZU9lQi1idlRKYVVwY3BYQnpobWhLV1NnOWswbUZBQmprdEY3X0wtdHBZQWpOajFKbU81ZlA2dVoxbU5JUF9GUG9MLTdCTjNSTFNIOFYxQVdaa0w1WWg5Yw?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Title US strike on Cuba violated international law, UN secretary general says",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYX3VKMmQxZjR2Yk1qMnhndnkyTmlDejV0YWFIUjNLb3QzYnJTNlpPWV82V2RBcjBDZ0x2Z0xYNFpscWRveXpKWUtCcnU4Qnl1UEdJUGh3SF9oOUE?oc=5",
+          "source": "BBC",
+          "published": "2026-12-29T15:33:38+00:00"
+        }
+      ]
     },
     {
       "region": "Middle East & Gulf",
@@ -142,7 +150,7 @@
       "responses": []
     },
     {
-      "region": "Europe",
+      "region": "Americas",
       "kind": "policy",
       "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
       "summary": "",
@@ -163,7 +171,7 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
     },
     {
-      "region": "Asia & Pacific",
+      "region": "Americas",
       "kind": "security",
       "title": "Cuba signals potential for dialogue after US strikes as Havana sees increased military presence",
       "summary": "",
@@ -188,6 +196,15 @@
       "source": "BBC",
       "published": "2026-12-31T21:12:28+00:00",
       "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "security",
+      "title": "Cuba releases opposition activist detained after US strike but places him under house arrest",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T21:03:29+00:00",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUo1cXJWb0p3V25OSWZ0b1JGZFhRUWd6X0RLZmpwM05HUHp1S3NuYnlVTmdyNS1ENXAtQUFGdDREUjlKVW9aUVJfYjgwZ012ZU9lQi1idlRKYVVwY3BYQnpobWhLV1NnOWswbUZBQmprdEY3X0wtdHBZQWpOajFKbU81ZlA2dVoxbU5JUF9GUG9MLTdCTjNSTFNIOFYxQVdaa0w1WWg5Yw?oc=5"
     },
     {
       "region": "Asia & Pacific",
@@ -224,15 +241,6 @@
       "source": "Reuters",
       "published": "2026-12-31T20:03:15+00:00",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
-    },
-    {
-      "region": "Americas",
-      "kind": "security",
-      "title": "Cuba releases opposition activist detained after US strike but places him under house arrest",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T19:30:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbUo1cXJWb0p3V25OSWZ0b1JGZFhRUWd6X0RLZmpwM05HUHp1S3NuYnlVTmdyNS1ENXAtQUFGdDREUjlKVW9aUVJfYjgwZ012ZU9lQi1idlRKYVVwY3BYQnpobWhLV1NnOWswbUZBQmprdEY3X0wtdHBZQWpOajFKbU81ZlA2dVoxbU5JUF9GUG9MLTdCTjNSTFNIOFYxQVdaa0w1WWg5Yw?oc=5"
     },
     {
       "region": "United States",
@@ -298,7 +306,7 @@
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbzVuc1JieGJKbnh1bDRyU0M4blUtSG1GcFNuN0JXak1fRDZUTTJLUjhqUHJ4bGZmTVB6NGVDbUdIOFlfLTZuSTRUakIyYU9zNEthWTRKTUs4THlkcmlmTk9BT1N2OEt3WnA3VVRITFpHTklqVThISTdPRmtBZ1d2N0NIRENKMUNuVTBLU09wTHpSMFNIb0lPYWZBQ3F4THVWZUZTM0ZESnFoUEl0Z1pCU0lrdU9ORTEweGF0RnpjRTc?oc=5"
     },
     {
-      "region": "Europe",
+      "region": "Americas",
       "kind": "policy",
       "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
       "summary": "",
@@ -804,6 +812,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-01T01:22:53.899774+00:00",
-  "attemptedAt": "2027-01-01T01:22:53.899774+00:00"
+  "localCheckedAt": "2027-01-01T01:54:13.934689+00:00",
+  "attemptedAt": "2027-01-01T01:54:13.934689+00:00"
 }

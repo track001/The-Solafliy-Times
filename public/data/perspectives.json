@@ -13,6 +13,15 @@
     ],
     "https://developers.google.com/machine-learning/crash-course": [
       {
+        "author": "",
+        "published": "2026-12-31T23:33:36+00:00",
+        "source": "Simon Willison’s Weblog",
+        "subject": "Model evaluation",
+        "subtitle": "",
+        "title": "Grok 5 and River-1-Base",
+        "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+      },
+      {
         "author": "Eric Hörst",
         "published": "2026-12-26T10:51:56+00:00",
         "source": "Training for Climbing",
@@ -24,22 +33,22 @@
     ],
     "https://en.chessbase.com/post/british-schoolgirl-11-wins-silver-at-world-blitz-championship": [
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
-      },
-      {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-31T12:12:20.197000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+      },
+      {
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/istanbul-prepares-for-a-spectacular-end-to-the-chess-year": [
@@ -53,13 +62,13 @@
         "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/karpov-75-on-the-greatest-players-in-chess-history-3": [
@@ -86,15 +95,6 @@
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-carlsen-abdusattorov": [
       {
-        "author": "",
-        "published": "2026-12-04T14:16:05+00:00",
-        "source": "Chess.com Articles",
-        "subject": "Carlsen",
-        "subtitle": "",
-        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
-        "url": "https://www.chess.com/article/view/chess-rating-is-important"
-      },
-      {
         "author": "Lichess",
         "published": "2026-12-31T12:12:20.197000+00:00",
         "source": "Lichess Blog",
@@ -102,6 +102,15 @@
         "subtitle": "",
         "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
         "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+      },
+      {
+        "author": "",
+        "published": "2026-12-04T14:16:05+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Carlsen",
+        "subtitle": "",
+        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
+        "url": "https://www.chess.com/article/view/chess-rating-is-important"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-qf-underdogs": [
@@ -117,6 +126,15 @@
     ],
     "https://en.chessbase.com/post/speed-chess-ch-2026-round-of-16": [
       {
+        "author": "Lichess",
+        "published": "2026-12-31T12:12:20.197000+00:00",
+        "source": "Lichess Blog",
+        "subject": "Carlsen",
+        "subtitle": "",
+        "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+      },
+      {
         "author": "",
         "published": "2026-12-14T15:31:36+00:00",
         "source": "Chess.com Articles",
@@ -124,28 +142,10 @@
         "subtitle": "",
         "title": "Philidor's Advice To Gukesh, Sindarov, And You",
         "url": "https://www.chess.com/article/view/philidors-advice-to-gukesh-and-sindarov"
-      },
-      {
-        "author": "Lichess",
-        "published": "2026-12-31T12:12:20.197000+00:00",
-        "source": "Lichess Blog",
-        "subject": "Carlsen",
-        "subtitle": "",
-        "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-carlsen-vs-abdusattorov": [
       {
-        "author": "",
-        "published": "2026-12-04T14:16:05+00:00",
-        "source": "Chess.com Articles",
-        "subject": "Carlsen",
-        "subtitle": "",
-        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
-        "url": "https://www.chess.com/article/view/chess-rating-is-important"
-      },
-      {
         "author": "Lichess",
         "published": "2026-12-31T12:12:20.197000+00:00",
         "source": "Lichess Blog",
@@ -153,19 +153,19 @@
         "subtitle": "",
         "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
         "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+      },
+      {
+        "author": "",
+        "published": "2026-12-04T14:16:05+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Carlsen",
+        "subtitle": "",
+        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
+        "url": "https://www.chess.com/article/view/chess-rating-is-important"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-movahed-challenges-carlsen": [
       {
-        "author": "",
-        "published": "2026-12-04T14:16:05+00:00",
-        "source": "Chess.com Articles",
-        "subject": "Carlsen",
-        "subtitle": "",
-        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
-        "url": "https://www.chess.com/article/view/chess-rating-is-important"
-      },
-      {
         "author": "Lichess",
         "published": "2026-12-31T12:12:20.197000+00:00",
         "source": "Lichess Blog",
@@ -173,6 +173,15 @@
         "subtitle": "",
         "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
         "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+      },
+      {
+        "author": "",
+        "published": "2026-12-04T14:16:05+00:00",
+        "source": "Chess.com Articles",
+        "subject": "Carlsen",
+        "subtitle": "",
+        "title": "7 Reasons Carlsen Is Right That 'Rating Is Important'",
+        "url": "https://www.chess.com/article/view/chess-rating-is-important"
       }
     ],
     "https://en.chessbase.com/post/speed-chess-championship-live-sindarov-vs-firouzja": [
@@ -200,21 +209,21 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-live": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-my-best-move": [
@@ -248,13 +257,13 @@
         "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-2": [
@@ -268,65 +277,56 @@
         "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-3": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-31T12:12:20.197000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-4": [
       {
         "author": "Lichess",
-        "published": "2026-12-31T12:12:20.197000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-open-5": [
-      {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
-      },
       {
         "author": "Lichess",
         "published": "2026-12-31T12:12:20.197000+00:00",
@@ -335,26 +335,35 @@
         "subtitle": "",
         "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
         "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+      },
+      {
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-vlog-2": [
       {
         "author": "Lichess",
-        "published": "2026-12-31T12:12:20.197000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Magnus Carlsen and GM Zhu Jiner are the 2026 FIDE World Blitz Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-magnus-carlsen-and-gm-zhu-jiner-are-the-2026-fide-world-blitz-chess-champions/MyVHVPoV"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-1": [
@@ -400,12 +409,12 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-3": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -420,41 +429,41 @@
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-4": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://en.chessbase.com/post/world-rapid-blitz-2026-women-5": [
       {
-        "author": "",
-        "published": "2026-12-23T12:30:06+00:00",
-        "source": "Chess.com Articles",
-        "subject": "World rapid and blitz",
-        "subtitle": "",
-        "title": "Can Carlsen Sweep The World Rapid and Blitz (Again)?",
-        "url": "https://www.chess.com/article/view/can-carlsen-sweep-world-rapid-blitz-again"
-      },
-      {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+      },
+      {
+        "author": "Daaim Shabazz",
+        "published": "2026-12-27T14:00:03+00:00",
+        "source": "The Chess Drum",
+        "subject": "World rapid and blitz",
+        "subtitle": "",
+        "title": "GM Hardaway in Istanbul for World Rapid/Blitz",
+        "url": "https://thechessdrum.net/blog/2026/12/27/gm-hardaway-in-istanbul-for-world-rapid-blitz/"
       }
     ],
     "https://gripped.com/news/connor-herson-climbs-new-5-14c-trad-route-sang-froid/": [
@@ -515,12 +524,12 @@
     "https://www.chess.com/news/view/2026-fide-world-blitz-chess-championship-day-1": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -535,12 +544,12 @@
     "https://www.chess.com/news/view/2026-fide-world-rapid-chess-championship-day-1": [
       {
         "author": "Lichess",
-        "published": "2026-12-24T16:50:46.840000+00:00",
+        "published": "2026-12-29T01:33:57.302000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
-        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
+        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
+        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
       },
       {
         "author": "Daaim Shabazz",
@@ -637,12 +646,12 @@
     "https://www.chess.com/news/view/firouzja-wins-titled-tuesday-december-29-2026": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
@@ -677,12 +686,12 @@
     "https://www.chess.com/news/view/pranav-lei-tingjie-win-2026-fide-world-rapid-chess-championships": [
       {
         "author": "Lichess",
-        "published": "2026-12-29T01:33:57.302000+00:00",
+        "published": "2026-12-24T16:50:46.840000+00:00",
         "source": "Lichess Blog",
         "subject": "World rapid and blitz",
         "subtitle": "",
-        "title": "GM Pranav V and GM Lei Tingjie Are the 2026 FIDE World Rapid Chess Champions",
-        "url": "https://lichess.org/@/Lichess/blog/gm-pranav-v-and-gm-lei-tingjie-are-the-2026-fide-world-rapid-chess-champions/Ogo8BeGS"
+        "title": "FIDE World Rapid and Blitz 2026: Defending Champions and Rising Prodigies",
+        "url": "https://lichess.org/@/Lichess/blog/fide-world-rapid-and-blitz-2026-defending-champions-and-rising-prodigies/Ubx1hbIK"
       },
       {
         "author": "Daaim Shabazz",
