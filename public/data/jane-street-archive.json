@@ -1,13 +1,19 @@
 {
   "schema": 1,
   "complete": true,
-  "checkedAt": "2027-01-01T08:01:09+00:00",
-  "fullCheckedAt": "2026-12-27T18:24:57+00:00",
+  "checkedAt": "2027-01-01T20:44:44+00:00",
+  "fullCheckedAt": "2027-01-01T20:44:44+00:00",
   "items": [
     {
-      "title": "Shadowboxing",
+      "title": "Robot Curling",
       "puzzleUrl": "https://www.janestreet.com/puzzles/current-puzzle/",
       "solutionUrl": null,
+      "month": "2027-01"
+    },
+    {
+      "title": "Shadowboxing",
+      "puzzleUrl": "https://www.janestreet.com/puzzles/shadowboxing-index/",
+      "solutionUrl": "https://www.janestreet.com/puzzles/shadowboxing-solution",
       "month": "2026-12"
     },
     {

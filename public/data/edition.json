@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2027-01-01T08:01:02.858092+00:00",
+  "updated": "2027-01-01T20:44:36.406821+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,32 @@
       }
     ],
     "Chess": [
+      {
+        "title": "R.B. Ramesh on coaching the Turkish team: \"It is not about what I want to achieve, it is what I can give\"",
+        "url": "https://en.chessbase.com/post/ramesh-interview-turkish-team",
+        "source": "ChessBase",
+        "date": "Fri, 01 Jan 2027 20:00:00 GMT",
+        "lane": "",
+        "description": "From 1 January 2027, GM R.B. Ramesh is the head coach of the Turkish national team. The coach who has worked with Praggnanandhaa, Vaishali, Aravindh, Karthikeyan and so many others has signed a two-year contract with the Turkish Chess Federation. How did it happen? What will change for his students in India? And why look beyond India at all? We speak to Ramesh about this major development. | Photo: Turkish Chess Federation",
+        "summary": "From 1 January 2027, GM R.B. Ramesh is the head coach of the Turkish national team. The coach who has worked with Praggnanandhaa, Vaishali, Aravindh,…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Christmas Puzzles Solutions",
+        "url": "https://en.chessbase.com/post/christmas-puzzles-solutions-7",
+        "source": "ChessBase",
+        "date": "Fri, 01 Jan 2027 15:27:39 GMT",
+        "lane": "",
+        "description": "As promised here are the solutions to all thirteen rather unusual puzzles we presented to you over the Christmas week. How many were you able to solve? Today we provide full analysis and engine support, so you can check lines which are not in the notation. And we show you a video of a World Champion solving one of the puzzles in 41 seconds.",
+        "summary": "As promised here are the solutions to all thirteen rather unusual puzzles we presented to you over the Christmas week. How many were you able…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "ChessBase in Istanbul (5) – The final day!",
         "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-vlog-5",
@@ -1297,32 +1323,6 @@
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Vishy's verdict",
-        "url": "https://en.chessbase.com/post/vishy-s-verdict",
-        "source": "ChessBase",
-        "date": "Tue, 15 Dec 2026 15:28:33 GMT",
-        "lane": "",
-        "description": "Viswanathan Anand concludes that Javokhir Sindarov deservedly won the World Championship, because he arrived in peak form, stayed flexible, and solved practical problems sharper at the board. Gukesh arrived as the underdog following two years of heavy public expectations but disappointing results. Anand praises Gukesh's relentless courage—and goes through a number of games. It is most illuminating when a highly experienced five-times World Champion evaluates the match between his younger colleagues. | Photo: Nils Rohde, ChessBase",
-        "summary": "Viswanathan Anand concludes that Javokhir Sindarov deservedly won the World Championship, because he arrived in peak form, stayed flexible, and solved practical problems sharper at…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "What's on the Telly? (2)",
-        "url": "https://en.chessbase.com/post/what-s-on-the-telly-2",
-        "source": "ChessBase",
-        "date": "Tue, 15 Dec 2026 12:25:38 GMT",
-        "lane": "",
-        "description": "Since 1972 BBC TV has been broadcasting chess content. Now historical chess content is being regularly being uploaded each week to the free YouTube channel BBC Archive. If you are interested in catching up with the last fifty years of chess history, you could watch these remarkable documentaries. John Henderson points to them and puts them into perspective.",
-        "summary": "Since 1972 BBC TV has been broadcasting chess content. Now historical chess content is being regularly being uploaded each week to the free YouTube channel…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
       }
     ],
     "Quantitative Finance": [
@@ -1523,6 +1523,24 @@
     ],
     "Electrical Engineering": [
       {
+        "title": "Embedded.com: Top 10 articles of 2026",
+        "url": "https://www.embedded.com/embedded-com-top-10-articles-of-2026/",
+        "source": "Embedded",
+        "date": "2027-01-01T13:00:00+00:00",
+        "lane": "",
+        "summary": "This year's top 10 most-read articles show that our readers are most interested in how technologies translate into practical design decisions.",
+        "category": "Electrical Engineering",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "article",
+          "concept": "Embedded systems",
+          "evidence": "This year's top 10 most-read articles show that our readers are most interested in how technologies translate into practical design decisions.",
+          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
+          "question": "Which interrupt or interface could become the bottleneck?"
+        }
+      },
+      {
         "title": "A 5-MS/s 100-kHz-BW Noise-Shaping SAR ADC With a Bridged-Load Weighted Comparator in 130-nm CMOS",
         "url": "https://arxiv.org/abs/2612.49867",
         "source": "arXiv · Preprint",
@@ -1556,24 +1574,6 @@
           "evidence": "On MNIST, AudioMNIST, and SHD, DSP-free designs achieve 0.17-2 $\\mu$s latency, with arithmetic optimizations reducing LUT utilization by approximately 10-20\\% in the spiking…",
           "context": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
           "question": "What would you verify after synthesis besides functional correctness?"
-        }
-      },
-      {
-        "title": "Embedded.com: Top 10 Products of 2026",
-        "url": "https://www.embedded.com/embedded-com-top-10-products-of-2026/",
-        "source": "Embedded",
-        "date": "2026-12-31T13:00:00+00:00",
-        "lane": "",
-        "summary": "The top 10 products highlight AI's role in hardware and software development and the need to reduce development complexity in embedded systems.",
-        "category": "Electrical Engineering",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Embedded systems",
-          "evidence": "The top 10 products highlight AI's role in hardware and software development and the need to reduce development complexity in embedded systems.",
-          "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
-          "question": "Which interrupt or interface could become the bottleneck?"
         }
       },
       {
@@ -1624,21 +1624,21 @@
     ],
     "The Human Element": [
       {
+        "title": "Your Happiness Calendar for January 2027",
+        "url": "https://greatergood.berkeley.edu/article/item/your_happiness_calendar_for_january_2027",
+        "source": "Greater Good Science Center",
+        "date": "2027-01-01T11:37:00+00:00",
+        "description": "Our monthly Happiness Calendar is a day-by-day guide to well-being. This month, we hope it helps you find hope in a new year. To…",
+        "summary": "Our monthly Happiness Calendar is a day-by-day guide to well-being. This month, we hope it helps you find hope in a new year. To…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "The Science of Habits So Small They Stick - Greater Good: The Science of a Meaningful Life",
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVDZDMVJreHlJZjI5ZWtqeXh1aldqNXlzWGh6LTlKZGlLcUpsckdBQ1g4RlVQcV9ZSGwyX2o0R2pGQnZvUlBnNlZmY0hQTUxybHl0VVo5c2VneUtFRktFdmtTa25JWlZyRlY3Z2RKeTU1RnB2TG9KTGQ2QnA1Z3Z4b1dnMmlXM05nZDVUR3E4RUF5UQ?oc=5",
         "source": "Greater Good: The Science of a Meaningful Life",
         "date": "2026-12-31T18:36:31+00:00",
         "description": "The Science of Habits So Small They Stick Greater Good: The Science of a Meaningful Life",
         "summary": "The Science of Habits So Small They Stick Greater Good: The Science of a Meaningful Life",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "Ten Inspiring Signs of Progress from 2026",
-        "url": "https://greatergood.berkeley.edu/article/item/ten_inspiring_signs_of_progress_from_2026",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-30T13:38:00+00:00",
-        "description": "Conflict. Crisis. Scandal. Given what appears on our TVs and newsfeeds, it might not feel like 2026 was a year in which much progress…",
-        "summary": "Conflict. Crisis. Scandal. Given what appears on our TVs and newsfeeds, it might not feel like 2026 was a year in which much progress…",
         "summaryType": "Publisher description"
       },
       {
@@ -1678,6 +1678,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "Ten Inspiring Signs of Progress from 2026",
+        "url": "https://greatergood.berkeley.edu/article/item/ten_inspiring_signs_of_progress_from_2026",
+        "source": "Greater Good Science Center",
+        "date": "2026-12-30T13:38:00+00:00",
+        "description": "Conflict. Crisis. Scandal. Given what appears on our TVs and newsfeeds, it might not feel like 2026 was a year in which much progress…",
+        "summary": "Conflict. Crisis. Scandal. Given what appears on our TVs and newsfeeds, it might not feel like 2026 was a year in which much progress…",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "The Best Greater Good Articles of 2026 - Greater Good: The Science of a Meaningful Life",
         "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdmwwbVVpU1ZkVElGNUV2ZFFXQ1BvS2FIWW9oRjVCTkg4aGlGbnd4ZC1TZU1lbUx0S3M2S0h1aXQ3azNQM3dXZmxlZUdkVG5VTnhwWGJtaUlDWHFCR0FYMlpvU0pZZG5WQUdVNy0zVEpRQnFDanRPSzhtdUJRTkkxT2ktLWVfeHJEOGtQQQ?oc=5",
         "source": "Greater Good: The Science of a Meaningful Life",
@@ -1685,18 +1694,22 @@
         "description": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
         "summary": "The Best Greater Good Articles of 2026 Greater Good: The Science of a Meaningful Life",
         "summaryType": "Publisher description"
-      },
-      {
-        "title": "The Best Greater Good Articles of 2026",
-        "url": "https://greatergood.berkeley.edu/article/item/the_best_greater_good_articles_of_2026",
-        "source": "Greater Good Science Center",
-        "date": "2026-12-29T16:46:00+00:00",
-        "description": "Here are the 20 most popular Greater Good articles from the past year, according to Google Analytics, followed by our staff’s nominations for the…",
-        "summary": "Here are the 20 most popular Greater Good articles from the past year, according to Google Analytics, followed by our staff’s nominations for the…",
-        "summaryType": "Publisher description"
       }
     ],
     "Competition Climbing": [
+      {
+        "title": "Apollo 13 is New Eight-Pitch M6 WI4+ in Italy",
+        "url": "https://gripped.com/news/apollo-13-is-new-eight-pitch-m6-wi4-in-italy/",
+        "source": "Gripped",
+        "date": "Fri, 01 Jan 2027 17:21:34 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>Three climbers complete a new 250-metre mixed route to finish off 2026</p>\n<p>The post <a href=\"https://gripped.com/news/apollo-13-is-new-eight-pitch-m6-wi4-in-italy/\">Apollo 13 is New Eight-Pitch M6 WI4+ in Italy</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "Three climbers complete a new 250-metre mixed route to finish off 2026 The post Apollo 13 is New Eight-Pitch M6 WI4+ in Italy appeared first…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Six Tips to Prepare for a Successful Climbing Trip",
         "url": "https://gripped.com/profiles/six-tips-to-prepare-for-a-successful-climbing-trip-2/",
@@ -1809,19 +1822,6 @@
         "lane": "Culture & industry",
         "description": "<p>The young American climber ticks his hardest sport climb yet</p>\n<p>The post <a href=\"https://gripped.com/news/15-year-old-bayes-wilder-climbs-5-15a-in-utah/\">15-Year-Old Bayes Wilder Climbs 5.15a in Utah</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
         "summary": "The young American climber ticks his hardest sport climb yet The post 15-Year-Old Bayes Wilder Climbs 5.15a in Utah appeared first on Gripped Magazine .",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Cuba’s Hidden Rock Climbing Paradise",
-        "url": "https://gripped.com/profiles/cubas-hidden-rock-climbing-paradise/",
-        "source": "Gripped",
-        "date": "Mon, 28 Dec 2026 15:00:27 +0000",
-        "lane": "Culture & industry",
-        "description": "<p>The following story appeared in Gripped magazine in April 2025</p>\n<p>The post <a href=\"https://gripped.com/profiles/cubas-hidden-rock-climbing-paradise/\">Cuba&#8217;s Hidden Rock Climbing Paradise</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
-        "summary": "The following story appeared in Gripped magazine in April 2025 The post Cuba’s Hidden Rock Climbing Paradise appeared first on Gripped Magazine .",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -1965,6 +1965,19 @@
         "lane": "Culture & industry",
         "description": "<p>Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC North American Drytooling Cup Series on Saturday, January 9, 2027, turning Longmont Climbing Collective at 155 Pinnacle St. into a full-day competition venue and community festival. The competition is run [&#8230;]</p>\n<p>The post <a href=\"https://climbingbusinessjournal.com/ice-climbings-national-circuit-comes-to-longmont-climbing-collective-to-host-usa-ice-climbing-cup-series-on-january-9/\">Ice climbing&#8217;s national circuit comes to Longmont: Climbing Collective to host USA Ice Climbing Cup Series on January 9</a> appeared first on <a href=\"https://climbingbusinessjournal.com\">Climbing Business Journal</a>.</p>\n",
         "summary": "Some of the best ice climbers in the country are headed to Longmont this winter. Climbing Collective will host the opening stop of the USAIC…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
+      {
+        "title": "Cuba’s Hidden Rock Climbing Paradise",
+        "url": "https://gripped.com/profiles/cubas-hidden-rock-climbing-paradise/",
+        "source": "Gripped",
+        "date": "Mon, 28 Dec 2026 15:00:27 +0000",
+        "lane": "Culture & industry",
+        "description": "<p>The following story appeared in Gripped magazine in April 2025</p>\n<p>The post <a href=\"https://gripped.com/profiles/cubas-hidden-rock-climbing-paradise/\">Cuba&#8217;s Hidden Rock Climbing Paradise</a> appeared first on <a href=\"https://gripped.com\">Gripped Magazine</a>.</p>\n",
+        "summary": "The following story appeared in Gripped magazine in April 2025 The post Cuba’s Hidden Rock Climbing Paradise appeared first on Gripped Magazine .",
         "summaryType": "Publisher description",
         "bullets": [],
         "excerptVersion": 2,
@@ -2681,25 +2694,25 @@
     ],
     "Speedcubing": [
       {
-        "title": "Metro Manila Championship 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPN2dYZzlzelNCM1ZMVl91dEEwaks2eGkydGQ1OFpvYmJwXzVydi11QlVTd2xielZ2ZEZDbFRjMlFFaWhsXzdqdjNybk5JLVFYUGhDc2hSTEhYY3VzaUJBSk1HZUxZZG1RVVJwOXlpRmlObG9IM0k2V08wRjgwR0trbG03YlhqNjFiU1lvZkZLVVRtVGduQjh0eUZxVHNRamFOV0lEdg?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-31T17:14:20+00:00",
-        "summary": "Metro Manila Championship 2027 World Cube Association"
-      },
-      {
-        "title": "Our 15 Most-Viewed Articles of 2026",
-        "url": "https://www.speedcubersdigest.com/p/our-15-most-viewed-articles-of-2026",
+        "title": "The Weekend Preview: January 1-3, 2027",
+        "url": "https://www.speedcubersdigest.com/p/speedcubing-weekend-preview-january-1-2027",
         "source": "Speedcuber's Digest",
-        "date": "2026-12-31T17:01:50+00:00",
-        "summary": "From record-breaking solves to the future of Clock, here's what Speedcuber’s Digest readers viewed most during our first year."
+        "date": "2027-01-01T20:28:02+00:00",
+        "summary": "All 92 WCA competitions starting Saturday are offering FTO. Yiheng Wang and Xuanyi Geng compete in separate cities in China."
       },
       {
-        "title": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes - San Mateo Daily Journal",
-        "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNSVB0aEZPeGVqNnZPeEVWOUFZaC1YOEJkOGY4dlRBUHplMm1OaFNDRVFFSDUtRHJaTWFHS2pjRVZZNTVEbS1kaTVMZzNwTmNqeFEyODhnX2ZqcUxTT1Z5ZUR4VExqbkJycXRJWDBfTngxOGE5elFZSDRiSnBoZ1BZLVVkVTB6Y2hWTWpSV05YVzBoZndpajBvWTMxQ1VxODJDaEk3T3J4TFM1SlZ0Z3lwLWxacG1CNTI4SjUtT25KT3Y2Z1lud2RUMWNaUC14bi03VmQ3VDAtenEyV2tEZVNLSUVTWHRTaVZ0LWZVWFFxV3hUenNzc21mUkxBSG52UjNJMWFvNHpsX2FnblU4S2tJak5FanVpQQ?oc=5",
-        "source": "San Mateo Daily Journal",
-        "date": "2026-12-31T03:54:43+00:00",
-        "summary": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes San Mateo Daily Journal"
+        "title": "Airdrie FTO Day One 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1PTkhEWmJLTXZiNXFmTElQd001dE5HaGw3RXFaQzhmX0lCUVR2LUU5QkJvekpvTHM1d09RbFBKQ3pxVktUOU1OU2ViSkxQRzlPUG5EVkxySjZCV1ZzREpNT3ZCZjJzZmh2andzT2I1OHRWVmpoanRxcklB?oc=5",
+        "source": "World Cube Association",
+        "date": "2027-01-01T14:40:05+00:00",
+        "summary": "Airdrie FTO Day One 2027 World Cube Association"
+      },
+      {
+        "title": "Northwest Championship 2027 - World Cube Association",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNY3hCdm80RnlYQTFNQWxJOGUwMnY4QU42MTk0b1B2MktTX3cyaExrUEFHSVdzalBDNHhnRGxubFQySVVUaDNTV2IweERBb21oTmJQQVI0QXA5T2pxdDJqTEI1UUF3NldYQkIxa0VBaW9qSlA5OVNhUm5LQlN4Q1F1UkZQX0QyM0xIeDJKYXhwX1pSUnFqbWNiTA?oc=5",
+        "source": "World Cube Association",
+        "date": "2027-01-01T01:44:20+00:00",
+        "summary": "Northwest Championship 2027 World Cube Association"
       }
     ],
     "Gaming": [
@@ -3101,6 +3114,14 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
+        "title": "SCC 2027 Winter Superior Grand Prix — Thursday Quick-Rated Quads",
+        "city": "Louisville",
+        "start": "2027-01-07",
+        "end": "2027-03-25",
+        "recurring": false,
+        "url": "https://coloradochess.com/tournaments/view-upcoming/"
+      },
+      {
         "title": "Balanced Rook Blitz (USCF Rated)",
         "city": "Colorado Springs",
         "start": "2027-01-07",
@@ -3141,16 +3162,16 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
-        "city": "Colorado Springs",
+        "title": "Summit Chess Monthly Open (January)",
+        "city": "Golden",
         "start": "2027-01-23",
         "end": "2027-01-23",
         "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "Summit Chess Monthly Open (January)",
-        "city": "Golden",
+        "title": "IHOP Stetson Hills Saturday Evening Quick Quads",
+        "city": "Colorado Springs",
         "start": "2027-01-23",
         "end": "2027-01-23",
         "recurring": false,
@@ -3221,18 +3242,18 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
       {
-        "title": "2027 Colorado State Senior Championship (SENIORS ONLY)",
-        "city": "Littleton",
-        "start": "2027-03-06",
-        "end": "2027-03-07",
-        "recurring": false,
-        "url": "https://coloradochess.com/tournaments/view-upcoming/"
-      },
-      {
         "title": "2027 Colorado State Rising Talent and K-1 Championship (UNRATED)",
         "city": "Littleton",
         "start": "2027-03-06",
         "end": "2027-03-06",
+        "recurring": false,
+        "url": "https://coloradochess.com/tournaments/view-upcoming/"
+      },
+      {
+        "title": "2027 Colorado State Senior Championship (SENIORS ONLY)",
+        "city": "Littleton",
+        "start": "2027-03-06",
+        "end": "2027-03-07",
         "recurring": false,
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       },
@@ -3325,10 +3346,10 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2027-01-01T08:01:04.129515+00:00",
+    "updated": "2027-01-01T20:44:37.669320+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2027-01-01T07:58:41.874866+00:00",
+  "chessNewsUpdated": "2027-01-01T20:44:20.882800+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
