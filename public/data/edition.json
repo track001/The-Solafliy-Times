@@ -1,6 +1,6 @@
 {
   "diningUpdated": "2026-12-28T07:56:00.606168+00:00",
-  "updated": "2027-01-01T01:54:13.112829+00:00",
+  "updated": "2027-01-01T08:01:02.858092+00:00",
   "sections": {
     "Career Opportunities": [],
     "Restaurants of the Week": [
@@ -24,6 +24,19 @@
       }
     ],
     "Chess": [
+      {
+        "title": "ChessBase in Istanbul (5) – The final day!",
+        "url": "https://en.chessbase.com/post/world-rapid-blitz-2026-vlog-5",
+        "source": "ChessBase",
+        "date": "Fri, 01 Jan 2027 06:00:00 GMT",
+        "lane": "",
+        "description": "The final ChessBase vlog from Istanbul features local hero Ediz Gurel, who was kept busy signing autographs and posing for selfies after claiming silver at the World Blitz Championship, where Magnus Carlsen secured his tenth title. Enjoy more than six minutes of blitz action and tense time scrambles before Arne Kaehler and Nils Rohde bid farewell to Istanbul. Happy New Year from the entire ChessBase team! | Photo: Nils Rohde",
+        "summary": "The final ChessBase vlog from Istanbul features local hero Ediz Gurel, who was kept busy signing autographs and posing for selfies after claiming silver at…",
+        "summaryType": "Publisher description",
+        "bullets": [],
+        "excerptVersion": 2,
+        "summaryStatus": "Source text retrieved"
+      },
       {
         "title": "Astana to host the 2030 FIDE Chess Olympiad",
         "url": "https://en.chessbase.com/post/astana-host-2030-fide-chess-olympiad",
@@ -1310,56 +1323,43 @@
         "bullets": [],
         "excerptVersion": 2,
         "summaryStatus": "Source text retrieved"
-      },
-      {
-        "title": "Istanbul prepares for a spectacular end to the chess year",
-        "url": "https://en.chessbase.com/post/istanbul-prepares-for-a-spectacular-end-to-the-chess-year",
-        "source": "ChessBase",
-        "date": "Tue, 15 Dec 2026 11:00:00 GMT",
-        "lane": "",
-        "description": "Four world titles, more than €1 million in prize money and many of the world's best players: the FIDE World Rapid & Blitz Championships in Istanbul from 26 to 30 December promise an exciting finale to the chess year. Magnus Carlsen will be looking to defend both his titles against a formidable field of challengers, including some of the most talented players of the younger generation.",
-        "summary": "Four world titles, more than €1 million in prize money and many of the world's best players: the FIDE World Rapid & Blitz Championships in…",
-        "summaryType": "Publisher description",
-        "bullets": [],
-        "excerptVersion": 2,
-        "summaryStatus": "Source text retrieved"
       }
     ],
     "Quantitative Finance": [
       {
-        "title": "Extended State-dependent Hawkes Process for Limit Order Books: Mathematical Foundation and the Reproduction of Volatility Signature Plots",
-        "url": "https://arxiv.org/abs/2604.23961",
+        "title": "Priority Fees and Hedge Design in Cross-Venue Arbitrage between Centralized and Decentralized Exchanges",
+        "url": "https://arxiv.org/abs/2612.50312",
         "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
+        "date": "2027-01-01T00:00:00-05:00",
         "lane": "",
         "category": "Quantitative Finance",
-        "summary": "In the empirical section, we apply our model to three months of high-frequency tick data of Mitsubishi UFJ Financial Group (8306).",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Market microstructure",
-          "evidence": "In the empirical section, we apply our model to three months of high-frequency tick data of Mitsubishi UFJ Financial Group (8306).",
-          "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
-          "question": "How would you model an order that is only partially filled?"
-        }
-      },
-      {
-        "title": "Deep Reinforcement Learning Framework for Diversified Portfolio Management Across Global Equity Markets",
-        "url": "https://arxiv.org/abs/2605.17307",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-29T00:00:00-05:00",
-        "lane": "",
-        "category": "Quantitative Finance",
-        "summary": "Five configurations, which differ in the reward formulation, the policy structure (flat or hierarchical Dirichlet), the portfolio constraints and the temporal encoder (LSTM…",
+        "summary": "We study this mismatch in a model where the trader chooses a priority fee and a linear CEX hedge after observing an arbitrage…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Risk and uncertainty",
-          "evidence": "Five configurations, which differ in the reward formulation, the policy structure (flat or hierarchical Dirichlet), the portfolio constraints and the temporal encoder (LSTM…",
+          "evidence": "We study this mismatch in a model where the trader chooses a priority fee and a linear CEX hedge after observing an arbitrage…",
           "context": "An average return hides the distribution of outcomes. Drawdowns, tail exposure, and dependence between positions are separate risks.",
           "question": "Which metric captures losses that an average return misses?"
+        }
+      },
+      {
+        "title": "Optimal Execution Games with Power-Law Transient Impact",
+        "url": "https://arxiv.org/abs/2612.50826",
+        "source": "arXiv · Preprint",
+        "date": "2027-01-01T00:00:00-05:00",
+        "lane": "",
+        "category": "Quantitative Finance",
+        "summary": "For $N\\ge2$ risk-neutral traders with arbitrary initial inventories, we derive in closed form the unique Nash equilibrium, without imposing additional regularizing trading costs.",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Market microstructure",
+          "evidence": "For $N\\ge2$ risk-neutral traders with arbitrary initial inventories, we derive in closed form the unique Nash equilibrium, without imposing additional regularizing trading costs.",
+          "context": "A simulated edge can disappear after spreads, fees, fill probability, and market impact are accounted for.",
+          "question": "How would you model an order that is only partially filled?"
         }
       },
       {
@@ -1425,39 +1425,39 @@
     ],
     "Digital Signal Processing": [
       {
-        "title": "Distributed Graph Neural Network for Scalable Beam Configuration in Cell-Free MIMO Networks",
-        "url": "https://arxiv.org/abs/2612.47462",
+        "title": "Wireless Sensing for Sleep Bruxism Monitoring: What Radar Measures and What Needs Validation",
+        "url": "https://arxiv.org/abs/2612.49575",
         "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
+        "date": "2027-01-01T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "Simulation results show that the proposed method attains up to 1.32 times the effective sum rate of greedy selection with compressed uploads and…",
+        "summary": "Temporal sequence models achieved mean Macro-F1 scores of 88.32%-89.26%, outperforming the model that averaged features over the whole window (78.09%).",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Signals and systems",
-          "evidence": "Simulation results show that the proposed method attains up to 1.32 times the effective sum rate of greedy selection with compressed uploads and…",
+          "evidence": "Temporal sequence models achieved mean Macro-F1 scores of 88.32%-89.26%, outperforming the model that averaged features over the whole window (78.09%).",
           "context": "Coherent processing exploits phase and timing relationships between samples or sensors. Calibration errors can undermine the expected gain.",
           "question": "What assumption about timing or phase is most important here?"
         }
       },
       {
-        "title": "An Adaptive Optimization Framework for Joint Design of Doppler-Resilient Discrete Phase Complementary Sequences and Receiving Filters for Multichannel Radars",
-        "url": "https://arxiv.org/abs/2612.47697",
+        "title": "Uniqueness and Optimal Sampling Sets in the Paley--Wiener Space of Cographs",
+        "url": "https://arxiv.org/abs/2612.49937",
         "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
+        "date": "2027-01-01T00:00:00-05:00",
         "lane": "Research",
         "category": "Digital Signal Processing",
-        "summary": "The resulting nonconvex multiobjective optimization problem (MOOP) is solved via an alternating iterative algorithm, which combines the majorization-minimization (MM) method for receive-filter design…",
+        "summary": "We also exhibit a three-vertex cograph showing that comparing the degrees of a set of vertices with the bandwidth is neither a sufficient…",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
-          "concept": "Filter design",
-          "evidence": "The resulting nonconvex multiobjective optimization problem (MOOP) is solved via an alternating iterative algorithm, which combines the majorization-minimization (MM) method for receive-filter design…",
-          "context": "Compare attenuation, phase response, latency, and arithmetic cost before deciding which filter is suitable for real-time use.",
-          "question": "Would you trade a sharper transition band for more delay?"
+          "concept": "Sampling and conversion",
+          "evidence": "We also exhibit a three-vertex cograph showing that comparing the degrees of a set of vertices with the bandwidth is neither a sufficient…",
+          "context": "Signals above half the sample rate can fold into the measured band. Conversion noise and analog filtering matter before the digital processing begins.",
+          "question": "What would an anti-alias filter need to reject?"
         }
       },
       {
@@ -1523,6 +1523,42 @@
     ],
     "Electrical Engineering": [
       {
+        "title": "A 5-MS/s 100-kHz-BW Noise-Shaping SAR ADC With a Bridged-Load Weighted Comparator in 130-nm CMOS",
+        "url": "https://arxiv.org/abs/2612.49867",
+        "source": "arXiv · Preprint",
+        "date": "2027-01-01T00:00:00-05:00",
+        "lane": "",
+        "category": "Electrical Engineering",
+        "summary": "Over a 100-kHz analysis bandwidth, the signal-to-noise-and-distortion ratio (SNDR) falls by 0.832 dB and the Schreier figure of merit by 0.78 dB.",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Analog and mixed signal",
+          "evidence": "Over a 100-kHz analysis bandwidth, the signal-to-noise-and-distortion ratio (SNDR) falls by 0.832 dB and the Schreier figure of merit by 0.78 dB.",
+          "context": "Noise, bandwidth, linearity, and input range all influence how much useful information reaches the digital system.",
+          "question": "Which nonideality would be most visible on an oscilloscope?"
+        }
+      },
+      {
+        "title": "AQSpike: Efficient FPGA Hardware Generation for Spiking Neural Networks",
+        "url": "https://arxiv.org/abs/2612.50180",
+        "source": "arXiv · Preprint",
+        "date": "2027-01-01T00:00:00-05:00",
+        "lane": "",
+        "category": "Electrical Engineering",
+        "summary": "On MNIST, AudioMNIST, and SHD, DSP-free designs achieve 0.17-2 $\\mu$s latency, with arithmetic optimizations reducing LUT utilization by approximately 10-20\\% in the spiking…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Digital design",
+          "evidence": "On MNIST, AudioMNIST, and SHD, DSP-free designs achieve 0.17-2 $\\mu$s latency, with arithmetic optimizations reducing LUT utilization by approximately 10-20\\% in the spiking…",
+          "context": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
+          "question": "What would you verify after synthesis besides functional correctness?"
+        }
+      },
+      {
         "title": "Embedded.com: Top 10 Products of 2026",
         "url": "https://www.embedded.com/embedded-com-top-10-products-of-2026/",
         "source": "Embedded",
@@ -1538,60 +1574,6 @@
           "evidence": "The top 10 products highlight AI's role in hardware and software development and the need to reduce development complexity in embedded systems.",
           "context": "Design around worst-case response time, memory limits, peripheral interfaces, and energy use rather than average benchmark speed.",
           "question": "Which interrupt or interface could become the bottleneck?"
-        }
-      },
-      {
-        "title": "Scale as You Need: An Energy-Efficient NPU with Runtime-Scalable Quality Across the Full Datapath",
-        "url": "https://arxiv.org/abs/2612.48007",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "We propose QuNPU, a holistically designed NPU in which every module scales its precision at runtime while retaining an exact mode at full…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Hardware tradeoffs",
-          "evidence": "We propose QuNPU, a holistically designed NPU in which every module scales its precision at runtime while retaining an exact mode at full…",
-          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
-        }
-      },
-      {
-        "title": "Gate-Coded Stochastic Computing: FPGA Neural-Network Accelerators with Runtime-Programmable Logic-Gate Synapses",
-        "url": "https://arxiv.org/abs/2612.48584",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
-        "lane": "",
-        "category": "Electrical Engineering",
-        "summary": "After implementation, an optimized gate engine needs 8% fewer LUTs than INT4 at stream length 16; cycle and area models show fewer LUTs…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Digital design",
-          "evidence": "After implementation, an optimized gate engine needs 8% fewer LUTs than INT4 at stream length 16; cycle and area models show fewer LUTs…",
-          "context": "A functional RTL simulation is only the first step. Timing, clock crossings, resource usage, and reset behavior determine whether the implemented circuit is reliable.",
-          "question": "What would you verify after synthesis besides functional correctness?"
-        }
-      },
-      {
-        "title": "Synaptics Launches Ultra-Low-Power Dual-Frequency GNSS IC",
-        "url": "https://www.embedded.com/synaptics-launches-ultra-low-power-dual-frequency-gnss-ic/",
-        "source": "Embedded",
-        "date": "2026-12-24T13:00:00+00:00",
-        "lane": "",
-        "summary": "has introduced the SYN4780, a dual-frequency global navigation satellite system (GNSS) IC designed for wearables and other battery-powered devices.",
-        "category": "Electrical Engineering",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "article",
-          "concept": "Hardware tradeoffs",
-          "evidence": "has introduced the SYN4780, a dual-frequency global navigation satellite system (GNSS) IC designed for wearables and other battery-powered devices.",
-          "context": "Component ratings alone do not determine system performance. Thermal behavior, parasitics, layout, and load conditions affect real-world reliability.",
-          "question": "What measurement would distinguish a design limit from a layout problem?"
         }
       },
       {
@@ -1622,6 +1604,21 @@
           "concept": "Mixed signal",
           "takeaway": "The smallest ideal quantization step depends on input range and bit depth. Higher resolution cannot compensate for excess analog noise or an overdriven input.",
           "question": "What voltage is one LSB for a 12-bit converter with a 4.096 V range?"
+        }
+      },
+      {
+        "title": "The analog front end before digital processing",
+        "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-002.pdf",
+        "source": "Analog Devices",
+        "category": "Electrical Engineering",
+        "lane": "",
+        "summary": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
+        "summaryType": "Editorial study note",
+        "learningBrief": {
+          "kind": "study",
+          "concept": "Data acquisition",
+          "takeaway": "A sampling system needs a suitable analog bandwidth and sample rate. Components before the converter determine whether unwanted frequencies reach the digital domain.",
+          "question": "Where would you put the anti-alias filter in a sensor signal chain?"
         }
       }
     ],
@@ -1672,6 +1669,15 @@
         "summaryType": "Publisher description"
       },
       {
+        "title": "Ten Inspiring Signs of Progress from 2026 - Greater Good: The Science of a Meaningful Life",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOHJtU0c1NEhnN3puRGlNRkhuaWdsckpUbjYwTTgwTDRNMy1nV21kTlgyWDZXYmRBU194aXllclJGaTVMcjBRT1JjNFl3Ym5FQkF1ZHlkMVo3R2YyMmt2QUtZWTNZTzdHNTYwcVZDY09mUXRaeDY3S1Fzd3BnMkxVMjV2YWw5WmhCd2NsbUxmWjM?oc=5",
+        "source": "Greater Good: The Science of a Meaningful Life",
+        "date": "2026-12-30T15:23:45+00:00",
+        "description": "Ten Inspiring Signs of Progress from 2026 Greater Good: The Science of a Meaningful Life",
+        "summary": "Ten Inspiring Signs of Progress from 2026 Greater Good: The Science of a Meaningful Life",
+        "summaryType": "Publisher description"
+      },
+      {
         "title": "The Best Greater Good Articles of 2026 - Greater Good: The Science of a Meaningful Life",
         "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdmwwbVVpU1ZkVElGNUV2ZFFXQ1BvS2FIWW9oRjVCTkg4aGlGbnd4ZC1TZU1lbUx0S3M2S0h1aXQ3azNQM3dXZmxlZUdkVG5VTnhwWGJtaUlDWHFCR0FYMlpvU0pZZG5WQUdVNy0zVEpRQnFDanRPSzhtdUJRTkkxT2ktLWVfeHJEOGtQQQ?oc=5",
         "source": "Greater Good: The Science of a Meaningful Life",
@@ -1687,15 +1693,6 @@
         "date": "2026-12-29T16:46:00+00:00",
         "description": "Here are the 20 most popular Greater Good articles from the past year, according to Google Analytics, followed by our staff’s nominations for the…",
         "summary": "Here are the 20 most popular Greater Good articles from the past year, according to Google Analytics, followed by our staff’s nominations for the…",
-        "summaryType": "Publisher description"
-      },
-      {
-        "title": "How a word for loneliness became a rallying point for misogyny - The Conversation",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUElmZnlPR3V3aUNDcVdmems3RzRTMGFiaEtQeFViUE5ueEJuVU82MTNOaW5uZzhLYnZ5VGlvMHNETHBFNXNPYS0ybUhteEQ2NGV4YWYxNFJsNlNvUzYxV2w2VEd5ZEQxRDNPdlpLZUhQM0ZVWV9ISS1vN3FENW1ZTFhIYkt4czNRaTRfblVSWk5Idl9xV3FJX0h6X2d1dw?oc=5",
-        "source": "The Conversation",
-        "date": "2026-12-28T18:42:23+00:00",
-        "description": "How a word for loneliness became a rallying point for misogyny The Conversation",
-        "summary": "How a word for loneliness became a rallying point for misogyny The Conversation",
         "summaryType": "Publisher description"
       }
     ],
@@ -2698,14 +2695,21 @@
         "summary": "From record-breaking solves to the future of Clock, here's what Speedcuber’s Digest readers viewed most during our first year."
       },
       {
-        "title": "Wolfpack Wednesday NC IX 2027 - World Cube Association",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSzF5WERkQWJZb2xqLXltX2FyNU43RjZoSFMyeTMyZW5zdlFDSXNZY05meXVWTkxjVF9DUTAybEd0ZFZ4QkpkTDFCN21HVG5yYlhLOHJJMmdlTDVVS0hZUXFmNVpZaVZfUDFOUmZVbTl0TFhIRVFqLTlqVnBPaFJ6ag?oc=5",
-        "source": "World Cube Association",
-        "date": "2026-12-31T01:26:57+00:00",
-        "summary": "Wolfpack Wednesday NC IX 2027 World Cube Association"
+        "title": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes - San Mateo Daily Journal",
+        "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNSVB0aEZPeGVqNnZPeEVWOUFZaC1YOEJkOGY4dlRBUHplMm1OaFNDRVFFSDUtRHJaTWFHS2pjRVZZNTVEbS1kaTVMZzNwTmNqeFEyODhnX2ZqcUxTT1Z5ZUR4VExqbkJycXRJWDBfTngxOGE5elFZSDRiSnBoZ1BZLVVkVTB6Y2hWTWpSV05YVzBoZndpajBvWTMxQ1VxODJDaEk3T3J4TFM1SlZ0Z3lwLWxacG1CNTI4SjUtT25KT3Y2Z1lud2RUMWNaUC14bi03VmQ3VDAtenEyV2tEZVNLSUVTWHRTaVZ0LWZVWFFxV3hUenNzc21mUkxBSG52UjNJMWFvNHpsX2FnblU4S2tJak5FanVpQQ?oc=5",
+        "source": "San Mateo Daily Journal",
+        "date": "2026-12-31T03:54:43+00:00",
+        "summary": "Solving an online puzzle: Belmont sixth grader builds price-comparison website for Rubik’s Cubes San Mateo Daily Journal"
       }
     ],
     "Gaming": [
+      {
+        "title": "Adrian College eSports Team Wins ECAC Rocket League Championship - adrianbulldogs.com",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQ2hEb0VmMjlSanU2Z09vVWMxWHhZWUNuQUs4RXRkYXFzZXd1VUJYWWVycVo5UGZUczVKUnhIS2NxY2pkWUZRMGdSUXI2ZEtZeDlyaW9CTnFXbkhpdHFUWE5BU0tRYWRCQjNucnkzWUZrZ1lXY1BOR29mN1RFUkcxV3BiWGxRT1gtOGJ4UXFxOGduQ2VuTUcyZ3Rhc1RjSHkzRTlxdGZqVnJYbUREemljbW9R?oc=5",
+        "source": "adrianbulldogs.com",
+        "game": "Rocket League",
+        "date": "2027-01-01T04:54:05+00:00"
+      },
       {
         "title": "RLCS Club Championship 2027 - Kick-Off - RL - Viewership, Overview, Prize Pool - Esports Charts",
         "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9JOHM0TTZQTDRteXZXVVB0WjdKREFBS0phdVlOYVl0dHJjNjdiUFpTSWpqRFRYWDM5enVjclFQTVB5bU52UFRMeGZPVWpaREROSV82RXlZT2NEeWtHRzN1cHBfbHVzN1I4WE5RRkV1bTdYTG9Qbzgw?oc=5",
@@ -2721,18 +2725,11 @@
         "date": "2026-12-30T09:03:04+00:00"
       },
       {
-        "title": "Rocket League: the Unreal Engine 6 version is expected to launch in Beta in early 2027 - Instant Gaming News",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQVXRYcFpNX1ZtRnFkLWd6b2toX2tmTUZDNlhQcmY1WUFmOUl2cEt0QW1icVJmb2hSODBkVncyVURGeG1GWlVyUTNhTTZTLW56SXNKOGx0MTRlQ01WbUNhcVRleGVVR1BRaGhqNDNYS2NqZHdLSVR4ZWhYcmpGSlJTTEprSVFUWlNuenpMeVVFcTRiN0lKZzZtQXFNX2VmVzg4RFZZOUVIZms3SGxWRnVUYUxydENIaGtYa25wai1qT2RsV2Q2eVRaV2JQOGE4a2hn?oc=5",
-        "source": "Instant Gaming News",
+        "title": "The ultimate list of all Rocket League crossovers (2026, updated) - Esports.gg",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkTjN1ellwYlJOSnNHZ0s3cUdKdWQtZk4wLTctdUhLNlphWW9MbmN5S1pwS3JQYlRTTk9UVlJaMTNkazBiRWhCYUhHM0EweC1rX213bjBmVWdnRUpVNHJiLXNHOU9RX01ybURvYkVIaEhSZFFuUE5STzhWc1NFZw?oc=5",
+        "source": "Esports.gg",
         "game": "Rocket League",
-        "date": "2026-12-28T09:12:30+00:00"
-      },
-      {
-        "title": "Middle-earth Arrives on the Pitch in Rocket League x The Lord of the Rings - Rocket League ®",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQN0VUXzhwRkMyWFdNc1Vib3hQd3VrSVVuOHBCTlQ0UXJsOGV5N3NQdXJOYnFxWmluWTlIRFVvMVVJc3hVZ3lucWxoZjlOX1RaaENQbktRZXktTllBbWdnV1ZBWmFvZkhUOU13S3JzS1gxUzRCVy1CalU4NDNjVDNxbk1GSkt1d0FsMUZtOEVWQVhvbG56d1R3M0NqX2VaX3RzLV8xV3hscUdULTRx?oc=5",
-        "source": "Rocket League ®",
-        "game": "Rocket League",
-        "date": "2026-12-28T00:02:05+00:00"
+        "date": "2026-12-29T13:52:34+00:00"
       },
       {
         "title": "The Broker Arrives for the Holidays...",
@@ -2980,39 +2977,39 @@
     ],
     "AI & Emerging Technology": [
       {
-        "title": "Rotary Transformers Recognize No New Regular Languages",
-        "url": "https://arxiv.org/abs/2612.47198",
+        "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
+        "url": "https://arxiv.org/abs/2612.49254",
         "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
+        "date": "2027-01-01T00:00:00-05:00",
         "lane": "Breakthroughs",
         "category": "AI & Emerging Technology",
-        "summary": "We complement the collapse with a contrasting result at higher precision.",
+        "summary": "Our experimental results demonstrate that ensemble models, particularly CatBoost, achieve strong performance in detecting NTLs, with confirmed NTL cases accounting for over 60%…",
+        "summaryType": "Source excerpt",
+        "bullets": [],
+        "learningBrief": {
+          "kind": "preprint",
+          "concept": "Applied machine learning",
+          "evidence": "Our experimental results demonstrate that ensemble models, particularly CatBoost, achieve strong performance in detecting NTLs, with confirmed NTL cases accounting for over 60%…",
+          "context": "Distinguish a useful demonstration from a repeatable result. Compare against a baseline and inspect limitations on unseen data.",
+          "question": "Which result would support adoption rather than a proof of concept?"
+        }
+      },
+      {
+        "title": "Reliability-Aware Neuro-Fuzzy Learning for Multimodal Physiological Signals Under Sensor Failure",
+        "url": "https://arxiv.org/abs/2612.49263",
+        "source": "arXiv · Preprint",
+        "date": "2027-01-01T00:00:00-05:00",
+        "lane": "Breakthroughs",
+        "category": "AI & Emerging Technology",
+        "summary": "We trained it on participant-level out-of-fold predictions using 105 inner training sets and evaluated intact, missing-sensor and noisy recordings.",
         "summaryType": "Source excerpt",
         "bullets": [],
         "learningBrief": {
           "kind": "preprint",
           "concept": "Model architecture",
-          "evidence": "We complement the collapse with a contrasting result at higher precision.",
+          "evidence": "We trained it on participant-level out-of-fold predictions using 105 inner training sets and evaluated intact, missing-sensor and noisy recordings.",
           "context": "Architecture controls how information travels through a model. Training data, parameter count, and inference settings complicate comparisons between models.",
           "question": "What would a controlled ablation tell you?"
-        }
-      },
-      {
-        "title": "Multi-Hop Memory Propagation Attacks in Multi-Agent Systems",
-        "url": "https://arxiv.org/abs/2612.47304",
-        "source": "arXiv · Preprint",
-        "date": "2026-12-31T00:00:00-05:00",
-        "lane": "Breakthroughs",
-        "category": "AI & Emerging Technology",
-        "summary": "To demonstrate this vulnerability, we introduce MemProp, a novel single-shot multi-agent memory propagation attack in which an attacker injects a single optimized prompt…",
-        "summaryType": "Source excerpt",
-        "bullets": [],
-        "learningBrief": {
-          "kind": "preprint",
-          "concept": "Inference efficiency",
-          "evidence": "To demonstrate this vulnerability, we introduce MemProp, a novel single-shot multi-agent memory propagation attack in which an attacker injects a single optimized prompt…",
-          "context": "Lower numerical precision or a smaller model can reduce memory and latency, but quality must be measured on the intended workload.",
-          "question": "Would you compare time to first token or sustained throughput?"
         }
       },
       {
@@ -3328,138 +3325,13 @@
         "url": "https://coloradochess.com/tournaments/view-upcoming/"
       }
     ],
-    "updated": "2027-01-01T01:54:13.785379+00:00",
+    "updated": "2027-01-01T08:01:04.129515+00:00",
     "stale": false
   },
-  "chessNewsUpdated": "2027-01-01T01:53:46.784518+00:00",
+  "chessNewsUpdated": "2027-01-01T07:58:41.874866+00:00",
   "careerFeed": {
     "version": 6,
     "jobs": [
-      {
-        "company": "SARA",
-        "title": "EM/RF Test Engineer (I-II) - 1737",
-        "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602582&lang=en_US",
-        "about": "Laboratory and field electromagnetic/RF measurements, instrumentation, test automation, troubleshooting and data analysis. Travel is substantial (typically 20–40%).",
-        "companyDescription": "Defense research, prototyping and technical development.",
-        "location": "Colorado Springs, CO",
-        "workplace": "On-site",
-        "source": "Employer ADP application link + employer-sourced listing (MovoJobs / Built In)",
-        "requirements": [
-          "BS in electrical engineering or physics.",
-          "0–5 years; new graduates with relevant labs/coursework are encouraged.",
-          "Circuit/electromagnetic fundamentals and laboratory instrumentation.",
-          "US citizenship, ability to obtain DoD clearance, driver license and willingness to travel."
-        ],
-        "skills": [
-          "RF",
-          "DSP",
-          "MATLAB",
-          "Python",
-          "Electrical test",
-          "LabVIEW"
-        ],
-        "salary": "$70,000–$90,000/yr",
-        "requiredYears": 0,
-        "experience": [
-          "0 years minimum experience"
-        ],
-        "preferredExperience": [
-          "RF/EM lab testing, MATLAB or Python automation, Top Secret clearance preferred."
-        ],
-        "clearance": [
-          "US citizenship; eligible for DoD clearance"
-        ],
-        "explicitCautions": [
-          "Confirm the employer can wait until graduation; assess travel alongside school."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Graduate / entry level",
-        "deadline": "2026-12-31",
-        "posted": "2026-12-01",
-        "referenceUrl": "https://movojobs.com/sara-inc/jobs/em-rf-test-engineer-i-ii-1737-25195788",
-        "localSource": true,
-        "employerPage": false,
-        "track": "DSP / RF & Communications",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Confirm the employer can wait until graduation; assess travel alongside school.",
-          "Apply only if the employer can accommodate graduation before a full-time start."
-        ],
-        "studentTiming": {
-          "status": "confirm",
-          "label": "Entry level · confirm start",
-          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
-        },
-        "matchedSkills": [
-          "DSP",
-          "MATLAB",
-          "Python",
-          "Electrical test"
-        ],
-        "profileScore": 106,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
-      },
-      {
-        "title": "Graduate FPGA Engineer (2027 Start - Chicago)",
-        "company": "Optiver",
-        "location": "Chicago, IL",
-        "url": "https://www.optiver.com/join-us/jobs/technology/chicago/graduate-fpga-engineer-2027-start-chicago",
-        "about": "Design high-speed FPGA and network infrastructure for low-latency electronic trading; includes graduate training and mentorship.",
-        "requirements": [
-          "EE, computer engineering or related degree; graduation December 2026–June 2027.",
-          "Hands-on FPGA or ASIC digital design; VHDL, Verilog or SystemVerilog."
-        ],
-        "skills": [
-          "FPGA",
-          "ASIC",
-          "Digital logic",
-          "VHDL",
-          "Verilog",
-          "Low latency",
-          "Networking"
-        ],
-        "salary": "$200,000 base salary",
-        "workplace": "Not specified",
-        "source": "Employer posting · dated review",
-        "leadType": "direct",
-        "verified": "2026-12-17",
-        "checked": "2026-12-17",
-        "experience": [],
-        "preferredExperience": [],
-        "requiredYears": null,
-        "clearance": [],
-        "explicitCautions": [
-          "Graduation window December 2026–June 2027; confirm eligibility and FPGA experience"
-        ],
-        "state": "IL",
-        "states": [
-          "IL"
-        ],
-        "track": "FPGA / Digital Design",
-        "stage": "Graduate / entry level",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Graduation window December 2026–June 2027; confirm eligibility and FPGA experience",
-          "Confirm graduation/start-date eligibility"
-        ],
-        "studentTiming": {
-          "status": "aligned",
-          "label": "2027 graduate pathway",
-          "reason": "Advertised graduation window includes May 2027; confirm the exact start date."
-        },
-        "matchedSkills": [
-          "FPGA",
-          "Digital logic",
-          "Verilog"
-        ],
-        "profileScore": 105
-      },
       {
         "title": "ASIC Validation Engineer (Silicon Engineering)",
         "company": "SpaceX",
@@ -3516,7 +3388,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-22",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3590,7 +3462,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-29",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3668,7 +3540,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3739,7 +3611,7 @@
         "salary": "",
         "posted": "2026-05-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3808,7 +3680,7 @@
         "salary": "",
         "posted": "2026-06-11",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3888,7 +3760,7 @@
         "salary": "",
         "posted": "2026-12-29",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -3967,7 +3839,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-14",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4040,7 +3912,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4060,72 +3932,6 @@
           "Electrical test"
         ],
         "profileScore": 99
-      },
-      {
-        "company": "Keysight Technologies",
-        "title": "R&D Software Engineer, Electronic Measurement Systems",
-        "url": "https://jobs.keysight.com/external/jobs/55077",
-        "about": "Build oscilloscope applications and hardware-integrated software, combining embedded systems, signal processing, algorithms and interface development.",
-        "companyDescription": "Electronic measurement, simulation and test instruments.",
-        "location": "Colorado Springs, CO",
-        "workplace": "On-site",
-        "source": "Employer career posting · indexed today",
-        "requirements": [
-          "Upcoming or recent BS/MS graduate in electrical or computer engineering.",
-          "Experience with embedded devices, microcontrollers or integrated hardware software.",
-          "Digital design and object-oriented programming fundamentals.",
-          "Export-control eligibility required; no visa sponsorship."
-        ],
-        "skills": [
-          "Embedded systems",
-          "Microcontrollers",
-          "Digital logic",
-          "DSP",
-          "C/C++",
-          "Electrical test"
-        ],
-        "salary": "$89,600–$149,330/yr",
-        "requiredYears": null,
-        "experience": [],
-        "preferredExperience": [
-          "C++ or C#, signal processing, analog and mixed-signal electronics, oscilloscope experience"
-        ],
-        "clearance": [],
-        "explicitCautions": [
-          "Employer notes most offers are between minimum and midpoint; confirm date of availability."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Graduate / entry level",
-        "deadline": "",
-        "posted": "",
-        "referenceUrl": "https://jobs.keysight.com/external/jobs/55077",
-        "localSource": true,
-        "employerPage": true,
-        "track": "Electrical / Hardware",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Employer notes most offers are between minimum and midpoint; confirm date of availability.",
-          "Apply only if the employer can accommodate graduation before a full-time start."
-        ],
-        "studentTiming": {
-          "status": "confirm",
-          "label": "Entry level · confirm start",
-          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
-        },
-        "matchedSkills": [
-          "Embedded systems",
-          "Microcontrollers",
-          "Digital logic",
-          "DSP",
-          "Electrical test"
-        ],
-        "profileScore": 101,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
       },
       {
         "title": "AMS Verification Engineer (RFIC Engineering)",
@@ -4244,7 +4050,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-09-30",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4312,7 +4118,7 @@
         "salary": "$45 – $75 per hour",
         "posted": "2026-11-05",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4379,7 +4185,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4440,7 +4246,7 @@
         "salary": "$35 – $65 per hour",
         "posted": "2026-08-25",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4514,7 +4320,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-21",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4582,7 +4388,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4655,7 +4461,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4729,7 +4535,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4750,66 +4556,6 @@
           "Control systems"
         ],
         "profileScore": 93
-      },
-      {
-        "company": "CACI",
-        "title": "Radio frequency/Electrical Engineer I",
-        "url": "https://www.caci.jobs/colorado-springs-co/radio-frequencyelectrical-engineer-i/E80BCAA81EE94E0BA630ABC6C7F20D02/job/",
-        "about": "Support RF/microwave hardware development, circuitry, schematics and laboratory testing under experienced space and defense engineers.",
-        "companyDescription": "Defense and space technology engineering.",
-        "location": "Colorado Springs, CO",
-        "workplace": "Hybrid",
-        "source": "Employer career posting · indexed; confirm availability",
-        "requirements": [
-          "BS in EE or related field emphasizing RF design.",
-          "0–3 years of related experience.",
-          "RF components, circuit troubleshooting and standard RF instrumentation."
-        ],
-        "skills": [
-          "RF",
-          "Electrical test",
-          "PCB design"
-        ],
-        "salary": "$53,100–$106,300/yr",
-        "requiredYears": 0,
-        "experience": [
-          "0 years minimum experience"
-        ],
-        "preferredExperience": [],
-        "clearance": [
-          "No clearance required to start per posting"
-        ],
-        "explicitCautions": [
-          "Full-time; confirm hybrid arrangement and start date after graduation."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Graduate / entry level",
-        "deadline": "",
-        "posted": "",
-        "referenceUrl": "",
-        "localSource": true,
-        "employerPage": true,
-        "track": "DSP / RF & Communications",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Full-time; confirm hybrid arrangement and start date after graduation.",
-          "Apply only if the employer can accommodate graduation before a full-time start."
-        ],
-        "studentTiming": {
-          "status": "confirm",
-          "label": "Entry level · confirm start",
-          "reason": "Apply only if the employer can accommodate graduation before a full-time start."
-        },
-        "matchedSkills": [
-          "Electrical test"
-        ],
-        "profileScore": 97,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
       },
       {
         "title": "RF/Microwave Engineer, Satellites (Starlink)",
@@ -4865,7 +4611,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -4942,7 +4688,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5009,7 +4755,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-11-30",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5065,7 +4811,7 @@
         "salary": "$35 – $65 per hour",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5125,7 +4871,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-06",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5175,7 +4921,7 @@
         "salary": "",
         "posted": "2026-12-14",
         "deadline": "2027-03-14",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5232,7 +4978,7 @@
         "salary": "$150,000 to $250,000",
         "posted": "2025-06-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5309,119 +5055,6 @@
         "profileScore": 91
       },
       {
-        "company": "Keysight Technologies",
-        "title": "R&D Electrical Engineering, Intern",
-        "url": "https://jobs.keysight.com/external/jobs/54664",
-        "about": "Design, simulate, prototype and debug circuit boards for electronic instrumentation. Approximately 12 weeks on-site; internship dates may flex around academic commitments.",
-        "companyDescription": "Electronic measurement, simulation and test instruments.",
-        "location": "Colorado Springs, CO",
-        "workplace": "On-site",
-        "source": "Employer career posting · indexed; confirm availability",
-        "requirements": [
-          "Working toward BS or MS in EE/ECE, or equivalent applicable experience and education.",
-          "Familiarity with circuit analysis, schematics, PCB layout, simulation and lab instrumentation.",
-          "No visa sponsorship."
-        ],
-        "skills": [
-          "PCB design",
-          "SPICE",
-          "Electrical test",
-          "RF",
-          "Digital logic"
-        ],
-        "salary": "$29.65–$38.66/hr",
-        "requiredYears": null,
-        "experience": [],
-        "preferredExperience": [
-          "Master’s enrollment is preferred, not required; RF components, Mentor Graphics and Keysight ADS."
-        ],
-        "clearance": [],
-        "explicitCautions": [
-          "Full-time internship; ask about spring or post-graduation eligibility before applying."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Internship / co-op",
-        "deadline": "",
-        "posted": "",
-        "referenceUrl": "",
-        "localSource": true,
-        "employerPage": true,
-        "track": "Electrical / Hardware",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Full-time internship; ask about spring or post-graduation eligibility before applying.",
-          "Confirm term dates, graduation eligibility and ability to balance coursework."
-        ],
-        "studentTiming": {
-          "status": "confirm",
-          "label": "Internship / co-op · check timing",
-          "reason": "Confirm term dates, graduation eligibility and ability to balance coursework."
-        },
-        "matchedSkills": [
-          "SPICE",
-          "Electrical test",
-          "Digital logic"
-        ],
-        "profileScore": 95,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
-      },
-      {
-        "company": "SARA",
-        "title": "STEM Intern - 1740",
-        "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US",
-        "about": "Hands-on technology research and development. Flexible hours and student/recent-graduate pathways; request electrical engineering assignments that fit documented skills.",
-        "companyDescription": "Defense research, prototyping and technical development.",
-        "location": "Colorado Springs, CO",
-        "workplace": "On-site",
-        "source": "Employer ADP application link + employer-sourced listing (MovoJobs / Built In)",
-        "requirements": [
-          "Electrical engineering, physics, computer engineering or CS students. Undergraduate junior level or within two years of graduation, or graduated within the past year.",
-          "GPA above 2.75; US citizenship and ability to obtain and maintain DoD clearance.",
-          "Specific technical requirements vary by placement."
-        ],
-        "skills": [],
-        "salary": "$20–$25/hr",
-        "requiredYears": null,
-        "experience": [],
-        "preferredExperience": [],
-        "clearance": [
-          "US citizenship; eligible for DoD clearance"
-        ],
-        "explicitCautions": [
-          "Confirm specific EE/FPGA assignment and schedule."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Internship / co-op",
-        "deadline": "2026-12-31",
-        "posted": "2026-12-15",
-        "referenceUrl": "https://www.builtincolorado.com/job/stem-intern-1740/12813650",
-        "localSource": true,
-        "employerPage": false,
-        "track": "Electrical / Hardware",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Confirm specific EE/FPGA assignment and schedule."
-        ],
-        "studentTiming": {
-          "status": "aligned",
-          "label": "Student-compatible opportunity",
-          "reason": "Student placement before or around graduation; confirm the schedule fits coursework."
-        },
-        "matchedSkills": [],
-        "profileScore": 91,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
-      },
-      {
         "title": "Electrical Hardware Engineer - Optical, Satellites (Starlink)",
         "company": "SpaceX",
         "location": "Redmond, WA",
@@ -5476,7 +5109,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-12-08",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5548,7 +5181,7 @@
         "salary": "$105,000.00 - $145,000.00",
         "posted": "2026-08-12",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5620,7 +5253,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-04",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5680,7 +5313,7 @@
         "salary": "$165K – $200K",
         "posted": "2026-02-26",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5739,7 +5372,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-03",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5756,55 +5389,6 @@
           "Embedded systems"
         ],
         "profileScore": 88
-      },
-      {
-        "title": "Electrical Engineer I – Early Career & New Graduate Rotation (2027 Starts)",
-        "company": "Blue Origin",
-        "location": "Greater Seattle Area, WA; Denver, CO; Space Coast, FL; Huntsville, AL; Los Angeles, CA",
-        "url": "https://blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Electrical-Engineer-I---Early-Career--2027-Starts-_R71330",
-        "about": "New-graduate electrical engineering rotation in spaceflight systems, with multiple potential worksites.",
-        "requirements": [
-          "2027 start; confirm current opening, degree timeline and rotation location in the original posting."
-        ],
-        "skills": [
-          "Electrical test",
-          "Systems integration"
-        ],
-        "salary": "",
-        "workplace": "Not specified",
-        "source": "Employer posting · indexed; confirm open",
-        "leadType": "indexed",
-        "verified": "2026-12-17",
-        "checked": "2026-12-17",
-        "experience": [],
-        "preferredExperience": [],
-        "requiredYears": null,
-        "clearance": [],
-        "explicitCautions": [
-          "Workday posting is indexed; confirm availability and graduation requirements"
-        ],
-        "state": "DEN",
-        "states": [
-          "DEN",
-          "WA"
-        ],
-        "track": "Electrical / Hardware",
-        "stage": "Graduate / entry level",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Workday posting is indexed; confirm availability and graduation requirements",
-          "Confirm graduation/start-date eligibility"
-        ],
-        "studentTiming": {
-          "status": "aligned",
-          "label": "2027 graduate pathway",
-          "reason": "Advertised 2027 hiring; confirm full-time start is after May graduation."
-        },
-        "matchedSkills": [
-          "Electrical test"
-        ],
-        "profileScore": 92
       },
       {
         "title": "Electrical Engineer I, Integration & Test - New Grad (R5136)",
@@ -5848,7 +5432,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-10-21",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5913,7 +5497,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-10-22",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -5978,7 +5562,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-27",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6050,7 +5634,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-07-21",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6122,7 +5706,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-30",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6189,7 +5773,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-10-19",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6247,7 +5831,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-23",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6308,7 +5892,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-12-02",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6323,63 +5907,6 @@
         "matchedSkills": [
           "Python",
           "Electrical test"
-        ],
-        "profileScore": 87
-      },
-      {
-        "title": "Test Engineer, RF",
-        "company": "Loft Orbital",
-        "location": "Golden, CO",
-        "url": "https://jobs.lever.co/loftorbital/82b97af9-b18a-4862-b56c-58906e0605e9",
-        "about": "Develop and execute spacecraft RF and electrical hardware tests; build RF troubleshooting and lab equipment expertise.",
-        "requirements": [
-          "Relevant bachelor’s degree or equivalent practical experience.",
-          "Hands-on hardware verification and troubleshooting; foundational RF knowledge.",
-          "Preferred: spacecraft testing, RF instruments and automation with Python, MATLAB or LabVIEW."
-        ],
-        "skills": [
-          "RF",
-          "Electrical test",
-          "Systems integration",
-          "Python",
-          "MATLAB",
-          "LabVIEW"
-        ],
-        "salary": "$110,500–$155,000 per year",
-        "workplace": "On-site",
-        "source": "Employer posting · dated review",
-        "leadType": "direct",
-        "verified": "2026-12-17",
-        "checked": "2026-12-17",
-        "experience": [],
-        "preferredExperience": [],
-        "requiredYears": null,
-        "clearance": [],
-        "explicitCautions": [
-          "Hands-on testing experience required; no minimum number of years was stated"
-        ],
-        "state": "DEN",
-        "states": [
-          "DEN"
-        ],
-        "track": "DSP / RF & Communications",
-        "stage": "Early-career professional",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Hands-on testing experience required; no minimum number of years was stated",
-          "Minimum experience not confirmed",
-          "Full-time or experience requirements are not clearly aligned with current student status."
-        ],
-        "studentTiming": {
-          "status": "postgrad",
-          "label": "Post-graduation / experience check",
-          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
-        },
-        "matchedSkills": [
-          "Electrical test",
-          "Python",
-          "MATLAB"
         ],
         "profileScore": 87
       },
@@ -6418,7 +5945,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-10-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6482,7 +6009,7 @@
         "salary": "$125,000.00 - $145,000.00",
         "posted": "2026-12-28",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6541,7 +6068,7 @@
         "salary": "$103,776 – $155,664",
         "posted": "2026-10-20",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6607,7 +6134,7 @@
         "salary": "",
         "posted": "2026-10-21",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6666,7 +6193,7 @@
         "salary": "",
         "posted": "",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6781,7 +6308,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-11",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6849,7 +6376,7 @@
         "salary": "$140,000.00 - $165,000.00",
         "posted": "2026-12-15",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -6865,100 +6392,6 @@
           "MATLAB",
           "Python"
         ],
-        "profileScore": 82
-      },
-      {
-        "company": "Farnsworth Group",
-        "title": "Electrical Engineering Intern - Summer 2027",
-        "url": "https://simplify.jobs/p/f29d2b11-4b07-48c5-a067-20356e8cde89/Electrical-Engineer-Intern",
-        "about": "Design consulting internship focused on electrical drawings, circuits, power systems, BIM and engineering documentation. Broader EE alternative to FPGA/RF.",
-        "companyDescription": "Engineering, architecture and design consulting.",
-        "location": "Colorado Springs, CO",
-        "workplace": "On-site",
-        "source": "Individual employer listing indexed by Simplify · verify on company site",
-        "requirements": [
-          "Currently pursuing electrical or architectural engineering degree.",
-          "Circuit fundamentals and basic electrical engineering principles.",
-          "AutoCAD/Revit preferred; valid driver license."
-        ],
-        "skills": [],
-        "salary": "$22/hr",
-        "requiredYears": null,
-        "experience": [],
-        "preferredExperience": [],
-        "clearance": [],
-        "explicitCautions": [
-          "Summer 2027 overlaps the expected May graduation; confirm continued-enrollment requirements."
-        ],
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "stage": "Internship / co-op",
-        "deadline": "",
-        "posted": "",
-        "referenceUrl": "",
-        "localSource": true,
-        "employerPage": false,
-        "track": "Electrical / Hardware",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Summer 2027 overlaps the expected May graduation; confirm continued-enrollment requirements.",
-          "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
-        ],
-        "studentTiming": {
-          "status": "confirm",
-          "label": "Summer 2027 · check enrollment",
-          "reason": "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
-        },
-        "matchedSkills": [],
-        "profileScore": 86,
-        "state": "COS",
-        "states": [
-          "COS"
-        ]
-      },
-      {
-        "title": "Electrical Engineering Intern | Summer 2027",
-        "company": "DLR Group",
-        "location": "Seattle, Washington, United States; Portland, Oregon, United States",
-        "url": "https://job-boards.greenhouse.io/dlrgroup/jobs/5441041008",
-        "about": "Paid summer building-design engineering internship from May 18 to August 6, 2027.",
-        "requirements": [
-          "At least one completed year in an ABET-accredited electrical or architectural engineering program.",
-          "Interest or experience with BIM; confirm work authorization and summer availability."
-        ],
-        "skills": [],
-        "salary": "",
-        "workplace": "Not specified",
-        "source": "Employer posting · dated review",
-        "leadType": "direct",
-        "verified": "2026-12-17",
-        "checked": "2026-12-17",
-        "experience": [],
-        "preferredExperience": [],
-        "requiredYears": null,
-        "clearance": [],
-        "explicitCautions": [
-          "Confirm full summer availability and work authorization"
-        ],
-        "state": "WA",
-        "states": [
-          "WA"
-        ],
-        "track": "Electrical / Hardware",
-        "stage": "Internship / co-op",
-        "fitBand": "verify",
-        "score": 78,
-        "fitCautions": [
-          "Confirm full summer availability and work authorization",
-          "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
-        ],
-        "studentTiming": {
-          "status": "confirm",
-          "label": "Summer 2027 · check enrollment",
-          "reason": "May 2027 graduation precedes or overlaps this placement; confirm eligibility as a graduating student."
-        },
-        "matchedSkills": [],
         "profileScore": 82
       },
       {
@@ -6995,7 +6428,7 @@
         "salary": "",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7056,7 +6489,7 @@
         "salary": "$130,000.00 - $165,000.00",
         "posted": "2026-08-17",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7107,7 +6540,7 @@
         "salary": "$35 – $75 per hour",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7121,6 +6554,74 @@
         },
         "matchedSkills": [],
         "profileScore": 82
+      },
+      {
+        "title": "RF Characterization Engineer (RFIC Engineering)",
+        "company": "SpaceX",
+        "location": "Redmond, WA",
+        "state": "WA",
+        "states": [
+          "WA"
+        ],
+        "workplace": "Not specified",
+        "url": "https://boards.greenhouse.io/spacex/jobs/9003938002?gh_jid=9003938002",
+        "track": "DSP / RF & Communications",
+        "stage": "Early-career professional",
+        "source": "Employer careers · Greenhouse",
+        "about": "SpaceX was founded under the belief that a future where humanity is out exploring the stars is fundamentally more exciting than one where we are not. Today SpaceX is actively developing the technologies to make this possible, with the ultimate goal of&nbsp;enabling human life on Mars. RF CHARACTERIZATION ENGINEER (RFIC ENGINEERING) At SpaceX we’re leveraging our experience in building rockets and spacecraft to deploy Starlink, the world’s most advanced broadband internet system. Starlink is the world’s largest satellite constellation and is providing fast, reliable internet to millions of user",
+        "companyDescription": "Launch, spacecraft and satellite communications.",
+        "requirements": [
+          "At SpaceX we’re leveraging our experience in building rockets and spacecraft to deploy Starlink, the world’s most advanced broadband internet system. Starlink is the world’s largest satellite constellation and is providing fast, reliable internet to millions of users worldwide. W",
+          "BASIC QUALIFICATIONS:",
+          "Bachelor’s degree in electrical engineering or a related engineering discipline",
+          "2+ years of experience characterizing RF/microwave components, boards, or radios in a lab",
+          "PREFERRED SKILLS AND EXPERIENCE:",
+          "Master’s degree or PhD in an engineering discipline with emphasis in RF/microwave circuits or electromagnetic theory",
+          "Experience characterizing radio performance at microwave frequencies, including Ku-, Ka-, V-, and E-band",
+          "Object-oriented programming experience for test automation",
+          "Experience in object-oriented programming, Matlab, C++, or equivalent tools for modeling and analyzing RF systems",
+          "Your actual level and base salary will be determined on a case-by-case basis and may vary based on the following considerations: job-related knowledge and skills, education, and experience.",
+          "To conform to U.S. Government export regulations, applicant must be a (i) U.S. citizen or national, (ii) U.S. lawful, permanent resident (aka green card holder), (iii) Refugee under 8 U.S.C. § 1157, or (iv) Asylee under 8 U.S.C. § 1158, or be eligible to obtain the required autho",
+          "SpaceX is an Equal Opportunity Employer; employment with SpaceX is governed on the basis of merit, competence and qualifications and will not be influenced in any manner by race, color, religion, gender, national origin/ethnicity, veteran status, disability status, age, sexual or"
+        ],
+        "experience": [
+          "2+ years of experience characterizing RF/microwave components, boards, or radios in a lab"
+        ],
+        "preferredExperience": [],
+        "requiredYears": 2,
+        "clearance": [
+          "ITAR",
+          "U.S. citizen"
+        ],
+        "skills": [
+          "RF",
+          "MATLAB",
+          "C/C++",
+          "PCB design",
+          "Altium / KiCad",
+          "Electrical test"
+        ],
+        "salary": "$140,000.00 - $165,000.00",
+        "posted": "2026-12-31",
+        "deadline": "",
+        "checked": "2027-01-01",
+        "leadType": "direct",
+        "fitBand": "verify",
+        "score": 78,
+        "fitCautions": [
+          "Full-time or experience requirements are not clearly aligned with current student status."
+        ],
+        "studentTiming": {
+          "status": "postgrad",
+          "label": "Post-graduation / experience check",
+          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
+        },
+        "matchedSkills": [
+          "MATLAB",
+          "Electrical test"
+        ],
+        "profileScore": 82,
+        "newSince": "2027-01-01"
       },
       {
         "title": "Battery Test Engineer, Satellites (Starlink)",
@@ -7167,7 +6668,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-17",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7225,7 +6726,7 @@
         "salary": "$116,352 – $174,528",
         "posted": "2026-10-15",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7341,7 +6842,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-07-14",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7406,7 +6907,7 @@
         "salary": "$70,000-$110,000",
         "posted": "2026-01-14",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 78,
@@ -7471,7 +6972,7 @@
         "salary": "$125,000.00 - $150,000.00",
         "posted": "2026-11-25",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -7535,7 +7036,7 @@
         "salary": "$100,000.00 - $117,500.00",
         "posted": "2026-06-25",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 76,
@@ -7597,7 +7098,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-19",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7656,7 +7157,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-18",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7715,7 +7216,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-11-16",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7770,7 +7271,7 @@
         "salary": "$100,000.00 - $135,000.00",
         "posted": "2026-12-07",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 75,
@@ -7784,51 +7285,6 @@
         },
         "matchedSkills": [],
         "profileScore": 75
-      },
-      {
-        "title": "RF Test Engineer II",
-        "company": "IonQ",
-        "location": "Louisville, Colorado, United States",
-        "workplace": "Not specified",
-        "salary": "$80,000 to $105,000",
-        "source": "Greenhouse",
-        "url": "https://ionq.com/job?gh_jid=6284037004",
-        "score": 78,
-        "state": "DEN",
-        "requirements": [
-          "Degree background: bachelor",
-          "Technical skills: RF, PCB, Python",
-          "Eligibility: ITAR, U.S. citizen"
-        ],
-        "companyDescription": "",
-        "glassdoor": null,
-        "checked": "2026-12-17",
-        "leadType": "indexed",
-        "experience": [],
-        "requiredYears": null,
-        "skills": [],
-        "explicitCautions": [
-          "Earlier collection; review current posting and required versus preferred experience"
-        ],
-        "about": "",
-        "stage": "Early-career professional",
-        "states": [
-          "DEN"
-        ],
-        "track": "DSP / RF & Communications",
-        "fitBand": "verify",
-        "fitCautions": [
-          "Earlier collection; review current posting and required versus preferred experience",
-          "Minimum experience not confirmed",
-          "Full-time or experience requirements are not clearly aligned with current student status."
-        ],
-        "studentTiming": {
-          "status": "postgrad",
-          "label": "Post-graduation / experience check",
-          "reason": "Full-time or experience requirements are not clearly aligned with current student status."
-        },
-        "matchedSkills": [],
-        "profileScore": 78
       },
       {
         "title": "Engineer II, Avionics Thermal Engineering (R5298)",
@@ -7867,7 +7323,7 @@
         "salary": "$113,952 – $170,298",
         "posted": "2026-10-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7915,7 +7371,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-06",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -7967,7 +7423,7 @@
         "salary": "$42.00 – $75.60 per hour • Multiple Ranges",
         "posted": "2026-10-20",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "verify",
         "score": 73,
@@ -8037,7 +7493,7 @@
         "salary": "",
         "posted": "2026-12-01",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8110,7 +7566,7 @@
         "salary": "$114,000- $152,000",
         "posted": "2026-12-29",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8253,7 +7709,7 @@
         "salary": "$125,000.00 - $165,000.00",
         "posted": "2026-08-07",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8310,7 +7766,7 @@
         "salary": "$79,293 - $118,940 per year",
         "posted": "2026-11-13",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8424,7 +7880,7 @@
         "salary": "$138K – $182K",
         "posted": "2026-10-01",
         "deadline": "",
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "leadType": "direct",
         "fitBand": "stretch",
         "score": 64,
@@ -8439,64 +7895,6 @@
         },
         "matchedSkills": [],
         "profileScore": 70
-      },
-      {
-        "title": "FPGA Engineer Intern (Summer 2027 - Chicago)",
-        "company": "Optiver",
-        "location": "Chicago, IL",
-        "url": "https://www.optiver.com/join-us/jobs/technology/chicago/fpga-engineer-intern-summer-2027-chicago",
-        "about": "Mentored FPGA design and low-latency hardware projects for trading systems.",
-        "requirements": [
-          "EE, computer engineering or related degree; graduation December 2027–June 2028 and junior standing or higher.",
-          "Digital design experience with FPGA/ASIC and HDL such as VHDL or Verilog."
-        ],
-        "skills": [
-          "FPGA",
-          "ASIC",
-          "Digital logic",
-          "Verilog",
-          "VHDL",
-          "Low latency",
-          "Networking"
-        ],
-        "salary": "$80,000 stated compensation range; confirm internship period",
-        "workplace": "Not specified",
-        "source": "Employer posting · dated review",
-        "leadType": "direct",
-        "verified": "2026-12-17",
-        "checked": "2026-12-17",
-        "experience": [],
-        "preferredExperience": [],
-        "requiredYears": null,
-        "clearance": [],
-        "explicitCautions": [
-          "Confirm junior standing, graduation window and HDL experience"
-        ],
-        "state": "IL",
-        "states": [
-          "IL"
-        ],
-        "track": "FPGA / Digital Design",
-        "stage": "Internship / co-op",
-        "fitBand": "stretch",
-        "score": 64,
-        "fitCautions": [
-          "Confirm junior standing, graduation window and HDL experience",
-          "Confirm graduation/start-date eligibility",
-          "Confirm enrollment and year-of-study eligibility",
-          "Advertised graduation window does not include May 2027; do not assume further enrollment."
-        ],
-        "studentTiming": {
-          "status": "mismatch",
-          "label": "Graduation window mismatch",
-          "reason": "Advertised graduation window does not include May 2027; do not assume further enrollment."
-        },
-        "matchedSkills": [
-          "FPGA",
-          "Digital logic",
-          "Verilog"
-        ],
-        "profileScore": 100
       }
     ],
     "discoveryHistory": {
@@ -8509,7 +7907,7 @@
         "newSince": ""
       },
       "spacex|greenhouse:8997366002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8632894002": {
@@ -8517,15 +7915,15 @@
         "newSince": ""
       },
       "spacex|greenhouse:8858650002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "anduril|greenhouse:5136925007": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "anduril|greenhouse:5148101007": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "anduril|greenhouse:5281150007": {
@@ -8533,11 +7931,11 @@
         "newSince": ""
       },
       "spacex|greenhouse:8696490002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8931507002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "keysighttechnologies|jobs.keysight.com/external/jobs/55077": {
@@ -8545,39 +7943,39 @@
         "newSince": ""
       },
       "spacex|greenhouse:8742211002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8856971002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/10eb4e64-8f2d-473f-a53a-1dc53e90f1d6": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/076e1129-ec52-4ee7-9219-dabb0541dd17": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/f4f24ca8-3345-4078-bdfb-f4da4dbd30cc": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8731514002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8925605002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8945159002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8975383002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "caci|www.caci.jobs/colorado-springs-co/radio-frequencyelectrical-engineer-i/E80BCAA81EE94E0BA630ABC6C7F20D02/job": {
@@ -8585,35 +7983,35 @@
         "newSince": ""
       },
       "spacex|greenhouse:8928728002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8698729002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8965841002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/0f594320-1dba-406e-93c9-97c8396297ef": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/35c4e10c-ec77-46dd-b587-e847c9618a29": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "bridgerspaxton|bridgerspaxtonconsultingengineersinc.applytojob.com/apply/oaUThNyZim/Entry-Level-Electrical-Engineer": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "drw|greenhouse:6981628": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/489116f1-7611-4c12-949e-b03bfc36b333": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "keysighttechnologies|jobs.keysight.com/external/jobs/54664": {
@@ -8621,15 +8019,15 @@
         "newSince": ""
       },
       "spacex|greenhouse:8930411002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8698331002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8929324002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "sara|workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ef70ebea-8a68-404b-8a7a-79a43492bbd5&jobId=602735&lang=en_US": {
@@ -8637,11 +8035,11 @@
         "newSince": ""
       },
       "helion|jobs.ashbyhq.com/helion/48b798be-5137-4d66-9b1b-473c9c92c0a7": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/88fb99dc-26b8-4937-92a9-b8d13ce4e0f0": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Greater-Seattle-Area/Electrical-Engineer-I---Early-Career--2027-Starts-_R71330": {
@@ -8649,19 +8047,19 @@
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/278bdf33-85f0-49ab-a448-567e7e362ca2": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8849599002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8752935002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8642056002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8565155002": {
@@ -8669,7 +8067,7 @@
         "newSince": ""
       },
       "spacex|greenhouse:8893540002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8676957002": {
@@ -8693,11 +8091,11 @@
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/8e4c450e-a3f3-413c-94af-f91478519530": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8970010002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "loftorbital|jobs.lever.co/loftorbital/82b97af9-b18a-4862-b56c-58906e0605e9": {
@@ -8705,31 +8103,31 @@
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/ae99a34d-b5cc-44de-88ce-2aebe6874d0b": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/1b197484-45f1-4dc4-b72e-cccf3f5b5fcc": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/66c87244-dfdc-49d1-ada6-6d21a1d315ef": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "loftorbital|jobs.lever.co/loftorbital/ebb8394b-f7cb-43c4-a138-145009fa2a52": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "l3harris|jobs.l3harris.com/job/Colorado-Springs-Associate%2C-Systems-Engineering-%28Colorado-Springs%2C-CO%29-CO-80916/1380241100": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8692102002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8977587002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "farnsworthgroup|simplify.jobs/p/f29d2b11-4b07-48c5-a067-20356e8cde89/Electrical-Engineer-Intern": {
@@ -8741,55 +8139,55 @@
         "newSince": ""
       },
       "dlrgroup|greenhouse:5486589008": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8719857002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/6ef12308-4d4e-4dc9-859b-0e1f0f2ba4a7": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8943765002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "crusoe|jobs.ashbyhq.com/Crusoe/0403cd2a-1e93-40b3-b686-948e81cd229b": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8629248002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "trueanomaly|greenhouse:5023871007": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8962680002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8605055002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8950289002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8945735002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8945237002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8973368002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "ionq|greenhouse:6284037004": {
@@ -8797,11 +8195,11 @@
         "newSince": ""
       },
       "shieldai|jobs.ashbyhq.com/shield/18739cc7-0b88-462b-baf4-6f282aecccae": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "anduril|greenhouse:5312979007": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "anduril|greenhouse:5206535007": {
@@ -8809,15 +8207,15 @@
         "newSince": ""
       },
       "anduril|greenhouse:5326946007": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "spacex|greenhouse:8676210002": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "helion|jobs.ashbyhq.com/helion/bfb14f68-c80a-4c07-8552-4c9bf5bed413": {
-        "lastSeen": "2026-12-31",
+        "lastSeen": "2027-01-01",
         "newSince": ""
       },
       "optiver|www.optiver.com/join-us/jobs/technology/chicago/fpga-engineer-intern-summer-2027-chicago": {
@@ -8826,19 +8224,19 @@
       },
       "spacex|greenhouse:9001002002": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "shieldai|jobs.ashbyhq.com/shield/7990d2bf-d608-4f43-9336-7f49572463a0": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "shieldai|jobs.ashbyhq.com/shield/605f94de-34e5-44e0-90b0-a500255fb2d5": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "helion|jobs.ashbyhq.com/helion/cf7afcbb-f9ba-4bb8-82e8-eedc8ce31876": {
         "newSince": "2026-12-28",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "astronics|greenhouse:4556466009": {
         "newSince": "2026-12-28",
@@ -8850,32 +8248,36 @@
       },
       "spacex|greenhouse:8996194002": {
         "newSince": "2026-12-30",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "anduril|greenhouse:5340370007": {
         "newSince": "2026-12-30",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "anduril|greenhouse:5317805007": {
         "newSince": "2026-12-30",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "astronics|greenhouse:4506241009": {
         "newSince": "2026-12-30",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "spacex|greenhouse:9003982002": {
         "newSince": "2026-12-31",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
       },
       "blueorigin|blueorigin.wd5.myworkdayjobs.com/BlueOrigin/job/Hutto-TX/Electrical-Harness-Design-Engineer-II-Project-Sunrise_R77707": {
         "newSince": "2026-12-31",
-        "lastSeen": "2026-12-31"
+        "lastSeen": "2027-01-01"
+      },
+      "spacex|greenhouse:9003938002": {
+        "newSince": "2027-01-01",
+        "lastSeen": "2027-01-01"
       }
     },
-    "checked": 48,
+    "checked": 44,
     "total": 184,
-    "updated": "2026-12-31T07:50:23.723959+00:00",
+    "updated": "2027-01-01T08:01:02.857836+00:00",
     "collectionNote": "Public employer postings and recently researched individual leads. Local employer checks run every edition. Confirm graduation, clearance, work authorization and application status; indexed leads need verification. Restricted boards are targeted search links, not automated imports."
   }
 }
