@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2027-01-01T20:44:37.895802+00:00",
+  "updated": "2027-01-01T21:22:26.995321+00:00",
   "stories": [
     {
       "region": "Americas",
@@ -16,7 +16,7 @@
           "title": "Cuba says drones built at bombed military site were strictly for defense",
           "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNYUg0MmlMWjBLY0MtRDhvOG0zd3pCMy1kN2Ita0dEQjRsZ3k2M3VEd2VSTkFGeXhQZE1mcjZVX1J5aXlzbkw4UGw0ekJNOS1NQW0tUXZ6eUFwRU1XeWNMLWVWODRYOVBZbzJ4cFIxUndlRGtKaFQ2eFhBNmdjNE1lMlhURHk4UGRRYmlFWWprY2dLTTBXd052R093OWxBM2l0RWg3cFZZWEtGS0hpdVZ3Vk9pZzQyX3QzNWgzVkVGNWZ0UlRBSG5v?oc=5",
           "source": "Reuters",
-          "published": "2027-01-01T17:51:08+00:00"
+          "published": "2027-01-01T20:16:02+00:00"
         }
       ]
     },
@@ -866,6 +866,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-01T20:44:37.895802+00:00",
-  "attemptedAt": "2027-01-01T20:44:37.895802+00:00"
+  "localCheckedAt": "2027-01-01T21:22:26.995321+00:00",
+  "attemptedAt": "2027-01-01T21:22:26.995321+00:00"
 }
