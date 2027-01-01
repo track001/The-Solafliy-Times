@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2027-01-01T01:54:13.934689+00:00",
+  "updated": "2027-01-01T02:47:21.730287+00:00",
   "stories": [
     {
       "region": "Africa",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "region": "Europe",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
       "summary": "",
@@ -122,13 +122,31 @@
       ]
     },
     {
-      "region": "Middle East & Gulf",
-      "kind": "diplomacy",
-      "title": "Russia-Ukraine war: New year ceasefire appears to hold",
+      "region": "Asia & Pacific",
+      "kind": "security",
+      "title": "US launches airstrikes on Cuba and more top photos of the week from Latin America and the Caribbean",
       "summary": "",
+      "source": "Associated Press",
+      "published": "2026-12-31T20:26:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYkxuTGZqRU9pS2dhZ2tzazRXdzBKOEdPT1BQV0F0UmlWQUxaNG5Dam9WaHN3bF95SEtqemhPOVJvV2dsVEEyMHBuUHhNMnRyTTJOTjNUUmNzVTliT01EbUxLTkR2ZUVpZ0l6TTlvUWxjYS1tLTR1VzhQY21qSm9mZlZLLXZwUnVSZTE3ejJ2Q1U1ejl1YlhQYUZ6ck5DX2dSWHlCZGN5elo5T0RVempmeFdfVERvbl9ZUi1JTVlkeUpFZ1ozbDBfT0hUVG9YMFpv?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Cuba is ‘full prepared’ to defend itself, president vows following US airstrikes",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSzRTZWMxNEZncmREX3NqdzhPZkhINVZBRlZTYjhqSkQycTNCelp6bHI1Mk5FNVJvOVNjbnN6aTFselJ3ZGhPSEROWHhyXzJiOGZTamY2czJJWmpzNXpmY0FuUlQtVE90dHRzZFgwekM3cnZxYlhWbGpmNzBRdVUyR1EwYWhraTJjMWdMWU9YSUF3UEV0ZEhQMHJRYjBrUTdMdHJNS1UtNmYyLU9YRlRkSi1IZFJXWVA3NEFXWUdZU2ZsU09mWWRrYW0tenFpb0Q5?oc=5",
+          "source": "Associated Press",
+          "published": "2026-12-29T14:25:00+00:00"
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+      "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first…",
       "source": "BBC",
       "published": "2026-12-31T20:15:31+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
       "responses": [
         {
           "label": "U.S. response",
@@ -147,16 +165,6 @@
       "source": "Reuters",
       "published": "2026-12-31T18:32:35+00:00",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGl4SGxwNllSZWk1TENmSU1EVGNGbkR5WF9tQVlRalJzdi1ZUUI4SDctV1hKcS1KdnhwaEtuZVJNaGI5SndUYmZkTGdDZlZiRDhoT2dkSml6YVNEMDFJMGM5VmZ2X1gzR2h6eGtyZy0wVHFMYXBoU0VacGZVRElZOWVOSnNuSXBfRV93eHlXdFY5aUxoaDJ3S29CRUJ6SG04UzVlSzJmZ1Vpc2QwcFl3VzY1WTNyZGU4NFNKbA?oc=5",
-      "responses": []
-    },
-    {
-      "region": "Americas",
-      "kind": "policy",
-      "title": "Turkey expects US to start lifting sanctions, restrictions as Russian-made S-400s removed",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2026-12-31T10:46:36+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQ3pzcnhVYWh0QWFrMkd1eURKUk9qdFNiSVBCekpCN3FrRURQZWVuZXZadHJYbFpZWllBamNYWTl1eFFCWk5vWWkweDBjMXkwSjJPeGRnZzBYTENleDJkNXFkLURjVGNKTW5BLVZMTUh4cy0xRjRvMlBaLUtkbEFGcEx5eWtRZUlSMDNTdGJkVWpLTDZ0VmhNTkxsY0FlYnJVdm1JNk9JYThIUlFraEpHLVo3bUVfV01SbkpuNVZRNjNzUzNwUDJWQ0l6dDE5anJtRnJ0aA?oc=5",
       "responses": []
     }
   ],
@@ -180,7 +188,7 @@
       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPY084bEZ4R3hsTnpLOHVBZ0RKVV91WHZkYXdkQnVTMjRVZ0lmajFESVJGVlo4SS1ZWTQySmU1LUlxYzdCZ19YMGhJalpEU1d2ZEMyME1XRlNWMFRnRF9lc0xoTWNjQlliYjhQYmxCUEFjRWFlMVdqVUIyR29hUFlEaThBOXNIQ08wNHllbDZ0ZmhpTHhONVE?oc=5"
     },
     {
-      "region": "Europe",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "Iran says it is ready for renewed war as Trump weighs resuming strikes",
       "summary": "",
@@ -216,13 +224,13 @@
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSDRlbHB5cDhoTVdtMTBQU3lYbXpCdWNnekFoMWRLYzBRV3pmbXVSRFNKbm1KRGV5aUZZSkp4QTVjS0QyRHVESGtMX2xyMHZjVExMRWJTV0ZxZzZhUzkxeDkxazdTc1ZTbTVMY2V0bzJ2cjBETWk2YjFOZzAtRUxuNWZsR3ZhaWpKTWNCcDlab3p6ejFGWVUyMS16bFIwajhPYm1xZmx4SFhURi1xMVVR?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
-      "kind": "diplomacy",
-      "title": "Russia-Ukraine war: New year ceasefire appears to hold",
+      "region": "Asia & Pacific",
+      "kind": "security",
+      "title": "US launches airstrikes on Cuba and more top photos of the week from Latin America and the Caribbean",
       "summary": "",
-      "source": "BBC",
-      "published": "2026-12-31T20:15:31+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5"
+      "source": "Associated Press",
+      "published": "2026-12-31T20:26:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYkxuTGZqRU9pS2dhZ2tzazRXdzBKOEdPT1BQV0F0UmlWQUxaNG5Dam9WaHN3bF95SEtqemhPOVJvV2dsVEEyMHBuUHhNMnRyTTJOTjNUUmNzVTliT01EbUxLTkR2ZUVpZ0l6TTlvUWxjYS1tLTR1VzhQY21qSm9mZlZLLXZwUnVSZTE3ejJ2Q1U1ejl1YlhQYUZ6ck5DX2dSWHlCZGN5elo5T0RVempmeFdfVERvbl9ZUi1JTVlkeUpFZ1ozbDBfT0hUVG9YMFpv?oc=5"
     },
     {
       "region": "Europe",
@@ -232,6 +240,15 @@
       "source": "BBC",
       "published": "2026-12-31T20:15:31+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "diplomacy",
+      "title": "Russia-Ukraine war: New year ceasefire appears to hold",
+      "summary": "",
+      "source": "BBC",
+      "published": "2026-12-31T20:15:31+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5"
     },
     {
       "region": "Middle East & Gulf",
@@ -812,6 +829,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-01T01:54:13.934689+00:00",
-  "attemptedAt": "2027-01-01T01:54:13.934689+00:00"
+  "localCheckedAt": "2027-01-01T02:47:21.730287+00:00",
+  "attemptedAt": "2027-01-01T02:47:21.730287+00:00"
 }
