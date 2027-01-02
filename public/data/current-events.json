@@ -1,9 +1,9 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T11:34:39.361697+00:00",
+  "updated": "2027-01-02T11:44:23.931615+00:00",
   "stories": [
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
@@ -11,24 +11,6 @@
       "published": "2027-01-02T11:26:54+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "responses": []
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "security",
-      "title": "Why have the US and Israel launched fresh strikes on Iran?",
-      "summary": "The attacks have sparked a new wave of hostilities across the Gulf, as explosions are heard in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait say they are responding to missile threats.",
-      "source": "BBC",
-      "published": "2027-01-02T11:15:04+00:00",
-      "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "President Trump says US and Israel have launched joint campaign against Iran",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdlFEWlBBSEZadkJobjZfcXhQRXYwN1RrREQwTU01LVBSWjFsMjVXQWhfUzlIUE5QVE9uaWFRMldlNEw4dV9ISS1rMEI5V1lnNWlvaDF6V0dNNkFiTW82Mkl6cy1hNU9DNTlPdTM4TjROSXZUSS1ZSWhyRC1JVk5Iak5BZjJsaE8wV0hVUjdfanktYTcxTWVDVDBLc3RXakxJd3hLSkRpOUdDaWVfNmZndG1FZlZzakhFNFJ4aFNvVVdFeHpwa2pyQThkRzVUUFU?oc=5",
-          "source": "Associated Press",
-          "published": "2027-01-02T02:24:00+00:00"
-        }
-      ]
     },
     {
       "region": "United States",
@@ -48,6 +30,16 @@
       "source": "Reuters",
       "published": "2027-01-02T11:01:43+00:00",
       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US and Israel target Iran’s leadership in overnight strikes relaunching unpopular war",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-02T10:41:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5",
       "responses": []
     },
     {
@@ -108,7 +100,7 @@
   ],
   "history": [
     {
-      "region": "Americas",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
@@ -920,6 +912,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T11:34:39.361697+00:00",
-  "attemptedAt": "2027-01-02T11:34:39.361697+00:00"
+  "localCheckedAt": "2027-01-02T11:44:23.931615+00:00",
+  "attemptedAt": "2027-01-02T11:44:23.931615+00:00"
 }
