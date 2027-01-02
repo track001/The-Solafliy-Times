@@ -14,6 +14,14 @@ class Perspectives(unittest.TestCase):
     def read(self, xml):
         return p.parse("One Useful Thing", xml, self.now)
 
+    def test_exclude_suspect_syndicated_record_only(self):
+        marker = b"sk-" + b"x" * 40
+        for field in (b"agents?", b"/p/agents", b"Software economics"):
+            unsafe = self.xml.replace(field, marker if field != b"/p/agents" else b"/p/" + marker)
+            mixed = self.xml.replace(b"</channel>", unsafe[unsafe.index(b"<item>"):])
+            self.assertEqual(self.read(mixed), self.read(self.xml))
+            self.assertEqual(self.read(unsafe), [])
+
     def test_rss(self):
         post, = self.read(self.xml)
         self.assertEqual(post["subtitle"], "Software economics")

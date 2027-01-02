@@ -1,5 +1,16 @@
 """Collect recent independent reading for the public edition. No reader data."""
 import json
+if __package__:
+    from .security_scan import RULES, unsafe_public_url
+else:
+    from security_scan import RULES, unsafe_public_url
+
+
+def publishable(post):
+    # Quarantine individual external records without logging their contents.
+    raw = json.dumps(post, ensure_ascii=False)
+    return not unsafe_public_url(post["url"]) and not any(pattern.search(raw) for pattern in RULES.values())
+
 import re
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -132,7 +143,7 @@ def parse(name, raw, now):
                               and not re.search(r"https?://|@|subscribe|read more|\.\.\.|…", summary, re.I) else ""))
         except (TypeError, ValueError, OverflowError):
             continue
-    return posts
+    return [post for post in posts if publishable(post)]
 
 
 # A specific shared subject must be explicit in both headlines or opening text.
@@ -297,11 +308,11 @@ def collect(data=DATA, fetch=download):
                 if not isinstance(story, dict) or not story.get("url") or not story.get("title"):
                     continue
                 url = story["url"]
-                if url in results:
+                if url in results or not publishable({"url": url}):
                     continue
                 picks = match(story, posts, usage)
                 for old in previous.get(url, []):
-                    if (len(picks) < 2 and old["source"] in failed
+                    if (len(picks) < 2 and old["source"] in failed and publishable(old)
                             and timedelta() <= now - timestamp(old["published"]) <= WINDOW
                             and domain(old["url"]) == domain(FEEDS[old["source"]])
                             and not any(domain(p["url"]) == domain(old["url"]) for p in picks)):

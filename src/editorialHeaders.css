@@ -276,3 +276,66 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 .reading-actions .reading-done{color:#b6e2c9;border-color:#97c9b26b}
 .reading-scope{display:block;font-size:11px;opacity:.8;margin-top:3px;font-weight:400}
 @media(max-width:719px){.reading-actions button,.reading-filter button{min-height:44px}.reading-actions{gap:7px}}
+
+
+/* Keep the reading column independent of the width of the wallpaper and tools. */
+main.edition-app[data-topic="Overview"] {
+  --paper-column: 864px;
+  --paper-space: clamp(10px, 1vw, 14px);
+  --paper-inset: clamp(12px, 1.65vw, 18px);
+  padding-inline: clamp(12px, 3vw, 36px);
+}
+main.edition-app[data-topic="Overview"] > :is(.cam-topic-nav,.edition-status,.feed-disclosure,.section-guide,.feature-discovery,.priority-brief,.brief-layout,.pair-recommendations,.reading-filter) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--paper-column);
+  margin-inline: auto !important;
+  min-width: 0;
+}
+main.edition-app[data-topic="Overview"] > .cam-topic-nav {
+  margin-block: var(--paper-space);
+  padding-block: 5px;
+}
+@media(min-width:720px) {
+  main.edition-app[data-topic="Overview"] > .cam-topic-nav .cam-nav-primary {flex-wrap:wrap;gap:5px}
+  main.edition-app[data-topic="Overview"] > .cam-topic-nav :is(.cam-nav-primary,.compact-favorites,.private-nav-actions) > button {
+    padding-inline: 7px;
+    gap: 4px;
+    min-height: 34px;
+  }
+}
+main.edition-app[data-topic="Overview"] :is(.pair-recommendations,.section-guide,.reading-filter,.feature-discovery,.priority-brief) {
+  margin-block: var(--paper-space);
+}
+main.edition-app[data-topic="Overview"] .brief-layout {
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--paper-space);
+  margin-block: var(--paper-space);
+}
+main.edition-app[data-topic="Overview"] .brief-layout > .brief-panel,
+main.edition-app[data-topic="Overview"] .priority-brief {
+  padding: 12px var(--paper-inset) !important;
+  border-radius: 10px;
+}
+main.edition-app[data-topic="Overview"] .brief-layout :is(.brief-top,.brief-heading) {
+  align-items: center;
+  gap: 5px 10px;
+  margin: 0 0 4px;
+}
+main.edition-app[data-topic="Overview"] .brief-layout :is(.brief-top,.brief-heading) h2 {margin:0}
+main.edition-app[data-topic="Overview"] .brief-layout .reading-actions {margin:5px 0 0}
+main.edition-app[data-topic="Overview"] .brief-layout .reading-actions button {margin:0}
+main.edition-app[data-topic="Overview"] .brief-layout .brief-job {padding:10px}
+
+main.edition-app[data-topic="Overview"] > .edition-status {margin-block:0;padding:4px 0!important;border:0}
+main.edition-app[data-topic="Overview"] > details.feed-disclosure {margin-block:var(--paper-space)!important}
+main.edition-app[data-topic="Overview"] .brief-layout .brief-row {padding:9px 0;align-items:start}
+main.edition-app[data-topic="Overview"] .brief-layout .brief-row > div {min-width:0}
+main.edition-app[data-topic="Overview"] .brief-layout .brief-row .brief-title {margin:2px 0;line-height:1.4}
+main.edition-app[data-topic="Overview"] .brief-layout .brief-row > div > small {display:block;margin:4px 0}
+main.edition-app[data-topic="Overview"] .brief-layout .brief-row .article-reading-context {margin-block:6px}
+
+@media(max-width:719px) {
+  main.edition-app[data-topic="Overview"] .brief-layout .reading-actions button {min-height:44px}
+  main.edition-app[data-topic="Overview"] .brief-layout .brief-job {min-width:0;overflow-wrap:anywhere}
+}

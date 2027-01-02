@@ -1343,6 +1343,14 @@ def main():
                     page.locator("main[data-topic]").wait_for()
                     try:
                         navigate(page, "Feed" if TI else "Overview")
+                        feed_edges = page.locator('main[data-topic] > :is(.cam-topic-nav,.edition-status,.feed-disclosure,.section-guide,.feature-discovery,.priority-brief,.brief-layout,.pair-recommendations,.reading-filter)').evaluate_all("""els => els
+                            .filter(el => el.getClientRects().length && el.offsetHeight)
+                            .map(el => [el.className, el.getBoundingClientRect().left, el.getBoundingClientRect().width])""")
+                        assert len(feed_edges) >= 2, feed_edges
+                        for _, left, span in feed_edges:
+                            assert abs(left - feed_edges[0][1]) < 2 and abs(span - feed_edges[0][2]) < 2, feed_edges
+                            assert span <= 865 and left >= 0 and left + span <= width + 1, feed_edges
+                        print(f"PASS {width}px aligned feed {feed_edges}", flush=True)
                         check_nav_disclosure(page)
                         if not TI:
                             expect(page.locator("details.feed-disclosure:has(.overview-metrics) > summary")).to_have_text("Edition Overview")
