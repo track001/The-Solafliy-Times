@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T08:33:34.609476+00:00",
+  "updated": "2027-01-02T08:46:21.396092+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -23,7 +23,7 @@
       "responses": []
     },
     {
-      "region": "Americas",
+      "region": "United States",
       "kind": "security",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
       "summary": "",
@@ -62,6 +62,16 @@
     },
     {
       "region": "Americas",
+      "kind": "security",
+      "title": "US, Israel launch fresh strikes on Iran, Axios reporter says",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T22:48:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSUZ1d09FUDZCTFVfNzUyaTFoTkZNeWVoQ0Rhd1pjVE1Gc2dLbXBlOWlmb0VwcU9ic254TXkzaWpvTUJHYURNYzF5ZUtSbUlzVnZ0Y0N2bk1kRG5oajJtMlNnUk1xSnFYLTdhc0Y2RVdKMnlVcEhzdXVLdC1yS21DLWRQWEpISkdEZkNrU2w5cGs0eEt3Ym85TTRGa0k3djNVeHlmcnpiUy1rbS1HSXc?oc=5",
+      "responses": []
+    },
+    {
+      "region": "Americas",
       "kind": "diplomacy",
       "title": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
       "summary": "",
@@ -94,16 +104,6 @@
       "published": "2027-01-01T14:56:15+00:00",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
       "responses": []
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2027-01-01T07:13:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
-      "responses": []
     }
   ],
   "history": [
@@ -126,7 +126,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "United States",
       "kind": "security",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
       "summary": "",
@@ -178,6 +178,15 @@
       "source": "BBC",
       "published": "2027-01-01T23:42:46+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "US, Israel launch fresh strikes on Iran, Axios reporter says",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T22:48:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSUZ1d09FUDZCTFVfNzUyaTFoTkZNeWVoQ0Rhd1pjVE1Gc2dLbXBlOWlmb0VwcU9ic254TXkzaWpvTUJHYURNYzF5ZUtSbUlzVnZ0Y0N2bk1kRG5oajJtMlNnUk1xSnFYLTdhc0Y2RVdKMnlVcEhzdXVLdC1yS21DLWRQWEpISkdEZkNrU2w5cGs0eEt3Ym85TTRGa0k3djNVeHlmcnpiUy1rbS1HSXc?oc=5"
     },
     {
       "region": "Americas",
@@ -884,6 +893,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T08:33:34.609476+00:00",
-  "attemptedAt": "2027-01-02T08:33:34.609476+00:00"
+  "localCheckedAt": "2027-01-02T08:46:21.396092+00:00",
+  "attemptedAt": "2027-01-02T08:46:21.396092+00:00"
 }
