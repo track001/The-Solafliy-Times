@@ -33,7 +33,8 @@ FEEDS = {
     "Construction Physics": "https://www.construction-physics.com/feed",
     "Speedcuber’s Digest": "https://www.speedcubersdigest.com/feed",
     "Lichess Blog": "https://lichess.org/@/Lichess/blog.atom",
-    "Chess.com Articles": "https://www.chess.com/rss/articles",
+    "ChessBase": "https://en.chessbase.com/feed",
+    "FIDE": "https://www.fide.com/feed/",
     "Game File": "https://www.gamefile.news/feed",
     "Blood in the Machine": "https://www.bloodinthemachine.com/feed",
     "John D. Cook": "https://www.johndcook.com/blog/feed/",
@@ -275,7 +276,10 @@ def collect(data=DATA, fetch=download):
 
     def read(name):
         try:
-            return parse(name, fetch(FEEDS[name]), now)
+            batch = parse(name, fetch(FEEDS[name]), now)
+            if name in {"ChessBase", "FIDE"}:
+                print(name, len(batch), "recent reports")
+            return batch
         except Exception as error:
             print(name, type(error).__name__)
             return None
