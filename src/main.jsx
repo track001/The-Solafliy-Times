@@ -1,3 +1,4 @@
+import Devices from './Devices.jsx';
 import {ChristmasReplay} from './ChristmasSurprise.jsx';
 import PrivateDialogue from './PrivateDialogue.jsx';
 import PrivateRepayment from './PrivateRepayment.jsx';
@@ -710,7 +711,7 @@ function CosmosFeedReminder(){
  </aside>
 }
 
-function MastheadAccount({hideGuest=false}){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const email=auth.user?.email||'';return <div className="masthead-account" style={{flexWrap:"wrap",maxWidth:"100%"}}>{email?<><span className="masthead-email"><small>Signed in as</small>{email}</span><div className="masthead-account-actions"><AdminInboxLauncher/><button type="button" onClick={signOut}>Sign out</button></div></>:<GoogleButton label="Sign in with Google" onClick={()=>signIn()}/>} {auth.message&&!auth.signInHref&&<small role="status" style={{flexBasis:"100%",overflowWrap:"anywhere"}}>{auth.message}</small>}</div>}
+function MastheadAccount({hideGuest=false}){const auth=React.useSyncExternalStore(subscribeAccount,getAccountSnapshot);const email=auth.user?.email||'';return <div className="masthead-account" style={{flexWrap:"wrap",maxWidth:"100%"}}>{email?<><span className="masthead-email"><small>Signed in as</small>{email}</span><div className="masthead-account-actions"><AdminInboxLauncher/><button type="button" onClick={signOut}>Sign out</button></div></>:<GoogleButton label="Sign in with Google" onClick={()=>signIn()}/>} {email&&!auth.diningOnly&&<Devices key={auth.user.id}/>}{auth.message&&!auth.signInHref&&<small role="status" style={{flexBasis:"100%",overflowWrap:"anywhere"}}>{auth.message}</small>}</div>}
 function AccountPrompt(){
  const ref=React.useRef(null),previous=React.useRef(null),[privateContent,setPrivateContent]=React.useState(false);
  React.useEffect(()=>{const show=e=>{setPrivateContent(e.detail==='private-content');previous.current=document.activeElement;if(ref.current&&!ref.current.open)ref.current.showModal()};window.addEventListener('solafliy-account-request',show);return()=>window.removeEventListener('solafliy-account-request',show)},[]);
