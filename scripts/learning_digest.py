@@ -156,6 +156,10 @@ def build_learning_digest(topic, items, old, read_source, now=None):
     def enrich(record):
         _,date,a,(concept,takeaway,question)=record
         old_brief=a.get('learningBrief',{})
+        if re.match(r'^https?://(?:www\.)?arxiv\.org/abs/', a['url']):
+            abstract = clean(a.get('description')).partition('Abstract:')[2].strip()
+            if 120 <= len(abstract) <= 8000:
+                a = dict(a, abstractText=abstract)
         evidence=source_detail(old_brief.get('evidence'),a['title'])
         if not evidence and 'news.google.com' not in a['url']:
             evidence=source_detail(a.get('description'),a['title'])
