@@ -298,7 +298,7 @@ sections={k:briefing_pick(v,k) if k not in (*LEARNING_TOPICS,'Restaurants of the
 from summarize import enrich_sections
 sections=enrich_sections(sections,old)
 from inline_reading import enrich
-enrich([sections.get(name,[]) for name in ('Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology','Chess','Gaming','Competition Climbing','Speedcubing','The Human Element')],limit=45)
+enrich([sections.get(name,[]) for name in ('Digital Signal Processing','Electrical Engineering','Quantitative Finance','AI & Emerging Technology','Chess','Gaming','Competition Climbing','Speedcubing','The Human Element')],limit=48)
 p.parent.mkdir(parents=True,exist_ok=True)
 career=old.get('careerFeed',{})
 if career_due:
