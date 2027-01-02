@@ -1,25 +1,25 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T08:14:13.627337+00:00",
+  "updated": "2027-01-02T08:33:34.609476+00:00",
   "stories": [
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-02T07:58:41+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
-      "responses": []
-    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "What we know about US and Israel's latest strikes on Iran",
       "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
       "source": "BBC",
-      "published": "2027-01-02T07:48:16+00:00",
+      "published": "2027-01-02T08:23:17+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T07:58:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "responses": []
     },
     {
@@ -39,16 +39,6 @@
           "published": "2027-01-01T03:05:02+00:00"
         }
       ]
-    },
-    {
-      "region": "Europe",
-      "kind": "security",
-      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
-      "summary": "",
-      "source": "BBC",
-      "published": "2027-01-02T06:53:12+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzTW1FUUtLVzRwS0xtTmJpWk9qd0FMc21jaVRkcC1ZVl9XXzdxRFFFMEFSR2gwT1hTRThEWnpwU3dOd2hSVmJHRUdKcjdhYjNDaHZqb3JydWY?oc=5",
-      "responses": []
     },
     {
       "region": "Middle East & Gulf",
@@ -104,26 +94,36 @@
       "published": "2027-01-01T14:56:15+00:00",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
       "responses": []
+    },
+    {
+      "region": "Asia & Pacific",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-01T07:13:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
+      "responses": []
     }
   ],
   "history": [
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-02T07:58:41+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
-    },
     {
       "region": "Middle East & Gulf",
       "kind": "security",
       "title": "What we know about US and Israel's latest strikes on Iran",
       "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
       "source": "BBC",
-      "published": "2027-01-02T07:48:16+00:00",
+      "published": "2027-01-02T08:23:17+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "region": "Europe",
+      "kind": "security",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T07:58:41+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
     },
     {
       "region": "Americas",
@@ -884,6 +884,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T08:14:13.627337+00:00",
-  "attemptedAt": "2027-01-02T08:14:13.627337+00:00"
+  "localCheckedAt": "2027-01-02T08:33:34.609476+00:00",
+  "attemptedAt": "2027-01-02T08:33:34.609476+00:00"
 }
