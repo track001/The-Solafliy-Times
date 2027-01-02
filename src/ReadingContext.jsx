@@ -1,3 +1,4 @@
+import PublisherPage from './PublisherPage.jsx';
 import {LearningSections} from './LearningSections.jsx';
 import {ReadingActions} from './ReadingProgress.jsx';
 import StoryConnections,{clean} from './StoryConnections.jsx';
@@ -13,7 +14,7 @@ export default function ReadingContext({item,topic,sourceLink=false,inline=false
  const expanded=inline && original?.endsWith('…') && description?.startsWith(original.slice(0,-1)) ? description : original;
  return <div className="article-reading-context">
   {!inline&&<ReadingActions item={item}/>}
-  <p className="reading-excerpt"><strong className="reading-label">{r.study?'Mini breakdown (study note)':r.preprint?'Mini breakdown (authors’ excerpt)':'Mini breakdown (source excerpt)'}:</strong> {displayProse(readingPreview(expanded||'The source did not provide enough detail here. Open the original report to read more.'))}</p>
+  {inline?<PublisherPage item={item} fallback={expanded||item.summary}/>:<p className="reading-excerpt"><strong className="reading-label">{r.study?'Mini breakdown (study note)':r.preprint?'Mini breakdown (authors’ excerpt)':'Mini breakdown (source excerpt)'}:</strong> {displayProse(readingPreview(expanded||'The source did not provide enough detail here. Open the original report to read more.'))}</p>}
   <LearningSections><StoryConnections item={item}/><PlainTerms text={[item.title,r.excerpt,r.context].join(' ')}/></LearningSections>
   {!!r.highlights.length&&<details className="compact-disclosure"><summary>Source highlights</summary><ul>{r.highlights.map((v,i)=><li key={i}>{clean(v)}</li>)}</ul></details>}
   {r.preprint&&<small className="muted">Preprint: this work may not have been peer reviewed yet.</small>}
