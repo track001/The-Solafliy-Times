@@ -1,0 +1,61 @@
+name: Reading access checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/FeedStory.jsx'
+      - 'src/ReadingProgress.jsx'
+      - 'src/readingQueue.js'
+      - 'src/editorialHeaders.css'
+      - 'scripts/reading_access.py'
+      - '.github/workflows/reading-access.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Test fictional records at phone and desktop widths
+        run: |
+          python -m pip install playwright==1.62.0
+          mkdir stories
+          cp src/ReadingProgress.jsx stories/
+          cat > stories/accountStorage.js <<'EOF'
+          export const getAccountSnapshot=()=>location.search.includes('guest')?{state:'signed-out'}:{state:'signed-in',user:{id:'fixture'},diningOnly:location.search.includes('limited')}
+          export const accountStorage={getItem:()=>localStorage.getItem('sample'),setItem:async(k,v)=>{localStorage.setItem('sample',v);return true}}
+          export async function readingHistory(action){
+            const r=JSON.parse(accountStorage.getItem()||'{}')
+            if(action){
+              const {url,key,value}=action
+              delete r[r['~'+url]]
+              delete r['~'+url]
+              if(value){r[key]=value;r['~'+url]=key}
+              await accountStorage.setItem(null,JSON.stringify(r))
+            }
+            return r
+          }
+          EOF
+          echo 'export default function Insight(){return null}' > stories/ArticleInsight.jsx
+          cat > preview.jsx <<'EOF'
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import {ReadingActions} from './stories/ReadingProgress.jsx'
+          import {ReadingProgressProvider,ReadingFilter,useReadingProgress} from './stories/ReadingProgress.jsx'
+          function Stories(){
+            const r=useReadingProgress()
+            const item={title:location.search?'A changed title for this sample story':'A sample story with a long enough headline',source:'Sample',category:'Entertainment',url:'https://example.test/story?utm_source=a'}
+            return <><ReadingFilter/>{r.visible(item)&&<article className="curated-row">Example<ReadingActions item={item}/></article>}</>
+          }
+          createRoot(document.getElementById('root')).render(<ReadingProgressProvider><Stories/></ReadingProgressProvider>)
+          EOF
+          ./node_modules/.bin/esbuild preview.jsx --bundle --outfile=preview.js
+          python scripts/reading_access.py
