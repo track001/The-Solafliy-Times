@@ -1,24 +1,26 @@
 {
   "status": "collected",
-  "updated": "2027-01-01T21:22:26.995321+00:00",
+  "updated": "2027-01-02T00:55:11.867077+00:00",
   "stories": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T23:51:43+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+      "responses": []
+    },
     {
       "region": "Americas",
       "kind": "security",
-      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
-      "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
-      "source": "BBC",
-      "published": "2027-01-01T18:18:02+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Cuba says drones built at bombed military site were strictly for defense",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNYUg0MmlMWjBLY0MtRDhvOG0zd3pCMy1kN2Ita0dEQjRsZ3k2M3VEd2VSTkFGeXhQZE1mcjZVX1J5aXlzbkw4UGw0ekJNOS1NQW0tUXZ6eUFwRU1XeWNMLWVWODRYOVBZbzJ4cFIxUndlRGtKaFQ2eFhBNmdjNE1lMlhURHk4UGRRYmlFWWprY2dLTTBXd052R093OWxBM2l0RWg3cFZZWEtGS0hpdVZ3Vk9pZzQyX3QzNWgzVkVGNWZ0UlRBSG5v?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T20:16:02+00:00"
-        }
-      ]
+      "title": "A stark new year for Palestinians in Gaza as Israeli strikes kill at least 18",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-01T22:08:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaFdfMHk3bGdxRDdoOV9pQ1JwUjZ1TVZnS0dQSkhGbU02Nl9Yd2Y0ejRGTFExbER0QVd3NDJMWVBnYXpxVTdRUzloRlNLRHBIXzBuQWZFd25KRm55RWphX2s4VVU3eU9Vb1pfWDNKSFB1Z0VOY3g0VXlQM0NKVzJhVk5EaVlFcmxwbFpETzJ5bHJCTGx2cDgwMU4tdWNaY2M?oc=5",
+      "responses": []
     },
     {
       "region": "Americas",
@@ -31,17 +33,17 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
+          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
           "source": "Reuters",
-          "published": "2027-01-01T03:05:02+00:00"
+          "published": "2026-12-29T11:56:36+00:00"
         },
         {
           "label": "U.S. response",
           "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
           "source": "Associated Press",
-          "published": "2026-12-30T10:47:47+00:00"
+          "published": "2026-12-30T10:16:00+00:00"
         }
       ]
     },
@@ -70,11 +72,18 @@
           "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5",
           "source": "Reuters",
           "published": "2027-01-01T09:34:05+00:00"
+        },
+        {
+          "label": "Reported position",
+          "title": "Israeli Attacks Kill 20 Palestinians, Gaza Officials say",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9lRnFMOUpCczN0aC1HbmNwYTZDY0NxVWs0VUdIbkxuZHE5dXJtb3VFS0IzTVBaUDI1ejNuNWMwTXpYc000YkZmM1BZTXM0NHRvNGZN?oc=5",
+          "source": "BBC",
+          "published": "2027-01-01T21:38:14+00:00"
         }
       ]
     },
     {
-      "region": "United States",
+      "region": "Asia & Pacific",
       "kind": "diplomacy",
       "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
       "summary": "",
@@ -87,7 +96,7 @@
           "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
           "source": "Associated Press",
-          "published": "2026-12-30T10:47:47+00:00"
+          "published": "2026-12-30T10:16:00+00:00"
         },
         {
           "label": "Reported position",
@@ -119,48 +128,40 @@
           "title": "Pentagon says China has advanced its military capabilities as concerns grow over Taiwan",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY2thcmVLNmwtZTRPTTFzWFhEYlc3OWpNdjZSMVUweC1oYUJNM3FlaW83UmsyWWVjOXk4YzNlODhNTzVNdUZBSFdEUnozbFgwcTVXX3dPWW4xdmdlOTNtRUh2NU8zVWk3M1ExUThWcjdlS1BKdHpzcHIyRzhiT3FmUDJHeS1YNl83a1JYMmNMbXJWSF9aejJTYTBzcC0yYk9iTHBfaE9fQ2ZXS2M?oc=5",
           "source": "Associated Press",
-          "published": "2026-12-30T10:47:47+00:00"
+          "published": "2026-12-30T10:16:00+00:00"
         }
       ]
     },
     {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "security",
-      "title": "US launches airstrikes on Cuba and more top photos of the week from Latin America and the Caribbean",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T20:26:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYkxuTGZqRU9pS2dhZ2tzazRXdzBKOEdPT1BQV0F0UmlWQUxaNG5Dam9WaHN3bF95SEtqemhPOVJvV2dsVEEyMHBuUHhNMnRyTTJOTjNUUmNzVTliT01EbUxLTkR2ZUVpZ0l6TTlvUWxjYS1tLTR1VzhQY21qSm9mZlZLLXZwUnVSZTE3ejJ2Q1U1ejl1YlhQYUZ6ck5DX2dSWHlCZGN5elo5T0RVempmeFdfVERvbl9ZUi1JTVlkeUpFZ1ozbDBfT0hUVG9YMFpv?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Cuba is ‘full prepared’ to defend itself, president vows following US airstrikes",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSzRTZWMxNEZncmREX3NqdzhPZkhINVZBRlZTYjhqSkQycTNCelp6bHI1Mk5FNVJvOVNjbnN6aTFselJ3ZGhPSEROWHhyXzJiOGZTamY2czJJWmpzNXpmY0FuUlQtVE90dHRzZFgwekM3cnZxYlhWbGpmNzBRdVUyR1EwYWhraTJjMWdMWU9YSUF3UEV0ZEhQMHJRYjBrUTdMdHJNS1UtNmYyLU9YRlRkSi1IZFJXWVA3NEFXWUdZU2ZsU09mWWRrYW0tenFpb0Q5?oc=5",
-          "source": "Associated Press",
-          "published": "2026-12-29T14:25:00+00:00"
-        }
-      ]
-    },
-    {
-      "region": "Middle East & Gulf",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-      "summary": "",
+      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
       "source": "BBC",
-      "published": "2026-12-31T20:15:31+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5DY2RkaXE5d1Q5TnFGbTBxYk9XOHZ2YnhXcnlEQ0FuYlJSYkR3UW1wMkwyeVc3RDRySmFIbTMxVjl3S1pFV2dpbnItUVM4RklDUk1ublZCcHl3cms?oc=5",
-      "responses": [
-        {
-          "label": "U.S. response",
-          "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
-          "source": "Reuters",
-          "published": "2026-12-30T17:11:43+00:00"
-        }
-      ]
+      "published": "2026-12-31T21:12:28+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+      "responses": []
     }
   ],
   "history": [
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
+      "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-01T23:51:43+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "A stark new year for Palestinians in Gaza as Israeli strikes kill at least 18",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-01T22:08:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaFdfMHk3bGdxRDdoOV9pQ1JwUjZ1TVZnS0dQSkhGbU02Nl9Yd2Y0ejRGTFExbER0QVd3NDJMWVBnYXpxVTdRUzloRlNLRHBIXzBuQWZFd25KRm55RWphX2s4VVU3eU9Vb1pfWDNKSFB1Z0VOY3g0VXlQM0NKVzJhVk5EaVlFcmxwbFpETzJ5bHJCTGx2cDgwMU4tdWNaY2M?oc=5"
+    },
     {
       "region": "Americas",
       "kind": "security",
@@ -198,7 +199,7 @@
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5"
     },
     {
-      "region": "United States",
+      "region": "Asia & Pacific",
       "kind": "diplomacy",
       "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
       "summary": "",
@@ -234,7 +235,7 @@
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjdKdVY4eDhpTDBDam9FQ3ljWXF1SWEySS0yVGxLZ2JLVmsyWElCLV9IQ3dGZTJORWhUc0FjQ25xSHE2bGUtcHZSTm9iVVNiTEhFSlRxaUR2NVU4bXY1QmgybTl0d2lkajBRdW9MbmNZZXpsZnhQdkstQnVjYWtKMXFibDNtUGpPV2dnOEdvclpfOGkwcndENjNkQmtEU1hfZGVyeUFGU2hPLUV3amtsOHBkdw?oc=5"
     },
     {
-      "region": "Americas",
+      "region": "United States",
       "kind": "security",
       "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
       "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
@@ -866,6 +867,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-01T21:22:26.995321+00:00",
-  "attemptedAt": "2027-01-01T21:22:26.995321+00:00"
+  "localCheckedAt": "2027-01-02T00:55:11.867077+00:00",
+  "attemptedAt": "2027-01-02T00:55:11.867077+00:00"
 }
