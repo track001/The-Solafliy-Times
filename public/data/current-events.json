@@ -1,6 +1,6 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T00:55:11.867077+00:00",
+  "updated": "2027-01-02T02:39:28.983900+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
@@ -8,19 +8,37 @@
       "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-01T23:51:43+00:00",
+      "published": "2027-01-02T00:30:18+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "responses": []
     },
     {
       "region": "Americas",
       "kind": "security",
-      "title": "A stark new year for Palestinians in Gaza as Israeli strikes kill at least 18",
+      "title": "The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news",
       "summary": "",
       "source": "Associated Press",
-      "published": "2027-01-01T22:08:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaFdfMHk3bGdxRDdoOV9pQ1JwUjZ1TVZnS0dQSkhGbU02Nl9Yd2Y0ejRGTFExbER0QVd3NDJMWVBnYXpxVTdRUzloRlNLRHBIXzBuQWZFd25KRm55RWphX2s4VVU3eU9Vb1pfWDNKSFB1Z0VOY3g0VXlQM0NKVzJhVk5EaVlFcmxwbFpETzJ5bHJCTGx2cDgwMU4tdWNaY2M?oc=5",
+      "published": "2027-01-01T23:56:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5",
       "responses": []
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-01T23:42:46+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5",
+      "responses": [
+        {
+          "label": "Reported position",
+          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
+          "source": "Reuters",
+          "published": "2027-01-01T03:05:02+00:00"
+        }
+      ]
     },
     {
       "region": "Americas",
@@ -33,10 +51,10 @@
       "responses": [
         {
           "label": "Reported position",
-          "title": "China condemns US strike on Cuba but hails steady ties with Washington",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObU5QQ1M5R3paWVBZc01NZFJiX21DUjAtQzhVRGlKX3lhc25CUzNmWTBZdzJVZHFqelM1M18zM1dXV0JSQ3FqRmhoRG5qZk5xakpDbWR3V3V4MnZHWXRkTEF6MzJOV0pFSjZEUE9QcnEzS2h4U3E0b0dSZHZZTjY1SFZtelNKc3Jza0RJWTZPcksxN18ySWFZ?oc=5",
+          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
           "source": "Reuters",
-          "published": "2026-12-29T11:56:36+00:00"
+          "published": "2027-01-01T03:05:02+00:00"
         },
         {
           "label": "U.S. response",
@@ -59,28 +77,13 @@
     },
     {
       "region": "Asia & Pacific",
-      "kind": "security",
-      "title": "Israeli strikes kill 14 Palestinians, and other Mideast news",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
       "summary": "",
       "source": "Associated Press",
-      "published": "2027-01-01T09:14:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Israeli strikes kill 12 people in Gaza, Palestinian officials say",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T09:34:05+00:00"
-        },
-        {
-          "label": "Reported position",
-          "title": "Israeli Attacks Kill 20 Palestinians, Gaza Officials say",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9lRnFMOUpCczN0aC1HbmNwYTZDY0NxVWs0VUdIbkxuZHE5dXJtb3VFS0IzTVBaUDI1ejNuNWMwTXpYc000YkZmM1BZTXM0NHRvNGZN?oc=5",
-          "source": "BBC",
-          "published": "2027-01-01T21:38:14+00:00"
-        }
-      ]
+      "published": "2027-01-01T07:13:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
+      "responses": []
     },
     {
       "region": "Asia & Pacific",
@@ -131,16 +134,6 @@
           "published": "2026-12-30T10:16:00+00:00"
         }
       ]
-    },
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-      "source": "BBC",
-      "published": "2026-12-31T21:12:28+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-      "responses": []
     }
   ],
   "history": [
@@ -150,8 +143,26 @@
       "title": "US, Israel launch new airstrikes against Iran after months-long lull in fighting",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-01T23:51:43+00:00",
+      "published": "2027-01-02T00:30:18+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "Americas",
+      "kind": "security",
+      "title": "The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news",
+      "summary": "",
+      "source": "Associated Press",
+      "published": "2027-01-01T23:56:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5"
+    },
+    {
+      "region": "United States",
+      "kind": "security",
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "summary": "",
+      "source": "BBC",
+      "published": "2027-01-01T23:42:46+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9tdjgyWVBKbktuYXQxaUlWOWdHbm8tMm8yVnpiVy02ZEVhTTliaXRZVHF0RmVQVTFyY183ZXBMV1hLWlpTZ1p3WXAyaEJHbWNWTmJlblFfc0ljbmc?oc=5"
     },
     {
       "region": "Americas",
@@ -191,12 +202,12 @@
     },
     {
       "region": "Asia & Pacific",
-      "kind": "security",
-      "title": "Israeli strikes kill 14 Palestinians, and other Mideast news",
+      "kind": "diplomacy",
+      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
       "summary": "",
       "source": "Associated Press",
-      "published": "2027-01-01T09:14:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUUJDcWU3WC0xVjUySVdLUlZ6MUlGbFdCdXEtMGtJNGs2RGpWU00xdmM5Y0NSSnMyUm00TzNBOWlkWVNiWm02YlYzekxOUjhxVXFvUnFCOEJEVkdVXzZnNW9HQS14TVNFWW5QOXFmbnJzZ3N3aXRhd0ktMDVhc1VxZmdrcEI0NU9IelFkMnMtMFA?oc=5"
+      "published": "2027-01-01T07:13:00+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
     },
     {
       "region": "Asia & Pacific",
@@ -332,15 +343,6 @@
       "source": "BBC",
       "published": "2026-12-31T17:51:20+00:00",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9KNlpZZlZlV3hZekZCblR5dzJZMXM3WlMtXzdzMV8xVkhnUUlVU042cnY5eFBOeUZCZmdJci1LcGozYUwyT1JvamdyZkdRRUU3cElpUHZyajQ?oc=5"
-    },
-    {
-      "region": "Asia & Pacific",
-      "kind": "diplomacy",
-      "title": "Russia and Ukraine enter 2-day New Year’s ceasefire and swap hundreds more prisoners",
-      "summary": "",
-      "source": "Associated Press",
-      "published": "2026-12-31T17:40:00+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
     },
     {
       "region": "Middle East & Gulf",
@@ -867,6 +869,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T00:55:11.867077+00:00",
-  "attemptedAt": "2027-01-02T00:55:11.867077+00:00"
+  "localCheckedAt": "2027-01-02T02:39:28.983900+00:00",
+  "attemptedAt": "2027-01-02T02:39:28.983900+00:00"
 }
