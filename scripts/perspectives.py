@@ -1,15 +1,15 @@
 """Collect recent independent reading for the public edition. No reader data."""
 import json
 if __package__:
-    from .security_scan import RULES, unsafe_public_url
+    from .security_scan import RULES as SECRET_RULES, unsafe_public_url
 else:
-    from security_scan import RULES, unsafe_public_url
+    from security_scan import RULES as SECRET_RULES, unsafe_public_url
 
 
 def publishable(post):
     # Quarantine individual external records without logging their contents.
     raw = json.dumps(post, ensure_ascii=False)
-    return not unsafe_public_url(post["url"]) and not any(pattern.search(raw) for pattern in RULES.values())
+    return not unsafe_public_url(post["url"]) and not any(pattern.search(raw) for pattern in SECRET_RULES.values())
 
 import re
 import xml.etree.ElementTree as ET

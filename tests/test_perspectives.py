@@ -18,7 +18,7 @@ class Perspectives(unittest.TestCase):
         marker = b"sk-" + b"x" * 40
         for field in (b"agents?", b"/p/agents", b"Software economics"):
             unsafe = self.xml.replace(field, marker if field != b"/p/agents" else b"/p/" + marker)
-            mixed = self.xml.replace(b"</channel>", unsafe[unsafe.index(b"<item>"):])
+            mixed = self.xml.replace(b"</channel>", unsafe[unsafe.index(b"<item>"):unsafe.index(b"</channel>")] + b"</channel>")
             self.assertEqual(self.read(mixed), self.read(self.xml))
             self.assertEqual(self.read(unsafe), [])
 
