@@ -1,32 +1,14 @@
 {
   "status": "collected",
-  "updated": "2027-01-02T10:04:09.378991+00:00",
+  "updated": "2027-01-02T10:17:49.684090+00:00",
   "stories": [
     {
       "region": "Middle East & Gulf",
       "kind": "security",
-      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
-      "source": "BBC",
-      "published": "2027-01-02T09:57:02+00:00",
-      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
-      "responses": [
-        {
-          "label": "Reported position",
-          "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTDZCcE5xVUNPV21kOU5SQTRNYi1iejhrTGhXbm9uVEt5VWEtV0ktVTNvV1hzbGg4d0pxR0hSTFNTbVZJOGgtWHpuLTJHU2pWUHNUR3RCYkt5eEVEekY4N0lLTlBHNjlRWTd4WmRyZkhTQWRzMHVjTV9nMk9tRTVDcUpTRk5qMFNsTGpXNHRXQUJRaHFjVkk1cUtucTFJV1gzZ2dmd01BaEk4cVFzSEFWRkw2RE5BaTk5YU5uRQ?oc=5",
-          "source": "Reuters",
-          "published": "2027-01-01T03:05:02+00:00"
-        }
-      ]
-    },
-    {
-      "region": "United States",
-      "kind": "security",
       "title": "US, Israel strike Iran in major escalation of 10-month-old war",
       "summary": "",
       "source": "Reuters",
-      "published": "2027-01-02T09:54:46+00:00",
+      "published": "2027-01-02T10:09:07+00:00",
       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
       "responses": []
     },
@@ -41,7 +23,17 @@
       "responses": []
     },
     {
-      "region": "Europe",
+      "region": "United States",
+      "kind": "security",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "source": "BBC",
+      "published": "2027-01-02T09:33:32+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "responses": []
+    },
+    {
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "UN watchdog IAEA says Iran confirms attacks on Fordow nuclear facility",
       "summary": "",
@@ -51,7 +43,7 @@
       "responses": []
     },
     {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "policy",
       "title": "US restricts China's access to AI chips following Nvidia scandal",
       "summary": "",
@@ -96,7 +88,7 @@
       "responses": []
     },
     {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "diplomacy",
       "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
       "summary": "",
@@ -125,20 +117,20 @@
     {
       "region": "Middle East & Gulf",
       "kind": "security",
+      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+      "summary": "",
+      "source": "Reuters",
+      "published": "2027-01-02T10:09:07+00:00",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
+    },
+    {
+      "region": "Middle East & Gulf",
+      "kind": "security",
       "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
       "summary": "BBC News has been told British bases were not used in the US strikes on Friday evening.",
       "source": "BBC",
       "published": "2027-01-02T09:57:02+00:00",
       "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "region": "United States",
-      "kind": "security",
-      "title": "US, Israel strike Iran in major escalation of 10-month-old war",
-      "summary": "",
-      "source": "Reuters",
-      "published": "2027-01-02T09:54:46+00:00",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5"
     },
     {
       "region": "Americas",
@@ -150,16 +142,16 @@
       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNejVTRW9YMWZWN19KNVVqRDhQUHZuay0tQmhkaG9Nd2dTeEJuSlhUX0NXbzJRd1N0X2hQSm1qajUtWXg3SkktQkxOYmp0dmdVeGRTYmJKR1VFZ1JiakJjcDJwZ0t1NTh6MEZFODVZMjhOM1BXcWxNUmFqdXI1TXEzd3hJSHJySUJEam5NWXB4ay1tb2c?oc=5"
     },
     {
-      "region": "Middle East & Gulf",
+      "region": "United States",
       "kind": "security",
       "title": "What we know about US and Israel's latest strikes on Iran",
       "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
       "source": "BBC",
-      "published": "2027-01-02T08:23:17+00:00",
+      "published": "2027-01-02T09:33:32+00:00",
       "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss"
     },
     {
-      "region": "Europe",
+      "region": "Middle East & Gulf",
       "kind": "security",
       "title": "UN watchdog IAEA says Iran confirms attacks on Fordow nuclear facility",
       "summary": "",
@@ -186,7 +178,7 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzTW1FUUtLVzRwS0xtTmJpWk9qd0FMc21jaVRkcC1ZVl9XXzdxRFFFMEFSR2gwT1hTRThEWnpwU3dOd2hSVmJHRUdKcjdhYjNDaHZqb3JydWY?oc=5"
     },
     {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "policy",
       "title": "US restricts China's access to AI chips following Nvidia scandal",
       "summary": "",
@@ -258,7 +250,7 @@
       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
     },
     {
-      "region": "Asia & Pacific",
+      "region": "United States",
       "kind": "diplomacy",
       "title": "Taiwan president says 'Taiwan is Taiwan, China is China' after Trump remark",
       "summary": "",
@@ -917,6 +909,6 @@
   ],
   "localStories": [],
   "localStatus": "collected",
-  "localCheckedAt": "2027-01-02T10:04:09.378991+00:00",
-  "attemptedAt": "2027-01-02T10:04:09.378991+00:00"
+  "localCheckedAt": "2027-01-02T10:17:49.684090+00:00",
+  "attemptedAt": "2027-01-02T10:17:49.684090+00:00"
 }
