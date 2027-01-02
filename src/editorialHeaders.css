@@ -278,17 +278,24 @@ details.article-why>p,details.article-question>p{margin:9px 0 5px;line-height:1.
 @media(max-width:719px){.reading-actions button,.reading-filter button{min-height:44px}.reading-actions{gap:7px}}
 
 
-/* Keep the reading column independent of the width of the wallpaper and tools. */
+/* The masthead, bookmarks, and feed share the same outer edges on every screen. */
+main.edition-app[data-topic] {
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  padding-inline:max(12px, min(2.4vw, 40px), env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
 main.edition-app[data-topic="Overview"] {
-  --paper-column: 864px;
-  --paper-space: clamp(10px, 1vw, 14px);
-  --paper-inset: clamp(12px, 1.65vw, 18px);
-  padding-inline: clamp(12px, 3vw, 36px);
+
+  --paper-space: clamp(10px, .85vw, 12px);
+  --paper-inset: clamp(12px, 1.3vw, 18px);
+
 }
 main.edition-app[data-topic="Overview"] > :is(.cam-topic-nav,.edition-status,.feed-disclosure,.section-guide,.feature-discovery,.priority-brief,.brief-layout,.pair-recommendations,.reading-filter) {
   box-sizing: border-box;
   width: 100%;
-  max-width: var(--paper-column);
+  max-width: 100%;
   margin-inline: auto !important;
   min-width: 0;
 }
@@ -339,3 +346,14 @@ main.edition-app[data-topic="Overview"] .brief-layout .brief-row .article-readin
   main.edition-app[data-topic="Overview"] .brief-layout .reading-actions button {min-height:44px}
   main.edition-app[data-topic="Overview"] .brief-layout .brief-job {min-width:0;overflow-wrap:anywhere}
 }
+
+main.edition-app[data-topic] :is(.daily-brief,.brief-layout) .brief-panel :is(.brief-top,.brief-heading) {
+  margin-block:0 4px;
+}
+main.edition-app[data-topic] :is(.daily-brief,.brief-layout) :is(.feed-story-synopsis,.article-reading-context) p {
+  max-width:78ch;
+  line-height:1.55;
+  margin-block:5px 8px;
+}
+main.edition-app[data-topic] :is(.daily-brief,.brief-layout) .brief-panel > :last-child {margin-bottom:0}
+main.edition-app[data-topic] :is(.daily-brief,.brief-layout) .brief-panel > :first-child {margin-top:0}
